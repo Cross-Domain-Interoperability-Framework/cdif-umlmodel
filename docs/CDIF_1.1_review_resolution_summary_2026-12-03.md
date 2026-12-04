@@ -21,7 +21,7 @@ Joachim's six documents of 21–25 November 2026 were reviewed:
 
 **Where the fixes are.** All changes were made in the 2.0 draft:
 
-- schemas and SHACL in metadataBuildingBlocks (mBB) `main`, about 60 pull requests (#116 to #181);
+- schemas and SHACL in metadataBuildingBlocks (mBB) `main`, about 60 pull requests (#116 to #183);
 - implementation guides and examples on the `updates` branch of each release repository;
 - the instance-validation tool in `CDIF/validation`.
 
@@ -176,7 +176,7 @@ What it found, all fixed on the release branches (sheet D, V12–V22):
 - **Cardinalities and composites.** Concept Scheme `subjectOf` is now Required (V2). Access choices are phrased as choices. The Data Description and Data Structure guides now say what a record needs under the composite (V7).
 - **34 broken internal links** in five guides.
 
-Two earlier findings turned out not to be defects. The Data Structure cardinalities in V10 are right; the audit tool does not walk that part of the schema (V22, the one item left open from this review). The Data Description guides' catalog-record examples are labelled as partial.
+Two earlier findings turned out not to be defects. The Data Structure cardinalities in V10 are right; the audit tool was not walking that part of the schema (V22). That tool bug is fixed in mBB #183, and the audit now reports only the 18 description-length differences between guides. The Data Description guides' catalog-record examples are labelled as partial.
 
 ## How this was verified
 
