@@ -155,13 +155,28 @@ Checking the workbook against the repositories (next section) turned up items th
   - **B SH-2.1-placement** (#181): `skos:ConceptScheme` may now carry `subjectOf`, as Recommendation 3 asked, so a codelist embedded with its own catalog record no longer gets two SHACL Violations. This adds to the twelve types kept by the 2 December decision.
 - **Guides:**
   - the Manifest guide does not yet say which block checks a tabular or data-cube part (IG-1.3-gap, partly done);
-  - the Core and Discovery guides' property headings are unprefixed (IG-2.6-naming);
-  - the Concept Scheme guide still calls `subjectOf` optional, which K5 made required;
-  - the Data Description and Data Structure guides' example records name too few profiles for their composites;
-  - two cardinalities in the Data Structure guide disagree with the schema.
+  - the Core and Discovery guides' property headings are unprefixed (IG-2.6-naming).
 - **Warning-level leftover (B SH-3.3-dsparts).** Four advisory shapes still fire on archive parts typed `schema:Dataset`.
 
 Separately, 14 release-repository examples fail their schema, and failed the pre-review schema too. They are listed in sheet D (V11) and will be fixed or retired at the next release sync. None of them is in mBB.
+
+## Final review of the implementation guides (3–4 December)
+
+After the release sync, all 14 release guides were checked once more against the schema, SHACL and examples beside each of them:
+- the guide/schema audit;
+- every JSON block in a guide validated against that repository's schema and SHACL;
+- the conformance URIs a guide names compared with the schema's pins;
+- every statement about what SHACL checks compared with the shipped shapes;
+- every internal link.
+
+What it found, all fixed on the release branches (sheet D, V12–V22):
+- **One mBB defect.** The Concept Scheme shape rejected a top concept given as an IRI reference, which the schema allows, so the guide's own example failed SHACL. Fixed in mBB #182, which also adds `sh:uniqueLang` on the scheme's `prefLabel`, as the guide already said.
+- **Stale conformance statements.** The Provenance guide showed the 1.1 catalog record and `provenance/1.1`; the NIAID guide said `discovery/1.1`; the Access shape table said `access/2.0`; the XAS guide named `xasDocument/1.2`, which records do not declare.
+- **Statements about SHACL that the shapes contradict.** Four guides said SHACL flags a URI written as a string, but their bundles don't carry those shapes. The Data Description guides listed the wrong InstanceVariable exclusivity properties. The Codelist and Concept Scheme guides misdescribed their shapes. The XAS guide had five such statements.
+- **Cardinalities and composites.** Concept Scheme `subjectOf` is now Required (V2). Access choices are phrased as choices. The Data Description and Data Structure guides now say what a record needs under the composite (V7).
+- **34 broken internal links** in five guides.
+
+Two earlier findings turned out not to be defects. The Data Structure cardinalities in V10 are right; the audit tool does not walk that part of the schema (V22, the one item left open from this review). The Data Description guides' catalog-record examples are labelled as partial.
 
 ## How this was verified
 
