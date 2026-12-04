@@ -31,10 +31,10 @@ The published 1.1 release (tag v1.1.1) is unchanged. These fixes ship with 2.0.
 
 | Register | Findings | Resolved | Resolved, release sync pending | No action needed / decided | Partly resolved | Open | On hold |
 |---|---|---|---|---|---|---|---|
-| A. JSON Schemas | 69 | 58 | 4 | 2 | – | – | 5 |
+| A. JSON Schemas | 69 | 59 | 3 | 2 | – | – | 5 |
 | B. SHACL shapes | 104 | 80 | – | 24 | – | – | – |
 | C. Guides vs schemas | 132 | 127 | – | 2 | 1 | 1 | 1 |
-| **Total** | **305** | **265** | **4** | **28** | **1** | **1** | **6** |
+| **Total** | **305** | **266** | **3** | **28** | **1** | **1** | **6** |
 
 "No action needed" covers:
 
@@ -144,10 +144,10 @@ Five namespace findings (A E2–E6) and the matching guide row (C IG-2.4-simpleU
 
 Checking the workbook against the repositories (next section) turned up items that the workbook had recorded as done, or had not recorded at all. They are corrected in the workbook, and sheet D lists them.
 
-- **Release sync not finished** (4 rows in A):
+- **Release sync not finished** (4 rows in A; K5 has since been closed, see below):
   - two NetCDF examples in `doc-discoverydatadescription` still use `cdif:uses` (F4);
   - `FrameAndValidate.py` still exempts value domains from `displayLabel` array-wrapping (F8);
-  - `profile-provenance` examples lack the catalog record or its conformance URI (K5);
+  - `profile-provenance` examples lack the catalog record or its conformance URI (K5). Closed on 4 December: the one real defect, the ODIS example, was fixed; the eight PROV-O examples declare CDIF Core only by design, and the two `examples/ddi` files are DDI-CDI source models, not records;
   - 12 of the 14 XAS-CDIF release examples give `schema:creator` as a single object, which #129 now rejects (B11).
 - **Fixed later on 3 December.** The check also found three items still open, and all three were fixed the same day:
   - **A2** (#180): a data-cube archive part must now carry `@type` and at least one `cdif:hasPhysicalMapping`. The workbook had recorded this as fixed when it was not.
