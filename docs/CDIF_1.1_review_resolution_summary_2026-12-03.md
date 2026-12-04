@@ -21,7 +21,7 @@ Joachim's six documents of 21–25 November 2026 were reviewed:
 
 **Where the fixes are.** All changes were made in the 2.0 draft:
 
-- schemas and SHACL in metadataBuildingBlocks (mBB) `main`, about 60 pull requests (#116 to #179);
+- schemas and SHACL in metadataBuildingBlocks (mBB) `main`, about 60 pull requests (#116 to #181);
 - implementation guides and examples on the `updates` branch of each release repository;
 - the instance-validation tool in `CDIF/validation`.
 
@@ -31,10 +31,10 @@ The published 1.1 release (tag v1.1.1) is unchanged. These fixes ship with 2.0.
 
 | Register | Findings | Resolved | Resolved, release sync pending | No action needed / decided | Partly resolved | Open | On hold |
 |---|---|---|---|---|---|---|---|
-| A. JSON Schemas | 69 | 56 | 4 | 2 | 1 | 1 | 5 |
-| B. SHACL shapes | 104 | 79 | – | 24 | – | 1 (decision needed) | – |
+| A. JSON Schemas | 69 | 58 | 4 | 2 | – | – | 5 |
+| B. SHACL shapes | 104 | 80 | – | 24 | – | – | – |
 | C. Guides vs schemas | 132 | 127 | – | 2 | 1 | 1 | 1 |
-| **Total** | **305** | **262** | **4** | **28** | **2** | **3** | **6** |
+| **Total** | **305** | **265** | **4** | **28** | **1** | **1** | **6** |
 
 "No action needed" covers:
 
@@ -149,9 +149,10 @@ Checking the workbook against the repositories (next section) turned up items th
   - `FrameAndValidate.py` still exempts value domains from `displayLabel` array-wrapping (F8);
   - `profile-provenance` examples lack the catalog record or its conformance URI (K5);
   - 12 of the 14 XAS-CDIF release examples give `schema:creator` as a single object, which #129 now rejects (B11).
-- **A2.** A data-cube archive part still needs no physical mappings. The workbook said this was fixed. It has not been done yet; the maintainer asked for `cdif:hasPhysicalMapping` to be required.
-- **A5.** Untyped `potentialAction` and spatial-coverage `Place` objects still validate. A sweep of every place that pins `@type` without requiring it has not been done.
-- **B SH-2.1-placement** (decision needed). A codelist embedded in a data description that carries its own catalog record gets two SHACL Violations, while the JSON Schema accepts it. The review's Recommendation 3, to allow `subjectOf` on `skos:ConceptScheme`, still applies.
+- **Fixed later on 3 December.** The check also found three items still open, and all three were fixed the same day:
+  - **A2** (#180): a data-cube archive part must now carry `@type` and at least one `cdif:hasPhysicalMapping`. The workbook had recorded this as fixed when it was not.
+  - **A5** (#180): an untyped `potentialAction` or spatial-coverage `Place` is now rejected. The 67 places found by a simple count that pin `@type` without requiring it were not audited one by one; many are `if` conditions, where requiring `@type` would be wrong.
+  - **B SH-2.1-placement** (#181): `skos:ConceptScheme` may now carry `subjectOf`, as Recommendation 3 asked, so a codelist embedded with its own catalog record no longer gets two SHACL Violations. This adds to the twelve types kept by the 2 December decision.
 - **Guides:**
   - the Manifest guide does not yet say which block checks a tabular or data-cube part (IG-1.3-gap, partly done);
   - the Core and Discovery guides' property headings are unprefixed (IG-2.6-naming);
@@ -168,14 +169,14 @@ Done on 3 December 2026 against mBB `main` 3a8bdaab7c, and against the release r
 
 1. **References.** Every pull request and commit the workbook cites was checked: 121 pull-request references and 398 commits, all merged on mBB `main` or on the named repository's `main` or `updates` branch.
 2. **Independent re-probe of the headline findings** of all three reports. Each probe is a one-change mutation of a valid example, with a control: the unmutated example passes, and for a rule reported as never firing, a case the rule should flag is flagged.
-   - All are fixed, apart from the embedded-codelist case above and the Warning-level leftover for archive parts.
+   - All are fixed, apart from the Warning-level leftover for archive parts. The embedded-codelist case found here was fixed afterwards by #181.
    - Two changes are by design: an `@context` array is still rejected, and the description now says so; a module accepts a record without Core properties, and its composite rejects it.
 3. **Gates on mBB `main`:**
    - every example validates: 167 passed, 0 failed, 0 errors;
-   - 171 of 171 negative tests fail for the reason they name;
+   - 171 of 171 negative tests fail for the reason they name (174 of 174 after #180 and #181, re-run on `main` 0838402e36);
    - the `@context` pins agree with the normative context;
    - 0 SHACL Violations across the examples.
-4. **Release repositories.** Each repository's schema and SHACL are identical to the mBB build. Every release-repository example was validated against its own schema and against the schema as it was before the review, to separate regressions from older failures.
+4. **Release repositories.** Each repository's schema and SHACL were identical to the mBB build on 3a8bdaab7c; #180 and #181 reach them at the next release sync. Every release-repository example was validated against its own schema and against the schema as it was before the review, to separate regressions from older failures.
 
 Limits:
 
