@@ -33,8 +33,8 @@ The published 1.1 release (tag v1.1.1) is unchanged. These fixes ship with 2.0.
 |---|---|---|---|---|---|---|---|
 | A. JSON Schemas | 69 | 62 | – | 2 | – | – | 5 |
 | B. SHACL shapes | 104 | 80 | – | 24 | – | – | – |
-| C. Guides vs schemas | 132 | 128 | – | 2 | – | 1 | 1 |
-| **Total** | **305** | **270** | **–** | **28** | **–** | **1** | **6** |
+| C. Guides vs schemas | 132 | 129 | – | 2 | – | – | 1 |
+| **Total** | **305** | **271** | **–** | **28** | **–** | **–** | **6** |
 
 "No action needed" covers:
 
@@ -155,7 +155,7 @@ Checking the workbook against the repositories (next section) turned up items th
   - **B SH-2.1-placement** (#181): `skos:ConceptScheme` may now carry `subjectOf`, as Recommendation 3 asked, so a codelist embedded with its own catalog record no longer gets two SHACL Violations. This adds to the twelve types kept by the 2 December decision.
 - **Guides:**
   - the Manifest guide did not say which block checks a tabular or data-cube part (IG-1.3-gap). Closed on 4 December: a new subsection says a part typed `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` is held to the Tabular Data or Data Cube block, with a validated example, and `schema:additionalType` is documented;
-  - the Core and Discovery guides' property headings are unprefixed (IG-2.6-naming).
+  - the Core and Discovery guides' property headings were unprefixed (IG-2.6-naming). Closed on 4 December: 442 headings in five guides (Core, Discovery and the three `doc-*` composites that copy them) now carry their prefix, as do their class-table rows, with every link checked and kept on its target.
 - **Warning-level leftover (B SH-3.3-dsparts).** Closed on 4 December. Two advisory shapes, `cdifComplete`'s and `cdifProvenance`'s, raised four Warnings on each archive part typed `schema:Dataset`. mBB #184 gives both the distribution-part exclusion `cdifCore` already has, and `profile-provenance` is re-synced (sheet D, V6).
 
 Separately, 14 release-repository examples fail their schema, and failed the pre-review schema too. They are listed in sheet D (V11) and will be fixed or retired at the next release sync. None of them is in mBB.
@@ -176,7 +176,7 @@ What it found, all fixed on the release branches (sheet D, V12–V22):
 - **Cardinalities and composites.** Concept Scheme `subjectOf` is now Required (V2). Access choices are phrased as choices. The Data Description and Data Structure guides now say what a record needs under the composite (V7).
 - **34 broken internal links** in five guides.
 
-Two earlier findings turned out not to be defects. The Data Structure cardinalities in V10 are right; the audit tool was not walking that part of the schema (V22). That tool bug is fixed in mBB #183, and the audit now reports only the 18 description-length differences between guides. The Data Description guides' catalog-record examples are labelled as partial.
+Two earlier findings turned out not to be defects. The Data Structure cardinalities in V10 are right; the audit tool was not walking that part of the schema (V22). That tool bug is fixed in mBB #183, and the audit now reports only description-length differences between guides: 18, and 25 after the IG-2.6-naming fix let it match prefixed headings across guides. The Data Description guides' catalog-record examples are labelled as partial.
 
 ## How this was verified
 
