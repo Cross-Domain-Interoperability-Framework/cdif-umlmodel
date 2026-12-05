@@ -33,8 +33,8 @@ The published 1.1 release (tag v1.1.1) is unchanged. These fixes ship with 2.0.
 |---|---|---|---|---|---|---|---|
 | A. JSON Schemas | 69 | 62 | – | 2 | – | – | 5 |
 | B. SHACL shapes | 104 | 80 | – | 24 | – | – | – |
-| C. Guides vs schemas | 132 | 127 | – | 2 | 1 | 1 | 1 |
-| **Total** | **305** | **269** | **–** | **28** | **1** | **1** | **6** |
+| C. Guides vs schemas | 132 | 128 | – | 2 | – | 1 | 1 |
+| **Total** | **305** | **270** | **–** | **28** | **–** | **1** | **6** |
 
 "No action needed" covers:
 
@@ -154,7 +154,7 @@ Checking the workbook against the repositories (next section) turned up items th
   - **A5** (#180): an untyped `potentialAction` or spatial-coverage `Place` is now rejected. The 67 places found by a simple count that pin `@type` without requiring it were not audited one by one; many are `if` conditions, where requiring `@type` would be wrong.
   - **B SH-2.1-placement** (#181): `skos:ConceptScheme` may now carry `subjectOf`, as Recommendation 3 asked, so a codelist embedded with its own catalog record no longer gets two SHACL Violations. This adds to the twelve types kept by the 2 December decision.
 - **Guides:**
-  - the Manifest guide does not yet say which block checks a tabular or data-cube part (IG-1.3-gap, partly done);
+  - the Manifest guide did not say which block checks a tabular or data-cube part (IG-1.3-gap). Closed on 4 December: a new subsection says a part typed `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` is held to the Tabular Data or Data Cube block, with a validated example, and `schema:additionalType` is documented;
   - the Core and Discovery guides' property headings are unprefixed (IG-2.6-naming).
 - **Warning-level leftover (B SH-3.3-dsparts).** Closed on 4 December. Two advisory shapes, `cdifComplete`'s and `cdifProvenance`'s, raised four Warnings on each archive part typed `schema:Dataset`. mBB #184 gives both the distribution-part exclusion `cdifCore` already has, and `profile-provenance` is re-synced (sheet D, V6).
 
