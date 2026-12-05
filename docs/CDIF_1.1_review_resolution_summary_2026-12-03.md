@@ -156,7 +156,7 @@ Checking the workbook against the repositories (next section) turned up items th
 - **Guides:**
   - the Manifest guide does not yet say which block checks a tabular or data-cube part (IG-1.3-gap, partly done);
   - the Core and Discovery guides' property headings are unprefixed (IG-2.6-naming).
-- **Warning-level leftover (B SH-3.3-dsparts), fix in review.** Two advisory shapes, `cdifComplete`'s and `cdifProvenance`'s, raised four Warnings on each archive part typed `schema:Dataset`. mBB #184 gives both the distribution-part exclusion `cdifCore` already has; `profile-provenance` is re-synced once it merges (sheet D, V6).
+- **Warning-level leftover (B SH-3.3-dsparts).** Closed on 4 December. Two advisory shapes, `cdifComplete`'s and `cdifProvenance`'s, raised four Warnings on each archive part typed `schema:Dataset`. mBB #184 gives both the distribution-part exclusion `cdifCore` already has, and `profile-provenance` is re-synced (sheet D, V6).
 
 Separately, 14 release-repository examples fail their schema, and failed the pre-review schema too. They are listed in sheet D (V11) and will be fixed or retired at the next release sync. None of them is in mBB.
 
@@ -184,7 +184,7 @@ Done on 3 December 2026 against mBB `main` 3a8bdaab7c, and against the release r
 
 1. **References.** Every pull request and commit the workbook cites was checked: 121 pull-request references and 398 commits, all merged on mBB `main` or on the named repository's `main` or `updates` branch.
 2. **Independent re-probe of the headline findings** of all three reports. Each probe is a one-change mutation of a valid example, with a control: the unmutated example passes, and for a rule reported as never firing, a case the rule should flag is flagged.
-   - All are fixed, apart from the Warning-level leftover for archive parts, whose fix is in review as #184. The embedded-codelist case found here was fixed afterwards by #181.
+   - All are fixed, including the Warning-level leftover for archive parts, closed on 4 December by #184. The embedded-codelist case found here was fixed afterwards by #181.
    - Two changes are by design: an `@context` array is still rejected, and the description now says so; a module accepts a record without Core properties, and its composite rejects it.
 3. **Gates on mBB `main`:**
    - every example validates: 167 passed, 0 failed, 0 errors;
