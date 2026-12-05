@@ -791,17 +791,15 @@ def remove_nulls_and_normalize(obj, parent_key=None):
         obj_type = result.get('@type', '')
         type_list = obj_type if isinstance(obj_type, list) else ([obj_type] if obj_type else [])
 
-        # cdif:displayLabel is an array on a Category, a RepresentedVariable, a
-        # UnitType and a TextMapping, but a plain string on cdifValueDomain's
-        # SubstantiveValueDomain and SentinelValueDomain. It therefore cannot go in
-        # ARRAY_PROPERTIES, which matches on property name alone -- that would wrap
-        # the two value-domain labels and break them. Keyed on the containing @type
-        # instead, excluding only those two. Framing collapses a one-element array to
-        # a scalar, which is how ["Jan"] on a cdi:Category became "Jan" and failed a
-        # schema the source document satisfied.
+        # cdif:displayLabel is an array wherever a schema constrains it: on a Category,
+        # a RepresentedVariable, a UnitType, a TextMapping and, since mBB #152 (CDIF
+        # 2.0), on the SubstantiveValueDomain and SentinelValueDomain too, whose labels
+        # were plain strings in 1.1 and were exempted here until 2026-12-04 (mBB review
+        # V8). Framing collapses a one-element array to a scalar, which is how ["Jan"]
+        # on a cdi:Category became "Jan" and failed a schema the source document
+        # satisfied.
         if 'cdif:displayLabel' in result and not isinstance(result['cdif:displayLabel'], list):
-            if not ({'cdif:SubstantiveValueDomain', 'cdif:SentinelValueDomain'} & set(type_list)):
-                result['cdif:displayLabel'] = [result['cdif:displayLabel']]
+            result['cdif:displayLabel'] = [result['cdif:displayLabel']]
 
         # schema:propertyID: array inside variableMeasured and additionalProperty items,
         # string on plain Identifier PropertyValues (e.g. inside schema:identifier)
@@ -817,6 +815,14 @@ def remove_nulls_and_normalize(obj, parent_key=None):
             mt = result.get('schema:measurementTechnique')
             if mt is not None and not isinstance(mt, list):
                 result['schema:measurementTechnique'] = [mt]
+            # schema:creator is a JSON-LD @list object OR a plain array at every site
+            # that constrains it (the dataset, in 7 resolved schemas), so it cannot go
+            # in ARRAY_PROPERTIES, which would wrap the @list form too. Framing
+            # collapses a one-creator array to a bare agent, which is how 12 XAS
+            # release examples, correct on disk, failed here (mBB review V1).
+            cr = result.get('schema:creator')
+            if cr is not None and not isinstance(cr, list) and not (isinstance(cr, dict) and '@list' in cr):
+                result['schema:creator'] = [cr]
 
         # schema:about: array on manifest archive/part nodes (a part pointing at
         # the part it documents), but a single {@id} inside a schema:subjectOf
