@@ -21,7 +21,7 @@ Joachim's six documents of 21–25 November 2026 were reviewed:
 
 **Where the fixes are.** All changes were made in the 2.0 draft:
 
-- schemas and SHACL in metadataBuildingBlocks (mBB) `main`, about 60 pull requests (#116 to #183);
+- schemas and SHACL in metadataBuildingBlocks (mBB) `main`, about 60 pull requests (#116 to #184);
 - implementation guides and examples on the `updates` branch of each release repository;
 - the instance-validation tool in `CDIF/validation`.
 
@@ -53,6 +53,7 @@ Each row in the workbook gives the reason.
   - Archive parts in the Manifest profile now dispatch on `@type`, so a tabular or data-cube part is checked against its block (`if`/`then` replacing the `anyOf` that had an empty branch).
   - `cdi:DataStructure` is abstract: a record states Wide, Long or Dimensional, and the superclass token is rejected.
   - A Dimensional structure requires a dimension component.
+  - A data-cube archive part must carry `@type` and at least one `cdif:hasPhysicalMapping` (A2, #180). The workbook had recorded this as fixed when it was not.
 - **One class, one vocabulary.** The Manifest path and the Data Description path share one tabular block (`cdifTabularData` composes `cdifTabularTextDataSet`). The `csvw:` duplicates are gone.
 - **Descriptions that contradicted the constraints** were corrected (#121–#128, #135):
   - `physicalDataType` is optional;
@@ -70,19 +71,22 @@ Each row in the workbook gives the reason.
   - malformed language-tagged values (#133);
   - untyped WebAPI distributions (#137);
   - untyped codelist roots and concepts (#151);
-  - text-mapping properties in Manifest parts (K2, #151).
+  - text-mapping properties in Manifest parts (K2, #151);
+  - an untyped `potentialAction` or spatial-coverage `Place` (A5, #180). The 67 places found by a simple count that pin `@type` without requiring it were not audited one by one; many are `if` conditions, where requiring `@type` would be wrong.
+
+  Closing the `schema:creator: {}` hole (#129) also rejects a single creator object, and 12 of the 14 XAS-CDIF release examples gave one. Each creator is now an array of one, and `FrameAndValidate.py` re-wraps a one-creator array that framing collapses, so all 14 examples pass (B11).
 - **Duplicate ways to state one fact** were reduced to one where the decision was clear:
   - one identifier property, `schema:identifier` (#139);
   - one file size (#147) and one checksum, `spdx:checksum` (#148);
   - one primary-key property name, `cdif:has_PrimaryKey` (#157);
-  - `cdif:uses_Concept` (#154);
-  - display labels always arrays (#152);
+  - `cdif:uses_Concept` (#154), including the last 7 `cdif:uses` keys, in two NetCDF examples in `doc-discoverydatadescription` (F4);
+  - display labels always arrays (#152); `FrameAndValidate.py` no longer exempts value domains from wrapping a single label (F8);
   - the catalog record type is always the IRI `dcat:CatalogRecord` (#131, #159).
 - **Structural suggestions.**
   - A negative test suite now runs in CI, and each negative case must fail for the reason its name gives (#138, #140).
   - Published schemas carry a w3id `$id` (#136).
   - The JSON-LD prefixes come from one normative context (#144).
-  - Every profile's catalog record declares its conformance URI (#161).
+  - Every profile's catalog record declares its conformance URI (#161). Of the `profile-provenance` examples, the one real defect, the ODIS example, was fixed; the eight PROV-O examples declare CDIF Core only by design, and the two `examples/ddi` files are DDI-CDI source models, not records (K5).
   - Shipping each module as `allOf [core, extension]` was not taken. Modules stay slices by decision, and the `doc-*` composites are the whole-record schemas.
 - **A composition bug the review led us to.** Merging modules into a composite dropped the catalog record's `required` list. Fixed in the resolver (#179).
 
@@ -96,7 +100,8 @@ Each row in the workbook gives the reason.
   - a Collection download needs `hasPart`, not `contentUrl` (#163, #164);
   - named-era intervals no longer need both bounds;
   - `url` is required only where a labeled link is expected, not on every CreativeWork (#162);
-  - Manifest parts typed `schema:Dataset` are no longer held to Core's mandatory properties.
+  - Manifest parts typed `schema:Dataset` are no longer held to Core's mandatory properties, nor to the Complete and Provenance profiles' advisory Warnings (SH-3.3-dsparts, #184);
+  - `skos:ConceptScheme` may carry `subjectOf`, as Recommendation 3 asked, so a codelist embedded with its own catalog record no longer gets two SHACL Violations (SH-2.1-placement, #181). This adds to the twelve types kept by the 2 December decision.
 - **Dead and broken rules fixed:**
   - the unreferenced temporal shape;
   - namespace sniffing;
@@ -116,6 +121,8 @@ Each row in the workbook gives the reason.
 - **The Codelist, Concept Scheme and Data Structure guides were rewritten**, with the escaped JSON and the front matter fixed. All eight guides now share one layout: a class table, then one section per class with a property / cardinality / content table (IG-2.6-structure).
 - **Where guide and schema disagreed, one side was chosen per finding.** The workbook records which side moved. Schema-side changes are in #177 and #178.
 - **Multi-profile records.** Every guide now says that such a record lists every profile IRI.
+- **Manifest archive parts.** The Manifest guide now says that a part typed `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` is held to the Tabular Data or Data Cube block, with a validated example, and documents `schema:additionalType` (IG-1.3-gap).
+- **Prefixed property headings.** 442 headings in five guides (Core, Discovery and the three `doc-*` composites that copy them) now carry their prefix, as do their class-table rows, and the bold markup is gone. Every link was checked and kept on its target (IG-2.6-naming).
 
 ## Decisions taken instead of a change
 
@@ -139,26 +146,6 @@ Five namespace findings (A E2–E6) and the matching guide row (C IG-2.4-simpleU
 - range-suffixed property names.
 
 `CDIF_DDI-CDI_namespace_alignment_2026-11-29` in this folder is the input to that decision. When it resumes, each block is renamed once, in one pass.
-
-## Still open
-
-Checking the workbook against the repositories (next section) turned up items that the workbook had recorded as done, or had not recorded at all. They are corrected in the workbook, and sheet D lists them.
-
-- **Release sync not finished** (4 rows in A; all four have since been closed, see below):
-  - two NetCDF examples in `doc-discoverydatadescription` still use `cdif:uses` (F4). Closed on 4 December: the 7 keys are renamed `cdif:uses_Concept`, and both examples validate as before;
-  - `FrameAndValidate.py` still exempts value domains from `displayLabel` array-wrapping (F8). Closed on 4 December: the exemption is removed and the copies re-synced;
-  - `profile-provenance` examples lack the catalog record or its conformance URI (K5). Closed on 4 December: the one real defect, the ODIS example, was fixed; the eight PROV-O examples declare CDIF Core only by design, and the two `examples/ddi` files are DDI-CDI source models, not records;
-  - 12 of the 14 XAS-CDIF release examples give `schema:creator` as a single object, which #129 now rejects (B11). Closed on 4 December: each creator is now an array of one, and `FrameAndValidate.py` re-wraps a one-creator array that framing collapses, so all 14 examples pass.
-- **Fixed later on 3 December.** The check also found three items still open, and all three were fixed the same day:
-  - **A2** (#180): a data-cube archive part must now carry `@type` and at least one `cdif:hasPhysicalMapping`. The workbook had recorded this as fixed when it was not.
-  - **A5** (#180): an untyped `potentialAction` or spatial-coverage `Place` is now rejected. The 67 places found by a simple count that pin `@type` without requiring it were not audited one by one; many are `if` conditions, where requiring `@type` would be wrong.
-  - **B SH-2.1-placement** (#181): `skos:ConceptScheme` may now carry `subjectOf`, as Recommendation 3 asked, so a codelist embedded with its own catalog record no longer gets two SHACL Violations. This adds to the twelve types kept by the 2 December decision.
-- **Guides:**
-  - the Manifest guide did not say which block checks a tabular or data-cube part (IG-1.3-gap). Closed on 4 December: a new subsection says a part typed `cdi:TabularTextDataSet` or `cdi:StructuredDataSet` is held to the Tabular Data or Data Cube block, with a validated example, and `schema:additionalType` is documented;
-  - the Core and Discovery guides' property headings were unprefixed (IG-2.6-naming). Closed on 4 December: 442 headings in five guides (Core, Discovery and the three `doc-*` composites that copy them) now carry their prefix, as do their class-table rows, with every link checked and kept on its target.
-- **Warning-level leftover (B SH-3.3-dsparts).** Closed on 4 December. Two advisory shapes, `cdifComplete`'s and `cdifProvenance`'s, raised four Warnings on each archive part typed `schema:Dataset`. mBB #184 gives both the distribution-part exclusion `cdifCore` already has, and `profile-provenance` is re-synced (sheet D, V6).
-
-Separately, 14 release-repository examples fail their schema, and failed the pre-review schema too. They are listed in sheet D (V11) and will be fixed or retired at the next release sync. None of them is in mBB.
 
 ## Final review of the implementation guides (3–4 December)
 
@@ -184,14 +171,16 @@ Done on 3 December 2026 against mBB `main` 3a8bdaab7c, and against the release r
 
 1. **References.** Every pull request and commit the workbook cites was checked: 121 pull-request references and 398 commits, all merged on mBB `main` or on the named repository's `main` or `updates` branch.
 2. **Independent re-probe of the headline findings** of all three reports. Each probe is a one-change mutation of a valid example, with a control: the unmutated example passes, and for a rule reported as never firing, a case the rule should flag is flagged.
-   - All are fixed, including the Warning-level leftover for archive parts, closed on 4 December by #184. The embedded-codelist case found here was fixed afterwards by #181.
+   - All are fixed. Two cases found here were fixed afterwards: the embedded codelist (#181) and the advisory Warnings on archive parts (#184).
    - Two changes are by design: an `@context` array is still rejected, and the description now says so; a module accepts a record without Core properties, and its composite rejects it.
 3. **Gates on mBB `main`:**
    - every example validates: 167 passed, 0 failed, 0 errors;
    - 171 of 171 negative tests fail for the reason they name (174 of 174 after #180 and #181, re-run on `main` 0838402e36);
    - the `@context` pins agree with the normative context;
    - 0 SHACL Violations across the examples.
-4. **Release repositories.** Each repository's schema and SHACL were identical to the mBB build on 3a8bdaab7c; #180 and #181 reach them at the next release sync. Every release-repository example was validated against its own schema and against the schema as it was before the review, to separate regressions from older failures.
+4. **Release repositories.** Each repository's schema and SHACL were identical to the mBB build on 3a8bdaab7c; #180 and #181 reach them at the next release sync. Every release-repository example was validated against its own schema and against the schema as it was before the review, to separate regressions from older failures. 14 examples fail both, so they are not caused by the review; none is in mBB, and they will be fixed or retired at the next release sync (sheet D, V11).
+
+The check also turned up items that the workbook had recorded as done, or had not recorded at all. The workbook was corrected, sheet D lists them, and all were fixed on 3 and 4 December; they are reported with the review they belong to above.
 
 Limits:
 
