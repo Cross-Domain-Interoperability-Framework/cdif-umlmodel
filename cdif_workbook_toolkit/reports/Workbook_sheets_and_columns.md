@@ -324,5 +324,5 @@ Still open:
 
 - **TabularTextDataSet (D32)** is parked for the CDIF authors; its properties are not entered.
 - **Questions for the authors** (reports/Questions\_for\_the\_CDIF\_authors.md): among them the 15 drafted catalogue rationales, the bootstrapped documentation files, and the w3id IRIs used by the entry points (D80 (5)).
-- **UCMIS conformance of six constructs.** The generated XMI uses six items the UCMIS item list does not include: Dependency instead of Abstraction; redefinedProperty; EnumerationLiteral.specification; LiteralInteger and LiteralBoolean default values; a default value on a class attribute (time:hasTRS); aggregation on two data type attributes. Whether to change the model or extend UCMIS is not yet decided.
+- **UCMIS conformance of six constructs.** The generated XMI uses six items the UCMIS item list does not include: Dependency instead of Abstraction; redefinedProperty; EnumerationLiteral.specification; LiteralInteger and LiteralBoolean default values; a default value on a class attribute (time:hasTRS); aggregation on two data type attributes. Whether to change the model or extend UCMIS is open as D81 (options and recommendation in reports/UML\_model\_description.md, section 4).
 - **EA round trip.** Pending on the maintainer's machine (generator/tools/EA\_ROUNDTRIP.md); its results may add decisions.

@@ -26,4 +26,5 @@ Reports produced since the workbook became the source (late November 2026). The 
 | File | Content |
 |---|---|
 | `Workbook_sheets_and_columns.md` | CDIF profile workbook: sheets, columns and their counterparts (UML, JSON Schema, SHACL, Pydantic); current to D80 (6 Dec) |
+| `UML_model_description.md` | The generated UML model: coverage, UML items used and their UCMIS conformance, special solutions, the six UCMIS gaps (D81, open) |
 | `Questions_for_the_CDIF_authors.md` | Open questions for the CDIF authors, current to D80 (7 Dec); what was decided since the first version (1 Dec) is listed at the end |

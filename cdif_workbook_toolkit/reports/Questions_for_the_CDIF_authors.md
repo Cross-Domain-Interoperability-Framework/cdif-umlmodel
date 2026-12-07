@@ -94,7 +94,7 @@ Under D01 the IG is the source, and every deviation from it needs a reason. Thes
 1. **The IG becomes a generated view.** Profile texts are in rST (docs/, D43); field tables, rules and class pages are generated from the model. Do the authors agree to stop editing the IG Markdown by hand once the first model-generated release is accepted?
 2. **Where to edit.** Structure in the workbook (its CSV files in git), text in the rST files, decisions in the decision sheet. Who maintains which, and how are changes reviewed?
 3. **Clean switch (D29).** The first generated release renames keys and applies the corrections of section 3 at once; existing records are converted by a generated converter, with no transition release. Agreed?
-4. **UCMIS.** The generated UML uses six items the UCMIS item list does not include (Dependency, redefinedProperty, EnumerationLiteral.specification, integer and boolean default values, a default value on a class attribute, aggregation on data type attributes). Whether to change the model or extend UCMIS is a question for the UCMIS maintainers rather than the CDIF authors; it is listed so the authors know the model's dependence on it.
+4. **UCMIS.** The generated UML uses six items the UCMIS item list does not include (Dependency, redefinedProperty, EnumerationLiteral.specification, integer and boolean default values, a default value on a class attribute, aggregation on data type attributes). Whether to change the model or extend UCMIS (D81, open) is a question for the UCMIS maintainers rather than the CDIF authors; it is listed so the authors know the model's dependence on it.
 
 ## Decided since the first version (for information)
 

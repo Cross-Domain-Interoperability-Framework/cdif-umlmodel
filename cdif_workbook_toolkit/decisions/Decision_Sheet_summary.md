@@ -1,8 +1,8 @@
 # CDIF UML Model Decision Sheet – development and work summary
 
-Dec 7, 2026 · @Joachim Wackerow (first version Dec 5, 2026; updated to D80)
+Dec 7, 2026 · @Joachim Wackerow (first version Dec 5, 2026; updated to D81)
 
-The **CDIF UML Model – Decision Sheet** records every design decision behind the CDIF single-source UML model. It now holds **80 decisions (D01–D80)**. 79 are decided and one still needs discussion: **D32**, which TabularTextDataSet definition the model follows, waiting on the CDIF authors. The sheet is at revision 113. A snapshot is kept in `decisions/` (the xlsx and `decisions.csv`).
+The **CDIF UML Model – Decision Sheet** records every design decision behind the CDIF single-source UML model. It now holds **81 decisions (D01–D81)**. 79 are decided; **D32** (which TabularTextDataSet definition the model follows) needs discussion with the CDIF authors, and **D81** (how the model meets UCMIS) is open. The sheet is at revision 114. A snapshot is kept in `decisions/` (the xlsx and `decisions.csv`).
 
 ## Structure
 
@@ -24,7 +24,7 @@ By area:
 
 | Area | Count | Decisions |
 | --- | --- | --- |
-| Convention | 38 | D10–D25, D29, D34–D42, D44–D45, D53–D56, D58, D63, D65, D71, D73, D77 |
+| Convention | 39 | D10–D25, D29, D34–D42, D44–D45, D53–D56, D58, D63, D65, D71, D73, D77, D81 |
 | Content | 21 | D02–D07, D09, D30–D33, D50, D52, D59, D60, D62, D64, D66, D67, D69, D70 |
 | Generator | 9 | D46–D49, D72, D74, D76, D79, D80 |
 | Profiles | 4 | D57, D61, D75, D78 |
@@ -101,4 +101,4 @@ The changes are recorded in the change reports (`review_batch*_changes.md`, `com
 - **D32, TabularTextDataSet:** needs the CDIF authors.
 - **To confirm with the authors:** the 15 drafted catalogue rationales, the 12 D71 bootstrap docs, and the w3id IRIs of the entry points (D80 (5)); the full list is `reports/Questions_for_the_CDIF_authors.md`.
 - **EA round trip:** on the maintainer's machine (`generator/tools/EA_ROUNDTRIP.md`); it also answers whether EA keeps the package dependencies (D72) and the hasTRS default.
-- **UCMIS conformance:** the generated XMI uses six items the UCMIS item list does not include (Dependency instead of Abstraction, redefinedProperty, EnumerationLiteral.specification, LiteralInteger and LiteralBoolean default values, a default value on a class attribute, aggregation on two data type attributes); whether to change the model or extend UCMIS is not yet decided.
+- **UCMIS conformance:** the generated XMI uses six items the UCMIS item list does not include (Dependency instead of Abstraction, redefinedProperty, EnumerationLiteral.specification, LiteralInteger and LiteralBoolean default values, a default value on a class attribute, aggregation on two data type attributes); D81 sets out the options per item; recommended: conform for five items and propose redefinedProperty as a UCMIS extension (`reports/UML_model_description.md`).

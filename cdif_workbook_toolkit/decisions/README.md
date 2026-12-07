@@ -1,6 +1,6 @@
 # Decisions
 
-Every design decision behind the CDIF UML model is recorded as one row of the **CDIF UML Model – Decision Sheet**: D01–D80 at the time of writing (6 Dec 2026; the xlsx and CSV here are a snapshot of the live sheet up to D80), all decided except D32 (TabularTextDataSet, with the CDIF authors).
+Every design decision behind the CDIF UML model is recorded as one row of the **CDIF UML Model – Decision Sheet**: D01–D81 at the time of writing (7 Dec 2026; the xlsx and CSV here are a snapshot of the live sheet up to D81), all decided except D32 (TabularTextDataSet, with the CDIF authors) and D81 (UCMIS conformance, open).
 
 | File | Content |
 |---|---|
