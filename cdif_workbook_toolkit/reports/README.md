@@ -20,6 +20,7 @@ Reports produced since the workbook became the source (late November 2026). The 
 | `review_batch1_changes.md`, `review_batch1b_changes.md`, `review_batch2_changes.md`, `review_batch3_changes.md` | Every row changed by each review batch (`extract/apply_review_batch*.py`) |
 | `generator_questions.md` | Generator questions GQ-01–38 and their answers (D72, D73) |
 | `docs_bootstrap_report.md` | Result of the documentation bootstrap (D43) |
+| `DDI-CDI_SHACL_validation_2026-12-07.md` | The `cdi:` classes checked against the DDI-CDI 1.1 beta SHACL (`ddi_shacl_check.py` prints the numbers) |
 
 ## Explainers (exported from Claude Docs)
 
