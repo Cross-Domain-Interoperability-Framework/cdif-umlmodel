@@ -1,0 +1,37 @@
+# Decisions
+
+Every design decision behind the CDIF UML model is recorded as one row of the **CDIF UML Model – Decision Sheet**: D01–D80 at the time of writing (6 Dec 2026; the xlsx and CSV here are a snapshot of the live sheet up to D80), all decided except D32 (TabularTextDataSet, with the CDIF authors).
+
+| File | Content |
+|---|---|
+| `CDIF_UML_Model_Decision_Sheet.xlsx` | Export of the Decision Sheet (sheet *Decisions*) |
+| `decisions.csv` | The same rows as CSV, for diffs in git; written by `decisions_to_csv.py` |
+| `decisions_to_csv.py` | `python3 decisions/decisions_to_csv.py [xlsx]` |
+| `Decision_Sheet_summary.md` | How the sheet developed: phases (including the generator decisions D74–D80), areas, how decisions reach the workbook and the model; current to D80 (7 Dec) |
+
+## Where the master lives
+
+Until the generator is finished, the **live Decision Sheet (a Claude Sheet) is the master**: new decisions are recorded there first. At each milestone the sheet is exported to `CDIF_UML_Model_Decision_Sheet.xlsx` and `decisions_to_csv.py` refreshes `decisions.csv`; both are committed together. After the generator is finished, the master moves into this folder (`decisions.csv`), edited through the same script workflow as the workbook.
+
+## Columns
+
+| Column | Content |
+|---|---|
+| ID | D01, D02, … (row = number + 1) |
+| Area | Authority, Content, Convention, Docs, Generator, Profiles, Rules, Scope, Tooling |
+| Decision needed | The question, with the finding or report it comes from |
+| Recommended | The recommendation put forward |
+| Your decision | The decision as taken, with its date; later changes are appended as "Amended <date> by Dxx: …" |
+| Status | Open, Decided, Needs discussion, Deferred |
+| Options | The alternatives considered and which was chosen |
+| Why | The reason the question came up |
+| Report | Where the decision was applied: workbook columns, scripts (`extract/apply_dNN.py`), reports |
+
+## How a decision reaches the model
+
+1. Recommendation and options are written into the sheet; the decision is taken (row by row or as a group).
+2. A script `extract/apply_dNN.py` changes `workbook_src/*.csv` (backup first); for review batches `extract/apply_review_batchN.py`.
+3. `extract/catalogue_widest.py`, `extract/compose_check.py`, `wb_build.py`, `docs_tools/check_docs.py` and `python3 -m generator` must pass.
+4. The sheet's Report column names what changed; change reports go to `../reports/`.
+
+Earlier decisions are never overwritten: an amendment is appended to the earlier row and the new row names the decisions it amends.
