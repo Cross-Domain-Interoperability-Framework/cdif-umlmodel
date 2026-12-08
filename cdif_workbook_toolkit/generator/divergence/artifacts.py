@@ -58,9 +58,6 @@ class Artifacts:
         self.compose = Composed(wb)
         self.out: list[Diff] = []
         self.unassigned: dict[str, list[str]] = {}
-        # align-2.0: a class's node also counts the properties of its ancestors' nodes (the 2.0 schemas declare
-        # TextMapping's inherited properties on the PhysicalMapping node). False keeps the 1.1 comparison as it was.
-        self.inherit = False
 
     # ------------------------------------------------------------ keys
     def key_map(self, cls: str) -> dict[str, str]:
@@ -139,8 +136,6 @@ class Artifacts:
             return 'cdif:CatalogRecord'
         if ts:
             return ts[0] if ts[0] in self.classes else None
-        if self.inherit and n['path'][-2:] == ['$defs', 'DataStructureComponent']:
-            return 'cdi:DataStructureComponent'     # 2.0: the abstract component's $def, which has no @type
         return {'schema:variableMeasured': 'cdi:InstanceVariable' if prof == 'cdifDataDescription' else 'cdif:VariableMeasured',
                 'CdifInstanceVariable': 'cdi:InstanceVariable', 'schema:distribution': 'schema:DataDownload',
                 'geosparql:hasGeometry': 'sf:Geometry'}.get(last)
@@ -197,10 +192,6 @@ class Artifacts:
                         self.out.append(classify(Diff('schema', 'schema.class', f'{prof} {c}', 'no node', 'selected',
                                                       note=f'subclass of {anc[0]}, whose node the 1.1 schema has (GQ-29)' if anc else ''), rec))
                     continue
-                if self.inherit:
-                    for a in self.wb.parents(c):
-                        for k, v in (self.chain(facts, prof, a, 'json') or {}).items():
-                            f.setdefault(k, v)
                 ours = self.ours(comp, c)
                 theirs = {self.our_key(c, k): (k, v) for k, v in f.items()}
                 for p, m in sorted(ours.items()):

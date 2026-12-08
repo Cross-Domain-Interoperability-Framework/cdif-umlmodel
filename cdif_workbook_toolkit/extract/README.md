@@ -32,15 +32,11 @@ populate.py → schema_compare.py → apply_d46 → apply_cotypes_patterns → a
 → apply_d63 → apply_d64 → apply_d65 → apply_d66
 → apply_review_batch2 → apply_review_batch3
 → apply_d67 → apply_d68 → apply_d69 → apply_d70 → apply_d71 → apply_d72 → apply_d75
-→ apply_align20_a_names → apply_align20_b_values → apply_align20_c_core → apply_align20_d_ddds
-→ apply_align20_e_manifest → apply_align20_f_skos → apply_align20_g_profiles
 → catalogue_widest.py → compose_check.py → wb_build.py
 ```
 
 The decision each `apply_dNN.py` carries out is row DNN of the Decision Sheet (`../decisions/`); the review batches
-carry out findings of `reports/REVIEW_REPORT_2026-12-02.md` and write `reports/review_batch*_changes.md`. The
-`apply_align20_*` scripts (decision D82) align the model with the CDIF 2.0 schemas, one group each, from the
-classification in `../align-2.0/`; `align20.py` is their shared helper.
+carry out findings of `reports/REVIEW_REPORT_2026-12-02.md` and write `reports/review_batch*_changes.md`.
 
 > **Do not run these on the current CSVs.** Each expects the state left by its predecessor; running one again applies
 > its decision twice. To replay the history, start from `populate.py` in a fresh copy.
