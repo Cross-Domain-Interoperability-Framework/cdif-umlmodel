@@ -584,12 +584,15 @@ Definition
 
 Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
 
-uses
-~~~~
+indexes
+~~~~~~~
 
 Definition
 ^^^^^^^^^^
 
-.. bootstrap: from the cdifDataDescription IG (cdi:InstanceVariable); review
+The variable at this position of a key: an ``@id`` reference to a represented or instance variable.
 
-Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'
+Explanatory notes
+^^^^^^^^^^^^^^^^^
+
+On ``cdi:ComponentPosition``, which wraps each member of a ``cdif:PrimaryKey`` or ``cdif:ForeignKey`` together with its 1-based position (``cdif:value``) (CDIF 2.0, D82). DDI-CDIs ComponentPosition indexes a data structure component; CDIF keys index variables, so the property is not mapped to DDI-CDI (rules R-DD-10, R-DS-11).
