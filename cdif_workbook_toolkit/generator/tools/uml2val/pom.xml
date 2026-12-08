@@ -1,0 +1,39 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cdif</groupId>
+  <artifactId>uml2val</artifactId>
+  <version>1</version>
+  <!-- Eclipse UML2 Diagnostician for the generated XMI (generator Stage 3).
+       Maven Central has UML2 only as the Luna release (5.0.0, 2014), under the artifactIds below, and their POMs
+       declare version ranges that Central cannot satisfy (e.g. org.eclipse.emf.ecore:xmi [2.10,3.0), whose latest
+       there is 2.3.0). So every UML2 dependency excludes its transitive dependencies (Maven >= 3.2.1), and the
+       matching EMF 2.10 jars are declared explicitly; the same set AndroMDA uses standalone. -->
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.eclipse.uml2</groupId><artifactId>uml</artifactId><version>5.0.0-v20140602-0749</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>org.eclipse.uml2</groupId><artifactId>common</artifactId><version>2.0.0-v20140602-0749</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>org.eclipse.uml2</groupId><artifactId>types</artifactId><version>2.0.0-v20140602-0749</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>org.eclipse.uml2.uml</groupId><artifactId>resources</artifactId><version>5.0.0-v20140602-0749</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>org.eclipse.uml2.uml.profile</groupId><artifactId>standard</artifactId><version>1.0.0-v20140602-0749</version>
+      <exclusions><exclusion><groupId>*</groupId><artifactId>*</artifactId></exclusion></exclusions></dependency>
+    <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.common</artifactId><version>2.10.0-v20140514-1158</version></dependency>
+    <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.ecore</artifactId><version>2.10.0-v20140514-1158</version></dependency>
+    <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.ecore.xmi</artifactId><version>2.10.0-v20140514-1158</version></dependency>
+    <dependency><groupId>org.eclipse.emf</groupId><artifactId>org.eclipse.emf.mapping.ecore2xml</artifactId><version>2.8.0-v20140519-0339</version></dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.1.0</version>
+        <configuration><mainClass>cdif.Main</mainClass></configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

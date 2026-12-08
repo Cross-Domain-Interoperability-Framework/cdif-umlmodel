@@ -42,12 +42,21 @@ below use them so they run as-is:
 
 | File | Profiles declared | Notes |
 |------|-------------------|-------|
-| `examples/prov-ocean-temp-example.json` | core, discovery | Discovery-level record with inline provenance content. |
-| `examples/cdifComplete-example.json` | core, discovery, data description, data structure, provenance, manifest | Full "complete" record exercising every profile. |
+| `examples/prov-ocean-temp-example-v2.json` | core, discovery | Discovery-level record with inline provenance content. |
+| `examples/cdifComplete-example-v2.json` | core, discovery, data description, data structure, provenance, manifest | Full "complete" record exercising every profile. |
 
-Both validate with **no `sh:Violation`** across all three workflows.
-(`prov-ocean-temp-example.json` does surface one `sh:Info` recommendation under
-workflow 2 — advisory only; see the severity note there.)
+`cdifComplete-example-v2.json` passes all three JSON Schemas. It is a copy of
+`exampleCDIFcomplete.json` from metadataBuildingBlocks.
+`prov-ocean-temp-example-v2.json` passes the Discovery schema only: it declares no
+data description, so the other two schemas reject it.
+
+Neither has an `sh:Violation` under workflow 2 or 3.
+`prov-ocean-temp-example-v2.json` reports `sh:Warning` and `sh:Info` results under
+workflow 2 — advisory only; see the severity note there.
+
+The `-v1` files beside them are the original CDIF 1.1 records, kept unchanged for
+comparison. They fail the current (2.0) schemas, and some checks fail even against
+the published 1.1 artifacts (`ConformanceValidate.py --source w3id`).
 
 ---
 
@@ -57,7 +66,7 @@ workflow 2 — advisory only; see the severity note there.)
 a JSON Schema you name with `--schema`.
 
 ```bash
-python FrameAndValidate.py examples/cdifComplete-example.json -v \
+python FrameAndValidate.py examples/cdifComplete-example-v2.json -v \
     --schema CDIFCompleteSchema.json \
     --frame CDIF-frame-2026.jsonld
 ```
@@ -80,7 +89,7 @@ Pick the schema for the profile you want to check:
 
 ```bash
 # frame only, no validation (inspect the tree the schema will see)
-python FrameAndValidate.py examples/cdifComplete-example.json -o framed.json
+python FrameAndValidate.py examples/cdifComplete-example-v2.json -o framed.json
 ```
 
 ---
@@ -91,13 +100,13 @@ python FrameAndValidate.py examples/cdifComplete-example.json -o framed.json
 provide. It reads the JSON-LD straight into an RDF graph (no framing).
 
 ```bash
-python ShaclJSONLDContext.py examples/cdifComplete-example.json ShaclValidation/CDIF-Complete-Shapes.ttl
+python ShaclJSONLDContext.py examples/cdifComplete-example-v2.json ShaclValidation/CDIF-Complete-Shapes.ttl
 ```
 
 Positional or named arguments both work; add `-v` for SPARQL-target diagnostics:
 
 ```bash
-python ShaclJSONLDContext.py -d examples/prov-ocean-temp-example.json -s ShaclValidation/CDIF-Discovery-Shapes.ttl -v
+python ShaclJSONLDContext.py -d examples/prov-ocean-temp-example-v2.json -s ShaclValidation/CDIF-Discovery-Shapes.ttl -v
 ```
 
 Available shape sets in `ShaclValidation/`:
@@ -113,7 +122,7 @@ Available shape sets in `ShaclValidation/`:
 
 Exit code is `0` when the graph conforms, `1` otherwise. Per CDIF policy the CLI
 reports all severities; only `sh:Violation` results indicate non-conformance.
-(For example, `prov-ocean-temp-example.json` reports `Conforms: False` but the
+(For example, `prov-ocean-temp-example-v2.json` reports `Conforms: False` but the
 sole result is an `sh:Info` "Recommended: include dcterms:conformsTo…" — advisory,
 not a violation.)
 
@@ -128,10 +137,10 @@ report section per profile.
 
 ```bash
 # authoritative: resolve each profile from the w3id.org/cdif redirector (needs network)
-python ConformanceValidate.py examples/cdifComplete-example.json --source w3id
+python ConformanceValidate.py examples/cdifComplete-example-v2.json --source w3id
 
 # offline: resolve from local files via conformance-schema-map.json
-python ConformanceValidate.py examples/cdifComplete-example.json --source local
+python ConformanceValidate.py examples/cdifComplete-example-v2.json --source local
 ```
 
 Two resolution sources:
@@ -185,8 +194,10 @@ tools/
 │   ├── CDIF-Manifest-Shapes.ttl
 │   └── CDIF-Complete-Shapes.ttl
 └── examples/
-    ├── prov-ocean-temp-example.json   discovery-level sample
-    └── cdifComplete-example.json      complete-profile sample
+    ├── prov-ocean-temp-example-v2.json   discovery-level sample
+    ├── cdifComplete-example-v2.json      complete-profile sample
+    ├── prov-ocean-temp-example-v1.json   original 1.1 version
+    └── cdifComplete-example-v1.json      original 1.1 version
 ```
 
 ## Notes
@@ -212,10 +223,10 @@ tools/
 
   ```bash
   # detect the conformsTo URIs a record should declare, from its content
-  python detect_conformance.py examples/cdifComplete-example.json -v
+  python detect_conformance.py examples/cdifComplete-example-v2.json -v
 
   # frame a record and write the detected conformsTo into it
-  python FrameAndValidate.py examples/prov-ocean-temp-example.json --conformance -o out.json
+  python FrameAndValidate.py examples/prov-ocean-temp-example-v2.json --conformance -o out.json
   ```
 - The schemas, shapes, frame, and local map are point-in-time copies of the
   `validation` repo artifacts. Re-copy them when the upstream profiles change.

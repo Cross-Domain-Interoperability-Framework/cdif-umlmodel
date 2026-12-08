@@ -1,0 +1,110 @@
+Union,Alternative,Alternative type,Embedding,Status,Notes
+unions:ConceptOrTerm,definedTerm,schema:DefinedTerm,embedded,from IG,
+unions:ConceptOrTerm,concept,skos:Concept,either,from IG,"Covers the bare {""@id""} branch of the JSON Schema."
+unions:ConceptOrTermOrString,conceptOrTerm,unions:ConceptOrTerm,n/a,from IG,Nested union (U7).
+unions:ConceptOrTermOrString,string,String,n/a,decided,"D67: a free string (Data Description); where an IG asks for an IRI string, unions:ConceptOrTermOrURI is used."
+unions:LangStringOrString,langString,common:LanguageTaggedValue,embedded,decided,"D25: value object {""@value"", ""@language""}."
+unions:LangStringOrString,string,String,n/a,decided,D25: plain string.
+unions:RepresentedOrInstanceVariable,representedVariable,cdi:RepresentedVariable,either,decided,D03 (1 Dec).
+unions:RepresentedOrInstanceVariable,instanceVariable,cdi:InstanceVariable,either,decided,"D03: a component may point straight at a variable listed in variableMeasured (allowed by the 1.1 schema; DDI-CDI-valid, InstanceVariable is a RepresentedVariable there). Needed because D16 has no implicit substitution."
+unions:Agent,person,schema:Person,either,decided,D17
+unions:Agent,organization,schema:Organization,either,decided,D17
+unions:Distribution,dataDownload,schema:DataDownload,embedded,decided,D17
+unions:Distribution,webAPI,schema:WebAPI,embedded,decided,D17
+unions:IdentifierOrString,identifier,cdif:Identifier,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:IdentifierOrString,string,String,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:ResourceOrString,resource,common:Resource,reference,from IG,Name generated from the alternatives (D14/D20); review.
+unions:ResourceOrString,string,String,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:IdentifierOrURI,identifier,cdif:Identifier,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:IdentifierOrURI,anyURI,xsd:anyURI,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:LabeledLinkOrString,labeledLink,cdif:LabeledLink,either,from IG,Name generated from the alternatives (D14/D20); review.
+unions:LabeledLinkOrString,string,String,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:DefinedTermOrString,definedTerm,schema:DefinedTerm,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:DefinedTermOrString,string,String,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:StringOrDecimal,string,String,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:StringOrDecimal,decimal,xsd:decimal,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:ResourceOrURI,resource,common:Resource,reference,from IG,Name generated from the alternatives (D14/D20); review.
+unions:ResourceOrURI,anyURI,xsd:anyURI,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:GeoCoordinatesOrGeoShape,geoCoordinates,schema:GeoCoordinates,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:GeoCoordinatesOrGeoShape,geoShape,schema:GeoShape,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:LabeledLinkOrURI,labeledLink,cdif:LabeledLink,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:LabeledLinkOrURI,anyURI,xsd:anyURI,n/a,from IG,Name generated from the alternatives (D14/D20); review.
+unions:PhysicalMappingOrTextMappingOrLocatorMapping,physicalMapping,cdif:PhysicalMapping,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:PhysicalMappingOrTextMappingOrLocatorMapping,textMapping,cdif:TextMapping,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:PhysicalMappingOrTextMappingOrLocatorMapping,locatorMapping,cdif:LocatorMapping,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:StatisticsOrCategoryStatisticsOrStatisticsCollection,statistics,cdi:Statistics,either,from IG,Name generated from the alternatives (D14/D20); review.
+unions:StatisticsOrCategoryStatisticsOrStatisticsCollection,categoryStatistics,cdi:CategoryStatistics,either,from IG,Name generated from the alternatives (D14/D20); review.
+unions:StatisticsOrCategoryStatisticsOrStatisticsCollection,statisticsCollection,cdi:StatisticsCollection,either,from IG,Name generated from the alternatives (D14/D20); review.
+unions:VariableMeasuredOrInstanceVariable,variableMeasured,cdif:VariableMeasured,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:VariableMeasuredOrInstanceVariable,instanceVariable,cdi:InstanceVariable,embedded,from IG,Name generated from the alternatives (D14/D20); review.
+unions:DateOrDateTime,gYear,xsd:gYear,n/a,decided,D46: YYYY.
+unions:DateOrDateTime,gYearMonth,xsd:gYearMonth,n/a,decided,D46: YYYY-MM.
+unions:DateOrDateTime,date,xsd:date,n/a,decided,D46: YYYY-MM-DD.
+unions:DateOrDateTime,dateTime,xsd:dateTime,n/a,decided,"D46: YYYY-MM-DDThh:mm:ss, optional fraction and timezone."
+unions:TemporalCoverageValue,properInterval,time:ProperInterval,embedded,decided,JSON Schema and SHACL.
+unions:TemporalCoverageValue,instant,time:Instant,embedded,decided,D46 (2): included (SHACL alternative).
+unions:TemporalCoverageValue,dateOrDateTime,unions:DateOrDateTime,n/a,decided,"JSON Schema string: ISO 8601 calendar date or dateTime (nested union, U7)."
+unions:TemporalCoverageValue,iso8601Interval,patterns:Iso8601Interval,n/a,decided,JSON Schema string: time interval with calendar date bounds.
+unions:SimpleFeatureGeometry,point,sf:Point,embedded,decided,D50: WKT keyword POINT.
+unions:SimpleFeatureGeometry,lineString,sf:LineString,embedded,decided,D50: WKT keyword LINESTRING.
+unions:SimpleFeatureGeometry,polygon,sf:Polygon,embedded,decided,D50: WKT keyword POLYGON.
+unions:SimpleFeatureGeometry,multiPoint,sf:MultiPoint,embedded,decided,D50: WKT keyword MULTIPOINT.
+unions:SimpleFeatureGeometry,multiLineString,sf:MultiLineString,embedded,decided,D50: WKT keyword MULTILINESTRING.
+unions:SimpleFeatureGeometry,multiPolygon,sf:MultiPolygon,embedded,decided,D50: WKT keyword MULTIPOLYGON.
+unions:SimpleFeatureGeometry,geometryCollection,sf:GeometryCollection,embedded,decided,D50: WKT keyword GEOMETRYCOLLECTION.
+unions:ConcreteDataStructure,dimensionalDataStructure,cdi:DimensionalDataStructure,either,decided,D53
+unions:ConcreteDataStructure,longDataStructure,cdi:LongDataStructure,either,decided,D53
+unions:ConcreteDataStructure,wideDataStructure,cdi:WideDataStructure,either,decided,D53
+unions:ConcreteDataStructureComponent,attributeComponent,cdi:AttributeComponent,either,decided,D53
+unions:ConcreteDataStructureComponent,dimensionComponent,cdi:DimensionComponent,either,decided,D53
+unions:ConcreteDataStructureComponent,identifierComponent,cdi:IdentifierComponent,either,decided,D53
+unions:ConcreteDataStructureComponent,measureComponent,cdi:MeasureComponent,either,decided,D53
+unions:ConcreteDataStructureComponent,variableDescriptorComponent,cdi:VariableDescriptorComponent,either,decided,D53
+unions:ConcreteDataStructureComponent,variableValueComponent,cdi:VariableValueComponent,either,decided,D53
+unions:IdentifierOrResourceOrString,identifier,cdif:Identifier,embedded,decided,review batch 1
+unions:IdentifierOrResourceOrString,resource,common:Resource,reference,decided,review batch 1
+unions:IdentifierOrResourceOrString,string,String,n/a,decided,review batch 1
+unions:DefinedTermOrResourceOrString,definedTerm,schema:DefinedTerm,embedded,decided,review batch 1
+unions:DefinedTermOrResourceOrString,resource,common:Resource,reference,decided,review batch 1
+unions:DefinedTermOrResourceOrString,string,String,n/a,decided,review batch 1
+unions:AgentOrContributor,person,schema:Person,either,decided,D60
+unions:AgentOrContributor,organization,schema:Organization,either,decided,D60
+unions:AgentOrContributor,contributor,cdif:Contributor,embedded,decided,D60: a Role node has no @id of its own.
+unions:ConcreteDataStructureComponentOrInstanceVariable,instanceVariable,cdi:InstanceVariable,reference,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of cdif:qualifies.
+unions:ConcreteDataStructureComponentOrInstanceVariable,concreteDataStructureComponent,unions:ConcreteDataStructureComponent,n/a,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of cdif:qualifies.
+unions:ConceptSchemeOrPrimaryKey,primaryKey,cdif:PrimaryKey,reference,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of cdif:references.
+unions:ConceptSchemeOrPrimaryKey,conceptScheme,skos:ConceptScheme,either,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of cdif:references.
+unions:ConceptOrTermOrResourceOrString,string,String,n/a,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:propertyID.
+unions:ConceptOrTermOrResourceOrString,resource,common:Resource,reference,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:propertyID.
+unions:ConceptOrTermOrResourceOrString,conceptOrTerm,unions:ConceptOrTerm,n/a,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:propertyID.
+unions:LabeledLinkOrResourceOrString,string,String,n/a,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:license.
+unions:LabeledLinkOrResourceOrString,labeledLink,cdif:LabeledLink,either,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:license.
+unions:LabeledLinkOrResourceOrString,resource,common:Resource,reference,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:license.
+unions:ActionEntryPointOrLinkEntryPoint,actionEntryPoint,cdif:ActionEntryPoint,embedded,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:target.
+unions:ActionEntryPointOrLinkEntryPoint,linkEntryPoint,cdif:LinkEntryPoint,embedded,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of schema:target.
+unions:DescriptorValueEntryOrEnumerationDomain,descriptorValueEntry,cdif:DescriptorValueEntry,embedded,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of cdif:takesValuesFrom.
+unions:DescriptorValueEntryOrEnumerationDomain,enumerationDomain,cdif:EnumerationDomain,either,decided,D63: generated by extract/catalogue_widest.py as the catalogue widest type of cdif:takesValuesFrom.
+unions:AnyAction,action,schema:Action,either,decided,D64
+unions:AnyAction,assessAction,schema:AssessAction,either,decided,D64
+unions:AnyAction,consumeAction,schema:ConsumeAction,either,decided,D64
+unions:AnyAction,controlAction,schema:ControlAction,either,decided,D64
+unions:AnyAction,createAction,schema:CreateAction,either,decided,D64
+unions:AnyAction,deleteAction,schema:DeleteAction,either,decided,D64
+unions:AnyAction,findAction,schema:FindAction,either,decided,D64
+unions:AnyAction,interactAction,schema:InteractAction,either,decided,D64
+unions:AnyAction,moveAction,schema:MoveAction,either,decided,D64
+unions:AnyAction,playAction,schema:PlayAction,either,decided,D64
+unions:AnyAction,searchAction,schema:SearchAction,either,decided,D64
+unions:AnyAction,transferAction,schema:TransferAction,either,decided,D64
+unions:AnyAction,updateAction,schema:UpdateAction,either,decided,D64
+unions:ConceptOrTermOrURI,conceptOrTerm,unions:ConceptOrTerm,n/a,decided,D67; nested union (U7).
+unions:ConceptOrTermOrURI,uri,xsd:anyURI,n/a,decided,D67
+unions:PackagePart,creativeWork,schema:CreativeWork,either,decided,D69
+unions:PackagePart,dataDownload,schema:DataDownload,either,decided,D69
+unions:PackagePart,dataset,schema:Dataset,either,decided,D69
+unions:PackagePart,mediaObject,schema:MediaObject,either,decided,D69
+unions:EntityOrResourceOrString,entity,prov:Entity,embedded,decided,D69
+unions:EntityOrResourceOrString,resource,common:Resource,reference,decided,D69
+unions:EntityOrResourceOrString,string,String,n/a,decided,D69
+unions:RepresentedOrInstanceVariableRef,representedVariable,cdi:RepresentedVariable,reference,decided,D70
+unions:RepresentedOrInstanceVariableRef,instanceVariable,cdi:InstanceVariable,reference,decided,D70

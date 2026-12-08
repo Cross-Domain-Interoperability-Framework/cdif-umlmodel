@@ -102,11 +102,30 @@ CONFORMANCE_CLASSES = [
     {
         "uri": "https://w3id.org/cdif/core/2.0",
         "replaces": ["https://w3id.org/cdif/core/1.1", "https://w3id.org/cdif/core/1.0"],
-        # A described dataset: a schema:Dataset (not the catalog record) with a
-        # name and an identifier.
+        # A described dataset with every property cdifCore/schema.yaml requires:
+        # an IRI, a schema:Dataset (not the catalog record) with name, identifier,
+        # dateModified and a catalog record in subjectOf (cdifCatalogRecord's
+        # required @id, @type, additionalType dcat:CatalogRecord, about; not its
+        # dcterms:conformsTo, which is the claim detection is compared with and
+        # --apply writes, so requiring it would make detection circular),
+        # license or conditionsOfAccess, url or distribution, and a landing page
+        # when a bundle distribution (a schema:Collection) has no contentUrl.
+        # @context is JSON syntax, not RDF, so only the JSON Schema checks it.
+        # Mirrors cdifCore/conformance.json in the building blocks.
         "presence": """ASK {
-            ?d a schema:Dataset ; schema:name ?n ; schema:identifier ?i .
+            ?d a schema:Dataset ; schema:name ?n ; schema:identifier ?i ;
+               schema:dateModified ?m ; schema:subjectOf ?r .
+            FILTER (isIRI(?d))
             FILTER NOT EXISTS { ?d schema:additionalType dcat:CatalogRecord }
+            ?r a ?rt ; schema:additionalType dcat:CatalogRecord ; schema:about ?a .
+            FILTER (isIRI(?r))
+            FILTER EXISTS { { ?d schema:license ?l } UNION { ?d schema:conditionsOfAccess ?l } }
+            FILTER EXISTS { { ?d schema:url ?u } UNION { ?d schema:distribution ?x } }
+            FILTER NOT EXISTS {
+                ?d schema:distribution ?b . ?b a schema:Collection .
+                FILTER NOT EXISTS { ?b schema:contentUrl ?bu }
+                FILTER NOT EXISTS { ?d schema:url ?du }
+            }
         }""",
         "shacl": None,  # baseline; structural validity is the JSON Schema's job
     },
@@ -147,19 +166,11 @@ CONFORMANCE_CLASSES = [
         # link to a DataStructure node, or a node typed as one of the DDI-CDI
         # structure classes.
         #
-        # cdi:, not cdif:. The property takes a canonical DDI-CDI structure
-        # (cdi:LongDataStructure and friends, carrying
-        # cdi:has_DataStructureComponent), so the namespace policy puts it in
-        # cdi:. A cdif:isStructuredBy spelling existed in one unreferenced
-        # building block and had spread to a mapping table and one record; all
-        # were migrated and the block retired, so testing it here would only
-        # keep a dead IRI alive.
-        #
         # cdi:DataStructure sits alongside the three specialisations. It is one
         # of the profile's four variants and was missing here, so a record
         # using the base class went undetected.
         "presence": """ASK {
-            { ?x cdi:isStructuredBy ?s }
+            { ?x cdif:isStructuredBy ?s }
             UNION { ?n a cdi:DataStructure }
             UNION { ?n a cdi:LongDataStructure }
             UNION { ?n a cdi:WideDataStructure }
@@ -434,9 +445,11 @@ def detect_cdif_conformance(doc, bb_dir=None, do_shacl=True, verbose=False,
         if do_shacl and cls["shacl"] and resolver is not None:
             shapes_ttl = resolver.get(cls["shacl"])
             if shapes_ttl:
+                # No inference: "rdfs" types every node rdfs:Resource, which makes "exactly one type"
+                # and "untyped reference" rules report false violations.
                 _conforms, results_graph, _t = shacl_validate(
                     graph, shacl_graph=shapes_ttl,
-                    shacl_graph_format="turtle", inference="rdfs",
+                    shacl_graph_format="turtle", inference="none",
                     advanced=True)
                 # Only sh:Violation blocks declaration; sh:Warning / sh:Info are
                 # advisory (consistent with CDIF's severity policy).
@@ -621,14 +634,21 @@ def detect_domain_conformance(doc, prior_uris, bb_dir, manage_prefix=GEOCHEM_BAS
         ttl = resolver.get(c["shacl"])
         if not ttl:
             return True, None
+        # No inference: "rdfs" types every node rdfs:Resource, which makes "exactly one type"
+        # and "untyped reference" rules report false violations.
         _conf, rg, _t = shacl_validate(graph, shacl_graph=ttl,
                                        shacl_graph_format="turtle",
-                                       inference="rdfs", advanced=True)
+                                       inference="none", advanced=True)
         sh = rdflib.Namespace("http://www.w3.org/ns/shacl#")
         viol = list(rg.triples((None, sh.resultSeverity, sh.Violation)))
         return (not viol), (f"{len(viol)} SHACL violation(s)" if viol else None)
 
-    declared_set = set(prior_uris)   # CDIF modules + domain-declared-so-far
+    # Normalised by conformance class, not by literal URI: a sidecar requiring
+    # cdif/core/1.1 names the class whose current URI is cdif/core/2.0, and a 1.1
+    # claim counts as a claim to that class (see current_uri). Comparing raw
+    # strings here withheld every domain class whose sidecar named a replaced
+    # version, which is the whole tree when the root requires a CDIF module.
+    declared_set = {current_uri(u) for u in prior_uris}
     decided = set()                  # uris finalized (declared / withheld / superseded)
 
     def _group_key(c):
@@ -639,7 +659,8 @@ def detect_domain_conformance(doc, prior_uris, bb_dir, manage_prefix=GEOCHEM_BAS
         changed = False
         ready = [c for c in classes
                  if present[c["uri"]] and c["uri"] not in decided
-                 and all(r in declared_set for r in c.get("requires", []))]
+                 and all(current_uri(r) in declared_set
+                         for r in c.get("requires", []))]
         groups = {}
         for c in ready:
             groups.setdefault(_group_key(c), []).append(c)
@@ -652,7 +673,7 @@ def detect_domain_conformance(doc, prior_uris, bb_dir, manage_prefix=GEOCHEM_BAS
             winner = top[0]
             ok, detail = _valid(winner)
             if ok:
-                declared_set.add(winner["uri"])
+                declared_set.add(current_uri(winner["uri"]))
                 result.declared.append(winner["uri"])
             else:
                 result.withheld.append({"uri": winner["uri"],
@@ -674,7 +695,8 @@ def detect_domain_conformance(doc, prior_uris, bb_dir, manage_prefix=GEOCHEM_BAS
         u = c["uri"]
         if u in decided or not present[u]:
             continue
-        missing = [r for r in c.get("requires", []) if r not in declared_set]
+        missing = [r for r in c.get("requires", [])
+                   if current_uri(r) not in declared_set]
         if missing:
             result.withheld.append({"uri": u, "reason": "unsatisfied requires",
                                     "detail": "missing: " + ", ".join(missing)})
@@ -683,7 +705,8 @@ def detect_domain_conformance(doc, prior_uris, bb_dir, manage_prefix=GEOCHEM_BAS
             sibs = [m for m in classes
                     if m.get("exclusiveGroup") == grp and grp is not None
                     and present[m["uri"]] and m["uri"] not in decided
-                    and all(r in declared_set for r in m.get("requires", []))]
+                    and all(current_uri(r) in declared_set
+                            for r in m.get("requires", []))]
             if sibs:
                 maxp = max(m.get("priority", 0) for m in sibs)
                 cands = sorted(m["uri"] for m in sibs

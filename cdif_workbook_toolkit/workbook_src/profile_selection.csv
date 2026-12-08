@@ -1,0 +1,488 @@
+Profile,Class,Property,Included,Requirement,Min,Max,Value type,Condition,Status,Notes
+cdifDataStructure,cdi:DataStructure,,yes,,,,,,decided,D30: abstract; selected as the common base of the profile's concrete subclasses.
+cdifDataStructure,cdi:DimensionalDataStructure,,yes,,,,,,from IG,
+cdifDataStructure,cdi:LongDataStructure,,yes,,,,,,from IG,
+cdifDataStructure,cdi:WideDataStructure,,yes,,,,,,from IG,
+cdifDataStructure,cdi:DataStructureComponent,,yes,,,,,,decided,D30: abstract; selected as the common base of the profile's concrete subclasses.
+cdifDataStructure,cdi:AttributeComponent,,yes,,,,,,from IG,
+cdifDataStructure,cdi:DimensionComponent,,yes,,,,,,from IG,
+cdifDataStructure,cdi:IdentifierComponent,,yes,,,,,,from IG,
+cdifDataStructure,cdi:MeasureComponent,,yes,,,,,,from IG,
+cdifDataStructure,cdi:VariableDescriptorComponent,,yes,,,,,,from IG,
+cdifDataStructure,cdi:VariableValueComponent,,yes,,,,,,from IG,
+cdifDataStructure,cdi:DimensionGroup,,yes,,,,,,from IG,
+cdifDataStructure,cdif:PrimaryKey,,yes,,,,,,from IG,
+cdifDataStructure,cdif:ForeignKey,,yes,,,,,,from IG,
+cdifDataStructure,cdi:ComponentPosition,,no,,,,,,dropped,
+cdifDataStructure,cdi:RepresentedVariable,,yes,,,,,,from IG,
+cdifDataStructure,cdif:Identifier,,yes,,,,,,from IG,
+cdifDataStructure,schema:DataDownload,,yes,,,,,,from IG,Extended by this profile.
+cdifDataStructure,cdi:DataStructure,cdif:hasDataStructureComponent,yes,required,1,*,,,decided,D68: 1..* (DS IG); R-DS-05 dropped.
+cdifDataStructure,cdi:DataStructure,cdif:hasPrimaryKey,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:DataStructure,cdif:hasForeignKey,yes,optional,0,*,,,from IG,
+cdifDataStructure,cdi:DimensionalDataStructure,cdif:hasDataStructureComponent,yes,required,1,*,,,from IG,
+cdifDataStructure,cdi:DimensionalDataStructure,cdif:usesDimensionGroup,yes,optional,0,*,,,decided,
+cdifDataStructure,cdi:LongDataStructure,cdif:hasDataStructureComponent,yes,required,1,*,,,from IG,
+cdifDataStructure,cdi:WideDataStructure,cdif:hasDataStructureComponent,yes,required,1,*,,,from IG,
+cdifDataStructure,cdi:AttributeComponent,cdif:isDefinedByRepresentedVariable,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:AttributeComponent,cdif:qualifies,yes,optional,0,*,,,from IG,
+cdifDataStructure,cdi:AttributeComponent,cdif:identifier,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:AttributeComponent,cdif:semantic,yes,optional,0,*,,,decided,D67.
+cdifDataStructure,cdi:DimensionComponent,cdif:isDefinedByRepresentedVariable,yes,required,1,1,,,from IG,
+cdifDataStructure,cdi:IdentifierComponent,cdif:isDefinedByRepresentedVariable,yes,required,1,1,,,from IG,
+cdifDataStructure,cdi:MeasureComponent,cdif:isDefinedByRepresentedVariable,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:MeasureComponent,cdif:name,yes,optional,0,*,,,from IG,
+cdifDataStructure,cdi:MeasureComponent,cdif:identifier,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:MeasureComponent,cdif:semantic,yes,optional,0,*,,,decided,D67.
+cdifDataStructure,cdi:VariableDescriptorComponent,cdif:isDefinedByDescriptorVariable,yes,required,1,1,,,from IG,
+cdifDataStructure,cdi:VariableDescriptorComponent,cdif:refersTo,yes,required,1,1,,,decided,
+cdifDataStructure,cdi:VariableDescriptorComponent,cdif:identifier,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:VariableDescriptorComponent,cdif:semantic,yes,optional,0,*,,,decided,D67.
+cdifDataStructure,cdi:VariableValueComponent,cdif:isDefinedByRepresentedVariable,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:VariableValueComponent,cdif:semantic,yes,optional,0,*,,,decided,D67.
+cdifDataStructure,cdi:DimensionGroup,cdif:hasDimensionComponent,yes,required,1,*,,,decided,
+cdifDataStructure,cdi:DimensionGroup,cdif:name,yes,optional,0,*,,,decided,
+cdifDataStructure,cdif:PrimaryKey,cdif:isComposedOf,yes,required,1,*,,,decided,
+cdifDataStructure,cdif:ForeignKey,cdif:isComposedOf,yes,required,1,*,,,decided,
+cdifDataStructure,cdif:ForeignKey,cdif:references,yes,required,1,1,,,decided,
+cdifDataStructure,cdi:ComponentPosition,cdif:indexes,no,required,1,1,,,dropped,
+cdifDataStructure,cdi:ComponentPosition,cdif:value,no,required,1,1,,,dropped,
+cdifDataStructure,cdi:RepresentedVariable,cdif:name,yes,recommended,0,*,,,from IG,"D39/D56: recommended (1.1 SHACL warning, RepresentedVariable shape)."
+cdifDataStructure,cdi:RepresentedVariable,cdif:displayLabel,yes,optional,0,*,,,decided,
+cdifDataStructure,cdi:RepresentedVariable,cdif:definition,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:RepresentedVariable,cdif:externalDefinition,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:RepresentedVariable,cdif:descriptiveText,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:RepresentedVariable,cdif:identifier,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:RepresentedVariable,cdif:hasIntendedDataType,yes,optional,0,1,,,decided,D67.
+cdifDataStructure,cdi:RepresentedVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,,,decided,D67.
+cdifDataStructure,cdi:RepresentedVariable,cdif:simpleUnitOfMeasure,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:RepresentedVariable,cdif:unitOfMeasureKind,yes,optional,0,1,,,decided,D67.
+cdifDataStructure,cdi:RepresentedVariable,cdif:measures,yes,optional,0,1,,,decided,"Batch 3: UnitType (DDI-CDI, schema); IG correction."
+cdifDataStructure,cdi:RepresentedVariable,cdif:takesSubstantiveValuesFrom,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:RepresentedVariable,cdif:takesSentinelValuesFrom,yes,optional,0,*,,,from IG,
+cdifDataStructure,cdi:RepresentedVariable,cdif:usesConcept,yes,optional,0,*,,,from IG,
+cdifDataStructure,cdif:Identifier,schema:propertyID,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, identifier shapes)."
+cdifDataStructure,cdif:Identifier,schema:value,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdif:Identifier,schema:url,yes,optional,0,1,,,decided,
+cdifDataStructure,schema:DataDownload,cdif:isStructuredBy,yes,conditional,0,1,,R-DS-01,decided,D69 (8): optional + R-DS-01.
+cdifCodelist,skos:ConceptScheme,,yes,,,,,,from IG,
+cdifCodelist,skos:ConceptScheme,skos:prefLabel,yes,required,1,*,,,from IG,
+cdifCodelist,skos:ConceptScheme,skos:hasTopConcept,yes,required,1,*,,,from IG,
+cdifCodelist,skos:ConceptScheme,schema:identifier,yes,required,1,1,,,from IG,
+cdifCodelist,skos:ConceptScheme,schema:dateModified,yes,required,1,1,,,from IG,
+cdifCodelist,skos:ConceptScheme,schema:license,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:ConceptScheme,schema:conditionsOfAccess,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:ConceptScheme,schema:url,yes,optional,0,1,,,from IG,
+cdifCodelist,skos:ConceptScheme,schema:creator,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:ConceptScheme,skos:definition,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:ConceptScheme,skos:altLabel,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:ConceptScheme,skos:note,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:Concept,,yes,,,,,,from IG,
+cdifCodelist,skos:Concept,skos:inScheme,yes,required,1,*,,,from IG,
+cdifCodelist,skos:Concept,skos:definition,yes,optional,0,*,,,decided,"D61: optional (DS IG, Codelist schema). IG correction: the field table says Required."
+cdifCodelist,skos:Concept,skos:broader,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:Concept,skos:narrower,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:Concept,skos:altLabel,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:Concept,skos:note,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:Concept,skos:topConceptOf,yes,optional,0,*,,,from IG,
+cdifCodelist,skos:Concept,skos:prefLabel,yes,required,1,*,,,decided,D61: no narrowing to plain strings (Codelist IG l.249-253 allows language-tagged labels; the string-only 1.1 schema is a schema correction).
+cdifCodelist,skos:Concept,skos:notation,yes,required,1,1,,,decided,"D61: required, one code per concept (Codelist IG l.8, l.316; DS IG l.935-945; Codelist schema). IG correction: the field table says Optional."
+cdifConceptScheme,skos:ConceptScheme,,yes,,,,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,skos:prefLabel,yes,required,1,*,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,skos:hasTopConcept,yes,required,1,*,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,schema:identifier,yes,required,1,1,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,schema:dateModified,yes,required,1,1,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,schema:license,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,schema:conditionsOfAccess,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,schema:url,yes,optional,0,1,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,schema:creator,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,skos:definition,yes,required,1,*,,,decided,D61: required (Concept Scheme IG l.43-49 and the schema). IG correction: the field table says Optional.
+cdifConceptScheme,skos:ConceptScheme,skos:altLabel,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:ConceptScheme,skos:note,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:Concept,,yes,,,,,,from IG,
+cdifConceptScheme,skos:Concept,skos:inScheme,yes,required,1,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:notation,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:broader,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:narrower,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:altLabel,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:note,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:topConceptOf,yes,optional,0,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:prefLabel,yes,required,1,*,,,from IG,
+cdifConceptScheme,skos:Concept,skos:definition,yes,required,1,*,,,from IG,
+cdifCore,schema:Dataset,,yes,,,,,,from IG,
+cdifCore,schema:Dataset,schema:name,yes,required,1,1,,,from IG,
+cdifCore,schema:Dataset,schema:identifier,yes,required,1,1,,,from IG,
+cdifCore,schema:Dataset,schema:dateModified,yes,required,1,1,,,from IG,
+cdifCore,schema:Dataset,schema:conditionsOfAccess,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:license,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:url,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:distribution,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:subjectOf,yes,required,1,1,,,from IG,
+cdifCore,schema:Action,,yes,,,,,,from IG,
+cdifCore,schema:Action,schema:name,yes,required,1,1,,,from IG,
+cdifCore,schema:Action,schema:target,yes,required,1,1,,,from IG,
+cdifCore,schema:Action,schema:result,yes,optional,0,1,,,from IG,
+cdifCore,schema:Action,schema:object,yes,optional,0,1,,,from IG,
+cdifCore,schema:Action,schema:queryInput,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:description,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, descriptionProperty)."
+cdifCore,schema:Dataset,schema:additionalType,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:sameAs,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:version,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:inLanguage,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:datePublished,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:relatedLink,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:publishingPrinciples,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:keywords,yes,recommended,0,*,,,from IG,"D39/D56: recommended (1.1 SHACL warning, keywords)."
+cdifCore,schema:Dataset,schema:creator,yes,recommended,0,*,,,from IG,"D39/D56: recommended (1.1 SHACL warning, creator)."
+cdifCore,schema:Dataset,schema:contributor,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:publisher,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:provider,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,schema:funding,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,prov:wasGeneratedBy,yes,optional,0,*,,,from IG,
+cdifCore,schema:Dataset,prov:wasDerivedFrom,yes,optional,0,*,,,from IG,
+cdifCore,schema:DataDownload,,yes,,,,,,from IG,
+cdifCore,schema:DataDownload,schema:contentUrl,yes,required,1,1,,,from IG,
+cdifCore,schema:DataDownload,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,schema:DataDownload,schema:description,yes,optional,0,1,,,from IG,
+cdifCore,schema:DataDownload,schema:encodingFormat,yes,optional,0,*,,,from IG,
+cdifCore,schema:DataDownload,spdx:checksum,yes,optional,0,1,,,from IG,
+cdifCore,schema:DataDownload,dcterms:conformsTo,yes,optional,0,*,,,from IG,
+cdifCore,schema:DataDownload,schema:provider,yes,optional,0,*,,,from IG,
+cdifCore,schema:DataCatalog,,yes,,,,,,from IG,
+cdifCore,schema:DataCatalog,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,schema:DataCatalog,schema:url,yes,optional,0,1,,,from IG,
+cdifCore,schema:DataCatalog,schema:identifier,yes,optional,0,1,,,from IG,
+cdifCore,schema:MonetaryGrant,,yes,,,,,,from IG,
+cdifCore,schema:MonetaryGrant,schema:identifier,yes,optional,0,1,,,from IG,
+cdifCore,schema:MonetaryGrant,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,schema:MonetaryGrant,schema:funder,yes,optional,0,1,,,from IG,
+cdifCore,schema:MonetaryGrant,schema:description,yes,optional,0,1,,,from IG,
+cdifCore,schema:Organization,,yes,,,,,,from IG,
+cdifCore,schema:Organization,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,schema:Organization,schema:identifier,yes,optional,0,1,,,from IG,
+cdifCore,schema:Organization,schema:additionalType,yes,optional,0,*,,,from IG,
+cdifCore,schema:Organization,schema:alternateName,yes,optional,0,1,,,from IG,
+cdifCore,schema:Organization,schema:description,yes,optional,0,1,,,from IG,
+cdifCore,schema:Organization,schema:sameAs,yes,optional,0,*,,,from IG,
+cdifCore,schema:Person,,yes,,,,,,from IG,
+cdifCore,schema:Person,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,schema:Person,schema:identifier,yes,optional,0,1,,,from IG,
+cdifCore,schema:Person,schema:description,yes,optional,0,1,,,from IG,
+cdifCore,schema:Person,schema:alternateName,yes,optional,0,1,,,from IG,
+cdifCore,schema:Person,schema:affiliation,yes,optional,0,1,,,from IG,
+cdifCore,schema:Person,schema:contactPoint,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, maintainerOrProviderContactPointShape)."
+cdifCore,schema:Person,schema:sameAs,yes,optional,0,*,,,from IG,
+cdifCore,schema:PropertyValueSpecification,,yes,,,,,,from IG,
+cdifCore,schema:PropertyValueSpecification,schema:valueName,yes,required,1,1,,,from IG,
+cdifCore,schema:PropertyValueSpecification,schema:description,yes,required,1,1,,,from IG,
+cdifCore,schema:PropertyValueSpecification,schema:valueRequired,yes,optional,0,1,,,from IG,
+cdifCore,schema:PropertyValueSpecification,schema:valuePattern,yes,optional,0,1,,,from IG,
+cdifCore,schema:WebAPI,,yes,,,,,,from IG,
+cdifCore,schema:WebAPI,schema:serviceType,yes,required,1,1,,,from IG,
+cdifCore,schema:WebAPI,schema:termsOfService,yes,required,1,*,,,from IG,
+cdifCore,schema:WebAPI,schema:documentation,yes,optional,0,1,,,from IG,
+cdifCore,schema:WebAPI,schema:potentialAction,yes,required,1,*,,,from IG,
+cdifCore,schema:ContactPoint,,yes,,,,,,from IG,
+cdifCore,schema:ContactPoint,schema:email,yes,required,1,1,,,from IG,
+cdifCore,cdif:Contributor,,yes,,,,,,from IG,
+cdifCore,cdif:Contributor,schema:roleName,yes,required,1,1,,,from IG,
+cdifCore,cdif:Contributor,schema:contributor,yes,required,1,1,,,from IG,
+cdifCore,cdif:CatalogRecord,,yes,,,,,,from IG,
+cdifCore,cdif:CatalogRecord,schema:additionalType,yes,required,1,*,,,from IG,
+cdifCore,cdif:CatalogRecord,schema:about,yes,required,1,1,,,from IG,
+cdifCore,cdif:CatalogRecord,dcterms:conformsTo,yes,required,1,*,,,from IG,
+cdifCore,cdif:CatalogRecord,schema:description,yes,optional,0,1,,,from IG,
+cdifCore,cdif:CatalogRecord,schema:maintainer,yes,optional,0,1,,,from IG,
+cdifCore,cdif:CatalogRecord,schema:sdDatePublished,yes,optional,0,1,,,from IG,
+cdifCore,cdif:CatalogRecord,schema:includedInDataCatalog,yes,optional,0,1,,,from IG,
+cdifCore,schema:DefinedTerm,,yes,,,,,,from IG,
+cdifCore,schema:DefinedTerm,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,schema:DefinedTerm,schema:identifier,yes,optional,0,1,,,from IG,
+cdifCore,schema:DefinedTerm,schema:termCode,yes,optional,0,1,,,from IG,
+cdifCore,schema:DefinedTerm,schema:inDefinedTermSet,yes,optional,0,1,,,from IG,
+cdifCore,cdif:LinkEntryPoint,,yes,,,,,,from IG,
+cdifCore,cdif:LinkEntryPoint,schema:encodingFormat,yes,optional,0,1,,,from IG,
+cdifCore,cdif:LinkEntryPoint,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,cdif:LinkEntryPoint,schema:url,yes,required,1,1,,,from IG,
+cdifCore,cdif:LabeledLink,,yes,,,,,,from IG,
+cdifCore,cdif:LabeledLink,schema:url,yes,required,1,1,,,from IG,
+cdifCore,cdif:LabeledLink,schema:name,yes,optional,0,1,,,from IG,
+cdifCore,cdif:LabeledLink,schema:description,yes,optional,0,1,,,from IG,
+cdifCore,schema:LinkRole,,yes,,,,,,from IG,
+cdifCore,schema:LinkRole,schema:linkRelationship,yes,required,1,1,,,from IG,
+cdifCore,schema:LinkRole,schema:target,yes,required,1,1,,,from IG,
+cdifCore,cdif:Identifier,,yes,,,,,,from IG,
+cdifCore,cdif:Identifier,schema:value,yes,optional,0,1,,,from IG,
+cdifCore,cdif:Identifier,schema:url,yes,optional,0,1,,,from IG,
+cdifCore,cdif:Identifier,schema:propertyID,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, identifier shapes)."
+cdifCore,spdx:Checksum,,yes,,,,,,from IG,
+cdifCore,spdx:Checksum,spdx:algorithm,yes,required,1,1,,,from IG,
+cdifCore,spdx:Checksum,spdx:checksumValue,yes,required,1,1,,,from IG,
+cdifDataDescription,schema:Dataset,,yes,,,,,,from IG,
+cdifDataDescription,schema:Dataset,cdif:hasPrimaryKey,yes,optional,0,1,,,from IG,
+cdifDataDescription,schema:Dataset,cdif:statistics,yes,optional,0,*,,,from IG,Review R-018: the IG describes a list (plural); no narrowing to 0..1.
+cdifDataDescription,schema:Dataset,schema:variableMeasured,yes,required,1,*,cdi:InstanceVariable,,from IG,"Review R-018: 1..* (IG l.53, R-DD-01, schema)."
+cdifDataDescription,schema:DataDownload,,yes,,,,,,from IG,
+cdifDataDescription,schema:DataDownload,cdif:hasPhysicalMapping,yes,optional,0,*,,,from IG,Review R-018: the IG describes a list (plural); no narrowing to 0..1.
+cdifDataDescription,cdi:InstanceVariable,,yes,,,,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:physicalDataType,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, InstanceVariable shape)."
+cdifDataDescription,cdi:InstanceVariable,cdif:role,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:simpleUnitOfMeasure,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:uses,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:function,yes,optional,0,*,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:platformType,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:source,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:isDescribedByStatisticsCollection,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,unions:ConceptOrTerm,,from IG,D52: narrowed (IG).
+cdifDataDescription,cdi:InstanceVariable,cdif:qualifies,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:takesSentinelValuesFrom,yes,optional,0,*,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:takesSubstantiveValuesFrom,yes,optional,0,1,,,from IG,D52: 0..1 (DDI-CDI); IG correction.
+cdifDataDescription,cdi:SentinelValueDomain,,yes,,,,,,from IG,
+cdifDataDescription,cdi:SentinelValueDomain,cdif:takesValuesFrom,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:SubstantiveValueDomain,,yes,,,,,,from IG,
+cdifDataDescription,cdi:SubstantiveValueDomain,cdif:takesValuesFrom,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:SentinelValueDomain,cdif:displayLabel,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, SentinelValueDomain shape)."
+cdifDataDescription,cdi:SubstantiveValueDomain,cdif:displayLabel,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, SubstantiveValueDomain shape)."
+cdifDataDescription,cdi:SentinelValueDomain,cdif:recommendedDataType,yes,optional,0,*,,,from IG,
+cdifDataDescription,cdi:SubstantiveValueDomain,cdif:recommendedDataType,yes,optional,0,*,,,from IG,
+cdifDataDescription,cdi:SentinelValueDomain,cdif:isDescribedBy,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:SubstantiveValueDomain,cdif:isDescribedBy,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:EnumerationDomain,,yes,,,,,,from IG,
+cdifDataDescription,cdif:EnumerationDomain,cdif:identifier,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:EnumerationDomain,schema:name,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, EnumerationDomain shape)."
+cdifDataDescription,cdif:EnumerationDomain,cdif:references,yes,required,1,1,,,from IG,
+cdifDataDescription,cdif:EnumerationDomain,cdif:purpose,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,,yes,,,,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:classificationLevel,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:description,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:formatPattern,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:logicalExpression,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:maximumValueExclusive,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:maximumValueInclusive,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:minimumValueExclusive,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:minimumValueInclusive,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:ValueAndConceptDescription,cdif:regularExpression,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:Statistics,,yes,,,,,,from IG,
+cdifDataDescription,cdi:Statistics,cdif:typeOfStatistic,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:Statistics,cdif:statistic,yes,required,1,*,,,from IG,
+cdifDataDescription,cdi:Statistics,cdif:hasWeight,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:Statistics,cdif:appliesTo,yes,optional,0,*,,,from IG,Review R-018: the IG describes a list (plural); no narrowing to 0..1.
+cdifDataDescription,cdi:Statistics,cdif:hasCategoryStatistics,yes,optional,0,*,,,from IG,
+cdifDataDescription,cdi:CategoryStatistics,,yes,,,,,,from IG,
+cdifDataDescription,cdi:CategoryStatistics,cdif:for,yes,required,1,1,,,from IG,
+cdifDataDescription,cdi:CategoryStatistics,cdif:typeOfStatistic,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:CategoryStatistics,cdif:statistic,yes,required,1,*,,,from IG,
+cdifDataDescription,cdi:CategoryStatistics,cdif:hasWeight,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:StatisticsCollection,,yes,,,,,,from IG,
+cdifDataDescription,cdi:StatisticsCollection,cdif:hasStatistics,yes,required,1,*,,,from IG,
+cdifDataDescription,cdi:StatisticsCollection,cdif:hasWeight,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:StatisticsCollection,cdif:indexedBy,yes,optional,0,*,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,,yes,,,,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:index,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:format,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:physicalDataType,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:numberPattern,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:nullSequence,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:defaultValue,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:scale,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:decimalPositions,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:minimumLength,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:maximumLength,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:isRequired,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PhysicalMapping,cdif:formatsInstanceVariable,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, physicalMappingShape)."
+cdifDataDescription,cdif:TextMapping,,yes,,,,,,from IG,
+cdifDataDescription,cdif:TextMapping,cdif:length,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:TextMapping,cdif:defaultDecimalSeparator,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:TextMapping,cdif:defaultDigitGroupSeparator,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:TextMapping,cdif:displayLabel,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:LocatorMapping,,yes,,,,,,from IG,
+cdifDataDescription,cdif:LocatorMapping,cdif:locator,yes,required,1,1,,,from IG,
+cdifDiscovery,dqv:QualityMeasurement,,yes,,,,,,from IG,
+cdifDiscovery,dqv:QualityMeasurement,dqv:isMeasurementOf,yes,required,1,1,,,from IG,
+cdifDiscovery,dqv:QualityMeasurement,dqv:value,yes,required,1,1,,,from IG,
+cdifDiscovery,schema:GeoCoordinates,,yes,,,,,,from IG,
+cdifDiscovery,schema:GeoCoordinates,schema:latitude,yes,required,1,1,,,from IG,
+cdifDiscovery,schema:GeoCoordinates,schema:longitude,yes,required,1,1,,,from IG,
+cdifDiscovery,schema:GeoShape,,yes,,,,,,from IG,
+cdifDiscovery,schema:GeoShape,schema:box,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:GeoShape,schema:line,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:PropertyValueSpecification,,yes,,,,,,from IG,
+cdifDiscovery,schema:PropertyValueSpecification,schema:valueName,yes,required,1,1,,,from IG,
+cdifDiscovery,schema:PropertyValueSpecification,schema:description,yes,required,1,1,,,from IG,
+cdifDiscovery,schema:PropertyValueSpecification,schema:valueRequired,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:PropertyValueSpecification,schema:valuePattern,yes,optional,0,1,,,from IG,
+cdifDiscovery,sf:Geometry,,yes,,,,,,from IG,
+cdifDiscovery,sf:Point,,yes,,,,,,decided,D50
+cdifDiscovery,sf:LineString,,yes,,,,,,decided,D50
+cdifDiscovery,sf:Polygon,,yes,,,,,,decided,D50
+cdifDiscovery,sf:MultiPoint,,yes,,,,,,decided,D50
+cdifDiscovery,sf:MultiLineString,,yes,,,,,,decided,D50
+cdifDiscovery,sf:MultiPolygon,,yes,,,,,,decided,D50
+cdifDiscovery,sf:GeometryCollection,,yes,,,,,,decided,D50
+cdifDiscovery,sf:Geometry,geosparql:asWKT,yes,required,1,*,,,from IG,
+cdifDiscovery,sf:SimpleFeature,geosparql:crs,no,optional,0,1,,,dropped,D50: dropped.
+cdifDiscovery,time:ProperInterval,,yes,,,,,,from IG,
+cdifDiscovery,time:ProperInterval,schema:description,yes,optional,0,1,,,from IG,
+cdifDiscovery,time:ProperInterval,time:intervalStartedBy,yes,optional,0,1,,,from IG,
+cdifDiscovery,time:ProperInterval,time:intervalFinishedBy,yes,optional,0,1,,,from IG,
+cdifDiscovery,time:ProperInterval,time:hasBeginning,yes,optional,0,1,,,from IG,
+cdifDiscovery,time:ProperInterval,time:hasEnd,yes,optional,0,1,,,from IG,
+cdifDiscovery,time:TimePosition,,yes,,,,,,from IG,
+cdifDiscovery,time:TimePosition,time:hasTRS,yes,required,1,1,,,from IG,
+cdifDiscovery,time:TimePosition,time:numericPosition,yes,required,1,1,,,from IG,
+cdifDiscovery,schema:DefinedTerm,,yes,,,,,,from IG,
+cdifDiscovery,schema:DefinedTerm,schema:name,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:DefinedTerm,schema:identifier,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:DefinedTerm,schema:termCode,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:DefinedTerm,schema:inDefinedTermSet,yes,optional,0,1,,,from IG,
+cdifManifest,schema:Dataset,,yes,,,,,,from IG,
+cdifManifest,schema:Dataset,schema:subjectOf,yes,required,1,1,,,from IG,
+cdifManifest,schema:Dataset,schema:hasPart,yes,optional,0,*,,,from IG,
+cdifManifest,schema:Dataset,schema:distribution,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, distribution shape)."
+cdifManifest,schema:MediaObject,,yes,,,,,,from IG,
+cdifManifest,schema:MediaObject,schema:name,yes,required,1,1,,,from IG,
+cdifManifest,schema:MediaObject,schema:description,yes,optional,0,1,,,from IG,
+cdifManifest,schema:MediaObject,schema:encodingFormat,yes,optional,0,*,,,from IG,
+cdifManifest,schema:MediaObject,schema:size,yes,optional,0,1,,,from IG,
+cdifManifest,schema:MediaObject,schema:about,yes,optional,0,*,,,from IG,
+cdifManifest,schema:MediaObject,spdx:checksum,yes,optional,0,1,,,from IG,
+cdifManifest,schema:QuantitativeValue,,yes,,,,,,from IG,
+cdifManifest,schema:QuantitativeValue,schema:value,yes,required,1,1,,,from IG,
+cdifManifest,schema:QuantitativeValue,schema:unitText,yes,optional,0,1,,,from IG,
+cdifManifest,spdx:Checksum,,yes,,,,,,from IG,
+cdifManifest,spdx:Checksum,spdx:algorithm,yes,required,1,1,,,from IG,
+cdifManifest,spdx:Checksum,spdx:checksumValue,yes,required,1,1,,,from IG,
+cdifCore,cdif:ActionEntryPoint,,yes,,,,,,from IG,
+cdifCore,cdif:ActionEntryPoint,schema:urlTemplate,yes,required,1,1,,,from IG,
+cdifCore,cdif:ActionEntryPoint,schema:httpMethod,yes,optional,0,*,,,from IG,
+cdifCore,cdif:ActionEntryPoint,schema:contentType,yes,optional,0,*,,,from IG,
+cdifCore,cdif:ActionEntryPoint,schema:description,yes,optional,0,1,,,from IG,
+cdifCore,prov:Activity,,yes,,,,,,from IG,
+cdifCore,prov:Activity,prov:used,yes,recommended,0,*,,,from IG,"D39/D56: recommended (1.1 SHACL warning, generatedByNode)."
+cdifDiscovery,time:Instant,,yes,,,,,,from IG,
+cdifDiscovery,time:Instant,time:inTimePosition,yes,required,1,1,,,from IG,
+cdifDiscovery,schema:Dataset,,yes,,,,,,from IG,
+cdifDiscovery,schema:Dataset,schema:measurementTechnique,yes,optional,0,*,,,from IG,
+cdifDiscovery,schema:Dataset,schema:variableMeasured,yes,optional,0,*,cdif:VariableMeasured,,decided,D57 (b): Discovery narrows to the PropertyValue shape (Discovery schema: items typed schema:PropertyValue).
+cdifDiscovery,schema:Dataset,schema:spatialCoverage,yes,optional,0,*,,,from IG,
+cdifDiscovery,schema:Dataset,schema:temporalCoverage,yes,optional,0,*,,,from IG,
+cdifDiscovery,schema:Dataset,dqv:hasQualityMeasurement,yes,optional,0,*,,,from IG,
+cdifDiscovery,schema:Place,,yes,,,,,,from IG,
+cdifDiscovery,schema:Place,schema:name,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:Place,schema:identifier,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:Place,schema:alternateName,yes,optional,0,*,,,from IG,
+cdifDiscovery,schema:Place,schema:additionalType,yes,optional,0,*,,,from IG,
+cdifDiscovery,schema:Place,schema:geo,yes,optional,0,1,,,from IG,
+cdifDiscovery,schema:Place,geosparql:hasGeometry,yes,optional,0,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,,yes,,,,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:name,yes,required,1,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:description,yes,optional,0,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:alternateName,yes,optional,0,*,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:propertyID,yes,recommended,0,*,,,from IG,"D39/D56: recommended (1.1 SHACL warning, variableMeasured shape)."
+cdifDiscovery,cdif:VariableMeasured,schema:measurementTechnique,yes,optional,0,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:unitText,yes,optional,0,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:unitCode,yes,optional,0,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:minValue,yes,optional,0,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:maxValue,yes,optional,0,1,,,from IG,
+cdifDiscovery,cdif:VariableMeasured,schema:url,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdif:PrimaryKey,,yes,,,,,,decided,D70 (4): was cdif:Key.
+cdifDataDescription,cdif:PrimaryKey,cdif:isComposedOf,yes,required,1,*,,,decided,D70 (4): was cdif:Key.
+cdifManifest,schema:DataDownload,,yes,,,,,,from IG,
+cdifManifest,schema:DataDownload,schema:hasPart,yes,optional,0,*,,,from IG,
+cdifManifest,schema:DataDownload,cdif:hasPhysicalMapping,yes,recommended,0,*,,,decided,"D39/D56: recommended (1.1 SHACL warning, StructuredDataSet shape). Row added: not in the IG field table."
+cdifDataStructure,cdi:UnitType,cdif:displayLabel,yes,optional,0,*,,,from IG,
+cdifDataStructure,cdi:UnitType,cdif:definition,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:UnitType,cdif:externalDefinition,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:UnitType,cdif:descriptiveText,yes,optional,0,1,,,from IG,
+cdifDataStructure,cdi:DescriptorVariable,cdif:name,yes,required,1,*,,,from IG,
+cdifDataStructure,cdi:DescriptorVariable,cdif:hasValuesFrom,yes,required,1,1,,,from IG,
+cdifDataStructure,cdi:DescriptorValueDomain,cdif:takesValuesFrom,yes,required,1,*,,,from IG,
+cdifDataStructure,cdi:DescriptorVariable,,yes,,,,,,from IG,
+cdifDataStructure,cdi:DescriptorValueDomain,,yes,,,,,,from IG,
+cdifDataStructure,cdif:DescriptorValueEntry,,yes,,,,,,from IG,
+cdifDataStructure,cdi:UnitType,,yes,,,,,,from IG,
+cdifDataDescription,cdi:Statistic,cdif:computationBase,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:Statistic,cdif:content,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:Statistic,cdif:isWeighted,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:Statistic,cdif:typeOfNumericValue,yes,optional,0,1,,,from IG,
+cdifDataDescription,cdi:Statistic,,yes,,,,,,from IG,
+cdifDataDescription,cdi:InstanceVariable,cdif:isDefinedByRepresentedVariable,yes,optional,0,1,,,decided,
+cdifCore,schema:AssessAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:AssessAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:AssessAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:AssessAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:AssessAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:AssessAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ConsumeAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ConsumeAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ConsumeAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ConsumeAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ConsumeAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ConsumeAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ControlAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ControlAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ControlAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ControlAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ControlAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:ControlAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:CreateAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:CreateAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:CreateAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:CreateAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:CreateAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:CreateAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:DeleteAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:DeleteAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:DeleteAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:DeleteAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:DeleteAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:DeleteAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:FindAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:FindAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:FindAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:FindAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:FindAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:FindAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:InteractAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:InteractAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:InteractAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:InteractAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:InteractAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:InteractAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:MoveAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:MoveAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:MoveAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:MoveAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:MoveAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:MoveAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:PlayAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:PlayAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:PlayAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:PlayAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:PlayAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:PlayAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:SearchAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:SearchAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:SearchAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:SearchAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:SearchAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:SearchAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:TransferAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:TransferAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:TransferAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:TransferAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:TransferAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:TransferAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:UpdateAction,,yes,,,,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:UpdateAction,schema:name,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:UpdateAction,schema:target,yes,required,1,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:UpdateAction,schema:result,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:UpdateAction,schema:object,yes,optional,0,1,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifCore,schema:UpdateAction,schema:queryInput,yes,optional,0,*,,,decided,D64: as schema:Action (D12: each profile class redefines for itself).
+cdifDataStructure,cdi:DescriptorVariable,cdif:takesSubstantiveValuesFrom,no,,,,,,dropped,"D75 (4): exclusion is rule R-DS-12, not a [0..0] redefinition (D69 (5) amended)."
+cdifCore,schema:DataDownload,schema:contentSize,yes,optional,0,1,,,decided,D70.
+cdifDataDescription,schema:DataDownload,cdif:characterSet,yes,optional,0,1,,,decided,D70.
+cdifConceptScheme,skos:ConceptScheme,schema:subjectOf,yes,optional,0,1,,,decided,D70.
+cdifCodelist,skos:ConceptScheme,schema:subjectOf,yes,optional,0,1,,,decided,D70.
+cdifConceptScheme,skos:ConceptScheme,schema:version,yes,optional,0,1,,,decided,D70.
+cdifConceptScheme,skos:ConceptScheme,skos:notation,yes,optional,0,*,,,decided,D70.

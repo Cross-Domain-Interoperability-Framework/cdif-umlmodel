@@ -95,6 +95,10 @@ ARRAY_PROPERTIES = [
     'cdi:statistic',
     'cdif:hasPhysicalMapping',
     'cdif:uses',
+    # cdif:uses was renamed cdif:uses_Concept in 2.0 (mBB review F4); type: array at all
+    # three sites (InstanceVariable, RepresentedVariable, UnitType). cdif:uses stays for
+    # 1.1 documents.
+    'cdif:uses_Concept',
     'cdif:recommendedDataType',
     'cdif:isComposedOf',
     # type: array at all three of its sites in cdifDataStructure (DataStructure,
@@ -108,6 +112,21 @@ ARRAY_PROPERTIES = [
     'cdif:appliesTo',
     'cdif:indexedBy',
     'cdif:statistics',
+    # 2.0 property names (D29, D41). The spellings above stay for 1.1 documents.
+    'cdif:hasDataStructureComponent',
+    'cdif:hasForeignKey',
+    'cdif:hasStatistics',
+    'cdif:hasCategoryStatistics',
+    'cdif:usesConcept',
+    'cdif:takesSentinelValuesFrom',
+    'cdif:statistic',
+    'cdif:lineTerminator',
+    # Arrays since the accepted toolkit decisions (mBB #191; S35, S46, C5). Each is
+    # type: array at every site that declares it.
+    'schema:termsOfService',
+    'geosparql:asWKT',
+    'cdif:usesDimensionGroup',
+    'cdif:hasDimensionComponent',
     # SKOS properties (codelist / conceptscheme profiles)
     'skos:hasTopConcept',
     'skos:inScheme',
@@ -367,7 +386,23 @@ REFERENCE_ONLY_KEYS = (
     # exactly {@id}. This was NOT safe before 2026-09-24, when two CDIF sites
     # still admitted an inline variable that a collapse would have destroyed.
     'cdi:indexes',
+    # Sealed {@id} on cdif:ForeignKey, its only definition. A key in the same
+    # document is held as cdif:has_PrimaryKey (or cdif:hasPrimaryKey) on the
+    # referenced data, and framing embeds a second copy here.
+    'cdif:references_PrimaryKey',
+    # 2.0 spellings (D29, D41) of the names above.
+    'cdif:refersTo', 'cdif:formatsInstanceVariable', 'cdif:indexes',
 )
+
+# 2.0 gave two of those names a second use (D03, D04), so they are reference-only
+# on one class and ordinary links elsewhere: a data structure component may
+# define its variable inline under cdif:isDefinedByRepresentedVariable, and an
+# EnumerationDomain may inline its concept scheme under cdif:references.
+# {property: class of the node on which it is reference-only}
+CLASS_REFERENCE_ONLY_KEYS = {
+    'cdif:isDefinedByRepresentedVariable': 'InstanceVariable',
+    'cdif:references': 'ForeignKey',
+}
 
 # Keys the (bare-structure) schema requires as arrays but framing collapses to a
 # scalar / single object when there is exactly one value.
@@ -398,8 +433,11 @@ def collapse_reference_slots(tree, keys=REFERENCE_ONLY_KEYS):
         elif isinstance(o, dict):
             if '@id' in o and len(o) > 1:
                 kept.setdefault(o['@id'], []).append(set(o))
+            types = o.get('@type')
+            types = {_local_name(t) for t in (types if isinstance(types, list) else [types])
+                     if isinstance(t, str)}
             for k, v in o.items():
-                if k not in keys:
+                if k not in keys and CLASS_REFERENCE_ONLY_KEYS.get(k) not in types:
                     scan(v)
                     continue
                 slots = ([(v, i, x) for i, x in enumerate(v)]
@@ -465,7 +503,7 @@ def _normalize_structure_subtrees(obj):
     if isinstance(obj, dict):
         out = {}
         for k, v in obj.items():
-            if k == 'cdi:isStructuredBy':
+            if k in ('cdif:isStructuredBy', 'cdi:isStructuredBy'):
                 out[k] = normalize_bare_structure(v)
             else:
                 out[k] = _normalize_structure_subtrees(v)
@@ -783,17 +821,15 @@ def remove_nulls_and_normalize(obj, parent_key=None):
         obj_type = result.get('@type', '')
         type_list = obj_type if isinstance(obj_type, list) else ([obj_type] if obj_type else [])
 
-        # cdif:displayLabel is an array on a Category, a RepresentedVariable, a
-        # UnitType and a TextMapping, but a plain string on cdifValueDomain's
-        # SubstantiveValueDomain and SentinelValueDomain. It therefore cannot go in
-        # ARRAY_PROPERTIES, which matches on property name alone -- that would wrap
-        # the two value-domain labels and break them. Keyed on the containing @type
-        # instead, excluding only those two. Framing collapses a one-element array to
-        # a scalar, which is how ["Jan"] on a cdi:Category became "Jan" and failed a
-        # schema the source document satisfied.
+        # cdif:displayLabel is an array wherever a schema constrains it: on a Category,
+        # a RepresentedVariable, a UnitType, a TextMapping and, since mBB #152 (CDIF
+        # 2.0), on the SubstantiveValueDomain and SentinelValueDomain too, whose labels
+        # were plain strings in 1.1 and were exempted here until 2026-12-04 (mBB review
+        # V8). Framing collapses a one-element array to a scalar, which is how ["Jan"]
+        # on a cdi:Category became "Jan" and failed a schema the source document
+        # satisfied.
         if 'cdif:displayLabel' in result and not isinstance(result['cdif:displayLabel'], list):
-            if not ({'cdif:SubstantiveValueDomain', 'cdif:SentinelValueDomain'} & set(type_list)):
-                result['cdif:displayLabel'] = [result['cdif:displayLabel']]
+            result['cdif:displayLabel'] = [result['cdif:displayLabel']]
 
         # schema:propertyID: array inside variableMeasured and additionalProperty items,
         # string on plain Identifier PropertyValues (e.g. inside schema:identifier)
@@ -809,6 +845,14 @@ def remove_nulls_and_normalize(obj, parent_key=None):
             mt = result.get('schema:measurementTechnique')
             if mt is not None and not isinstance(mt, list):
                 result['schema:measurementTechnique'] = [mt]
+            # schema:creator is a JSON-LD @list object OR a plain array at every site
+            # that constrains it (the dataset, in 7 resolved schemas), so it cannot go
+            # in ARRAY_PROPERTIES, which would wrap the @list form too. Framing
+            # collapses a one-creator array to a bare agent, which is how 12 XAS
+            # release examples, correct on disk, failed here (mBB review V1).
+            cr = result.get('schema:creator')
+            if cr is not None and not isinstance(cr, list) and not (isinstance(cr, dict) and '@list' in cr):
+                result['schema:creator'] = [cr]
 
         # schema:about: array on manifest archive/part nodes (a part pointing at
         # the part it documents), but a single {@id} inside a schema:subjectOf
