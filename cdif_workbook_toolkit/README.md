@@ -8,7 +8,7 @@ Scheme and Codelist.
 - **The tools:** a checked Excel workbook built from the CSVs, scripts that derive and check the profile composition,
   and a generator (`generator/`) that will write the model as XMI for UCMIS, Enterprise Architect and Papyrus.
 - **The design record:** the review of the published CDIF 1.1 files that started the work (`review-1.1/`), the
-  decisions D01–D81 (`decisions/`), and the reports of the workbook phase (`reports/`).
+  decisions D01–D82 (`decisions/`), and the reports of the workbook phase (`reports/`).
 
 The model follows UCMIS (plain UML without stereotypes or tagged values, single inheritance) except for six items
 that are not in the UCMIS item list: Dependency instead of Abstraction (rdfType, coType, uses, dependsOn);
@@ -38,7 +38,7 @@ together with Claude Opus 5.5 (Anthropic).
 review-1.1/  (CDIF 1.1 IGs, JSON Schemas, SHACL, draft model compared; Nov 2026)
      │  findings
      ▼
-decisions/   (D01–D81: authority rule, conventions, content)
+decisions/   (D01–D82: authority rule, conventions, content)
      │  applied by extract/apply_*.py
      ▼
 workbook_src/*.csv + docs/*.rst   ◀── edited through CDIF_profile_workbook.xlsx (wb_build.py / wb_export.py)
@@ -179,11 +179,16 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
 
 ---
 
-## Status (6 Dec 2026)
+## Status (8 Dec 2026)
 
-- Workbook: 1,315 rows, 0 problems, 1 open row. Decisions D01–D81, all decided except **D32** (TabularTextDataSet,
-  with the CDIF authors) and **D81** (UCMIS conformance, open).
-- Generator: Stages 1–6 done: checks (0 errors, 2 warnings for D32), the Universe model, and `out/cdif-model.xmi`
-  (deterministic, 0 structural and UML-constraint problems; Eclipse UML2 Diagnostician: 0 errors, 0 warnings after D77), now with the seven profile packages (D75, D78) and 1,337 rST ownedComments from docs/ (Stage 5; Eclipse UML2 Diagnostician again 0 errors, 0 warnings); Stage 6: `out/divergence_report.md` (1,130 differences against the draft model and the 1.1 JSON Schemas and SHACL, each with decision refs) and the D75 (1) entry points.
+- Workbook: 1,560 rows (1,510 active), 0 problems, no open rows. Decisions D01–D82, all decided except **D81**
+  (UCMIS conformance, open); D32 (TabularTextDataSet) was settled by D82 (review H3).
+- Aligned with the CDIF 2.0 schemas (D82, `align-2.0/`): `align-2.0/compare.py` reports no ALIGN or UNMAPPED
+  difference; what remains is KEEP (review DISCUSS), 2.0-FIX (to report to mBB) and no-change lines (`align-2.0/report.md`).
+- Generator: Stages 1–6 done: checks (0 errors, 0 warnings), the Universe model, the seven profile packages (D75, D78) and
+  `out/cdif-model.xmi` (deterministic, 0 structural and UML-constraint problems; Eclipse UML2 Diagnostician (`uml2val`,
+  8 Dec): 0 errors, 0 warnings), with 1,458 rST ownedComments from docs/ (Stage 5); Stage 6: `out/divergence_report.md`
+  (1,321 differences against the draft model and the 1.1 JSON Schemas and SHACL, each with decision refs) and the D75 (1)
+  entry points.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.
