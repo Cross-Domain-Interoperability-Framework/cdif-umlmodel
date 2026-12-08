@@ -30705,26 +30705,6 @@ SKOS Concept with CDIF codelist constraints. Represents a single term or categor
           <generalization xmi:id="cdifCodelist.Concept.generalization" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="skos.Concept"/>
           </generalization>
-          <ownedAttribute xmi:id="cdifCodelist.Concept.definition" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept.definition" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifCodelist.Concept.definition.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept.definition.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifCodelist.Concept.definition"/>
-              <body>Definition
-==========
-
-Narrowed in cdifCodelist: [1..*] LangStringOrString (Universe: [0..*] LangStringOrString).</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdifCodelist.Concept.definition.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept.definition.lowerValue" xmi:type="uml:LiteralInteger">
-              <value>1</value>
-            </lowerValue>
-            <upperValue xmi:id="cdifCodelist.Concept.definition.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept.definition.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <name>definition</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="cdifCodelist.Concept_definition_LangStringOrString"/>
-            <redefinedProperty xmi:idref="skos.Concept.definition"/>
-            <type xmi:idref="unions.LangStringOrString"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="cdifCodelist.Concept.notation" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept.notation" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifCodelist.Concept.notation.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept.notation.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifCodelist.Concept.notation"/>
@@ -31151,6 +31131,27 @@ R-CL-05: A concept is not its own broader concept.</body>
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifCodelist.RuleInformation.recCLConceptDefinition" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.recCLConceptDefinition" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifCodelist.RuleInformation.recCLConceptDefinition.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.recCLConceptDefinition.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifCodelist.RuleInformation.recCLConceptDefinition"/>
+              <body>Definition
+==========
+
+Recommended property: missing values give a warning (D56).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifCodelist.RuleInformation.recCLConceptDefinition.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.recCLConceptDefinition.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifCodelist.RuleInformation.recCLConceptDefinition.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.recCLConceptDefinition.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>recCLConceptDefinition</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifCodelist.RuleInformation.recCLConceptDefinition.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.recCLConceptDefinition.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifCodelist; appliesTo=skos:Concept; kind=consistency; severity=warning; then=skos:definition present</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdifCodelist.SelectionInformation" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation" xmi:type="uml:DataType">
           <ownedComment xmi:id="cdifCodelist.SelectionInformation.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.ownedComment" xmi:type="uml:Comment">
@@ -31203,19 +31204,6 @@ The root object representing the codelist or classification scheme.</body>
             </defaultValue>
             <type xmi:idref="skos.ConceptScheme"/>
           </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:id="cdifCodelist.Concept_definition_LangStringOrString" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept_definition_LangStringOrString" xmi:type="uml:Association">
-          <name>Concept_definition_LangStringOrString</name>
-          <memberEnd xmi:idref="cdifCodelist.Concept.definition"/>
-          <memberEnd xmi:idref="cdifCodelist.Concept_definition_LangStringOrString.ownedEnd"/>
-          <ownedEnd xmi:id="cdifCodelist.Concept_definition_LangStringOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept_definition_LangStringOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdifCodelist.Concept_definition_LangStringOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept_definition_LangStringOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifCodelist.Concept_definition_LangStringOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.Concept_definition_LangStringOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <association xmi:idref="cdifCodelist.Concept_definition_LangStringOrString"/>
-            <type xmi:idref="cdifCodelist.Concept"/>
-          </ownedEnd>
         </packagedElement>
       </packagedElement>
       <packagedElement xmi:id="cdifConceptScheme" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme" xmi:type="uml:Package">
