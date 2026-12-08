@@ -144,6 +144,7 @@ cdifDataStructure,schema.class,sf:Point,,no node,selected,NO-CHANGE-MODEL,S44,AC
 cdifDataStructure,schema.class,sf:Polygon,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
 cdifDataStructure,schema.extra,time:Instant,time:inXSDDate,1..1,,KEEP,S40,DISCUSS,,DISCUSS: calendar instant without a position
 cdifDataStructure,schema.missing,time:ProperInterval,schema:description,,0..1,TOOLKIT-ONLY,,,,2.0 declares no description on an interval; open schema
+cdifCodelist,schema.multiplicity,skos:Concept,skos:definition,1..*,0..*,NO-CHANGE-TOOL,S55,ACCEPT,,"A codelist item (CdifCodelistConcept) has skos:definition optional in 2.0, as in the toolkit (recommended: a warning, maintainer 8 Dec 2026). The 1..* read is the generic skosConcept $defs/Concept, reached only as a creator schema:additionalType value"
 cdifConceptScheme,schema.missing,skos:ConceptScheme,schema:dateModified,,1..1,KEEP,S54,DISCUSS,,DISCUSS
 cdifConceptScheme,schema.missing,skos:ConceptScheme,schema:identifier,,1..1,KEEP,S54,DISCUSS,,DISCUSS
 cdifConceptScheme,schema.multiplicity,skos:ConceptScheme,schema:subjectOf,1..1,0..1,2.0-FIX,,,,"Maintainer, 8 Dec: keep the toolkit; 2.0 to fix"
@@ -184,7 +185,6 @@ cdifDataStructure,shacl.multiplicity,schema:DataDownload,schema:contentUrl,1..*,
 cdifDataStructure,shacl.multiplicity,schema:Dataset,schema:subjectOf,0..*,1..1,2.0-GAP,C13;R-CORE-08,ACCEPT;ACCEPT,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"
 cdifDataStructure,shacl.missing,schema:Dataset,schema:variableMeasured,,1..*,2.0-GAP,C14;S22,ACCEPT;DONE,,Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared
 cdifDataStructure,shacl.multiplicity,time:Instant,time:inTimePosition,0..*,1..1,KEEP,S40,DISCUSS,,DISCUSS: calendar instant without a position
-cdifCodelist,shacl.missing,skos:Concept,skos:definition,,1..*,2.0-GAP,S55,ACCEPT,,"Done in the toolkit (stage 3); the 2.0 Codelist JSON Schema requires it, the 2.0 Codelist SHACL has no property shape"
 cdifCodelist,shacl.missing,skos:Concept,skos:inScheme,,1..*,2.0-GAP,S55,ACCEPT,,Required in the JSON Schema; Codelist SHACL does not check it
 cdifCodelist,shacl.missing,skos:Concept,skos:notation,,1..1,2.0-GAP,,,,Required in the JSON Schema; Codelist SHACL does not check it
 cdifCodelist,shacl.multiplicity,skos:ConceptScheme,skos:prefLabel,0..*,1..*,2.0-GAP,R-CS-04,ACCEPT,,Required in the JSON Schema; SHACL checks one per language

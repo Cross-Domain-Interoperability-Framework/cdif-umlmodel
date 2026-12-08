@@ -108,8 +108,8 @@ schema:GeoShape,schema:line,*,,NO-CHANGE-TOOL,,Alternatives of schema:geo
 time:Instant,time:inXSDDate,*,S40,KEEP,,DISCUSS: calendar instant without a position
 time:Instant,time:inTimePosition,*,S40,KEEP,,DISCUSS: calendar instant without a position
 time:ProperInterval,schema:description,*,,TOOLKIT-ONLY,,2.0 declares no description on an interval; open schema
-skos:Concept,skos:definition,shacl.missing,S55,2.0-GAP,,"Done in the toolkit (stage 3); the 2.0 Codelist JSON Schema requires it, the 2.0 Codelist SHACL has no property shape"
-skos:Concept,skos:definition,*,S55,ALIGN,skos:definition required on a concept in Codelist as in Concept Scheme,
+skos:Concept,skos:definition,schema.multiplicity,S55,NO-CHANGE-TOOL,,"A codelist item (CdifCodelistConcept) has skos:definition optional in 2.0, as in the toolkit (recommended: a warning, maintainer 8 Dec 2026). The 1..* read is the generic skosConcept $defs/Concept, reached only as a creator schema:additionalType value"
+skos:Concept,skos:definition,*,S55,ALIGN,"skos:definition recommended on a Codelist concept (optional, warning when absent); required in Concept Scheme",
 skos:Concept,skos:inScheme,shacl.missing,S55,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
 skos:Concept,skos:notation,shacl.missing,,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
 skos:Concept,*,schema.extra,S56,ALIGN,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",

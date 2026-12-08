@@ -23,11 +23,11 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 | Disposition | Meaning | Lines |
 |---|---|---|
 | KEEP | Keep the toolkit: the review row is DISCUSS or open | 16 |
-| 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 8 |
+| 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 7 |
 | 2.0-FIX | No toolkit change: the review accepted the toolkit, or 2.0 is inconsistent; to report to mBB | 25 |
 | TOOLKIT-ONLY | No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 schemas are open) | 3 |
 | NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) | 37 |
-| NO-CHANGE-TOOL | No toolkit change: a reading the comparison gets wrong | 36 |
+| NO-CHANGE-TOOL | No toolkit change: a reading the comparison gets wrong | 37 |
 
 A line is one (kind, class, property); Profiles lists where it occurs. Kinds: schema.missing (the toolkit has it, 2.0 does not), schema.extra (2.0 has it, the toolkit does not), schema.multiplicity, schema.key, schema.class (a selected class with no node of its own in 2.0), shacl.*, and from stage 2 value.reference, value.object, value.literal, value.format, value.enum (see values.py; 2.0 and Toolkit list the value atoms, object @type values in brackets).
 
@@ -54,7 +54,7 @@ Keep the toolkit: the review row is DISCUSS or open.
 | time:Instant | time:inTimePosition | shacl.multiplicity | 0..* | 1..1 | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |
 | time:Instant | time:inXSDDate | schema.extra | 1..1 |  | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |
 
-## 2.0-GAP (8)
+## 2.0-GAP (7)
 
 No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it.
 
@@ -64,7 +64,6 @@ No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does
 | cdi:InstanceVariable | schema:name | shacl.missing |  | 1..1 | DataDescription,DataStructure |  | Required in both JSON Schemas; 2.0 SHACL does not check it |
 | schema:Dataset | schema:subjectOf | shacl.multiplicity | 0..* | 1..1 | Core,Discovery,DataDescription,DataStructure,Manifest | C13 ACCEPT, R-CORE-08 ACCEPT | Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count |
 | schema:Dataset | schema:variableMeasured | shacl.missing |  | 1..* | DataDescription,DataStructure | C14 ACCEPT, S22 DONE | Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared |
-| skos:Concept | skos:definition | shacl.missing |  | 1..* | Codelist | S55 ACCEPT | Done in the toolkit (stage 3); the 2.0 Codelist JSON Schema requires it, the 2.0 Codelist SHACL has no property shape |
 | skos:Concept | skos:inScheme | shacl.missing |  | 1..* | Codelist | S55 ACCEPT | Required in the JSON Schema; Codelist SHACL does not check it |
 | skos:Concept | skos:notation | shacl.missing |  | 1..1 | Codelist |  | Required in the JSON Schema; Codelist SHACL does not check it |
 | skos:ConceptScheme | skos:prefLabel | shacl.multiplicity | 0..* | 1..* | Codelist | R-CS-04 ACCEPT | Required in the JSON Schema; SHACL checks one per language |
@@ -155,7 +154,7 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | sf:Polygon |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | skos:ConceptScheme | schema:creator | value.ordered | $creatorAgent, {object} | ordered (@list) | Codelist,ConceptScheme | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; D82 records that a plain array is also accepted (exception to the D35 @list serialization) |
 
-## NO-CHANGE-TOOL (36)
+## NO-CHANGE-TOOL (37)
 
 No toolkit change: a reading the comparison gets wrong.
 
@@ -197,6 +196,7 @@ No toolkit change: a reading the comparison gets wrong.
 | schema:GeoShape | schema:box | schema.multiplicity | 1..1 | 0..1 | Discovery,DataStructure |  | Alternatives of schema:geo: each anyOf branch requires its own key |
 | schema:GeoShape | schema:line | schema.multiplicity | 1..1 | 0..1 | Discovery,DataStructure |  | Alternatives of schema:geo |
 | schema:WebAPI | schema:potentialAction | schema.multiplicity | 1..1 | 1..* | DataDescription,DataStructure |  | 2.0 writes it as an array with items; the reading of contains as single is a limit of the comparison |
+| skos:Concept | skos:definition | schema.multiplicity | 1..* | 0..* | Codelist | S55 ACCEPT | A codelist item (CdifCodelistConcept) has skos:definition optional in 2.0, as in the toolkit (recommended: a warning, maintainer 8 Dec 2026). The 1..* read is the generic skosConcept $defs/Concept, reached only as a creator schema:additionalType value |
 
 ## Conformance URIs, namespaces and rules
 
