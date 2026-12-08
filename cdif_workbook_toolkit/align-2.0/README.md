@@ -84,5 +84,7 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
    `workbook_src/*.csv` (Status `decided`, Notes and Decision refs citing D82). All checks and the workflow A build
    pass; `compare.py` reports no ALIGN or UNMAPPED line: only KEEP, SAME, 2.0-GAP, 2.0-FIX (to report to mBB),
    TOOLKIT-ONLY and no-change lines remain.
-4. **Record:** a decision in the Decision Sheet for the alignment, the generator run (`out/cdif-model.xmi`), and the
-   rST documentation for changed properties.
+4. **Record** (done): decision D82 in `../decisions/` (amends D02, D32, D51, D61; D32 settled by H3), the
+   generator run (`out/cdif-model.xmi`), and the rST for the new elements without a source definition
+   (`docs/dcat/`, `cdif:indexes`). The fixes 2.0 needs went to metadataBuildingBlocks #195 (merged) or are
+   listed as 2.0-FIX in `report.md`.

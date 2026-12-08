@@ -583,3 +583,16 @@ Definition
 .. bootstrap: from the cdifDataDescription IG (cdi:CategoryStatistics); review
 
 Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
+
+indexes
+~~~~~~~
+
+Definition
+^^^^^^^^^^
+
+The variable at this position of a key: an ``@id`` reference to a represented or instance variable.
+
+Explanatory notes
+^^^^^^^^^^^^^^^^^
+
+On ``cdi:ComponentPosition``, which wraps each member of a ``cdif:PrimaryKey`` or ``cdif:ForeignKey`` together with its 1-based position (``cdif:value``) (CDIF 2.0, D82). DDI-CDIs ComponentPosition indexes a data structure component; CDIF keys index variables, so the property is not mapped to DDI-CDI (rules R-DD-10, R-DS-11).
