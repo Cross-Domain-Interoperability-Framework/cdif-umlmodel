@@ -23,7 +23,7 @@ from values import Values  # noqa: E402
 
 DISPOSITIONS = OrderedDict([
     ('ALIGN', 'Change the toolkit to 2.0: the review rejected the toolkit change, or 2.0 implemented an accepted one differently'),
-    ('ALIGN-NEW', 'Change the toolkit to 2.0: a 2.0 change no review row covers (to confirm)'),
+    ('ALIGN-NEW', 'Change the toolkit to 2.0: a 2.0 change no review row covers, not yet confirmed (once confirmed: ALIGN)'),
     ('KEEP', 'Keep the toolkit: the review row is DISCUSS or open'),
     ('2.0-GAP', 'No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it'),
     ('2.0-FIX', 'No toolkit change: the review accepted the toolkit, or 2.0 is inconsistent; to report to mBB'),

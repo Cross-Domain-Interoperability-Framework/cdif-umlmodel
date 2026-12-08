@@ -1,114 +1,114 @@
 Class,Property,Kind,Review,Disposition,Proposed change,Note
-*,schema:creator,value.ordered,C15;S26,ALIGN,"schema:creator: an @list or a plain array",
-*,cdif:statistic,value.ordered,,ALIGN-NEW,"cdif:statistic: a plain array, not ordered (no @list)","Not in the review"
+*,schema:creator,value.ordered,C15;S26,ALIGN,schema:creator: an @list or a plain array,
+*,cdif:statistic,value.ordered,,ALIGN,"cdif:statistic: a plain array, not ordered (no @list)","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 *,cdif:semantic,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
 *,cdif:hasIntendedDataType,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
-*,cdif:displayLabel,value.*,C10;S17;S19,KEEP,,"DISCUSS: displayLabel / name pattern; 2.0 has a plain string here"
-*,schema:url,value.format,C16;S32,ALIGN,"Value type xsd:anyURI: any URI scheme, no http(s) pattern","2.0 Data Description also has an inline identifier whose schema:url is a plain string (Core: format uri)"
-schema:DataCatalog,schema:identifier,value.literal,,ALIGN-NEW,"schema:identifier on DataCatalog: an Identifier (PropertyValue) only, no string","Not in the review"
-*,schema:identifier,value.format,,ALIGN-NEW,"schema:identifier: an Identifier (PropertyValue) or any string (not xsd:anyURI)","Not in the review; C16 (identifier schemes) points the same way"
+*,cdif:displayLabel,value.*,C10;S17;S19,KEEP,,DISCUSS: displayLabel / name pattern; 2.0 has a plain string here
+*,schema:url,value.format,C16;S32,ALIGN,"Value type xsd:anyURI: any URI scheme, no http(s) pattern",2.0 Data Description also has an inline identifier whose schema:url is a plain string (Core: format uri)
+schema:DataCatalog,schema:identifier,value.literal,,ALIGN,"schema:identifier on DataCatalog: an Identifier (PropertyValue) or any string, as on every other class","Maintainer, 8 Dec: schema:identifier is always an Identifier or any string; 2.0 allows a PropertyValue only here (to report to mBB)"
+*,schema:identifier,value.format,,ALIGN,schema:identifier: an Identifier (PropertyValue) or any string (not xsd:anyURI),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:Dataset,schema:temporalCoverage,value.format,C21;S43,KEEP,,"DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string"
-cdi:CategoryStatistics,cdif:for,value.*,C7;S21,ALIGN,"Value type unions:ConceptOrTermOrString",
-*,cdif:typeOfStatistic,value.*,S20;C6,ALIGN,"Value type unions:ConceptOrTermOrString","S20 REJECT; C6 DISCUSS on the general pattern, which 2.0 follows"
-*,cdif:usesConcept,value.*,C11;C6,KEEP,,"DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0"
-*,cdif:describedUnitOfMeasure,value.literal,,ALIGN-NEW,"No free string: a DefinedTerm, a Concept or an @id reference","Not in the review"
-cdif:Identifier,schema:value,value.literal,,NO-CHANGE-TOOL,,"Manifest: an additionalProperty schema:PropertyValue node read as Identifier"
-cdif:Identifier,schema:propertyID,value.object,,NO-CHANGE-TOOL,,"Manifest: an additionalProperty schema:PropertyValue node read as Identifier"
+cdi:CategoryStatistics,cdif:for,value.*,C7;S21,ALIGN,Value type unions:ConceptOrTermOrString,
+*,cdif:typeOfStatistic,value.*,S20;C6,ALIGN,Value type unions:ConceptOrTermOrString,"S20 REJECT; C6 DISCUSS on the general pattern, which 2.0 follows"
+*,cdif:usesConcept,value.*,C11;C6,KEEP,,DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0
+*,cdif:describedUnitOfMeasure,value.literal,,ALIGN,"No free string: a DefinedTerm, a Concept or an @id reference","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdif:Identifier,schema:value,value.literal,,NO-CHANGE-TOOL,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
+cdif:Identifier,schema:propertyID,value.object,,NO-CHANGE-TOOL,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
 dqv:QualityMeasurement,dqv:value,value.literal,S49,2.0-FIX,,"S49 ACCEPT (DefinedTerm or string, no number): 2.0 still allows a number"
-time:TimePosition,time:hasTRS,value.literal,C19;S39,ALIGN,"time:hasTRS: an @id reference or a URI string",
-*,cdif:isDefinedByRepresentedVariable,value.object,,ALIGN-NEW,"An @id reference only; no inline RepresentedVariable","Not in the review (S18 dropped the inline alternative on cdif:uses)"
-*,cdif:isComposedOf,value.*,C2;S9,ALIGN,"Key members: a list of cdi:ComponentPosition objects (new class), not @id references","The model lacks cdi:ComponentPosition"
-prov:Activity,prov:used,value.object,,ALIGN-NEW,"prov:used: an @id reference or a string; no inline prov:Entity","Not in the review"
-schema:Action,schema:object,value.*,,ALIGN-NEW,"schema:object: an embedded schema:Thing, not an @id reference","Not in the review"
-schema:Place,schema:name,value.object,S48,ALIGN,"Value type: a string or a DefinedTerm (gazetteer entry)",
-skos:Concept,skos:broader,value.object,,ALIGN-NEW,"skos:broader: an @id reference or an embedded Concept","Not in the review"
-cdif:CatalogRecord,schema:maintainer,value.reference,,ALIGN-NEW,"schema:maintainer: an embedded Person or Organization; no bare @id","Not in the review"
-cdif:Contributor,schema:roleName,value.reference,S29,ALIGN,"Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references)",
-schema:LinkRole,schema:linkRelationship,value.reference,S29,ALIGN,"Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references)",
-schema:Dataset,schema:keywords,value.reference,,ALIGN-NEW,"Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references)","Not in the review; the pattern S29 and C6 apply to roleName and linkRelationship"
-schema:Dataset,schema:variableMeasured,value.reference,,NO-CHANGE-TOOL,,"The allOf branch that requires @id on each item reads as a reference alternative"
-schema:DefinedTerm,schema:inDefinedTermSet,value.reference,,ALIGN-NEW,"schema:inDefinedTermSet: a string or an @id reference","Not in the review"
-schema:WebAPI,schema:potentialAction,value.reference,,ALIGN-NEW,"schema:potentialAction: embedded Actions only; no bare @id","Not in the review"
-skos:ConceptScheme,schema:subjectOf,value.reference,,ALIGN-NEW,"schema:subjectOf: an embedded catalogue record only","Not in the review"
-skos:ConceptScheme,skos:hasTopConcept,value.reference,,ALIGN-NEW,"skos:hasTopConcept: embedded Concepts only","Not in the review"
-*,cdif:isDefinedByRepresentedVariable,*,C3;S3,ALIGN,"Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable","mBB 76266a8"
-*,cdif:isDefinedByVariable,*,C3;S3,ALIGN,"See cdif:isDefinedByRepresentedVariable","2.0 key of the same property"
-cdi:InstanceVariable,cdif:uses,*,C4;S5;S18,ALIGN,"Drop cdif:uses; InstanceVariable uses cdif:usesConcept (inherited from RepresentedVariable), an array","Review: replace cdif:uses with cdif:usesConcept; keep the array"
-cdi:DescriptorVariable,cdif:uses,*,C4;S5;S18,ALIGN,"As cdi:InstanceVariable cdif:uses",
-cdi:InstanceVariable,cdif:usesConcept,*,C4;S5;S18,ALIGN,"Select cdif:usesConcept on InstanceVariable in Data Description (0..*)",
-*,cdif:identifier,*,,ALIGN-NEW,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types","Not in the review"
-*,schema:identifier,*,,ALIGN-NEW,"See cdif:identifier","2.0 key of the same property"
-cdi:DataStructureComponent,cdif:semantic,schema.extra,,NO-CHANGE-TOOL,,"The toolkit declares cdif:semantic on each concrete component; 2.0 on the abstract $def"
-*,cdif:semantic,*,,NO-CHANGE-TOOL,,"2.0 declares cdif:semantic on $defs/DataStructureComponent; same property"
-cdi:VariableDescriptorComponent,cdif:refersTo,*,S13,ALIGN,"cdif:refersTo optional (0..1); SHACL checks the target type",
-cdi:DimensionComponent,cdif:categoricalAdditivity,*,,ALIGN-NEW,"Add cdif:categoricalAdditivity (boolean, default false) to DimensionComponent","Not in the review"
-cdi:DimensionGroup,schema:identifier,*,S16,ALIGN-NEW,"See cdif:identifier",
-cdi:UnitType,cdif:name,*,,ALIGN-NEW,"Add cdif:name to UnitType, as 2.0 has it","Not in the review; see C10 on cdif:name"
-cdi:UnitType,cdif:usesConcept,*,,ALIGN-NEW,"Add cdif:usesConcept to UnitType","Not in the review"
-cdi:SentinelValueDomain,cdif:displayLabel,*,C10;S17;S19,KEEP,,"DISCUSS: displayLabel / name pattern"
-cdi:SubstantiveValueDomain,cdif:displayLabel,*,C10;S17;S19,KEEP,,"DISCUSS: displayLabel / name pattern"
-cdif:TextMapping,cdif:displayLabel,*,C10;S19,KEEP,,"DISCUSS: displayLabel / name pattern"
-cdif:EnumerationDomain,cdif:references,*,,ALIGN-NEW,"cdif:references optional (0..1)","Not in the review"
-cdif:EnumerationDomain,schema:description,*,,ALIGN-NEW,"Add schema:description to EnumerationDomain","Not in the review"
-cdi:DescriptorVariable,*,schema.extra,,NO-CHANGE-MODEL,,"Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)"
-cdi:DescriptorVariable,,schema.class,,NO-CHANGE-MODEL,,"The toolkit selects DescriptorVariable in Data Description; 2.0 has it only in Data Structure (check in stage 2)"
-cdi:DescriptorVariable,cdif:name,shacl.missing,,2.0-GAP,,"Required in both JSON Schemas; 2.0 SHACL does not check it"
-cdi:InstanceVariable,schema:name,shacl.missing,,2.0-GAP,,"Required in both JSON Schemas; 2.0 SHACL does not check it"
-cdi:InstanceVariable,*,schema.extra,,ALIGN-NEW,"Data Description selects the VariableMeasured (schema:PropertyValue) properties on InstanceVariable itself, as the 2.0 Data Description schema does (allOf: variableMeasured, cdifInstanceVariable); no dependency on Discovery","Not in the review; confirmed by the maintainer, 8 Dec 2026"
+time:TimePosition,time:hasTRS,value.literal,C19;S39,ALIGN,time:hasTRS: an @id reference or a URI string,
+*,cdif:isDefinedByRepresentedVariable,value.object,,ALIGN,An @id reference only; no inline RepresentedVariable,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+*,cdif:isComposedOf,value.*,C2;S9,ALIGN,"Key members: a list of cdi:ComponentPosition objects (new class), not @id references",The model lacks cdi:ComponentPosition
+prov:Activity,prov:used,value.object,,ALIGN,prov:used: an @id reference or a string; no inline prov:Entity,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:Action,schema:object,value.*,,ALIGN,"schema:object: an embedded schema:Thing, not an @id reference","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:Place,schema:name,value.object,S48,ALIGN,Value type: a string or a DefinedTerm (gazetteer entry),
+skos:Concept,skos:broader,value.object,,ALIGN,skos:broader: an @id reference or an embedded Concept,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdif:CatalogRecord,schema:maintainer,value.reference,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit (an embedded agent or an @id reference); 2.0 should allow the @id reference"
+cdif:Contributor,schema:roleName,value.reference,S29,ALIGN,Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references),
+schema:LinkRole,schema:linkRelationship,value.reference,S29,ALIGN,Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references),
+schema:Dataset,schema:keywords,value.reference,,ALIGN,Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:Dataset,schema:variableMeasured,value.reference,,NO-CHANGE-TOOL,,The allOf branch that requires @id on each item reads as a reference alternative
+schema:DefinedTerm,schema:inDefinedTermSet,value.reference,,ALIGN,schema:inDefinedTermSet: a string or an @id reference,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:WebAPI,schema:potentialAction,value.reference,,ALIGN,schema:potentialAction: embedded Actions only; no bare @id,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+skos:ConceptScheme,schema:subjectOf,value.reference,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit; 2.0 to fix"
+skos:ConceptScheme,skos:hasTopConcept,value.reference,,ALIGN,skos:hasTopConcept: embedded Concepts only,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+*,cdif:isDefinedByRepresentedVariable,*,C3;S3,ALIGN,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+*,cdif:isDefinedByVariable,*,C3;S3,ALIGN,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdi:InstanceVariable,cdif:uses,*,C4;S5;S18,ALIGN,"Drop cdif:uses; InstanceVariable uses cdif:usesConcept (inherited from RepresentedVariable), an array",Review: replace cdif:uses with cdif:usesConcept; keep the array
+cdi:DescriptorVariable,cdif:uses,*,C4;S5;S18,ALIGN,As cdi:InstanceVariable cdif:uses,
+cdi:InstanceVariable,cdif:usesConcept,*,C4;S5;S18,ALIGN,Select cdif:usesConcept on InstanceVariable in Data Description (0..*),
+*,cdif:identifier,*,,ALIGN,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+*,schema:identifier,*,,ALIGN,See cdif:identifier,"2.0 key of the same property; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdi:DataStructureComponent,cdif:semantic,schema.extra,,NO-CHANGE-TOOL,,The toolkit declares cdif:semantic on each concrete component; 2.0 on the abstract $def
+*,cdif:semantic,*,,NO-CHANGE-TOOL,,2.0 declares cdif:semantic on $defs/DataStructureComponent; same property
+cdi:VariableDescriptorComponent,cdif:refersTo,*,S13,ALIGN,cdif:refersTo optional (0..1); SHACL checks the target type,
+cdi:DimensionComponent,cdif:categoricalAdditivity,*,,ALIGN,"Add cdif:categoricalAdditivity (boolean, default false) to DimensionComponent","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdi:DimensionGroup,schema:identifier,*,S16,ALIGN,See cdif:identifier,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdi:UnitType,cdif:name,*,,ALIGN,"Add cdif:name to UnitType, as 2.0 has it","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdi:UnitType,cdif:usesConcept,*,,ALIGN,Add cdif:usesConcept to UnitType,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdi:SentinelValueDomain,cdif:displayLabel,*,C10;S17;S19,KEEP,,DISCUSS: displayLabel / name pattern
+cdi:SubstantiveValueDomain,cdif:displayLabel,*,C10;S17;S19,KEEP,,DISCUSS: displayLabel / name pattern
+cdif:TextMapping,cdif:displayLabel,*,C10;S19,KEEP,,DISCUSS: displayLabel / name pattern
+cdif:EnumerationDomain,cdif:references,*,,ALIGN,cdif:references optional (0..1),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdif:EnumerationDomain,schema:description,*,,ALIGN,Add schema:description to EnumerationDomain,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdi:DescriptorVariable,*,schema.extra,,NO-CHANGE-MODEL,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdi:DescriptorVariable,,schema.class,,NO-CHANGE-MODEL,,The toolkit selects DescriptorVariable in Data Description; 2.0 has it only in Data Structure (check in stage 2)
+cdi:DescriptorVariable,cdif:name,shacl.missing,,2.0-GAP,,Required in both JSON Schemas; 2.0 SHACL does not check it
+cdi:InstanceVariable,schema:name,shacl.missing,,2.0-GAP,,Required in both JSON Schemas; 2.0 SHACL does not check it
+cdi:InstanceVariable,*,schema.extra,,ALIGN,"Data Description selects the VariableMeasured (schema:PropertyValue) properties on InstanceVariable itself, as the 2.0 Data Description schema does (allOf: variableMeasured, cdifInstanceVariable); no dependency on Discovery","Not in the review; confirmed by the maintainer, 8 Dec 2026"
 schema:DataDownload,cdif:isDelimited,*,H3,ALIGN,"TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32)",
-schema:DataDownload,cdif:isFixedWidth,*,H3,ALIGN,"See cdif:isDelimited",
+schema:DataDownload,cdif:isFixedWidth,*,H3,ALIGN,See cdif:isDelimited,
 schema:DataDownload,schema:hasPart,schema.extra,,NO-CHANGE-TOOL,,"Required in a then-branch (a bundle distribution); conditional, as in the toolkit"
-schema:DataDownload,schema:potentialAction,schema.extra,,NO-CHANGE-TOOL,,"Required in a then-branch; conditional"
+schema:DataDownload,schema:potentialAction,schema.extra,,NO-CHANGE-TOOL,,Required in a then-branch; conditional
 schema:DataDownload,schema:width,*,S51,ALIGN,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",
-schema:DataDownload,schema:height,*,S51,ALIGN,"See schema:width",
-schema:MediaObject,schema:width,*,S51;S52,ALIGN,"Add schema:width and schema:height (QuantitativeValue) to an archive part",
-schema:MediaObject,schema:height,*,S51;S52,ALIGN,"See schema:width",
-schema:DataDownload,schema:additionalType,*,,ALIGN-NEW,"Add schema:additionalType to DataDownload (array of IRI references / terms)","Not in the review"
-schema:MediaObject,schema:additionalType,*,S52,ALIGN,"Add schema:additionalType to an archive part",
-schema:MediaObject,schema:contentSize,*,S52,ALIGN,"Select schema:contentSize on an archive part (declared on DataDownload in the toolkit)",
-schema:DataDownload,schema:contentUrl,*,,ALIGN-NEW,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review"
-schema:DataDownload,schema:name,*,S53;S52,ALIGN,"schema:name optional on a distribution in Manifest",
-schema:DataDownload,schema:size,*,S52,TOOLKIT-ONLY,,"2.0 has no schema:size; open schema"
-schema:MediaObject,schema:size,*,S52,TOOLKIT-ONLY,,"2.0 has no schema:size; open schema"
+schema:DataDownload,schema:height,*,S51,ALIGN,See schema:width,
+schema:MediaObject,schema:width,*,S51;S52,ALIGN,Add schema:width and schema:height (QuantitativeValue) to an archive part,
+schema:MediaObject,schema:height,*,S51;S52,ALIGN,See schema:width,
+schema:DataDownload,schema:additionalType,*,,ALIGN,Add schema:additionalType to DataDownload (array of IRI references / terms),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:MediaObject,schema:additionalType,*,S52,ALIGN,Add schema:additionalType to an archive part,
+schema:MediaObject,schema:contentSize,*,S52,ALIGN,Select schema:contentSize on an archive part (declared on DataDownload in the toolkit),
+schema:DataDownload,schema:contentUrl,*,,ALIGN,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:DataDownload,schema:name,*,S53;S52,ALIGN,schema:name optional on a distribution in Manifest,
+schema:DataDownload,schema:size,*,S52,TOOLKIT-ONLY,,2.0 has no schema:size; open schema
+schema:MediaObject,schema:size,*,S52,TOOLKIT-ONLY,,2.0 has no schema:size; open schema
 schema:DataDownload,schema:about,*,S52;H4,TOOLKIT-ONLY,,"2.0 puts schema:about on the part, not the distribution"
-schema:DataDownload,cdif:hasPhysicalMapping,*,,NO-CHANGE-MODEL,,"Manifest does not select it in 2.0; it comes from Data Description"
-schema:DataDownload,cdif:isStructuredBy,*,,ALIGN-NEW,"cdif:isStructuredBy may be an array (0..*)","Not in the review"
+schema:DataDownload,cdif:hasPhysicalMapping,*,,NO-CHANGE-MODEL,,Manifest does not select it in 2.0; it comes from Data Description
+schema:DataDownload,cdif:isStructuredBy,*,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit (0..1); 2.0 to fix"
 schema:Dataset,schema:about,*,H4;S52,ALIGN,"A Dataset part of a collection may carry schema:about (and contentUrl, encodingFormat); parts are any CreativeWork or an @id reference (mBB #189)",
-schema:Dataset,schema:contentUrl,*,H4;S52,ALIGN,"See schema:Dataset schema:about",
-schema:Dataset,schema:encodingFormat,*,H4;S52,ALIGN,"See schema:Dataset schema:about",
-schema:Dataset,schema:hasPart,*,H4;S52,ALIGN,"See schema:Dataset schema:about",
-schema:Dataset,schema:license,*,S24,ALIGN,"schema:license an array (0..*)",
-schema:Dataset,schema:distribution,*,S25,ALIGN,"schema:distribution an array (0..*); the url-or-distribution rule stays","2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning"
-schema:Dataset,schema:creator,*,C15;S26,ALIGN,"schema:creator: an @list or a plain array",
+schema:Dataset,schema:contentUrl,*,H4;S52,ALIGN,See schema:Dataset schema:about,
+schema:Dataset,schema:encodingFormat,*,H4;S52,ALIGN,See schema:Dataset schema:about,
+schema:Dataset,schema:hasPart,*,H4;S52,ALIGN,See schema:Dataset schema:about,
+schema:Dataset,schema:license,*,S24,ALIGN,schema:license an array (0..*),
+schema:Dataset,schema:distribution,*,S25,ALIGN,schema:distribution an array (0..*); the url-or-distribution rule stays,2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning
+schema:Dataset,schema:creator,*,C15;S26,ALIGN,schema:creator: an @list or a plain array,
 schema:Dataset,schema:subjectOf,shacl.multiplicity,C13;R-CORE-08,2.0-GAP,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"
-schema:Dataset,schema:variableMeasured,shacl.missing,C14;S22,2.0-GAP,,"Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared"
-cdif:Contributor,schema:contributor,*,,ALIGN-NEW,"The Role names its agent with schema:contributor, schema:agent or schema:participant (one of them)","Not in the review"
-cdif:Contributor,schema:agent,*,,ALIGN-NEW,"See cdif:Contributor schema:contributor",
-cdif:Contributor,schema:participant,*,,ALIGN-NEW,"See cdif:Contributor schema:contributor",
+schema:Dataset,schema:variableMeasured,shacl.missing,C14;S22,2.0-GAP,,Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared
+cdif:Contributor,schema:contributor,*,,ALIGN,"The Role names its agent with schema:contributor, schema:agent or schema:participant (one of them)","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdif:Contributor,schema:agent,*,,ALIGN,See cdif:Contributor schema:contributor,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdif:Contributor,schema:participant,*,,ALIGN,See cdif:Contributor schema:contributor,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 cdif:LabeledLink,schema:url,*,C16;S32,ALIGN,"schema:url optional on a labelled link, any URI scheme",
-cdif:LabeledLink,dcat:hadRole,*,,ALIGN-NEW,"Add the dcat:Relationship form: dcat:hadRole and dcterms:relation on a labelled link","Not in the review; the toolkit records them on the class row"
-cdif:LabeledLink,dcterms:relation,*,,ALIGN-NEW,"See dcat:hadRole",
-schema:ContactPoint,schema:email,*,S34,ALIGN-NEW,"schema:email optional (0..1), with the pattern","S34 accepted the pattern; the minimum is not in the review"
-schema:ContactPoint,schema:url,*,,ALIGN-NEW,"Add schema:url to ContactPoint","Not in the review"
-schema:Person,schema:alternateName,*,,ALIGN-NEW,"schema:alternateName a string or an array","Not in the review"
-schema:Organization,schema:alternateName,*,,ALIGN-NEW,"schema:alternateName a string or an array","Not in the review"
-schema:DefinedTerm,schema:about,*,,ALIGN-NEW,"Add schema:about to DefinedTerm (string or reference)","Not in the review"
-schema:Action,schema:queryInput,*,,ALIGN-NEW,"Serialized key schema:query-input (the schema.org term), not schema:queryInput","Not in the review"
-schema:WebAPI,schema:potentialAction,*,,NO-CHANGE-TOOL,,"2.0 writes it as an array with items; the reading of contains as single is a limit of the comparison"
+cdif:LabeledLink,dcat:hadRole,*,,ALIGN,Add the dcat:Relationship form: dcat:hadRole and dcterms:relation on a labelled link,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+cdif:LabeledLink,dcterms:relation,*,,ALIGN,See dcat:hadRole,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:ContactPoint,schema:email,*,S34,ALIGN,"schema:email optional (0..1), with the pattern; new rule: a contact point has schema:email or schema:url, or both (2.0 anyOf)","S34 accepted the pattern; the minimum is not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:ContactPoint,schema:url,*,,ALIGN,Add schema:url to ContactPoint,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:Person,schema:alternateName,*,,ALIGN,schema:alternateName a string or an array,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:Organization,schema:alternateName,*,,ALIGN,schema:alternateName a string or an array,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:DefinedTerm,schema:about,*,,ALIGN,Add schema:about to DefinedTerm (string or reference),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:Action,schema:queryInput,*,,ALIGN,"Serialized key schema:query-input (the schema.org term), not schema:queryInput","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:WebAPI,schema:potentialAction,*,,NO-CHANGE-TOOL,,2.0 writes it as an array with items; the reading of contains as single is a limit of the comparison
 cdif:CatalogRecord,dcterms:conformsTo,*,,NO-CHANGE-TOOL,,"The 2.0 conformance pin node (contains, no type) reads as single"
-cdif:Identifier,*,*,,NO-CHANGE-TOOL,,"Manifest: an additionalProperty schema:PropertyValue node read as Identifier"
-schema:GeoShape,schema:box,*,,NO-CHANGE-TOOL,,"Alternatives of schema:geo: each anyOf branch requires its own key"
-schema:GeoShape,schema:line,*,,NO-CHANGE-TOOL,,"Alternatives of schema:geo"
-time:Instant,time:inXSDDate,*,S40,KEEP,,"DISCUSS: calendar instant without a position"
-time:Instant,time:inTimePosition,*,S40,KEEP,,"DISCUSS: calendar instant without a position"
-time:ProperInterval,schema:description,*,,TOOLKIT-ONLY,,"2.0 declares no description on an interval; open schema"
-skos:Concept,skos:definition,*,S55,ALIGN,"skos:definition required on a concept in Codelist as in Concept Scheme",
-skos:Concept,skos:inScheme,shacl.missing,S55,2.0-GAP,,"Required in the JSON Schema; Codelist SHACL does not check it"
-skos:Concept,skos:notation,shacl.missing,,2.0-GAP,,"Required in the JSON Schema; Codelist SHACL does not check it"
+cdif:Identifier,*,*,,NO-CHANGE-TOOL,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
+schema:GeoShape,schema:box,*,,NO-CHANGE-TOOL,,Alternatives of schema:geo: each anyOf branch requires its own key
+schema:GeoShape,schema:line,*,,NO-CHANGE-TOOL,,Alternatives of schema:geo
+time:Instant,time:inXSDDate,*,S40,KEEP,,DISCUSS: calendar instant without a position
+time:Instant,time:inTimePosition,*,S40,KEEP,,DISCUSS: calendar instant without a position
+time:ProperInterval,schema:description,*,,TOOLKIT-ONLY,,2.0 declares no description on an interval; open schema
+skos:Concept,skos:definition,*,S55,ALIGN,skos:definition required on a concept in Codelist as in Concept Scheme,
+skos:Concept,skos:inScheme,shacl.missing,S55,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
+skos:Concept,skos:notation,shacl.missing,,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
 skos:Concept,*,schema.extra,S56,ALIGN,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",
-skos:ConceptScheme,schema:identifier,*,S54,KEEP,,"DISCUSS"
-skos:ConceptScheme,schema:dateModified,*,S54,KEEP,,"DISCUSS"
-skos:ConceptScheme,schema:subjectOf,*,,ALIGN-NEW,"schema:subjectOf (catalogue record) required on a ConceptScheme, as for a dataset (K5)","Not in the review"
-skos:ConceptScheme,skos:prefLabel,shacl.multiplicity,R-CS-04,2.0-GAP,,"Required in the JSON Schema; SHACL checks one per language"
-schema:Action,,schema.class,S37,NO-CHANGE-MODEL,,"2.0 validates the 13 Action types with the schema:Action node"
+skos:ConceptScheme,schema:identifier,*,S54,KEEP,,DISCUSS
+skos:ConceptScheme,schema:dateModified,*,S54,KEEP,,DISCUSS
+skos:ConceptScheme,schema:subjectOf,*,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit; 2.0 to fix"
+skos:ConceptScheme,skos:prefLabel,shacl.multiplicity,R-CS-04,2.0-GAP,,Required in the JSON Schema; SHACL checks one per language
+schema:Action,,schema.class,S37,NO-CHANGE-MODEL,,2.0 validates the 13 Action types with the schema:Action node
 *,,schema.class,S44,NO-CHANGE-MODEL,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
