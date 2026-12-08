@@ -84,7 +84,7 @@ class Negative(unittest.TestCase):
         self.expect('C03', 'schema:NoSuchClass')
 
     def test_c03_dropped_class(self):
-        self.fx.edit('Properties', {'Class': 'schema:Dataset', 'Property': 'schema:name'}, Value_type='cdi:ComponentPosition')
+        self.fx.edit('Properties', {'Class': 'schema:Dataset', 'Property': 'schema:name'}, Value_type='prov:Entity')
         self.expect('C03', 'dropped')
 
     def test_c04_duplicate(self):

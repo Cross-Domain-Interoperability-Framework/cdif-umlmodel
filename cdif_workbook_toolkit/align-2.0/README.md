@@ -77,10 +77,12 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
 ## Stages
 
 1. **Structural comparison and classification** (done): `report.md`.
-2. **Value types, rules, conformance URIs, namespace** (done): `values.py`, `other_map.csv`. Still to do: confirm
-   the ALIGN-NEW lines.
-3. **Apply:** `extract/apply_align20_*.py` scripts, one per group, change `workbook_src/*.csv` (Status `decided`,
-   Notes citing the review IDs); then the checks and the build of workflow A, and `compare.py` again until only
-   KEEP and no-change lines remain.
+2. **Value types, rules, conformance URIs, namespace** (done): `values.py`, `other_map.csv`. The ALIGN-NEW lines
+   were confirmed by the maintainer in `align_new_review.csv` (8 Dec 2026).
+3. **Apply** (done): `extract/apply_align20_a_names.py` … `apply_align20_g_profiles.py`, one per group (names,
+   value types, Core, Data Description and Structure, Manifest, SKOS, profiles and rules), change
+   `workbook_src/*.csv` (Status `decided`, Notes and Decision refs citing D82). All checks and the workflow A build
+   pass; `compare.py` reports no ALIGN or UNMAPPED line: only KEEP, SAME, 2.0-GAP, 2.0-FIX (to report to mBB),
+   TOOLKIT-ONLY and no-change lines remain.
 4. **Record:** a decision in the Decision Sheet for the alignment, the generator run (`out/cdif-model.xmi`), and the
    rST documentation for changed properties.

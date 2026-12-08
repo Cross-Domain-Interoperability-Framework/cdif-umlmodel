@@ -583,13 +583,3 @@ Definition
 .. bootstrap: from the cdifDataDescription IG (cdi:CategoryStatistics); review
 
 Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
-
-uses
-~~~~
-
-Definition
-^^^^^^^^^^
-
-.. bootstrap: from the cdifDataDescription IG (cdi:InstanceVariable); review
-
-Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'

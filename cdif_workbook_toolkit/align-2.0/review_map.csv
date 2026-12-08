@@ -1,11 +1,15 @@
 Class,Property,Kind,Review,Disposition,Proposed change,Note
-*,schema:creator,value.ordered,C15;S26,ALIGN,schema:creator: an @list or a plain array,
+cdi:TabularTextDataSet,cdif:hasPhysicalMapping,shacl.extra,H3,NO-CHANGE-MODEL,,Rule R-DD-12: a tabular text distribution has cdif:hasPhysicalMapping (declared on schema:DataDownload)
+*,cdif:isDefinedByVariable,schema.multiplicity,C3;S3,2.0-FIX,,Required on Dimension and Identifier components in the toolkit and the 2.0 SHACL; the 2.0 JSON Schema has it optional
+skos:ConceptScheme,schema:identifier,*,S54,KEEP,,DISCUSS
+skos:ConceptScheme,schema:dateModified,*,S54,KEEP,,DISCUSS
+*,schema:creator,value.ordered,C15;S26,NO-CHANGE-MODEL,,"C15, S26: the model keeps schema:creator ordered; D82 records that a plain array is also accepted (exception to the D35 @list serialization)"
 *,cdif:statistic,value.ordered,,ALIGN,"cdif:statistic: a plain array, not ordered (no @list)","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 *,cdif:semantic,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
 *,cdif:hasIntendedDataType,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
 *,cdif:displayLabel,value.*,C10;S17;S19,KEEP,,DISCUSS: displayLabel / name pattern; 2.0 has a plain string here
-*,schema:url,value.format,C16;S32,ALIGN,"Value type xsd:anyURI: any URI scheme, no http(s) pattern",2.0 Data Description also has an inline identifier whose schema:url is a plain string (Core: format uri)
-schema:DataCatalog,schema:identifier,value.literal,,ALIGN,"schema:identifier on DataCatalog: an Identifier (PropertyValue) or any string, as on every other class","Maintainer, 8 Dec: schema:identifier is always an Identifier or any string; 2.0 allows a PropertyValue only here (to report to mBB)"
+*,schema:url,value.format,C16;S32,2.0-FIX,,"Toolkit done (xsd:anyURI, C16/S32); the 2.0 Data Description and Data Structure schemas also have an inline identifier whose schema:url has no format uri"
+*,schema:identifier,value.literal,,2.0-FIX,,"Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes"
 *,schema:identifier,value.format,,ALIGN,schema:identifier: an Identifier (PropertyValue) or any string (not xsd:anyURI),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:Dataset,schema:temporalCoverage,value.format,C21;S43,KEEP,,"DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string"
 cdi:CategoryStatistics,cdif:for,value.*,C7;S21,ALIGN,Value type unions:ConceptOrTermOrString,
@@ -30,7 +34,7 @@ schema:Dataset,schema:variableMeasured,value.reference,,NO-CHANGE-TOOL,,The allO
 schema:DefinedTerm,schema:inDefinedTermSet,value.reference,,ALIGN,schema:inDefinedTermSet: a string or an @id reference,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:WebAPI,schema:potentialAction,value.reference,,ALIGN,schema:potentialAction: embedded Actions only; no bare @id,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 skos:ConceptScheme,schema:subjectOf,value.reference,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit; 2.0 to fix"
-skos:ConceptScheme,skos:hasTopConcept,value.reference,,ALIGN,skos:hasTopConcept: embedded Concepts only,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+skos:ConceptScheme,skos:hasTopConcept,value.reference,,2.0-FIX,,"2.0 differs between profiles: Codelist embedded only, Concept Scheme embedded or @id; the toolkit has one row and keeps either (8 Dec approval assumed the Codelist form only)"
 *,cdif:isDefinedByRepresentedVariable,*,C3;S3,ALIGN,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
 *,cdif:isDefinedByVariable,*,C3;S3,ALIGN,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
 cdi:InstanceVariable,cdif:uses,*,C4;S5;S18,ALIGN,"Drop cdif:uses; InstanceVariable uses cdif:usesConcept (inherited from RepresentedVariable), an array",Review: replace cdif:uses with cdif:usesConcept; keep the array
@@ -55,8 +59,8 @@ cdi:DescriptorVariable,,schema.class,,NO-CHANGE-MODEL,,The toolkit selects Descr
 cdi:DescriptorVariable,cdif:name,shacl.missing,,2.0-GAP,,Required in both JSON Schemas; 2.0 SHACL does not check it
 cdi:InstanceVariable,schema:name,shacl.missing,,2.0-GAP,,Required in both JSON Schemas; 2.0 SHACL does not check it
 cdi:InstanceVariable,*,schema.extra,,ALIGN,"Data Description selects the VariableMeasured (schema:PropertyValue) properties on InstanceVariable itself, as the 2.0 Data Description schema does (allOf: variableMeasured, cdifInstanceVariable); no dependency on Discovery","Not in the review; confirmed by the maintainer, 8 Dec 2026"
-schema:DataDownload,cdif:isDelimited,*,H3,ALIGN,"TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32)",
-schema:DataDownload,cdif:isFixedWidth,*,H3,ALIGN,See cdif:isDelimited,
+schema:DataDownload,cdif:isDelimited,*,H3,NO-CHANGE-MODEL,"TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32)","Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf)"
+schema:DataDownload,cdif:isFixedWidth,*,H3,NO-CHANGE-MODEL,See cdif:isDelimited,"Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf)"
 schema:DataDownload,schema:hasPart,schema.extra,,NO-CHANGE-TOOL,,"Required in a then-branch (a bundle distribution); conditional, as in the toolkit"
 schema:DataDownload,schema:potentialAction,schema.extra,,NO-CHANGE-TOOL,,Required in a then-branch; conditional
 schema:DataDownload,schema:width,*,S51,ALIGN,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",
@@ -66,6 +70,7 @@ schema:MediaObject,schema:height,*,S51;S52,ALIGN,See schema:width,
 schema:DataDownload,schema:additionalType,*,,ALIGN,Add schema:additionalType to DataDownload (array of IRI references / terms),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:MediaObject,schema:additionalType,*,S52,ALIGN,Add schema:additionalType to an archive part,
 schema:MediaObject,schema:contentSize,*,S52,ALIGN,Select schema:contentSize on an archive part (declared on DataDownload in the toolkit),
+schema:DataDownload,schema:contentUrl,shacl.multiplicity,,2.0-FIX,,The 2.0 JSON Schema lets a bundle omit schema:contentUrl (mBB #19); the 2.0 Core SHACL still requires it
 schema:DataDownload,schema:contentUrl,*,,ALIGN,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:DataDownload,schema:name,*,S53;S52,ALIGN,schema:name optional on a distribution in Manifest,
 schema:DataDownload,schema:size,*,S52,TOOLKIT-ONLY,,2.0 has no schema:size; open schema
@@ -74,11 +79,12 @@ schema:DataDownload,schema:about,*,S52;H4,TOOLKIT-ONLY,,"2.0 puts schema:about o
 schema:DataDownload,cdif:hasPhysicalMapping,*,,NO-CHANGE-MODEL,,Manifest does not select it in 2.0; it comes from Data Description
 schema:DataDownload,cdif:isStructuredBy,*,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit (0..1); 2.0 to fix"
 schema:Dataset,schema:about,*,H4;S52,ALIGN,"A Dataset part of a collection may carry schema:about (and contentUrl, encodingFormat); parts are any CreativeWork or an @id reference (mBB #189)",
+schema:Dataset,schema:contentUrl,value.format,H4;S52,2.0-FIX,,"Toolkit xsd:anyURI, as for schema:url (C16/S32); the 2.0 Manifest schema has no format uri on a part's schema:contentUrl"
 schema:Dataset,schema:contentUrl,*,H4;S52,ALIGN,See schema:Dataset schema:about,
 schema:Dataset,schema:encodingFormat,*,H4;S52,ALIGN,See schema:Dataset schema:about,
 schema:Dataset,schema:hasPart,*,H4;S52,ALIGN,See schema:Dataset schema:about,
 schema:Dataset,schema:license,*,S24,ALIGN,schema:license an array (0..*),
-schema:Dataset,schema:distribution,*,S25,ALIGN,schema:distribution an array (0..*); the url-or-distribution rule stays,2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning
+schema:Dataset,schema:distribution,*,S25,NO-CHANGE-TOOL,schema:distribution an array (0..*); the url-or-distribution rule stays,"Toolkit done (0..*, S25); 2.0 reads 1..* in Data Structure because of composed then-branches; R-CORE-01 and R-DS-01 carry the requirement"
 schema:Dataset,schema:creator,*,C15;S26,ALIGN,schema:creator: an @list or a plain array,
 schema:Dataset,schema:subjectOf,shacl.multiplicity,C13;R-CORE-08,2.0-GAP,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"
 schema:Dataset,schema:variableMeasured,shacl.missing,C14;S22,2.0-GAP,,Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared
@@ -93,7 +99,7 @@ schema:ContactPoint,schema:url,*,,ALIGN,Add schema:url to ContactPoint,"Not in t
 schema:Person,schema:alternateName,*,,ALIGN,schema:alternateName a string or an array,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:Organization,schema:alternateName,*,,ALIGN,schema:alternateName a string or an array,"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:DefinedTerm,schema:about,*,,ALIGN,Add schema:about to DefinedTerm (string or reference),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
-schema:Action,schema:queryInput,*,,ALIGN,"Serialized key schema:query-input (the schema.org term), not schema:queryInput","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
+schema:Action,schema:queryInput,*,,NO-CHANGE-TOOL,,The catalogue already serializes it as query-input; the comparison compares property names
 schema:WebAPI,schema:potentialAction,*,,NO-CHANGE-TOOL,,2.0 writes it as an array with items; the reading of contains as single is a limit of the comparison
 cdif:CatalogRecord,dcterms:conformsTo,*,,NO-CHANGE-TOOL,,"The 2.0 conformance pin node (contains, no type) reads as single"
 cdif:Identifier,*,*,,NO-CHANGE-TOOL,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
@@ -102,13 +108,13 @@ schema:GeoShape,schema:line,*,,NO-CHANGE-TOOL,,Alternatives of schema:geo
 time:Instant,time:inXSDDate,*,S40,KEEP,,DISCUSS: calendar instant without a position
 time:Instant,time:inTimePosition,*,S40,KEEP,,DISCUSS: calendar instant without a position
 time:ProperInterval,schema:description,*,,TOOLKIT-ONLY,,2.0 declares no description on an interval; open schema
+skos:Concept,skos:definition,shacl.missing,S55,2.0-GAP,,"Done in the toolkit (stage 3); the 2.0 Codelist JSON Schema requires it, the 2.0 Codelist SHACL has no property shape"
 skos:Concept,skos:definition,*,S55,ALIGN,skos:definition required on a concept in Codelist as in Concept Scheme,
 skos:Concept,skos:inScheme,shacl.missing,S55,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
 skos:Concept,skos:notation,shacl.missing,,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
 skos:Concept,*,schema.extra,S56,ALIGN,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",
-skos:ConceptScheme,schema:identifier,*,S54,KEEP,,DISCUSS
-skos:ConceptScheme,schema:dateModified,*,S54,KEEP,,DISCUSS
 skos:ConceptScheme,schema:subjectOf,*,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit; 2.0 to fix"
 skos:ConceptScheme,skos:prefLabel,shacl.multiplicity,R-CS-04,2.0-GAP,,Required in the JSON Schema; SHACL checks one per language
 schema:Action,,schema.class,S37,NO-CHANGE-MODEL,,2.0 validates the 13 Action types with the schema:Action node
 *,,schema.class,S44,NO-CHANGE-MODEL,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+schema:DataDownload,*,schema.missing,H3,NO-CHANGE-TOOL,,"cdi:TabularTextDataSet (co-type) properties: 2.0 declares them in the TabularTextDataSet then-branch of the distribution, which the comparison reads as its own node"
