@@ -27,19 +27,19 @@ Only `tools/examples/` and `tools/readme.md` belong to this repo. The sync never
 pip install pyld jsonschema pyshacl rdflib requests
 
 # 1. Frame (graph -> tree) + JSON Schema. Always pass --schema; three schemas sit side by side
-python FrameAndValidate.py examples/cdifComplete-example.json -v --schema CDIFCompleteSchema.json
-python FrameAndValidate.py examples/cdifComplete-example.json -o framed.json   # frame only, to inspect
+python FrameAndValidate.py examples/cdifComplete-example-v2.json -v --schema CDIFCompleteSchema.json
+python FrameAndValidate.py examples/cdifComplete-example-v2.json -o framed.json   # frame only, to inspect
 
 # 2. SHACL on the RDF graph (no framing)
-python ShaclJSONLDContext.py examples/cdifComplete-example.json ShaclValidation/CDIF-Complete-Shapes.ttl
+python ShaclJSONLDContext.py examples/cdifComplete-example-v2.json ShaclValidation/CDIF-Complete-Shapes.ttl
 
 # 3. Resolve the record's dcterms:conformsTo profile URIs -> schema + SHACL for each
-python ConformanceValidate.py examples/cdifComplete-example.json --source local   # offline, via conformance-schema-map.json
-python ConformanceValidate.py examples/cdifComplete-example.json --source w3id    # authoritative, needs network
+python ConformanceValidate.py examples/cdifComplete-example-v2.json --source local   # offline, via conformance-schema-map.json
+python ConformanceValidate.py examples/cdifComplete-example-v2.json --source w3id    # authoritative, needs network
 ```
 
 Things that aren't obvious:
 - JSON Schema validates trees, and JSON-LD is a graph. That's why `CDIF-frame-2026.jsonld` reshapes the document into a tree rooted at `schema:Dataset` before schema validation. SHACL skips this step.
-- In SHACL output, only `sh:Violation` means the document fails to conform. A `Conforms: False` result that contains only `sh:Info` or `sh:Warning` is advisory. For example, `prov-ocean-temp-example.json` reports one `sh:Info`.
+- In SHACL output, only `sh:Violation` means the document fails to conform. A `Conforms: False` result that contains only `sh:Info` or `sh:Warning` is advisory. For example, `prov-ocean-temp-example-v2.json` reports one `sh:Info`.
 - Workflow 3 needs a `schema:subjectOf` catalog record (`dcat:CatalogRecord`) that has `dcterms:conformsTo` URIs. `conformance-schema-map.json` is deliberately partial: some profiles map only to SHACL. So `--source local` and `--source w3id` can give different results.
 - Both examples should validate with no `sh:Violation` in all three workflows. Use this as a regression check. There is no other test suite.
