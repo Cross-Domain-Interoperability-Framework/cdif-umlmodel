@@ -166,19 +166,11 @@ CONFORMANCE_CLASSES = [
         # link to a DataStructure node, or a node typed as one of the DDI-CDI
         # structure classes.
         #
-        # cdi:, not cdif:. The property takes a canonical DDI-CDI structure
-        # (cdi:LongDataStructure and friends, carrying
-        # cdi:has_DataStructureComponent), so the namespace policy puts it in
-        # cdi:. A cdif:isStructuredBy spelling existed in one unreferenced
-        # building block and had spread to a mapping table and one record; all
-        # were migrated and the block retired, so testing it here would only
-        # keep a dead IRI alive.
-        #
         # cdi:DataStructure sits alongside the three specialisations. It is one
         # of the profile's four variants and was missing here, so a record
         # using the base class went undetected.
         "presence": """ASK {
-            { ?x cdi:isStructuredBy ?s }
+            { ?x cdif:isStructuredBy ?s }
             UNION { ?n a cdi:DataStructure }
             UNION { ?n a cdi:LongDataStructure }
             UNION { ?n a cdi:WideDataStructure }
@@ -453,9 +445,11 @@ def detect_cdif_conformance(doc, bb_dir=None, do_shacl=True, verbose=False,
         if do_shacl and cls["shacl"] and resolver is not None:
             shapes_ttl = resolver.get(cls["shacl"])
             if shapes_ttl:
+                # No inference: "rdfs" types every node rdfs:Resource, which makes "exactly one type"
+                # and "untyped reference" rules report false violations.
                 _conforms, results_graph, _t = shacl_validate(
                     graph, shacl_graph=shapes_ttl,
-                    shacl_graph_format="turtle", inference="rdfs",
+                    shacl_graph_format="turtle", inference="none",
                     advanced=True)
                 # Only sh:Violation blocks declaration; sh:Warning / sh:Info are
                 # advisory (consistent with CDIF's severity policy).
@@ -640,9 +634,11 @@ def detect_domain_conformance(doc, prior_uris, bb_dir, manage_prefix=GEOCHEM_BAS
         ttl = resolver.get(c["shacl"])
         if not ttl:
             return True, None
+        # No inference: "rdfs" types every node rdfs:Resource, which makes "exactly one type"
+        # and "untyped reference" rules report false violations.
         _conf, rg, _t = shacl_validate(graph, shacl_graph=ttl,
                                        shacl_graph_format="turtle",
-                                       inference="rdfs", advanced=True)
+                                       inference="none", advanced=True)
         sh = rdflib.Namespace("http://www.w3.org/ns/shacl#")
         viol = list(rg.triples((None, sh.resultSeverity, sh.Violation)))
         return (not viol), (f"{len(viol)} SHACL violation(s)" if viol else None)
