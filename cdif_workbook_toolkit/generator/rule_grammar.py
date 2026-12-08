@@ -10,6 +10,7 @@ Effects (Then), joined by `and`:
     · PATH disjoint with PATH · PATH unique per language · any condition (e.g. PATH has value V)
 Value predicates: is a value of PATH · matches pattern "R" · not ( P ) · is in scheme <IRI> (D72 GQ-36)
     · is between a and b · is at least a · is at most b (D66)
+Values: "string" · CURIE · number · <IRI> · true | false (D82).
 Paths: STEP ( / STEP )* with STEP = CURIE | this | ( inverse of PATH ).
 
 parse_condition / parse_effect return a small AST of tuples; symbols() lists the CURIEs used, by role, so the checks can
@@ -100,6 +101,8 @@ class Parser:
         t = self.peek()
         if t[0] in ('string', 'curie', 'number', 'iri'):
             self.take(); return (t[0], t[1])
+        if t[0] == 'word' and t[1] in ('true', 'false'):                 # D82: boolean literals (TabularTextDataSet, R-DD-13)
+            self.take(); return ('boolean', t[1])
         raise GrammarError(f'expected a value at {t[2]}, found {t[1] or "end of text"!r}')
 
     def number(self):
