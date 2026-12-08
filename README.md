@@ -9,6 +9,8 @@ The tools folder contains the code and supporting documents for validating CDIF 
 
 The cdifjsonxmi folder contains tooling that converts between the metadataBuildingBlocks building-block JSON Schemas and UML/XMI in both directions: `uml_to_schema.py` generates the building-block schemas and the UML profile models from XMI, and companion scripts generate Canonical and Enterprise Architect XMI from the schemas, round-trip an edited EA model back to schemas, and report reuse between blocks. See [cdifjsonxmi/README.md](cdifjsonxmi/README.md).
 
-The docs folder holds reference PDFs.
+The cdif_workbook_toolkit folder holds a workbook-driven source for the CDIF UML model: CSV sources and rST definitions edited through a generated Excel workbook, with a generator that writes the normative model as XMI, plus the decision record and review reports. See [cdif_workbook_toolkit/README.md](cdif_workbook_toolkit/README.md).
+
+The docs folder holds reference PDFs and review documents.
 
 The html files and supporting images for the https://cross-domain-interoperability-framework.github.io/cdif-umlmodel/ web pages are on the gh-pages branch in this repository.
