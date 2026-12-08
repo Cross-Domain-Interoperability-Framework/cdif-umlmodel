@@ -46,6 +46,17 @@ def summarize(node, root, depth=0):
         for b in node.get(k, []) or []:
             toks += summarize(b, root, depth + 1)
     return list(dict.fromkeys(toks))
+def allows_array(v, root, depth=0):
+    """Whether a property node accepts an array, also through a $ref and anyOf / oneOf branches (the 2.0 schemas write
+    'a single value or an array' as anyOf, or as a $ref to such a $def, e.g. LangStringOrString)."""
+    if not isinstance(v, dict) or depth > 6: return False
+    t = v.get('type')
+    if t == 'array' or (isinstance(t, list) and 'array' in t): return True
+    if '$ref' in v and v['$ref'].startswith('#/$defs/'):
+        return allows_array(root.get('$defs', {}).get(v['$ref'].split('/')[-1]), root, depth + 1)
+    return any(allows_array(b, root, depth + 1) for k in ('anyOf', 'oneOf') for b in v.get(k, []) or [])
+V2_READING = False   # set by align-2.0: an array alternative counts as array (allows_array) and if / not blocks are
+                     # not nodes; False keeps the reading the 1.1 comparison was built with
 def walk(node, root, path, out, iftype=None):
     if isinstance(node, dict):
         if '@context' in path: return
@@ -59,12 +70,15 @@ def walk(node, root, path, out, iftype=None):
             for alt in node.get('anyOf', []) or []:
                 if isinstance(alt, dict) and 'properties' not in alt: oneof += alt.get('required', []) or []
             out.append({'path': path, 'types': type_tokens(props.get('@type')) or (iftype or []), 'required': req, 'oneof': oneof,
-                        'props': {k: {'array': v.get('type') == 'array' or (isinstance(v.get('type'), list) and 'array' in v['type']),
+                        'props': {k: {'array': allows_array(v, root) if V2_READING else
+                                               v.get('type') == 'array' or (isinstance(v.get('type'), list) and 'array' in v['type']),
                                       'minItems': v.get('minItems'), 'alts': summarize(v, root)} for k, v in props.items() if isinstance(v, dict)}})
         it = None
         if isinstance(node.get('if'), dict) and 'then' in node:
             it = type_tokens((node['if'].get('properties') or {}).get('@type'))
         for k, v in node.items():
+            if V2_READING and k in ('if', 'not'):
+                continue             # 2.0: a condition's 'required' tests a property, it does not require it
             walk(v, root, path + [k], out, it if k == 'then' else None)
     elif isinstance(node, list):
         for i, v in enumerate(node): walk(v, root, path + [i], out)

@@ -1,0 +1,345 @@
+Profile,Kind,Class,Property,2.0,Toolkit,Disposition,Review,Verdict,Proposed change,Note
+cdifCore,schema.multiplicity,cdif:Contributor,schema:contributor,0..1,1..1,ALIGN-NEW,,,"The Role names its agent with schema:contributor, schema:agent or schema:participant (one of them)",Not in the review
+cdifCore,schema.extra,cdif:Contributor,schema:agent,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifCore,schema.extra,cdif:Contributor,schema:participant,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifCore,schema.multiplicity,cdif:LabeledLink,schema:url,0..1,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifCore,schema.extra,cdif:LabeledLink,dcat:hadRole,0..1,,ALIGN-NEW,,,Add the dcat:Relationship form: dcat:hadRole and dcterms:relation on a labelled link,Not in the review; the toolkit records them on the class row
+cdifCore,schema.extra,cdif:LabeledLink,dcterms:relation,0..1,,ALIGN-NEW,,,See dcat:hadRole,recorded on the class row of cdif:LabeledLink
+cdifCore,schema.key,schema:Action,schema:queryInput,schema:query-input,schema:queryInput,ALIGN-NEW,,,"Serialized key schema:query-input (the schema.org term), not schema:queryInput",Not in the review
+cdifCore,schema.class,schema:AssessAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:ConsumeAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.multiplicity,schema:ContactPoint,schema:email,0..1,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifCore,schema.extra,schema:ContactPoint,schema:url,0..1,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifCore,schema.class,schema:ControlAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:CreateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.multiplicity,schema:DataDownload,schema:contentUrl,0..1,1..1,ALIGN-NEW,,,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review"
+cdifCore,schema.extra,schema:DataDownload,schema:additionalType,0..*,,ALIGN-NEW,,,Add schema:additionalType to DataDownload (array of IRI references / terms),Not in the review
+cdifCore,schema.extra,schema:DataDownload,schema:height,0..1,,ALIGN,S51,ACCEPT,See schema:width,not in the workbook
+cdifCore,schema.extra,schema:DataDownload,schema:width,0..1,,ALIGN,S51,ACCEPT,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",not in the workbook
+cdifCore,schema.multiplicity,schema:Dataset,schema:distribution,0..*,0..1,ALIGN,S25,REJECT,schema:distribution an array (0..*); the url-or-distribution rule stays,2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning
+cdifCore,schema.multiplicity,schema:Dataset,schema:license,0..*,0..1,ALIGN,S24,REJECT,schema:license an array (0..*),array vs single value only
+cdifCore,schema.extra,schema:DefinedTerm,schema:about,0..1,,ALIGN-NEW,,,Add schema:about to DefinedTerm (string or reference),Not in the review
+cdifCore,schema.class,schema:DeleteAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:FindAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:InteractAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:MoveAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.multiplicity,schema:Organization,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifCore,schema.multiplicity,schema:Person,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifCore,schema.class,schema:PlayAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:SearchAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:TransferAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,schema.class,schema:UpdateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.multiplicity,cdif:CatalogRecord,dcterms:conformsTo,1..1,1..*,NO-CHANGE-TOOL,,,,"The 2.0 conformance pin node (contains, no type) reads as single"
+cdifDiscovery,schema.multiplicity,cdif:Contributor,schema:contributor,0..1,1..1,ALIGN-NEW,,,"The Role names its agent with schema:contributor, schema:agent or schema:participant (one of them)",Not in the review
+cdifDiscovery,schema.extra,cdif:Contributor,schema:agent,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifDiscovery,schema.extra,cdif:Contributor,schema:participant,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifDiscovery,schema.multiplicity,cdif:LabeledLink,schema:url,0..1,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifDiscovery,schema.extra,cdif:LabeledLink,dcat:hadRole,0..1,,ALIGN-NEW,,,Add the dcat:Relationship form: dcat:hadRole and dcterms:relation on a labelled link,Not in the review; the toolkit records them on the class row
+cdifDiscovery,schema.extra,cdif:LabeledLink,dcterms:relation,0..1,,ALIGN-NEW,,,See dcat:hadRole,recorded on the class row of cdif:LabeledLink
+cdifDiscovery,schema.key,schema:Action,schema:queryInput,schema:query-input,schema:queryInput,ALIGN-NEW,,,"Serialized key schema:query-input (the schema.org term), not schema:queryInput",Not in the review
+cdifDiscovery,schema.class,schema:AssessAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,schema:ConsumeAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.multiplicity,schema:ContactPoint,schema:email,0..1,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifDiscovery,schema.extra,schema:ContactPoint,schema:url,0..1,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifDiscovery,schema.class,schema:ControlAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,schema:CreateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.multiplicity,schema:DataDownload,schema:contentUrl,0..1,1..1,ALIGN-NEW,,,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review"
+cdifDiscovery,schema.extra,schema:DataDownload,schema:additionalType,0..*,,ALIGN-NEW,,,Add schema:additionalType to DataDownload (array of IRI references / terms),Not in the review
+cdifDiscovery,schema.extra,schema:DataDownload,schema:height,0..1,,ALIGN,S51,ACCEPT,See schema:width,not in the workbook
+cdifDiscovery,schema.extra,schema:DataDownload,schema:width,0..1,,ALIGN,S51,ACCEPT,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",not in the workbook
+cdifDiscovery,schema.multiplicity,schema:Dataset,schema:distribution,0..*,0..1,ALIGN,S25,REJECT,schema:distribution an array (0..*); the url-or-distribution rule stays,2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning
+cdifDiscovery,schema.multiplicity,schema:Dataset,schema:license,0..*,0..1,ALIGN,S24,REJECT,schema:license an array (0..*),array vs single value only
+cdifDiscovery,schema.extra,schema:DefinedTerm,schema:about,0..1,,ALIGN-NEW,,,Add schema:about to DefinedTerm (string or reference),Not in the review
+cdifDiscovery,schema.class,schema:DeleteAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,schema:FindAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.multiplicity,schema:GeoShape,schema:box,1..1,0..1,NO-CHANGE-TOOL,,,,Alternatives of schema:geo: each anyOf branch requires its own key
+cdifDiscovery,schema.multiplicity,schema:GeoShape,schema:line,1..1,0..1,NO-CHANGE-TOOL,,,,Alternatives of schema:geo
+cdifDiscovery,schema.class,schema:InteractAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,schema:MoveAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.multiplicity,schema:Organization,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifDiscovery,schema.multiplicity,schema:Person,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifDiscovery,schema.class,schema:PlayAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,schema:SearchAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,schema:TransferAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,schema:UpdateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,sf:GeometryCollection,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,sf:LineString,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,sf:MultiLineString,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,sf:MultiPoint,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,sf:MultiPolygon,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,sf:Point,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.class,sf:Polygon,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDiscovery,schema.extra,time:Instant,time:inXSDDate,1..1,,KEEP,S40,DISCUSS,,DISCUSS: calendar instant without a position
+cdifDiscovery,schema.missing,time:ProperInterval,schema:description,,0..1,TOOLKIT-ONLY,,,,2.0 declares no description on an interval; open schema
+cdifDataDescription,schema.class,cdi:DescriptorVariable,,no node,selected,NO-CHANGE-MODEL,,,,The toolkit selects DescriptorVariable in Data Description; 2.0 has it only in Data Structure (check in stage 2)
+cdifDataDescription,schema.missing,cdi:InstanceVariable,cdif:uses,,0..1,ALIGN,C4;S5;S18,REJECT;ACCEPT-PART;REJECT,"Drop cdif:uses; InstanceVariable uses cdif:usesConcept (inherited from RepresentedVariable), an array",Review: replace cdif:uses with cdif:usesConcept; keep the array
+cdifDataDescription,schema.extra,cdi:InstanceVariable,cdif:usesConcept,0..*,,ALIGN,C4;S5;S18,REJECT;ACCEPT-PART;REJECT,Select cdif:usesConcept on InstanceVariable in Data Description (0..*),"Universe property of cdi:InstanceVariable, not selected by the profile"
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:alternateName,0..*,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:description,0..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:maxValue,0..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:measurementTechnique,0..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:minValue,0..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:name,1..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:propertyID,0..*,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:unitCode,0..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:unitText,0..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.extra,cdi:InstanceVariable,schema:url,0..1,,ALIGN-NEW,,,"cdifDataDescription depends on cdifDiscovery as well as cdifCore (2.0 never composes Data Description without Discovery), so InstanceVariable carries the VariableMeasured (schema:PropertyValue) properties",Not in the review; decision needed
+cdifDataDescription,schema.multiplicity,cdi:SentinelValueDomain,cdif:displayLabel,0..*,0..1,KEEP,C10;S17;S19,DISCUSS;DISCUSS;DISCUSS,,DISCUSS: displayLabel / name pattern
+cdifDataDescription,schema.multiplicity,cdi:SubstantiveValueDomain,cdif:displayLabel,0..*,0..1,KEEP,C10;S17;S19,DISCUSS;DISCUSS;DISCUSS,,DISCUSS: displayLabel / name pattern
+cdifDataDescription,schema.multiplicity,cdif:Contributor,schema:contributor,0..1,1..1,ALIGN-NEW,,,"The Role names its agent with schema:contributor, schema:agent or schema:participant (one of them)",Not in the review
+cdifDataDescription,schema.extra,cdif:Contributor,schema:agent,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifDataDescription,schema.extra,cdif:Contributor,schema:participant,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifDataDescription,schema.missing,cdif:EnumerationDomain,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataDescription,schema.multiplicity,cdif:EnumerationDomain,cdif:references,0..1,1..1,ALIGN-NEW,,,cdif:references optional (0..1),Not in the review
+cdifDataDescription,schema.extra,cdif:EnumerationDomain,schema:description,0..1,,ALIGN-NEW,,,Add schema:description to EnumerationDomain,Not in the review
+cdifDataDescription,schema.extra,cdif:EnumerationDomain,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataDescription,schema.multiplicity,cdif:LabeledLink,schema:url,0..1,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifDataDescription,schema.extra,cdif:LabeledLink,dcat:hadRole,0..1,,ALIGN-NEW,,,Add the dcat:Relationship form: dcat:hadRole and dcterms:relation on a labelled link,Not in the review; the toolkit records them on the class row
+cdifDataDescription,schema.extra,cdif:LabeledLink,dcterms:relation,0..1,,ALIGN-NEW,,,See dcat:hadRole,recorded on the class row of cdif:LabeledLink
+cdifDataDescription,schema.multiplicity,cdif:TextMapping,cdif:displayLabel,0..*,0..1,KEEP,C10;S19,DISCUSS;DISCUSS,,DISCUSS: displayLabel / name pattern
+cdifDataDescription,schema.key,schema:Action,schema:queryInput,schema:query-input,schema:queryInput,ALIGN-NEW,,,"Serialized key schema:query-input (the schema.org term), not schema:queryInput",Not in the review
+cdifDataDescription,schema.class,schema:AssessAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:ConsumeAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.multiplicity,schema:ContactPoint,schema:email,0..1,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifDataDescription,schema.extra,schema:ContactPoint,schema:url,0..1,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifDataDescription,schema.class,schema:ControlAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:CreateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.multiplicity,schema:DataDownload,schema:contentUrl,0..1,1..1,ALIGN-NEW,,,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review"
+cdifDataDescription,schema.extra,schema:DataDownload,cdif:isDelimited,1..1,,ALIGN,H3,DONE,"TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32)",not in the workbook
+cdifDataDescription,schema.extra,schema:DataDownload,cdif:isFixedWidth,1..1,,ALIGN,H3,DONE,See cdif:isDelimited,not in the workbook
+cdifDataDescription,schema.extra,schema:DataDownload,schema:additionalType,0..*,,ALIGN-NEW,,,Add schema:additionalType to DataDownload (array of IRI references / terms),Not in the review
+cdifDataDescription,schema.extra,schema:DataDownload,schema:height,0..1,,ALIGN,S51,ACCEPT,See schema:width,not in the workbook
+cdifDataDescription,schema.extra,schema:DataDownload,schema:width,0..1,,ALIGN,S51,ACCEPT,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",not in the workbook
+cdifDataDescription,schema.multiplicity,schema:Dataset,schema:distribution,0..*,0..1,ALIGN,S25,REJECT,schema:distribution an array (0..*); the url-or-distribution rule stays,2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning
+cdifDataDescription,schema.multiplicity,schema:Dataset,schema:license,0..*,0..1,ALIGN,S24,REJECT,schema:license an array (0..*),array vs single value only
+cdifDataDescription,schema.extra,schema:DefinedTerm,schema:about,0..1,,ALIGN-NEW,,,Add schema:about to DefinedTerm (string or reference),Not in the review
+cdifDataDescription,schema.class,schema:DeleteAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:FindAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:InteractAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:MoveAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.multiplicity,schema:Organization,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifDataDescription,schema.multiplicity,schema:Person,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifDataDescription,schema.class,schema:PlayAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:SearchAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:TransferAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.class,schema:UpdateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataDescription,schema.multiplicity,schema:WebAPI,schema:potentialAction,1..1,1..*,NO-CHANGE-TOOL,,,,2.0 writes it as an array with items; the reading of contains as single is a limit of the comparison
+cdifDataStructure,schema.missing,cdi:AttributeComponent,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataStructure,schema.missing,cdi:AttributeComponent,cdif:isDefinedByRepresentedVariable,,0..1,ALIGN,C3;S3,REJECT;REJECT,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+cdifDataStructure,schema.extra,cdi:AttributeComponent,cdif:isDefinedByVariable,0..1,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:AttributeComponent,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:DataStructureComponent,cdif:isDefinedByVariable,0..1,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:DataStructureComponent,cdif:semantic,0..*,,NO-CHANGE-TOOL,,,,The toolkit declares cdif:semantic on each concrete component; 2.0 on the abstract $def
+cdifDataStructure,schema.extra,cdi:DataStructureComponent,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.missing,cdi:DescriptorVariable,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataStructure,schema.missing,cdi:DescriptorVariable,cdif:uses,,0..1,ALIGN,C4;S5;S18,REJECT;ACCEPT-PART;REJECT,As cdi:InstanceVariable cdif:uses,
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:alternateName,0..*,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:description,0..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:maxValue,0..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:measurementTechnique,0..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:minValue,0..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:name,1..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:propertyID,0..*,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:unitCode,0..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:unitText,0..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.extra,cdi:DescriptorVariable,schema:url,0..1,,NO-CHANGE-MODEL,,,,Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2)
+cdifDataStructure,schema.missing,cdi:DimensionComponent,cdif:isDefinedByRepresentedVariable,,1..1,ALIGN,C3;S3,REJECT;REJECT,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+cdifDataStructure,schema.extra,cdi:DimensionComponent,cdif:categoricalAdditivity,0..1,,ALIGN-NEW,,,"Add cdif:categoricalAdditivity (boolean, default false) to DimensionComponent",Not in the review
+cdifDataStructure,schema.extra,cdi:DimensionComponent,cdif:isDefinedByVariable,0..1,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:DimensionComponent,cdif:semantic,0..*,,NO-CHANGE-TOOL,,,,2.0 declares cdif:semantic on $defs/DataStructureComponent; same property
+cdifDataStructure,schema.extra,cdi:DimensionComponent,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:DimensionGroup,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.missing,cdi:IdentifierComponent,cdif:isDefinedByRepresentedVariable,,1..1,ALIGN,C3;S3,REJECT;REJECT,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+cdifDataStructure,schema.extra,cdi:IdentifierComponent,cdif:isDefinedByVariable,0..1,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:IdentifierComponent,cdif:semantic,0..*,,NO-CHANGE-TOOL,,,,2.0 declares cdif:semantic on $defs/DataStructureComponent; same property
+cdifDataStructure,schema.extra,cdi:IdentifierComponent,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.missing,cdi:InstanceVariable,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataStructure,schema.missing,cdi:InstanceVariable,cdif:uses,,0..1,ALIGN,C4;S5;S18,REJECT;ACCEPT-PART;REJECT,"Drop cdif:uses; InstanceVariable uses cdif:usesConcept (inherited from RepresentedVariable), an array",Review: replace cdif:uses with cdif:usesConcept; keep the array
+cdifDataStructure,schema.extra,cdi:InstanceVariable,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.missing,cdi:MeasureComponent,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataStructure,schema.missing,cdi:MeasureComponent,cdif:isDefinedByRepresentedVariable,,0..1,ALIGN,C3;S3,REJECT;REJECT,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+cdifDataStructure,schema.extra,cdi:MeasureComponent,cdif:isDefinedByVariable,0..1,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:MeasureComponent,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.missing,cdi:RepresentedVariable,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataStructure,schema.extra,cdi:RepresentedVariable,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.multiplicity,cdi:SentinelValueDomain,cdif:displayLabel,0..*,0..1,KEEP,C10;S17;S19,DISCUSS;DISCUSS;DISCUSS,,DISCUSS: displayLabel / name pattern
+cdifDataStructure,schema.multiplicity,cdi:SubstantiveValueDomain,cdif:displayLabel,0..*,0..1,KEEP,C10;S17;S19,DISCUSS;DISCUSS;DISCUSS,,DISCUSS: displayLabel / name pattern
+cdifDataStructure,schema.extra,cdi:UnitType,cdif:name,0..*,,ALIGN-NEW,,,"Add cdif:name to UnitType, as 2.0 has it",Not in the review; see C10 on cdif:name
+cdifDataStructure,schema.extra,cdi:UnitType,cdif:usesConcept,0..*,,ALIGN-NEW,,,Add cdif:usesConcept to UnitType,Not in the review
+cdifDataStructure,schema.extra,cdi:UnitType,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.missing,cdi:VariableDescriptorComponent,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataStructure,schema.multiplicity,cdi:VariableDescriptorComponent,cdif:refersTo,0..1,1..1,ALIGN,S13,REJECT,cdif:refersTo optional (0..1); SHACL checks the target type,
+cdifDataStructure,schema.extra,cdi:VariableDescriptorComponent,cdif:isDefinedByVariable,0..1,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:VariableDescriptorComponent,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.missing,cdi:VariableValueComponent,cdif:isDefinedByRepresentedVariable,,0..1,ALIGN,C3;S3,REJECT;REJECT,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+cdifDataStructure,schema.extra,cdi:VariableValueComponent,cdif:isDefinedByVariable,0..1,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,schema.extra,cdi:VariableValueComponent,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.multiplicity,cdif:CatalogRecord,dcterms:conformsTo,1..1,1..*,NO-CHANGE-TOOL,,,,"The 2.0 conformance pin node (contains, no type) reads as single"
+cdifDataStructure,schema.multiplicity,cdif:Contributor,schema:contributor,0..1,1..1,ALIGN-NEW,,,"The Role names its agent with schema:contributor, schema:agent or schema:participant (one of them)",Not in the review
+cdifDataStructure,schema.extra,cdif:Contributor,schema:agent,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifDataStructure,schema.extra,cdif:Contributor,schema:participant,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifDataStructure,schema.missing,cdif:EnumerationDomain,cdif:identifier,,0..1,ALIGN-NEW,,,"cdif:identifier becomes schema:identifier (Identifier: PropertyValue or string), as 2.0 names it on variables, components, value domains and unit types",Not in the review
+cdifDataStructure,schema.multiplicity,cdif:EnumerationDomain,cdif:references,0..1,1..1,ALIGN-NEW,,,cdif:references optional (0..1),Not in the review
+cdifDataStructure,schema.extra,cdif:EnumerationDomain,schema:description,0..1,,ALIGN-NEW,,,Add schema:description to EnumerationDomain,Not in the review
+cdifDataStructure,schema.extra,cdif:EnumerationDomain,schema:identifier,0..1,,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifDataStructure,schema.multiplicity,cdif:LabeledLink,schema:url,0..1,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifDataStructure,schema.extra,cdif:LabeledLink,dcat:hadRole,0..1,,ALIGN-NEW,,,Add the dcat:Relationship form: dcat:hadRole and dcterms:relation on a labelled link,Not in the review; the toolkit records them on the class row
+cdifDataStructure,schema.extra,cdif:LabeledLink,dcterms:relation,0..1,,ALIGN-NEW,,,See dcat:hadRole,recorded on the class row of cdif:LabeledLink
+cdifDataStructure,schema.multiplicity,cdif:TextMapping,cdif:displayLabel,0..*,0..1,KEEP,C10;S19,DISCUSS;DISCUSS,,DISCUSS: displayLabel / name pattern
+cdifDataStructure,schema.key,schema:Action,schema:queryInput,schema:query-input,schema:queryInput,ALIGN-NEW,,,"Serialized key schema:query-input (the schema.org term), not schema:queryInput",Not in the review
+cdifDataStructure,schema.class,schema:AssessAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,schema:ConsumeAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.multiplicity,schema:ContactPoint,schema:email,0..1,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifDataStructure,schema.extra,schema:ContactPoint,schema:url,0..1,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifDataStructure,schema.class,schema:ControlAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,schema:CreateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.multiplicity,schema:DataDownload,cdif:isStructuredBy,0..*,0..1,ALIGN-NEW,,,cdif:isStructuredBy may be an array (0..*),Not in the review
+cdifDataStructure,schema.multiplicity,schema:DataDownload,schema:contentUrl,0..1,1..1,ALIGN-NEW,,,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review"
+cdifDataStructure,schema.extra,schema:DataDownload,cdif:isDelimited,1..1,,ALIGN,H3,DONE,"TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32)",not in the workbook
+cdifDataStructure,schema.extra,schema:DataDownload,cdif:isFixedWidth,1..1,,ALIGN,H3,DONE,See cdif:isDelimited,not in the workbook
+cdifDataStructure,schema.extra,schema:DataDownload,schema:additionalType,0..*,,ALIGN-NEW,,,Add schema:additionalType to DataDownload (array of IRI references / terms),Not in the review
+cdifDataStructure,schema.extra,schema:DataDownload,schema:hasPart,1..*,,NO-CHANGE-TOOL,,,,"Required in a then-branch (a bundle distribution); conditional, as in the toolkit"
+cdifDataStructure,schema.extra,schema:DataDownload,schema:height,0..1,,ALIGN,S51,ACCEPT,See schema:width,not in the workbook
+cdifDataStructure,schema.extra,schema:DataDownload,schema:potentialAction,1..*,,NO-CHANGE-TOOL,,,,Required in a then-branch; conditional
+cdifDataStructure,schema.extra,schema:DataDownload,schema:width,0..1,,ALIGN,S51,ACCEPT,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",not in the workbook
+cdifDataStructure,schema.multiplicity,schema:Dataset,schema:distribution,1..*,0..1,ALIGN,S25,REJECT,schema:distribution an array (0..*); the url-or-distribution rule stays,2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning
+cdifDataStructure,schema.multiplicity,schema:Dataset,schema:license,0..*,0..1,ALIGN,S24,REJECT,schema:license an array (0..*),array vs single value only
+cdifDataStructure,schema.extra,schema:DefinedTerm,schema:about,0..1,,ALIGN-NEW,,,Add schema:about to DefinedTerm (string or reference),Not in the review
+cdifDataStructure,schema.class,schema:DeleteAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,schema:FindAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.multiplicity,schema:GeoShape,schema:box,1..1,0..1,NO-CHANGE-TOOL,,,,Alternatives of schema:geo: each anyOf branch requires its own key
+cdifDataStructure,schema.multiplicity,schema:GeoShape,schema:line,1..1,0..1,NO-CHANGE-TOOL,,,,Alternatives of schema:geo
+cdifDataStructure,schema.class,schema:InteractAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,schema:MoveAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.multiplicity,schema:Organization,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifDataStructure,schema.multiplicity,schema:Person,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifDataStructure,schema.class,schema:PlayAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,schema:SearchAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,schema:TransferAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,schema:UpdateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.multiplicity,schema:WebAPI,schema:potentialAction,1..1,1..*,NO-CHANGE-TOOL,,,,2.0 writes it as an array with items; the reading of contains as single is a limit of the comparison
+cdifDataStructure,schema.class,sf:GeometryCollection,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,sf:LineString,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,sf:MultiLineString,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,sf:MultiPoint,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,sf:MultiPolygon,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,sf:Point,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.class,sf:Polygon,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifDataStructure,schema.extra,time:Instant,time:inXSDDate,1..1,,KEEP,S40,DISCUSS,,DISCUSS: calendar instant without a position
+cdifDataStructure,schema.missing,time:ProperInterval,schema:description,,0..1,TOOLKIT-ONLY,,,,2.0 declares no description on an interval; open schema
+cdifCodelist,schema.multiplicity,skos:Concept,skos:definition,1..*,0..*,ALIGN,S55,ACCEPT,skos:definition required on a concept in Codelist as in Concept Scheme,
+cdifCodelist,schema.extra,skos:Concept,skos:broadMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:changeNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:closeMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:editorialNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:exactMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:example,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:hiddenLabel,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:historyNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:narrowMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:related,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:relatedMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifCodelist,schema.extra,skos:Concept,skos:scopeNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:broadMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:changeNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:closeMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:editorialNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:exactMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:example,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:hiddenLabel,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:historyNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:narrowMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:related,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:relatedMatch,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.extra,skos:Concept,skos:scopeNote,0..*,,ALIGN,S56,ACCEPT,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",not in the workbook
+cdifConceptScheme,schema.missing,skos:ConceptScheme,schema:dateModified,,1..1,KEEP,S54,DISCUSS,,DISCUSS
+cdifConceptScheme,schema.missing,skos:ConceptScheme,schema:identifier,,1..1,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifConceptScheme,schema.multiplicity,skos:ConceptScheme,schema:subjectOf,1..1,0..1,ALIGN-NEW,,,"schema:subjectOf (catalogue record) required on a ConceptScheme, as for a dataset (K5)",Not in the review
+cdifManifest,schema.multiplicity,cdif:Contributor,schema:contributor,0..1,1..1,ALIGN-NEW,,,"The Role names its agent with schema:contributor, schema:agent or schema:participant (one of them)",Not in the review
+cdifManifest,schema.extra,cdif:Contributor,schema:agent,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifManifest,schema.extra,cdif:Contributor,schema:participant,0..1,,ALIGN-NEW,,,See cdif:Contributor schema:contributor,not in the workbook
+cdifManifest,schema.multiplicity,cdif:Identifier,schema:value,1..1,0..1,NO-CHANGE-TOOL,,,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
+cdifManifest,schema.extra,cdif:Identifier,schema:name,1..1,,NO-CHANGE-TOOL,,,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
+cdifManifest,schema.extra,cdif:Identifier,schema:unitCode,0..1,,NO-CHANGE-TOOL,,,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
+cdifManifest,schema.extra,cdif:Identifier,schema:unitText,0..1,,NO-CHANGE-TOOL,,,,Manifest: an additionalProperty schema:PropertyValue node read as Identifier
+cdifManifest,schema.multiplicity,cdif:LabeledLink,schema:url,0..1,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifManifest,schema.extra,cdif:LabeledLink,dcat:hadRole,0..1,,ALIGN-NEW,,,Add the dcat:Relationship form: dcat:hadRole and dcterms:relation on a labelled link,Not in the review; the toolkit records them on the class row
+cdifManifest,schema.extra,cdif:LabeledLink,dcterms:relation,0..1,,ALIGN-NEW,,,See dcat:hadRole,recorded on the class row of cdif:LabeledLink
+cdifManifest,schema.key,schema:Action,schema:queryInput,schema:query-input,schema:queryInput,ALIGN-NEW,,,"Serialized key schema:query-input (the schema.org term), not schema:queryInput",Not in the review
+cdifManifest,schema.class,schema:AssessAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.class,schema:ConsumeAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.multiplicity,schema:ContactPoint,schema:email,0..1,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifManifest,schema.extra,schema:ContactPoint,schema:url,0..1,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifManifest,schema.class,schema:ControlAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.class,schema:CreateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.missing,schema:DataDownload,cdif:hasPhysicalMapping,,0..*,NO-CHANGE-MODEL,,,,Manifest does not select it in 2.0; it comes from Data Description
+cdifManifest,schema.multiplicity,schema:DataDownload,schema:contentUrl,0..1,1..1,ALIGN-NEW,,,"schema:contentUrl 0..1: a bundle (also typed schema:Collection) may omit it, and then the dataset needs schema:url (rule)","mBB #19, 13 Sep; not in the review"
+cdifManifest,schema.multiplicity,schema:DataDownload,schema:name,0..1,1..1,ALIGN,S53;S52,ACCEPT;REJECT,schema:name optional on a distribution in Manifest,
+cdifManifest,schema.missing,schema:DataDownload,schema:size,,0..1,TOOLKIT-ONLY,S52,REJECT,,2.0 has no schema:size; open schema
+cdifManifest,schema.extra,schema:DataDownload,schema:additionalType,0..*,,ALIGN-NEW,,,Add schema:additionalType to DataDownload (array of IRI references / terms),Not in the review
+cdifManifest,schema.extra,schema:DataDownload,schema:height,0..1,,ALIGN,S51,ACCEPT,See schema:width,not in the workbook
+cdifManifest,schema.extra,schema:DataDownload,schema:width,0..1,,ALIGN,S51,ACCEPT,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",not in the workbook
+cdifManifest,schema.multiplicity,schema:Dataset,schema:distribution,0..*,0..1,ALIGN,S25,REJECT,schema:distribution an array (0..*); the url-or-distribution rule stays,2.0 reads 1..* because of composed then-branches; 0..* plus the rule is the 2.0 meaning
+cdifManifest,schema.multiplicity,schema:Dataset,schema:license,0..*,0..1,ALIGN,S24,REJECT,schema:license an array (0..*),array vs single value only
+cdifManifest,schema.extra,schema:Dataset,schema:about,0..*,,ALIGN,H4;S52,REJECT;REJECT,"A Dataset part of a collection may carry schema:about (and contentUrl, encodingFormat); parts are any CreativeWork or an @id reference (mBB #189)",not in the workbook
+cdifManifest,schema.extra,schema:Dataset,schema:contentUrl,0..1,,ALIGN,H4;S52,REJECT;REJECT,See schema:Dataset schema:about,not in the workbook
+cdifManifest,schema.extra,schema:Dataset,schema:encodingFormat,0..*,,ALIGN,H4;S52,REJECT;REJECT,See schema:Dataset schema:about,not in the workbook
+cdifManifest,schema.extra,schema:DefinedTerm,schema:about,0..1,,ALIGN-NEW,,,Add schema:about to DefinedTerm (string or reference),Not in the review
+cdifManifest,schema.class,schema:DeleteAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.class,schema:FindAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.class,schema:InteractAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.missing,schema:MediaObject,schema:size,,0..1,TOOLKIT-ONLY,S52,REJECT,,2.0 has no schema:size; open schema
+cdifManifest,schema.extra,schema:MediaObject,schema:additionalType,0..*,,ALIGN,S52,REJECT,Add schema:additionalType to an archive part,not in the workbook
+cdifManifest,schema.extra,schema:MediaObject,schema:contentSize,0..1,,ALIGN,S52,REJECT,Select schema:contentSize on an archive part (declared on DataDownload in the toolkit),"declared on the subclass schema:DataDownload (D16, D30, D53)"
+cdifManifest,schema.extra,schema:MediaObject,schema:height,0..1,,ALIGN,S51;S52,ACCEPT;REJECT,See schema:width,not in the workbook
+cdifManifest,schema.extra,schema:MediaObject,schema:width,0..1,,ALIGN,S51;S52,ACCEPT;REJECT,Add schema:width and schema:height (QuantitativeValue) to an archive part,not in the workbook
+cdifManifest,schema.class,schema:MoveAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.multiplicity,schema:Organization,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifManifest,schema.multiplicity,schema:Person,schema:alternateName,0..*,0..1,ALIGN-NEW,,,schema:alternateName a string or an array,Not in the review
+cdifManifest,schema.class,schema:PlayAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.class,schema:SearchAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.class,schema:TransferAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifManifest,schema.class,schema:UpdateAction,,no node,selected,NO-CHANGE-MODEL,S44,ACCEPT,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
+cdifCore,shacl.multiplicity,cdif:LabeledLink,schema:url,0..*,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifCore,shacl.multiplicity,schema:ContactPoint,schema:email,0..*,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifCore,shacl.extra,schema:ContactPoint,schema:url,0..*,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifCore,shacl.multiplicity,schema:Dataset,schema:subjectOf,0..*,1..1,2.0-GAP,C13;R-CORE-08,ACCEPT;ACCEPT,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"
+cdifDiscovery,shacl.multiplicity,cdif:LabeledLink,schema:url,0..*,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifDiscovery,shacl.multiplicity,schema:ContactPoint,schema:email,0..*,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifDiscovery,shacl.extra,schema:ContactPoint,schema:url,0..*,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifDiscovery,shacl.multiplicity,schema:Dataset,schema:subjectOf,0..*,1..1,2.0-GAP,C13;R-CORE-08,ACCEPT;ACCEPT,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"
+cdifDiscovery,shacl.multiplicity,time:Instant,time:inTimePosition,0..*,1..1,KEEP,S40,DISCUSS,,DISCUSS: calendar instant without a position
+cdifDataDescription,shacl.multiplicity,cdif:EnumerationDomain,cdif:references,0..*,1..1,ALIGN-NEW,,,cdif:references optional (0..1),Not in the review
+cdifDataDescription,shacl.extra,cdif:EnumerationDomain,schema:description,0..*,,ALIGN-NEW,,,Add schema:description to EnumerationDomain,Not in the review
+cdifDataDescription,shacl.multiplicity,cdif:LabeledLink,schema:url,0..*,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifDataDescription,shacl.multiplicity,schema:ContactPoint,schema:email,0..*,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifDataDescription,shacl.extra,schema:ContactPoint,schema:url,0..*,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifDataDescription,shacl.multiplicity,schema:Dataset,schema:subjectOf,0..*,1..1,2.0-GAP,C13;R-CORE-08,ACCEPT;ACCEPT,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"
+cdifDataDescription,shacl.missing,schema:Dataset,schema:variableMeasured,,1..*,2.0-GAP,C14;S22,ACCEPT;DONE,,Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared
+cdifDataStructure,shacl.missing,cdi:DescriptorVariable,cdif:name,,1..*,2.0-GAP,,,,Required in both JSON Schemas; 2.0 SHACL does not check it
+cdifDataStructure,shacl.missing,cdi:DimensionComponent,cdif:isDefinedByRepresentedVariable,,1..1,ALIGN,C3;S3,REJECT;REJECT,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+cdifDataStructure,shacl.extra,cdi:DimensionComponent,cdif:isDefinedByVariable,1..*,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,shacl.missing,cdi:IdentifierComponent,cdif:isDefinedByRepresentedVariable,,1..1,ALIGN,C3;S3,REJECT;REJECT,Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable,mBB 76266a8
+cdifDataStructure,shacl.extra,cdi:IdentifierComponent,cdif:isDefinedByVariable,1..*,,ALIGN,C3;S3,REJECT;REJECT,See cdif:isDefinedByRepresentedVariable,2.0 key of the same property
+cdifDataStructure,shacl.missing,cdi:InstanceVariable,schema:name,,1..1,2.0-GAP,,,,Required in both JSON Schemas; 2.0 SHACL does not check it
+cdifDataStructure,shacl.extra,cdi:UnitType,cdif:name,0..*,,ALIGN-NEW,,,"Add cdif:name to UnitType, as 2.0 has it",Not in the review; see C10 on cdif:name
+cdifDataStructure,shacl.multiplicity,cdi:VariableDescriptorComponent,cdif:refersTo,0..1,1..1,ALIGN,S13,REJECT,cdif:refersTo optional (0..1); SHACL checks the target type,
+cdifDataStructure,shacl.multiplicity,cdif:EnumerationDomain,cdif:references,0..*,1..1,ALIGN-NEW,,,cdif:references optional (0..1),Not in the review
+cdifDataStructure,shacl.extra,cdif:EnumerationDomain,schema:description,0..*,,ALIGN-NEW,,,Add schema:description to EnumerationDomain,Not in the review
+cdifDataStructure,shacl.multiplicity,cdif:LabeledLink,schema:url,0..*,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifDataStructure,shacl.multiplicity,schema:ContactPoint,schema:email,0..*,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifDataStructure,shacl.extra,schema:ContactPoint,schema:url,0..*,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifDataStructure,shacl.multiplicity,schema:Dataset,schema:subjectOf,0..*,1..1,2.0-GAP,C13;R-CORE-08,ACCEPT;ACCEPT,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"
+cdifDataStructure,shacl.missing,schema:Dataset,schema:variableMeasured,,1..*,2.0-GAP,C14;S22,ACCEPT;DONE,,Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared
+cdifDataStructure,shacl.multiplicity,time:Instant,time:inTimePosition,0..*,1..1,KEEP,S40,DISCUSS,,DISCUSS: calendar instant without a position
+cdifCodelist,shacl.missing,skos:Concept,skos:inScheme,,1..*,2.0-GAP,S55,ACCEPT,,Required in the JSON Schema; Codelist SHACL does not check it
+cdifCodelist,shacl.missing,skos:Concept,skos:notation,,1..1,2.0-GAP,,,,Required in the JSON Schema; Codelist SHACL does not check it
+cdifCodelist,shacl.multiplicity,skos:ConceptScheme,skos:prefLabel,0..*,1..*,2.0-GAP,R-CS-04,ACCEPT,,Required in the JSON Schema; SHACL checks one per language
+cdifConceptScheme,shacl.missing,skos:ConceptScheme,schema:dateModified,,1..1,KEEP,S54,DISCUSS,,DISCUSS
+cdifConceptScheme,shacl.missing,skos:ConceptScheme,schema:identifier,,1..1,ALIGN-NEW,,,See cdif:identifier,2.0 key of the same property
+cdifManifest,shacl.multiplicity,cdif:LabeledLink,schema:url,0..*,1..1,ALIGN,C16;S32,REJECT;REJECT,"schema:url optional on a labelled link, any URI scheme",
+cdifManifest,shacl.multiplicity,schema:ContactPoint,schema:email,0..*,1..1,ALIGN-NEW,S34,ACCEPT,"schema:email optional (0..1), with the pattern",S34 accepted the pattern; the minimum is not in the review
+cdifManifest,shacl.extra,schema:ContactPoint,schema:url,0..*,,ALIGN-NEW,,,Add schema:url to ContactPoint,Not in the review
+cdifManifest,shacl.missing,schema:DataDownload,schema:name,,1..1,ALIGN,S53;S52,ACCEPT;REJECT,schema:name optional on a distribution in Manifest,"required, but no property shape"
+cdifManifest,shacl.multiplicity,schema:Dataset,schema:subjectOf,0..*,1..1,2.0-GAP,C13;R-CORE-08,ACCEPT;ACCEPT,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count"

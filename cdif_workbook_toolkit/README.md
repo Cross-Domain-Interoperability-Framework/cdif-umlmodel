@@ -66,6 +66,7 @@ Each folder has its own README with the details.
 | [`reports/`](reports/README.md) | Reports of the workbook phase: catalogue, composition, schema comparison, workbook review, change reports, generator questions, explainers |
 | [`decisions/`](decisions/README.md) | The Decision Sheet (xlsx export and CSV) and its development summary |
 | [`review-1.1/`](review-1.1/README.md) | The review of the published CDIF 1.1 files (closed): reports and the compared files |
+| [`align-2.0/`](align-2.0/README.md) | Aligning the model with the CDIF 2.0 schemas (release `updates` branches): comparison, classification against the toolkit-vs-2.0 review, report |
 | [`legacy/`](legacy/README.md) | The earlier literal-based builder (reference only) |
 | `out/` | Generator output; only `cdif-model.xmi` is committed |
 | `GENERATOR_PLAN.md` | Plan and status of the generator (6 stages) |
