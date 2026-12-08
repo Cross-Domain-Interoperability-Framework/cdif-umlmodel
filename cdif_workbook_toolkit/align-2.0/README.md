@@ -12,9 +12,11 @@ finds every difference, classifies it against the review, and (stage 3) changes 
 |---|---|
 | `fetch_inputs.py` | Copies the 2.0 JSON Schemas and SHACL from the release repositories (`updates`) into `inputs/`, with `inputs/SOURCES.md` (repository, commit) |
 | `extract_review.py` | Review workbook → `review_rows.csv`: ID (C1–C22, S1–S56, A1–A20, H1–H4, rule IDs), response, proposed action, verdict |
-| `review_map.csv` | Hand-written: (class, property, kind) → review rows, disposition, proposed change. First matching line wins; `*` matches anything |
-| `compare.py` | Runs the comparison and the classification → `out/diffs.csv` (every difference, per profile) and `report.md` |
-| `report.md` | The differences grouped by disposition, the review rows with no structural difference, the 2.0 nodes not assigned |
+| `review_map.csv` | Hand-written: (class, property, kind) → review rows, disposition, proposed change. First matching line wins; `*` matches anything, `value.*` any value kind |
+| `other_map.csv` | Hand-written: what is not one class property (conformance URIs, the cdi: namespace, rules) → review rows, disposition, proposed change |
+| `values.py` | Stage 2: compares the value types of the properties both sides have |
+| `compare.py` | Runs both comparisons and the classification → `out/diffs.csv` (every difference, per profile) and `report.md` |
+| `report.md` | The differences grouped by disposition, the other items, the review rows no difference cites, the 2.0 nodes not assigned |
 
 ## Running
 
@@ -29,7 +31,7 @@ python align-2.0/compare.py           # out/diffs.csv, report.md
 ## The comparison
 
 `compare.py` uses the Stage 6 comparison (`generator/divergence/artifacts.py`, `extract/schema_index.py`) in a 2.0
-reading that the 1.1 run does not use (it still reports 1,130 differences):
+reading that the 1.1 run does not use (it still reports 1,130 differences; 461 from the JSON Schema and SHACL):
 
 - an array alternative counts as an array: 2.0 writes "a single value or an array" as `anyOf` or as a `$ref` to
   such a `$def` (`LangStringOrString`), and `schema:creator` as an `@list` or an array;
@@ -37,8 +39,26 @@ reading that the 1.1 run does not use (it still reports 1,130 differences):
 - a class's node also counts its ancestors' nodes (2.0 declares TextMapping's inherited properties on the
   PhysicalMapping node), and `$defs/DataStructureComponent`, which has no `@type`, is the abstract component.
 
-It compares properties, multiplicities and serialized keys. It does not compare value types, patterns, enumerations
-or cross-property rules, and it cannot see a 2.0 node whose class the model does not have (`cdi:ComponentPosition`).
+It compares properties, multiplicities and serialized keys.
+
+`values.py` (stage 2) compares the value of every property both sides have. It reduces each side to the same atoms:
+an `@id` reference, an embedded object (and its `@type` values), string, uri, uri~http, date, a string with a
+pattern (email, hex, lang, interval), enum, number, integer, boolean, and a language-tagged value. The toolkit side
+is the composed Value type, with unions flattened and the Embedding of each alternative. The 2.0 side is the
+property's alternatives, with `$defs` resolved and the patterns read (in the 2.0 reading only). Kinds:
+`value.reference`, `value.object`, `value.literal`, `value.format`, `value.enum` and `value.ordered`
+(an ordered toolkit property, written `{"@list": [...]}`, against 2.0). Limits:
+
+- the alternatives of a profile and its dependencies are joined, not intersected, so a property that is a URI in Core
+  and a string in Data Description reads as "string or uri";
+- an `allOf` branch reads as an alternative (`variableMeasured` requires `@id` on each item; that reads as a
+  reference);
+- 2.0 enum value lists longer than 60 characters are not compared;
+- the Manifest `additionalProperty` PropertyValue node is read as an Identifier.
+
+Rules, conformance URIs and the cdi: namespace are not per property. `other_map.csv` lists them, and `compare.py`
+fills in the toolkit values (rules.csv, profiles.csv, namespaces.csv) and the 2.0 values it finds in the inputs.
+Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
 
 ## Dispositions
 
@@ -51,14 +71,14 @@ or cross-property rules, and it cannot see a 2.0 node whose class the model does
 | TOOLKIT-ONLY | No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 schemas are open) |
 | NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) |
 | NO-CHANGE-TOOL | No toolkit change: a reading the comparison gets wrong |
+| 2.0-FIX | No toolkit change: the review accepted the toolkit, or 2.0 is inconsistent; to report to mBB |
+| SAME | No toolkit change: 2.0 has the same rule (`other_map.csv` only) |
 
 ## Stages
 
 1. **Structural comparison and classification** (done): `report.md`.
-2. **What the comparison does not see:** value types and unions, patterns, enumerations, rules, conformance URIs and
-   classes the model lacks, for the review rows listed under "Review rows with no structural difference"
-   (C2/S9 ComponentPosition, C15/S26 creator, S8 conformance URIs, S15/S20/S29/S48 value types, S39 time:hasTRS,
-   C17/C20/C21 rules, ...). Confirm the ALIGN-NEW lines.
+2. **Value types, rules, conformance URIs, namespace** (done): `values.py`, `other_map.csv`. Still to do: confirm
+   the ALIGN-NEW lines.
 3. **Apply:** `extract/apply_align20_*.py` scripts, one per group, change `workbook_src/*.csv` (Status `decided`,
    Notes citing the review IDs); then the checks and the build of workflow A, and `compare.py` again until only
    KEEP and no-change lines remain.

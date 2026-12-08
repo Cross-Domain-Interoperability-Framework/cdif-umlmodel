@@ -38,7 +38,7 @@ def summarize(node, root, depth=0):
     elif t == 'array' and 'items' in node:
         toks += summarize(node['items'], root, depth + 1)
     elif isinstance(t, str) and t not in ('object', 'array'):
-        toks.append(t + (':' + node['format'] if node.get('format') else ''))
+        toks.append(t + (':' + node['format'] if node.get('format') else '') + ('~' + node['pattern'] if V2_READING and node.get('pattern') else ''))
     elif isinstance(t, list):
         toks += [x for x in t if x != 'array']
     if 'enum' in node: toks.append('enum(' + ','.join(map(str, node['enum']))[:60] + ')')

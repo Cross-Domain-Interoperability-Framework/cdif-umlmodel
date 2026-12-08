@@ -1,4 +1,36 @@
 Class,Property,Kind,Review,Disposition,Proposed change,Note
+*,schema:creator,value.ordered,C15;S26,ALIGN,"schema:creator: an @list or a plain array",
+*,cdif:statistic,value.ordered,,ALIGN-NEW,"cdif:statistic: a plain array, not ordered (no @list)","Not in the review"
+*,cdif:semantic,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
+*,cdif:hasIntendedDataType,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
+*,cdif:displayLabel,value.*,C10;S17;S19,KEEP,,"DISCUSS: displayLabel / name pattern; 2.0 has a plain string here"
+*,schema:url,value.format,C16;S32,ALIGN,"Value type xsd:anyURI: any URI scheme, no http(s) pattern","2.0 Data Description also has an inline identifier whose schema:url is a plain string (Core: format uri)"
+schema:DataCatalog,schema:identifier,value.literal,,ALIGN-NEW,"schema:identifier on DataCatalog: an Identifier (PropertyValue) only, no string","Not in the review"
+*,schema:identifier,value.format,,ALIGN-NEW,"schema:identifier: an Identifier (PropertyValue) or any string (not xsd:anyURI)","Not in the review; C16 (identifier schemes) points the same way"
+schema:Dataset,schema:temporalCoverage,value.format,C21;S43,KEEP,,"DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string"
+cdi:CategoryStatistics,cdif:for,value.*,C7;S21,ALIGN,"Value type unions:ConceptOrTermOrString",
+*,cdif:typeOfStatistic,value.*,S20;C6,ALIGN,"Value type unions:ConceptOrTermOrString","S20 REJECT; C6 DISCUSS on the general pattern, which 2.0 follows"
+*,cdif:usesConcept,value.*,C11;C6,KEEP,,"DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0"
+*,cdif:describedUnitOfMeasure,value.literal,,ALIGN-NEW,"No free string: a DefinedTerm, a Concept or an @id reference","Not in the review"
+cdif:Identifier,schema:value,value.literal,,NO-CHANGE-TOOL,,"Manifest: an additionalProperty schema:PropertyValue node read as Identifier"
+cdif:Identifier,schema:propertyID,value.object,,NO-CHANGE-TOOL,,"Manifest: an additionalProperty schema:PropertyValue node read as Identifier"
+dqv:QualityMeasurement,dqv:value,value.literal,S49,2.0-FIX,,"S49 ACCEPT (DefinedTerm or string, no number): 2.0 still allows a number"
+time:TimePosition,time:hasTRS,value.literal,C19;S39,ALIGN,"time:hasTRS: an @id reference or a URI string",
+*,cdif:isDefinedByRepresentedVariable,value.object,,ALIGN-NEW,"An @id reference only; no inline RepresentedVariable","Not in the review (S18 dropped the inline alternative on cdif:uses)"
+*,cdif:isComposedOf,value.*,C2;S9,ALIGN,"Key members: a list of cdi:ComponentPosition objects (new class), not @id references","The model lacks cdi:ComponentPosition"
+prov:Activity,prov:used,value.object,,ALIGN-NEW,"prov:used: an @id reference or a string; no inline prov:Entity","Not in the review"
+schema:Action,schema:object,value.*,,ALIGN-NEW,"schema:object: an embedded schema:Thing, not an @id reference","Not in the review"
+schema:Place,schema:name,value.object,S48,ALIGN,"Value type: a string or a DefinedTerm (gazetteer entry)",
+skos:Concept,skos:broader,value.object,,ALIGN-NEW,"skos:broader: an @id reference or an embedded Concept","Not in the review"
+cdif:CatalogRecord,schema:maintainer,value.reference,,ALIGN-NEW,"schema:maintainer: an embedded Person or Organization; no bare @id","Not in the review"
+cdif:Contributor,schema:roleName,value.reference,S29,ALIGN,"Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references)",
+schema:LinkRole,schema:linkRelationship,value.reference,S29,ALIGN,"Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references)",
+schema:Dataset,schema:keywords,value.reference,,ALIGN-NEW,"Value type unions:ConceptOrTermOrString (adds skos:Concept and @id references)","Not in the review; the pattern S29 and C6 apply to roleName and linkRelationship"
+schema:Dataset,schema:variableMeasured,value.reference,,NO-CHANGE-TOOL,,"The allOf branch that requires @id on each item reads as a reference alternative"
+schema:DefinedTerm,schema:inDefinedTermSet,value.reference,,ALIGN-NEW,"schema:inDefinedTermSet: a string or an @id reference","Not in the review"
+schema:WebAPI,schema:potentialAction,value.reference,,ALIGN-NEW,"schema:potentialAction: embedded Actions only; no bare @id","Not in the review"
+skos:ConceptScheme,schema:subjectOf,value.reference,,ALIGN-NEW,"schema:subjectOf: an embedded catalogue record only","Not in the review"
+skos:ConceptScheme,skos:hasTopConcept,value.reference,,ALIGN-NEW,"skos:hasTopConcept: embedded Concepts only","Not in the review"
 *,cdif:isDefinedByRepresentedVariable,*,C3;S3,ALIGN,"Component property renamed cdif:isDefinedByVariable (range RepresentedVariable or InstanceVariable); InstanceVariable keeps cdif:isDefinedByRepresentedVariable","mBB 76266a8"
 *,cdif:isDefinedByVariable,*,C3;S3,ALIGN,"See cdif:isDefinedByRepresentedVariable","2.0 key of the same property"
 cdi:InstanceVariable,cdif:uses,*,C4;S5;S18,ALIGN,"Drop cdif:uses; InstanceVariable uses cdif:usesConcept (inherited from RepresentedVariable), an array","Review: replace cdif:uses with cdif:usesConcept; keep the array"
