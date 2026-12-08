@@ -6562,7 +6562,7 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
           <body>Definition
 ==========
 
-Data Catalog Vocabulary (DCAT), namespace http://www.w3.org/ns/dcat#.</body>
+Data Catalog Vocabulary (DCAT), namespace http://www.w3.org/ns/dcat#; source release: DCAT Version 3; W3C Recommendation 2024-08-22, https://www.w3.org/TR/vocab-dcat-3/ (no source file pinned).</body>
         </ownedComment>
         <name>dcat</name>
         <packagedElement xmi:id="dcat.DcatProperties" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.DcatProperties" xmi:type="uml:Class">
@@ -6576,6 +6576,18 @@ The dcat: properties CDIF uses, each with its widest type and multiplicity acros
           <name>DcatProperties</name>
           <isAbstract>true</isAbstract>
           <ownedAttribute xmi:id="dcat.DcatProperties.hadRole" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.DcatProperties.hadRole" xmi:type="uml:Property">
+            <ownedComment xmi:id="dcat.DcatProperties.hadRole.ownedComment" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.DcatProperties.hadRole.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="dcat.DcatProperties.hadRole"/>
+              <body>Definition
+==========
+
+The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole).
+
+Explanatory notes
+=================
+
+In CDIF used on ``cdif:LabeledLink`` in the ``dcat:Relationship`` form, together with ``dcterms:relation`` (CDIF 2.0, D82): the role of the related resource. 0..1; a ``dcat:Role``, a concept, a defined term or a string.</body>
+            </ownedComment>
             <lowerValue xmi:id="dcat.DcatProperties.hadRole.lowerValue" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.DcatProperties.hadRole.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="dcat.DcatProperties.hadRole.upperValue" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.DcatProperties.hadRole.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
@@ -6587,6 +6599,18 @@ The dcat: properties CDIF uses, each with its widest type and multiplicity acros
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="dcat.Role" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.Role" xmi:type="uml:Class">
+          <ownedComment xmi:id="dcat.Role.ownedComment" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.Role.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="dcat.Role"/>
+            <body>Definition
+==========
+
+A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Class:Role).
+
+Explanatory notes
+=================
+
+In CDIF a role is the embedded value of ``dcat:hadRole`` on a labelled link written in the ``dcat:Relationship`` form (CDIF 2.0, D82). The model declares no properties of its own for it (open world); a role may also be given as a concept, a defined term or a string (``unions:RoleOrConceptOrTermOrString``).</body>
+          </ownedComment>
           <name>Role</name>
           <ownedAttribute xmi:id="dcat.Role.id" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.Role.id" xmi:type="uml:Property">
             <ownedComment xmi:id="dcat.Role.id.ownedComment" xmi:uuid="https://w3id.org/cdif/dcat/xmi/#dcat.Role.id.ownedComment" xmi:type="uml:Comment">
@@ -12313,6 +12337,13 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             <type xmi:idref="xsd.anyURI"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdi.ComponentPosition.indexes" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.ComponentPosition.indexes" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdi.ComponentPosition.indexes.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.ComponentPosition.indexes.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdi.ComponentPosition.indexes"/>
+              <body>Definition
+==========
+
+The variable at this position of a key: an ``@id`` reference to a represented or instance variable.</body>
+            </ownedComment>
             <lowerValue xmi:id="cdi.ComponentPosition.indexes.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.ComponentPosition.indexes.lowerValue" xmi:type="uml:LiteralInteger">
               <value>1</value>
             </lowerValue>
@@ -17659,6 +17690,18 @@ Indicates whether categories at a specific level can be combined to provide the 
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Boolean" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdif.CdifProperties.indexes" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.indexes" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.CdifProperties.indexes.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.indexes.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.CdifProperties.indexes"/>
+              <body>Definition
+==========
+
+The variable at this position of a key: an ``@id`` reference to a represented or instance variable.
+
+Explanatory notes
+=================
+
+On ``cdi:ComponentPosition``, which wraps each member of a ``cdif:PrimaryKey`` or ``cdif:ForeignKey`` together with its 1-based position (``cdif:value``) (CDIF 2.0, D82). DDI-CDIs ComponentPosition indexes a data structure component; CDIF keys index variables, so the property is not mapped to DDI-CDI (rules R-DD-10, R-DS-11).</body>
+            </ownedComment>
             <lowerValue xmi:id="cdif.CdifProperties.indexes.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.indexes.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="cdif.CdifProperties.indexes.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.indexes.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
@@ -18323,6 +18366,13 @@ Text description of the linked resource.</body>
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdif.LabeledLink.hadRole" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.LabeledLink.hadRole" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.LabeledLink.hadRole.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.LabeledLink.hadRole.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.LabeledLink.hadRole"/>
+              <body>Definition
+==========
+
+The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole).</body>
+            </ownedComment>
             <lowerValue xmi:id="cdif.LabeledLink.hadRole.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.LabeledLink.hadRole.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="cdif.LabeledLink.hadRole.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.LabeledLink.hadRole.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
