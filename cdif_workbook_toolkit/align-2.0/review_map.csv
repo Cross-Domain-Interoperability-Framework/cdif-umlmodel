@@ -8,7 +8,7 @@ skos:ConceptScheme,schema:dateModified,*,S54,KEEP,,DISCUSS
 *,cdif:semantic,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
 *,cdif:hasIntendedDataType,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
 *,cdif:displayLabel,value.*,C10;S17;S19,KEEP,,DISCUSS: displayLabel / name pattern; 2.0 has a plain string here
-*,schema:url,value.format,C16;S32,2.0-FIX,,"Toolkit done (xsd:anyURI, C16/S32); the 2.0 Data Description and Data Structure schemas also have an inline identifier whose schema:url has no format uri"
+*,schema:url,value.format,C16;S32,2.0-FIX,,"Toolkit done (xsd:anyURI, C16/S32); the inline identifier schema:url without format uri in 2.0 (from cdifCodelist) was fixed by metadataBuildingBlocks #195"
 *,schema:identifier,value.literal,,2.0-FIX,,"Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes"
 *,schema:identifier,value.format,,ALIGN,schema:identifier: an Identifier (PropertyValue) or any string (not xsd:anyURI),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:Dataset,schema:temporalCoverage,value.format,C21;S43,KEEP,,"DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string"
@@ -79,7 +79,7 @@ schema:DataDownload,schema:about,*,S52;H4,TOOLKIT-ONLY,,"2.0 puts schema:about o
 schema:DataDownload,cdif:hasPhysicalMapping,*,,NO-CHANGE-MODEL,,Manifest does not select it in 2.0; it comes from Data Description
 schema:DataDownload,cdif:isStructuredBy,*,,2.0-FIX,,"Maintainer, 8 Dec: keep the toolkit (0..1); 2.0 to fix"
 schema:Dataset,schema:about,*,H4;S52,ALIGN,"A Dataset part of a collection may carry schema:about (and contentUrl, encodingFormat); parts are any CreativeWork or an @id reference (mBB #189)",
-schema:Dataset,schema:contentUrl,value.format,H4;S52,2.0-FIX,,"Toolkit xsd:anyURI, as for schema:url (C16/S32); the 2.0 Manifest schema has no format uri on a part's schema:contentUrl"
+schema:Dataset,schema:contentUrl,value.format,H4;S52,2.0-FIX,,"Toolkit xsd:anyURI, as for schema:url (C16/S32); format uri on a part's schema:contentUrl added in 2.0 by metadataBuildingBlocks #195"
 schema:Dataset,schema:contentUrl,*,H4;S52,ALIGN,See schema:Dataset schema:about,
 schema:Dataset,schema:encodingFormat,*,H4;S52,ALIGN,See schema:Dataset schema:about,
 schema:Dataset,schema:hasPart,*,H4;S52,ALIGN,See schema:Dataset schema:about,
