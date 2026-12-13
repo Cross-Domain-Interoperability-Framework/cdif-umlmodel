@@ -1,32 +1,152 @@
-"""D75 (1) entry points, as a skeleton reference set next to the XMI (out/entrypoints/).
+"""D75 (1) entry points, as a reference set next to the XMI (out/entrypoints/).
 
 Per profile:
   <profile>.entry.schema.json   JSON Schema 2020-12: allOf of $refs to <p>.schema.json for the profile and every
-                                profile it depends on (transitively, D57 order); the referenced files are written by the
+                                profile it depends on (transitively, D57 order), plus the closed check (D82 (3),
+                                D84 (2)): a closed $defs entry per class the record can reach, whose keys are the
+                                union of the selections of all profiles (unselected classes: their Universe
+                                properties; co-types added), so records combining any profiles pass.
+                                The profile schemas themselves are open; the referenced files are written by the
                                 downstream generators.
   <profile>.entry.shacl.ttl     an owl:Ontology <conformsTo>/shapes/entry that owl:imports <conformsTo>/shapes of the
-                                profile and of each dependency.
+                                profile and of each dependency, plus closed shapes (sh:closed, sh:ignoredProperties
+                                rdf:type): one per Type value, targeted by sh:targetClass; a Type value shared by
+                                several reached classes is the sh:or of a closed shape per class (review 2 N1);
+                                untyped value classes and DataTypes are closed through sh:node where a property
+                                reaches only them, on the list members for an ordered property (F53, N3).
 and entrypoints.json: per profile its roots, conformsTo, dependency closure and file names.
 Deterministic: sorted keys, no dates.
 """
 from __future__ import annotations
 import json, os
-from ..load import Workbook
+from ..load import Workbook, prefix
 
 
 def closure(wb: Workbook, profile: str) -> list[str]:
     return [profile] + wb.deps(profile)
 
 
+# ------------------------------------------------------------------ D82 (3): the closed check
+
+def json_key(wb: Workbook, curie: str) -> str:
+    """The key written in instances: the CURIE, with the catalogue's serialized key (D41 (4); @value, @language)."""
+    k = wb.catalogue.get(curie)
+    if k and k.key:
+        return k.key if k.key.startswith('@') else f'{prefix(curie)}:{k.key}'
+    return curie
+
+
+class Closure:
+    """The classes a record of a profile (with its dependencies) can reach, and the property CURIEs each may carry."""
+
+    def __init__(self, wb: Workbook, profile: str):
+        self.wb = wb
+        self.sel: dict[str, set] = {}
+        for p in wb.profiles:                             # D84 (2): the union of the selections of all profiles, so a
+            for c, props in wb.selected(p).items():       # record that declares any combination of profiles passes
+                self.sel.setdefault(c, set()).update(props)
+        self.allowed: dict[str, list[str]] = {}
+        self.targets: dict[tuple, list[str]] = {}         # (class, property) -> reached leaf classes
+        self.scalar: dict[tuple, bool] = {}
+        self.ref: dict[tuple, bool] = {}                  # an {"@id"} reference is allowed (class leaf or common:Resource)
+        todo = [c for r in wb.profiles[profile].roots for c in self.concrete(r)]
+        while todo:
+            c = todo.pop(0)
+            if c in self.allowed:
+                continue
+            self.allowed[c] = self.props(c)
+            for p in self.allowed[c]:
+                u = self.owner_row(c, p)
+                leaves = wb.leaves(u.value_type) if u else {}
+                cls, scalar, ref = [], False, False
+                for l in leaves:
+                    if l == 'common:Resource':
+                        ref = True
+                    elif wb.type_kind(l) in ('class', 'datatype'):
+                        for x in self.concrete(l):
+                            if x not in cls:
+                                cls.append(x)
+                    else:
+                        scalar = True
+                self.targets[(c, p)] = cls
+                self.scalar[(c, p)] = scalar or not leaves
+                self.ref[(c, p)] = ref or any(wb.type_kind(x) == 'class' for x in cls)
+                todo += [x for x in cls if x not in self.allowed]
+
+    def concrete(self, c: str) -> list[str]:
+        """D84 (2): reach follows the Universe types of the allowed properties, reference ends included, without
+        subclass expansion (D16: an end typed by a class accepts exactly that class; no end is typed by an abstract
+        class). Profile unions are ignored: the closure is about keys."""
+        return [] if c in self.wb.classes and self.wb.classes[c].abstract else [c]
+
+    def base(self, c: str) -> set:
+        hit = [a for a in [c] + self.wb.parents(c) if a in self.sel]
+        if hit:
+            return set().union(*(self.sel[a] for a in hit))
+        return set(self.wb.class_props(c))                    # not selected: its Universe definition (D82 (3))
+
+    def props(self, c: str) -> list[str]:
+        out = self.base(c)
+        for t in self.wb.classes[c].co_types if c in self.wb.classes else []:
+            out |= self.base(t)                                # a co-typed node carries both classes' properties
+        return sorted(out)
+
+    def owner_row(self, c: str, p: str):
+        wb = self.wb
+        u = wb.universe_prop(c, p)
+        for t in wb.classes[c].co_types if not u and c in wb.classes else []:
+            u = u or wb.universe_prop(t, p)
+        return u
+
+    def typed(self, c: str) -> bool:
+        return bool(self.wb.rdf_types(c))
+
+
+def closed_defs(wb: Workbook, cl: Closure) -> dict:
+    name = lambda c: 'closed-' + c.replace(':', '.')
+    defs = {
+        'idRef': {'type': 'object', 'properties': {'@id': {'type': 'string'}}, 'required': ['@id'], 'additionalProperties': False},
+        'typedLiteral': {'type': 'object', 'properties': {'@value': {}, '@type': {'type': 'string'}, '@language': {'type': 'string'}},
+                         'required': ['@value'], 'additionalProperties': False},
+    }
+    for c in sorted(cl.allowed):
+        k = wb.classes.get(c)
+        props = {}
+        if k and k.kind == 'class' and k.identity in ('required', 'optional') or any(
+                wb.classes[a].identity in ('required', 'optional') for a in wb.parents(c) if a in wb.classes):
+            props['@id'] = {}
+        if cl.typed(c) or (k and k.co_types):
+            props['@type'] = {}
+            props['@context'] = {}
+        for p in cl.allowed[c]:
+            alts = [{'$ref': f'#/$defs/{name(x)}'} for x in cl.targets[(c, p)]]
+            if cl.ref[(c, p)]:
+                alts.append({'$ref': '#/$defs/idRef'})
+            if cl.scalar[(c, p)]:
+                alts += [{'not': {'type': ['object', 'array']}}, {'$ref': '#/$defs/typedLiteral'}]
+            one = {'anyOf': alts} if len(alts) > 1 else alts[0]
+            props[json_key(wb, p)] = {'anyOf': [one, {'type': 'array', 'items': one},
+                                                {'type': 'object', 'properties': {'@list': {'type': 'array', 'items': one}},
+                                                 'required': ['@list'], 'additionalProperties': False}]}
+        defs[name(c)] = {'type': 'object', 'properties': props, 'additionalProperties': False}
+    return defs
+
+
 def schema_entry(wb: Workbook, profile: str) -> dict:
     pr = wb.profiles[profile]
+    cl = Closure(wb, profile)
+    roots = [c for r in pr.roots for c in cl.concrete(r)]
     return {
         '$schema': 'https://json-schema.org/draft/2020-12/schema',
         '$id': f'{profile}.entry.schema.json',
         'title': f'{pr.raw.get("Title", profile)} {pr.raw.get("Version", "")} - entry point'.replace('  ', ' '),
         'description': 'A record valid for this profile is valid for the profile and every profile it depends on '
-                       '(conjunction, D57, D75 (1)). Generated reference; the referenced schemas come from the downstream generators.',
-        'allOf': [{'$ref': f'{p}.schema.json'} for p in closure(wb, profile)],
+                       '(conjunction, D57, D75 (1)), and carries no property outside the union of their selections '
+                       '(closed check, D82 (3); the profile schemas are open). Generated reference; the referenced '
+                       'schemas come from the downstream generators.',
+        'allOf': [{'$ref': f'{p}.schema.json'} for p in closure(wb, profile)]
+                 + [{'anyOf': [{'$ref': f'#/$defs/closed-{c.replace(":", ".")}'} for c in roots]}],
+        '$defs': closed_defs(wb, cl),
     }
 
 
@@ -41,7 +161,94 @@ def shacl_entry(wb: Workbook, profile: str) -> str:
              'Generated reference; the imported graphs come from the downstream generators." ;']
     imps = [f'    owl:imports <{iri(p)}/shapes>' for p in closure(wb, profile)]
     lines += [x + (' ;' if i < len(imps) - 1 else ' .') for i, x in enumerate(imps)]
-    return '\n'.join(lines) + '\n'
+    return '\n'.join(lines) + '\n' + closed_shapes(wb, Closure(wb, profile), iri(profile)) + single_root(wb, profile, iri(profile))
+
+
+BACK_LINKS = ('schema:about', 'skos:inScheme', 'skos:topConceptOf')
+
+
+def single_root(wb: Workbook, profile: str, base: str) -> str:
+    """D83 (8), D84 (5): a root is a node of a profileRoot Type value that is not the object of any triple other than
+    the back-links the model requires (schema:about of the catalog record, skos:inScheme, skos:topConceptOf). SHACL
+    checks 'at most one root': every root is reported when there are two or more ('at least one' is enforced by the
+    JSON Schema root and by each profile's conformance rule)."""
+    def full(curie):
+        ns = wb.namespaces.get(prefix(curie)); return f'<{ns.iri}{curie.split(":", 1)[1]}>'
+    types = sorted({t for r in wb.profiles[profile].roots for t in wb.rdf_types(r)})
+    if not types:
+        return ''
+    values = ', '.join(full(t) for t in types)
+    back = ', '.join(full(b) for b in BACK_LINKS)
+    query = (f'SELECT $this WHERE {{ FILTER NOT EXISTS {{ ?s ?p $this FILTER (?p NOT IN ({back})) }} '
+             f'?other a ?t . FILTER (?t IN ({values})) FILTER (?other != $this) '
+             f'FILTER NOT EXISTS {{ ?s2 ?p2 ?other FILTER (?p2 NOT IN ({back})) }} }}')
+    tgt = ' , '.join(full(t) for t in types)
+    return '\n'.join(['', f'<{base}/shapes/entry#singleRoot> a sh:NodeShape ;', f'    sh:targetClass {tgt} ;',
+                      '    sh:sparql [ a sh:SPARQLConstraint ;',
+                      '        sh:message "A record has at most one root node (D83 (8), D84 (5))." ;',
+                      f'        sh:select """{query}""" ] .', ''])
+
+
+def closed_shapes(wb: Workbook, cl: Closure, base: str) -> str:
+    """D82 (3): sh:closed shapes, one per Type value, targeted by sh:targetClass. A Type value of one reached class
+    holds that class's properties; a Type value shared by several (review 2 N1: such as cdif:CatalogRecord and
+    schema:Dataset, or a co-type client and its supplier) is the sh:or of a closed shape per class, so a node is
+    closed against one class, not the union. Untyped value classes and DataTypes (review 2 F53) get a closed shape
+    without target, reached by sh:node (sh:or for several) from a property that reaches only such classes; an ordered
+    property (D23) constrains its list members through rdf:rest*/rdf:first (review 2 N3)."""
+    groups: dict[str, set] = {}
+    for c in cl.allowed:
+        for t in wb.rdf_types(c):
+            groups.setdefault(t, set()).add(c)
+    for t, members in groups.items():                         # a co-typed node also meets the supplier's shape:
+        for c in cl.allowed:                                  # one alternative is the client (its props include the
+            if wb.classes.get(c) and set(wb.classes[c].co_types) & members:   # supplier's, Closure.props)
+                members.add(c)
+    untyped = {c for c in cl.allowed if not cl.typed(c) and wb.classes.get(c) and wb.classes[c].kind in ('class', 'datatype')}
+    used = {'rdf'}
+    def term(curie):
+        used.add(prefix(curie)); return json_key(wb, curie)
+    sid = lambda k: f'<{base}/shapes/entry#closed-{k.replace(":", "_")}>'
+    cid = lambda c: f'<{base}/shapes/entry#closedClass-{c.replace(":", "_")}>'
+    def ordered(classes, p):
+        return any((u := cl.owner_row(c, p)) is not None and u.ordered for c in classes)
+    def prop_lines(classes):
+        out = []
+        for p in sorted({p for c in classes for p in cl.allowed[c]}):
+            if prefix(p) == 'common':
+                continue
+            tg = sorted({x for c in classes if (c, p) in cl.targets for x in cl.targets[(c, p)]})
+            only_untyped = tg and set(tg) <= untyped and not any(cl.scalar.get((c, p)) for c in classes)
+            node = ''
+            if only_untyped:
+                node = f' ; sh:node {sid(tg[0])}' if len(tg) == 1 else f' ; sh:or ( {" ".join(sid(x) for x in tg)} )'
+            if node and ordered(classes, p):
+                out.append(f'    sh:property [ sh:path {term(p)} ] ;')
+                out.append(f'    sh:property [ sh:path ( {term(p)} [ sh:zeroOrMorePath rdf:rest ] rdf:first ){node} ] ;')
+            else:
+                out.append(f'    sh:property [ sh:path {term(p)}{node} ] ;')
+        return out
+    closing = ['    sh:closed true ;', '    sh:ignoredProperties ( rdf:type ) .']
+    body = []
+    for t in sorted(groups):
+        members = sorted(groups[t])
+        if len(members) == 1:
+            body += ['', f'{sid(t)} a sh:NodeShape ;', f'    sh:targetClass {term(t)} ;'] + prop_lines(members) + closing
+        else:
+            body += ['', f'{sid(t)} a sh:NodeShape ;', f'    sh:targetClass {term(t)} ;',
+                     f'    sh:or ( {" ".join(cid(c) for c in members)} ) .']
+    for c in sorted({c for m in groups.values() if len(m) > 1 for c in m}):
+        body += ['', f'{cid(c)} a sh:NodeShape ;'] + prop_lines([c]) + closing
+    for c in sorted(untyped):
+        body += ['', f'{sid(c)} a sh:NodeShape ;'] + prop_lines([c]) + closing
+    pre = ['', '@prefix sh: <http://www.w3.org/ns/shacl#> .']
+    for x in sorted(used):
+        ns = wb.namespaces.get(x)
+        if x == 'rdf':
+            pre.append('@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .')
+        elif ns:
+            pre.append(f'@prefix {x}: <{ns.iri}> .')
+    return '\n'.join(pre + body) + '\n'
 
 
 def write_entrypoints(wb: Workbook, outdir: str) -> list[str]:

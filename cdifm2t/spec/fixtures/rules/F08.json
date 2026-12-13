@@ -1,0 +1,105 @@
+{
+  "id": "F08",
+  "covers": [
+    "P has value V (string)",
+    "PATHS requirement forbidden",
+    "conditional (if/then)",
+    "severity warning"
+  ],
+  "source": "cdifDataDescription.RuleInformation.ruleDD04",
+  "rule": "profile=cdifDataDescription; appliesTo=cdi:InstanceVariable; kind=conditional; severity=warning; if=\"not (cdif:role has value \\\"Attribute\\\")\"; then=cdif:qualifies requirement forbidden",
+  "appliesTo": "cdi.InstanceVariable",
+  "modelFacts": {
+    "cdif:role": "cdif:VariableRole enumeration [0..1]",
+    "cdif:qualifies": "cdi.InstanceVariable [0..1] none"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "Warning ruleDD04: R-DD-04: qualifies is used only on attribute variables."
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDD04> a sh:NodeShape ;\n    sh:targetClass cdi:InstanceVariable ;\n    sh:severity sh:Warning ;\n    sh:message \"R-DD-04: qualifies is used only on attribute variables.\" ;\n    sh:or ( [ sh:property [ sh:path cdif:role ; sh:hasValue \"Attribute\" ] ] [ sh:property [ sh:path cdif:qualifies ; sh:maxCount 0 ] ] ) .\n",
+    "pydantic": "warning"
+  },
+  "instances": [
+    {
+      "name": "attribute-qualifies",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:InstanceVariable",
+        "@id": "https://example.org/v/2",
+        "cdif:role": "Attribute",
+        "cdif:qualifies": {
+          "@id": "https://example.org/v/1"
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "measure-qualifies",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:InstanceVariable",
+        "@id": "https://example.org/v/2",
+        "cdif:role": "Measure",
+        "cdif:qualifies": {
+          "@id": "https://example.org/v/1"
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Warning",
+        "pydantic": "warning"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "JSON Schema form if it were a violation: {\"if\": {\"not\": some(cdif:role, str_value(\"Attribute\"))}, \"then\": absent(cdif:qualifies)}.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

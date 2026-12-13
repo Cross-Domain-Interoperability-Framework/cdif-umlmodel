@@ -16,14 +16,16 @@ Conformance
 
 .. bootstrap: from the IG section "Conformance"; review
 
-A resource conforms to the CDIF Discovery profile when its catalog record declares conformance the Discovery profile identifier. The catalog record is carried on ``schema:subjectOf`` as a ``dcat:CatalogRecord``:
+A resource conforms to the CDIF Discovery profile when its catalog record declares conformance to the Discovery profile identifier. The catalog record is carried on ``schema:subjectOf``: a ``schema:Dataset`` node with ``schema:additionalType`` ``dcat:CatalogRecord`` (D59 (1)) whose ``dcterms:conformsTo`` names the profile as an IRI:
 
 .. code-block:: json
 
    "schema:subjectOf": {
-     "@type": ["schema:CreativeWork", "dcat:CatalogRecord"],
+     "@type": "schema:Dataset",
+     "schema:additionalType": [ { "@id": "dcat:CatalogRecord" } ],
+     "schema:about": { "@id": "ex:dataset" },
      "dcterms:conformsTo": [
-       "https://w3id.org/cdif/discovery/1.1"
+       { "@id": "https://w3id.org/cdif/discovery/1.1" }
      ]
    }
 
@@ -34,18 +36,12 @@ Validation
 
 .. bootstrap: from the IG section "Validation"; review
 
-Two validators ship with this repository:
+The validation artifacts are generated from the model (D75 (1), D80 (5), D82 (3)):
 
--  **JSON Schema** — ``cdifDiscoveryStructuredSchema.json`` (Draft 2020-12), generated from the source register.
--  **SHACL** — ``discoveryRules.shacl``, a self-contained shapes graph merged from every composing building block plus the profile-level shapes, usable standalone.
+-  **JSON Schema** — ``cdifDiscovery.schema.json`` (Draft 2020-12) checks the profile's own selection and is open: properties outside it pass. The entry point ``cdifDiscovery.entry.schema.json`` combines it with the schemas of the profiles it builds on and is closed: a property that none of the composed profiles selects is rejected.
+-  **SHACL** — the shapes graph ``<conformsTo>/shapes`` holds the profile's own shapes and rules; the entry point ``<conformsTo>/shapes/entry`` imports the graphs of the profiles it builds on and adds the closed shapes and the single-root check (D83 (8)).
 
-.. code-block:: bash
-
-   # JSON Schema (frames first, then validates)
-   python FrameAndValidate.py examples/exampleCDIFDiscovery.json --validate \
-     --schema cdifDiscoveryStructuredSchema.json --frame cdifDiscovery-frame.jsonld
-
-Validation is **open-world**: properties not described by the profile are allowed and do not cause failures. This lets domain extensions and source-specific properties coexist with the CDIF core.
+A record is validated against the entry point of the profile it declares. The 1.1 validators (``cdifDiscoveryStructuredSchema.json``, ``discoveryRules.shacl`` and ``FrameAndValidate.py``) stay in the 1.1 repository; they are open-world.
 
 Object reference
 ~~~~~~~~~~~~~~~~

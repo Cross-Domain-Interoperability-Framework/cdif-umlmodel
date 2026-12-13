@@ -64,7 +64,8 @@ class Sources:
             return ''
         pre, loc = curie.split(':', 1)
         if pre == 'schema' and (curie in self.so.props or curie in self.so.classes):
-            return f'{self.so.definition(curie) or "(no definition in source)"} [schema.org: https://schema.org/{loc}]'
+            d = re.sub(r'\s*(\\n)+\s*', ' ', self.so.definition(curie) or '')     # review 2 F50: literal \n of schema.org
+            return f'{d or "(no definition in source)"} [schema.org: https://schema.org/{loc}]'
         if pre == 'cdi':
             d, iri = self.dd.class_def(loc) if owner is None else self.dd.property_def(owner.split(':', 1)[-1], loc)
             if iri:
@@ -184,12 +185,22 @@ class CommentBuilder:
             self.set(self.tid(p.name), section('Definition', f'Pattern type (D36): a {p.base} matching the regular expression '
                                                              f'PatternInformation.{pattern_attr(p.name)}.'))
             self.set(f'patterns.PatternInformation.{pattern_attr(p.name)}', section('Definition', f'Regular expression of {p.name} (D36).'))
+        from wb_schema import LEXICAL_PATTERNS
+        for t in LEXICAL_PATTERNS:
+            self.set(f'{self.nm.pkg(t)}.PatternInformation.{pattern_attr(t)}',
+                     section('Definition', f'Lexical space of {t} (XML Schema 1.1 Datatypes), for the JSON Schema pattern and the '
+                                           f'SHACL sh:pattern of plain-string values (D46 R2, D83 (1)).'))
         for e in list(self.m.elements()):
-            if e.kind != 'DataType' or e.name not in ('PackageInformation', 'PatternInformation', 'KeyInformation', 'RuleInformation', 'SelectionInformation'):
+            if e.kind != 'DataType' or e.name not in ('PackageInformation', 'PatternInformation', 'KeyInformation', 'LiteralInformation', 'PropertyInformation', 'RuleInformation', 'SelectionInformation'):
                 continue
             text = {'PackageInformation': 'Metadata of the package: titles, versions and namespaces (D48, D65); read-only default values.',
-                    'PatternInformation': 'The regular expressions of the pattern types, one attribute per pattern (D36).',
+                    'PatternInformation': ('The regular expressions of the pattern types, one attribute per pattern (D36).' if e.id.startswith('patterns.')
+                                           else 'The lexical spaces of the xsd types, one attribute per type (D46 R2, D83 (1)).'),
                     'KeyInformation': 'Serialized keys that are not UML identifiers, one attribute per property (D41 (4)).',
+                    'PropertyInformation': 'The CURIEs of the class properties that come from another vocabulary than '
+                                           'their class, one attribute per property, named class + property (D82 (1)).',
+                    'LiteralInformation': 'The serialized values of enumeration literals whose value is not their name, one attribute '
+                                          'per literal, named enumeration + literal (D23, D81 (3)).',
                     'RuleInformation': 'Rules of the package as RuleText, one attribute per rule (D22, GQ-07): the profile\'s rules, '
                                        'recommended properties (D56), range rules (D66), the conformance rule (D78 (5)).',
                     'SelectionInformation': 'The classes and properties the profile selects (D75 (2)): one attribute per class, typed by '
@@ -198,22 +209,54 @@ class CommentBuilder:
             for a in e.attributes:
                 if e.name == 'PackageInformation':
                     self.set(a.id, section('Definition', PI_TEXT.get(a.name, '')))
+                elif e.name == 'PropertyInformation':
+                    self.set(a.id, section('Definition', f'Vocabulary of a class property: the property is {self.prop_of(e, a.name)} (D82 (1)).'))
+                elif e.name == 'LiteralInformation':
+                    self.set(a.id, section('Definition', f'Serialized value of the literal {self.literal_of(e, a.name)} (D23, D81 (3)).'))
                 elif e.name == 'KeyInformation':
                     self.set(a.id, section('Definition', f'JSON key of {a.name} as serialized (D41 (4)).'))
                 elif e.name == 'RuleInformation':
-                    self.set(a.id, section('Definition', self.rule_text(e.id.split('.')[0], a.name)))
+                    t = self.rule_text(e.id.split('.')[0], a.name)
+                    if not t or re.fullmatch(r'R-[A-Z]+-\w+', t):          # D83 (7): every rule has a message text
+                        self.problems.append(f'{a.id}: rule without a description (D83 (7)); fill Rules: Description')
+                    self.set(a.id, section('Definition', t))
+
+    def prop_of(self, dt, attr: str) -> str:
+        from .names import property_attr
+        for (c, n) in self.wb.properties:
+            if property_attr(c, n) == attr and dt.id.split('.')[0] == self.nm.pkg(c):
+                return f'{n} on {c}'
+        return attr
+
+    def literal_of(self, dt, attr: str) -> str:
+        from .names import literal_attr
+        for c in self.wb.classes.values():
+            for l in self.wb.enums.get(c.name, []):
+                if literal_attr(c.name, l.name) == attr and dt.id.split('.')[0] == self.nm.pkg(c.name):
+                    return f'{local(c.name)}.{l.name}'
+        return attr
 
     def rule_text(self, pkg: str, attr: str) -> str:
         from .names import rule_attr
         for r in self.wb.rules:
             if rule_attr(r.id) == attr:
                 return f'{r.id}: {rst_escape(r.raw.get("Description", ""))}'.rstrip(': ')
+        # D83 (7): generated rules get a specific text, which generators use as the error message
+        el = self.m.index.get(f'{pkg}.RuleInformation.{attr}')
+        f = rule_fields(el.default.value if el is not None and el.default is not None else '')
+        cls, then, prof = f.get('appliesTo', ''), f.get('then', ''), f.get('profile', '')
         if attr.startswith('rec'):
-            return 'Recommended property: missing values give a warning (D56).'
+            prop = then.replace(' present', '')
+            return (f'{prop} is recommended on {cls}{" in " + prof if prof else ""}: a record without it gets a warning (D56).')
         if attr.startswith('range'):
-            return 'Numeric bounds of the property (D66).'
+            m = re.match(r'every value of (\S+) is (.+)$', then)
+            if m:
+                return f'Every value of {m.group(1)} on {cls} must be {m.group(2)} (D66).'
         if attr.endswith('Conformance'):
-            return 'The catalogue record declares conformance to this profile (R-CORE-08 for the other profiles, D78 (5)).'
+            m = re.search(r'has value \\?"([^"\\]+)', then)
+            iri = m.group(1) if m else 'its conformance IRI'
+            return (f'A record of {prof} declares conformance to it: its catalog record (schema:subjectOf) has '
+                    f'dcterms:conformsTo {iri} (D78 (5)).')
         return ''
 
     # ------------------------------------------------------------ profiles
@@ -302,4 +345,27 @@ def invalid_comments(model: Model) -> list[str]:
                                                        'warning_stream': stream, 'syntax_highlight': 'none'})
         if stream.getvalue().strip():
             out.append(f'{e.id}: {stream.getvalue().strip().splitlines()[0]}')
+    return out
+
+
+def rule_fields(text: str) -> dict:
+    """The key=value fields of a rule text (D72 GQ-07): '; '-separated, values in double quotes may hold ';', '=' or \\"."""
+    out, i, n = {}, 0, len(text)
+    while i < n:
+        j = text.find('=', i)
+        if j < 0:
+            break
+        key = text[i:j].strip(); i = j + 1
+        if i < n and text[i] == '"':
+            k, buf = i + 1, []
+            while k < n and text[k] != '"':
+                if text[k] == '\\' and k + 1 < n:
+                    k += 1
+                buf.append(text[k]); k += 1
+            out[key] = ''.join(buf); i = text.find('; ', k)
+            i = n if i < 0 else i + 2
+        else:
+            k = text.find('; ', i)
+            out[key] = text[i:] if k < 0 else text[i:k]
+            i = n if k < 0 else k + 2
     return out

@@ -7,10 +7,25 @@ Effects (Then), joined by `and`:
     PATHS requirement required|forbidden · PATHS cardinality m..n · PATHS values restricted to A, B
     · some item of PATH where ( C ) · every item of PATH where ( C ) · PATH has exactly n item(s) where ( C )
     · every value of PATH [where ( C )] [VALUE-PREDICATE] · count of PATH equals count of PATH · PATH equals PATH
-    · PATH disjoint with PATH · PATH unique per language · any condition (e.g. PATH has value V)
+    · PATH disjoint with PATH · PATH unique per language · a condition without top-level `or` (e.g. PATH has value V)
+    · PATH less than PATH · PATH at most PATH (D83 (2): every value of the first is below, or not above, every value
+      of the second; SHACL sh:lessThan / sh:lessThanOrEquals)
 Value predicates: is a value of PATH · matches pattern "R" · not ( P ) · is in scheme <IRI> (D72 GQ-36)
-    · is between a and b · is at least a · is at most b (D66)
+    · is between a and b · is at least a · is at most b (D66) · is an IRI in namespace <IRI> (D83 (5): the value is
+      an IRI that starts with the namespace IRI)
 Paths: STEP ( / STEP )* with STEP = CURIE | this | ( inverse of PATH ).
+
+Semantics (D84 (3)):
+    · appliesTo is the UML class: the rule goes into that class's schema entry and shape and is copied into every
+      subclass's (D16 copy-down); a context class's shape is reached by sh:node, so its rules fire where its nodes occur.
+    · each step is resolved against the model; a step through an ordered property reaches the list members (@list
+      items; SHACL P/rdf:rest*/rdf:first).
+    · `every value of PATH where ( C )` without a value predicate asserts C for every value; with a value predicate the
+      where clause is a filter and the predicate is asserted for the values it keeps.
+    · the kind is informative; the meaning comes from If / Then / Properties (at-least-one-of = anyOf required,
+      exactly-one-of = oneOf, mutually-exclusive = not both, restrict-values and consistency = Then).
+    · `profiles A and B composed` is evaluated when an entry point is generated: true if its composition holds both.
+    · a condition used as an effect may not have a top-level `or` (put it in parentheses).
 
 parse_condition / parse_effect return a small AST of tuples; symbols() lists the CURIEs used, by role, so the checks can
 resolve them against the workbook. Errors raise GrammarError with the position.
@@ -199,6 +214,10 @@ class Parser:
             self.take(); return ('equals', p, self.path())
         if self.at('disjoint', 'with'):
             self.words('disjoint', 'with'); return ('disjoint', p, self.path())
+        if self.at('less', 'than'):                                                          # D83 (2)
+            self.words('less', 'than'); return ('lessThan', p, self.path())
+        if self.at('at', 'most'):
+            self.words('at', 'most'); return ('atMostPath', p, self.path())
         if self.at('unique', 'per', 'language'):
             self.words('unique', 'per', 'language'); return ('uniqueLang', p)
         return ('holds', self.path_predicate(p))
@@ -215,6 +234,8 @@ class Parser:
             self.words('is', 'a', 'value', 'of'); return ('valueOf', self.path())
         if self.at('is', 'in', 'scheme'):
             self.words('is', 'in', 'scheme'); return ('inScheme', self.take('iri')[1])
+        if self.at('is', 'an', 'IRI', 'in', 'namespace'):                                     # D83 (5)
+            self.words('is', 'an', 'IRI', 'in', 'namespace'); return ('inNamespace', self.take('iri')[1])
         if self.at('is', 'between'):
             self.words('is', 'between'); a = self.number(); self.take(value='and'); b = self.number()
             if b < a:

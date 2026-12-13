@@ -43,3 +43,17 @@ PRIMITIVES = {
     'geosparql:wktLiteral': {'package': 'geosparql', 'base': '', 'value_type': True},
     'common:Regex': {'package': 'common', 'base': 'String', 'value_type': False}, 'common:RuleText': {'package': 'common', 'base': 'String', 'value_type': False},
 }
+
+# D83 (1), D46 R2: lexical spaces of the string-based xsd types (XML Schema 1.1 Part 2: Datatypes, section 3.3), as
+# ECMA 262 regular expressions for JSON Schema pattern and SHACL sh:pattern; instances write these values as plain
+# strings. anyURI has an almost unconstrained lexical space: only whitespace is excluded.
+_TZ = r'(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?'
+_YEAR = r'-?([1-9][0-9]{3,}|0[0-9]{3})'
+LEXICAL_PATTERNS = {
+    'xsd:anyURI': r'^\S*$',
+    'xsd:date': '^' + _YEAR + r'-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])' + _TZ + '$',
+    'xsd:dateTime': '^' + _YEAR + r'-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]+)?|24:00:00(\.0+)?)' + _TZ + '$',
+    'xsd:gYear': '^' + _YEAR + _TZ + '$',
+    'xsd:gYearMonth': '^' + _YEAR + r'-(0[1-9]|1[0-2])' + _TZ + '$',
+    'xsd:language': r'^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$',
+}

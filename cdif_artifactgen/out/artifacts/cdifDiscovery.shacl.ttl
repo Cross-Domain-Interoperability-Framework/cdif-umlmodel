@@ -1,0 +1,1196 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/cdif/discovery/1.1/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/cdif/discovery/1.1/shapes>
+    a owl:Ontology ;
+    rdfs:label "CDIF Discovery 1.1 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifDiscovery (https://w3id.org/cdif/discovery/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/discovery/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+
+shp:cdif_VariableMeasured
+    a sh:NodeShape ;
+    rdfs:label "cdif:VariableMeasured" ;
+    sh:description """A variable described with the schema.org PropertyValue shape at schema:variableMeasured (Core IG, "Polymorphism of PropertyValue"). Serialized as schema:PropertyValue; a cdi:InstanceVariable may carry it as a co-type when Discovery and Data Description are composed (D58).
+
+Source definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:alternateName ;
+        sh:name "schema:alternateName" ;
+        sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:propertyID ;
+        sh:name "schema:propertyID" ;
+        sh:description "Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:measurementTechnique ;
+        sh:name "schema:measurementTechnique" ;
+        sh:description "Source definition: A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and \"knowledge graphs\". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: \"mass spectrometry\" or \"nmr spectroscopy\" or \"colorimetry\" or \"immunofluorescence\". If the variableMeasured is \"depression rating\", the measurementTechnique could be \"Zung Scale\" or \"HAM-D\" or \"Beck Depression Inventory\". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:unitText ;
+        sh:name "schema:unitText" ;
+        sh:description "Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:unitCode ;
+        sh:name "schema:unitCode" ;
+        sh:description "Source definition: The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:minValue ;
+        sh:name "schema:minValue" ;
+        sh:description "Source definition: The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] ,
+        [
+        sh:path schema:maxValue ;
+        sh:name "schema:maxValue" ;
+        sh:description "Source definition: The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_LabeledLink-stub
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:dqv_QualityMeasurement
+    a sh:NodeShape ;
+    rdfs:label "dqv:QualityMeasurement" ;
+    sh:description "Source definition: Represents the evaluation of a given dataset (or dataset distribution) against a specific quality metric. [DQV 2016: http://www.w3.org/ns/dqv#QualityMeasurement]" ;
+    sh:targetClass dqv:QualityMeasurement ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue dqv:QualityMeasurement
+    ] ,
+        [
+        sh:path dqv:isMeasurementOf ;
+        sh:name "dqv:isMeasurementOf" ;
+        sh:description "Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path dqv:value ;
+        sh:name "dqv:value" ;
+        sh:description "Source definition: Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset" ;
+    sh:description """A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] ,
+        [
+        sh:path schema:measurementTechnique ;
+        sh:name "schema:measurementTechnique" ;
+        sh:description "Source definition: A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and \"knowledge graphs\". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: \"mass spectrometry\" or \"nmr spectroscopy\" or \"colorimetry\" or \"immunofluorescence\". If the variableMeasured is \"depression rating\", the measurementTechnique could be \"Zung Scale\" or \"HAM-D\" or \"Beck Depression Inventory\". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:variableMeasured ;
+        sh:name "schema:variableMeasured" ;
+        sh:description "Source definition: The variableMeasured property can indicate (repeated as necessary) the variables that are measured in some dataset, either described as text or as pairs of identifier and description using PropertyValue, or more explicitly as a StatisticalVariable. [schema.org: https://schema.org/variableMeasured]" ;
+        sh:node shp:cdif_VariableMeasured
+    ] ,
+        [
+        sh:path schema:spatialCoverage ;
+        sh:name "schema:spatialCoverage" ;
+        sh:description "Source definition: The spatialCoverage of a CreativeWork indicates the place(s) which are the focus of the content. It is a subproperty of contentLocation intended primarily for more technical and detailed materials. For example with a Dataset, it indicates areas that the dataset describes: a dataset of New York weather would have spatialCoverage which was the place: the state of New York. [schema.org: https://schema.org/spatialCoverage]" ;
+        sh:node shp:schema_Place
+    ] ,
+        [
+        sh:path schema:temporalCoverage ;
+        sh:name "schema:temporalCoverage" ;
+        sh:description "Source definition: The temporalCoverage of a CreativeWork indicates the period that the content applies to, i.e. that it describes, either as a DateTime or as a textual string indicating a time period in ISO 8601 time interval format. In the case of a Dataset it will typically indicate the relevant time period in a precise notation (e.g. for a 2011 census dataset, the year 2011 would be written \"2011/2012\"). Other forms of content, e.g. ScholarlyArticle, Book, TVSeries or TVEpisode, may indicate their temporalCoverage in broader terms - textually or via well-known URL. Written works such as books may sometimes have precise temporal coverage too, e.g. a work set in 1939 - 1945 can be indicated in ISO 8601 interval format format via \"1939/1945\". Open-ended date ranges can be written with \"..\" in place of the end date. For example, \"2015-11/..\" indicates a range beginning in November 2015 and with no specified final date. This is tentative and might be updated in future when ISO 8601 is officially updated. [schema.org: https://schema.org/temporalCoverage]" ;
+        sh:or ( [
+                sh:node shp:time_ProperInterval
+            ] [
+                sh:node shp:time_Instant
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^([1-2][0-9]{3}(-(0[1-9]|1[0-2])(-([0-2][0-9]|3[0-1]))?)?|\\.\\.)/([1-2][0-9]{3}(-(0[1-9]|1[0-2])(-([0-2][0-9]|3[0-1]))?)?|\\.\\.)$" ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path dqv:hasQualityMeasurement ;
+        sh:name "dqv:hasQualityMeasurement" ;
+        sh:description "Source definition: Refers to the performed quality measurements. Quality measurements can be performed to any kind of resource (e.g., a dataset, a linkset, a graph, a set of triples). However, in the DQV context, this property is generally expected to be used in statements in which subjects are instances of dcat:Dataset or dcat:Distribution. [DQV 2016: http://www.w3.org/ns/dqv#hasQualityMeasurement]" ;
+        sh:node shp:dqv_QualityMeasurement
+    ] .
+
+shp:schema_Dataset-target
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset (target, D59 (1))" ;
+    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:node shp:schema_Dataset
+        ] ) .
+
+shp:schema_DefinedTerm
+    a sh:NodeShape ;
+    rdfs:label "schema:DefinedTerm" ;
+    sh:description """A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.
+
+Source definition: A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]""" ;
+    sh:targetClass schema:DefinedTerm ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DefinedTerm
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:termCode ;
+        sh:name "schema:termCode" ;
+        sh:description """Source definition: A code that identifies this DefinedTerm within a DefinedTermSet. [schema.org: https://schema.org/termCode]
+
+Profile note (cdifDiscovery): A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation.""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:inDefinedTermSet ;
+        sh:name "schema:inDefinedTermSet" ;
+        sh:description "Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:schema_GeoCoordinates
+    a sh:NodeShape ;
+    rdfs:label "schema:GeoCoordinates" ;
+    sh:description """A point location specified with latitude and longitude in decimal degrees, using the WGS84 spatial reference system.
+
+Source definition: The geographic coordinates of a place or event. [schema.org: https://schema.org/GeoCoordinates]""" ;
+    sh:targetClass schema:GeoCoordinates ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:GeoCoordinates
+    ] ,
+        [
+        sh:path schema:latitude ;
+        sh:name "schema:latitude" ;
+        sh:description "Source definition: The latitude of a location. For example \\37.42242\\ (WGS 84). [schema.org: https://schema.org/latitude]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] ,
+        [
+        sh:path schema:longitude ;
+        sh:name "schema:longitude" ;
+        sh:description "Source definition: The longitude of a location. For example \\-122.08585\\ (WGS 84). [schema.org: https://schema.org/longitude]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] .
+
+shp:schema_GeoShape
+    a sh:NodeShape ;
+    rdfs:label "schema:GeoShape" ;
+    sh:description """CDIF limits schema:GeoShape to a box or line (schema.org includes other options). Point locations are tuples of {latitude east-longitude} (y x). (documentation from Science on Schema.org (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#spatial-coverage) see details there)
+
+Source definition: The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude pairs. Either whitespace or commas can be used to separate latitude and longitude; whitespace should be used when writing a list of several such points. [schema.org: https://schema.org/GeoShape]""" ;
+    sh:targetClass schema:GeoShape ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:GeoShape
+    ] ,
+        [
+        sh:path schema:box ;
+        sh:name "schema:box" ;
+        sh:description "Source definition: A box is the area enclosed by the rectangle formed by two points. The first point is the lower corner, the second point is the upper corner. A box is expressed as two points separated by a space character. [schema.org: https://schema.org/box]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:line ;
+        sh:name "schema:line" ;
+        sh:description "Source definition: A line is a point-to-point path consisting of two or more points. A line is expressed as a series of two or more point objects separated by space. [schema.org: https://schema.org/line]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:schema_Place
+    a sh:NodeShape ;
+    rdfs:label "schema:Place" ;
+    sh:description "Source definition: Entities that have a somewhat fixed, physical extension. [schema.org: https://schema.org/Place]" ;
+    sh:targetClass schema:Place ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Place
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:alternateName ;
+        sh:name "schema:alternateName" ;
+        sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:geo ;
+        sh:name "schema:geo" ;
+        sh:description "Source definition: The geo coordinates of the place. [schema.org: https://schema.org/geo]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_GeoCoordinates
+            ] [
+                sh:node shp:schema_GeoShape
+            ] )
+    ] ,
+        [
+        sh:path geosparql:hasGeometry ;
+        sh:name "geosparql:hasGeometry" ;
+        sh:description "Source definition: A spatial representation for a given Feature. [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#hasGeometry]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:sf_Point
+            ] [
+                sh:node shp:sf_LineString
+            ] [
+                sh:node shp:sf_Polygon
+            ] [
+                sh:node shp:sf_MultiPoint
+            ] [
+                sh:node shp:sf_MultiLineString
+            ] [
+                sh:node shp:sf_MultiPolygon
+            ] [
+                sh:node shp:sf_GeometryCollection
+            ] )
+    ] .
+
+shp:schema_PropertyValueSpecification
+    a sh:NodeShape ;
+    rdfs:label "schema:PropertyValueSpecification" ;
+    sh:description """Description of the kind of value expected for a parameter value.
+
+Source definition: A Property value specification. [schema.org: https://schema.org/PropertyValueSpecification]
+
+Profile notes (cdifDiscovery): Description of the kind of value expected for a variable.""" ;
+    sh:targetClass schema:PropertyValueSpecification ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValueSpecification
+    ] ,
+        [
+        sh:path schema:valueName ;
+        sh:name "schema:valueName" ;
+        sh:description "Source definition: Indicates the name of the PropertyValueSpecification to be used in URL templates and form encoding in a manner analogous to HTML's input@name. [schema.org: https://schema.org/valueName]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:valueRequired ;
+        sh:name "schema:valueRequired" ;
+        sh:description "Source definition: Whether the property must be filled in to complete the action. Default is false. [schema.org: https://schema.org/valueRequired]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path schema:valuePattern ;
+        sh:name "schema:valuePattern" ;
+        sh:description "Source definition: Specifies a regular expression for testing literal values according to the HTML spec. [schema.org: https://schema.org/valuePattern]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:sf_GeometryCollection
+    a sh:NodeShape ;
+    rdfs:label "sf:GeometryCollection" ;
+    sh:description "Source definition: A GeometryCollection is a geometric object that is a collection of some number of geometric objects. All the elements in a GeometryCollection shall be in the same Spatial Reference System. This is also the Spatial Reference System for the GeometryCollection. GeometryCollection places no other constraints on its elements. Subclasses of GeometryCollection may restrict membership based on dimension and may also place other constraints on the degree of spatial overlap between elements. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#GeometryCollection]" ;
+    sh:targetClass sf:GeometryCollection ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:GeometryCollection
+    ] ,
+        [
+        sh:path geosparql:asWKT ;
+        sh:name "geosparql:asWKT" ;
+        sh:description """geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"
+
+Source definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]""" ;
+        sh:minCount 1 ;
+        sh:datatype geosparql:wktLiteral
+    ] .
+
+shp:sf_LineString
+    a sh:NodeShape ;
+    rdfs:label "sf:LineString" ;
+    sh:description "Source definition: A LineString is a Curve with linear interpolation between Points. Each consecutive pair of Points defines a Line segment. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#LineString]" ;
+    sh:targetClass sf:LineString ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:LineString
+    ] ,
+        [
+        sh:path geosparql:asWKT ;
+        sh:name "geosparql:asWKT" ;
+        sh:description """geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"
+
+Source definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]""" ;
+        sh:minCount 1 ;
+        sh:datatype geosparql:wktLiteral
+    ] .
+
+shp:sf_MultiLineString
+    a sh:NodeShape ;
+    rdfs:label "sf:MultiLineString" ;
+    sh:description "Source definition: A MultiLineString is a MultiCurve whose elements are LineStrings. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiLineString]" ;
+    sh:targetClass sf:MultiLineString ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:MultiLineString
+    ] ,
+        [
+        sh:path geosparql:asWKT ;
+        sh:name "geosparql:asWKT" ;
+        sh:description """geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"
+
+Source definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]""" ;
+        sh:minCount 1 ;
+        sh:datatype geosparql:wktLiteral
+    ] .
+
+shp:sf_MultiPoint
+    a sh:NodeShape ;
+    rdfs:label "sf:MultiPoint" ;
+    sh:description "Source definition: A MultiPoint is a 0-dimensional GeometryCollection. The elements of a MultiPoint are restricted to Points. ThePoints are not connected or ordered in any semantically important way. A MultiPoint is simple if no two Points in the MultiPoint are equal (have identical coordinate values in X and Y). Every MultiPoint is spatially equal to a simple Multipoint. The boundary of a MultiPoint is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPoint]" ;
+    sh:targetClass sf:MultiPoint ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:MultiPoint
+    ] ,
+        [
+        sh:path geosparql:asWKT ;
+        sh:name "geosparql:asWKT" ;
+        sh:description """geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"
+
+Source definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]""" ;
+        sh:minCount 1 ;
+        sh:datatype geosparql:wktLiteral
+    ] .
+
+shp:sf_MultiPolygon
+    a sh:NodeShape ;
+    rdfs:label "sf:MultiPolygon" ;
+    sh:description "Source definition: A MultiPolygon is a MultiSurface whose elements are Polygons. The assertions for MultiPolygons are as follows. a) The interiors of 2 Polygons that are elements of a MultiPolygon may not intersect. b) The boundaries of any 2 Polygons that are elements of a MultiPolygon may not cross and may touch at only a finite number of Points. c) A MultiPolygon is defined as topologically closed. d) A MultiPolygon may not have cut lines, spikes or punctures, a MultiPolygon is a regular closed Point set, e) The interior of a MultiPolygon with more than 1 Polygon is not connected; the number of connected components of the interior of a MultiPolygon is equal to the number of Polygons in the MultiPolygon. The boundary of a MultiPolygon is a set of closed Curves (LineStrings) corresponding to the boundaries of its element Polygons. Each Curve in the boundary of the MultiPolygon is in the boundary of exactly 1 element Polygon, and every Curve in the boundary of an element Polygon is in the boundary of the MultiPolygon. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPolygon]" ;
+    sh:targetClass sf:MultiPolygon ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:MultiPolygon
+    ] ,
+        [
+        sh:path geosparql:asWKT ;
+        sh:name "geosparql:asWKT" ;
+        sh:description """geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"
+
+Source definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]""" ;
+        sh:minCount 1 ;
+        sh:datatype geosparql:wktLiteral
+    ] .
+
+shp:sf_Point
+    a sh:NodeShape ;
+    rdfs:label "sf:Point" ;
+    sh:description "Source definition: A Point is a 0-dimensional geometric object and represents a single location in coordinate space. A Point has an x-coordinate value, a y-coordinate value. If called for by the associated Spatial Reference System, it may also have coordinate values for z and m. The boundary of a Point is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Point]" ;
+    sh:targetClass sf:Point ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:Point
+    ] ,
+        [
+        sh:path geosparql:asWKT ;
+        sh:name "geosparql:asWKT" ;
+        sh:description """geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"
+
+Source definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]""" ;
+        sh:minCount 1 ;
+        sh:datatype geosparql:wktLiteral
+    ] .
+
+shp:sf_Polygon
+    a sh:NodeShape ;
+    rdfs:label "sf:Polygon" ;
+    sh:description "Source definition: A Polygon is a planar Surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior boundary defines a hole in the Polygon. The exterior boundary LinearRing defines the top of the surface which is the side of the surface from which the exterior boundary appears to traverse the boundary in a counter clockwise direction. The interior LinearRings will have the opposite orientation, and appear as clockwise when viewed from the top, The assertions for Polygons (the rules that define valid Polygons) are as follows: a) Polygons are topologically closed; b) The boundary of a Polygon consists of a set of LinearRings that make up its exterior and interior boundaries; c) No two Rings in the boundary cross and the Rings in the boundary of a Polygon may intersect at a Point but only as a tangent. d) A Polygon may not have cut lines, spikes or punctures. e) The interior of every Polygon is a connected point set; f) The exterior of a Polygon with 1 or more holes is not connected. Each hole defines a connected component of the exterior. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Polygon]" ;
+    sh:targetClass sf:Polygon ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue sf:Polygon
+    ] ,
+        [
+        sh:path geosparql:asWKT ;
+        sh:name "geosparql:asWKT" ;
+        sh:description """geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"
+
+Source definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]""" ;
+        sh:minCount 1 ;
+        sh:datatype geosparql:wktLiteral
+    ] .
+
+shp:time_Instant
+    a sh:NodeShape ;
+    rdfs:label "time:Instant" ;
+    sh:description "Source definition: A temporal entity with zero extent or duration [OWL-Time 2016 (published version): http://www.w3.org/2006/time#Instant]" ;
+    sh:targetClass time:Instant ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue time:Instant
+    ] ,
+        [
+        sh:path time:inTimePosition ;
+        sh:name "time:inTimePosition" ;
+        sh:description "Source definition: Position of a time instant expressed as a TimePosition [OWL-Time 2016 (published version): http://www.w3.org/2006/time#inTimePosition]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:time_TimePosition
+    ] .
+
+shp:time_ProperInterval
+    a sh:NodeShape ;
+    rdfs:label "time:ProperInterval" ;
+    sh:description """Intervals can be bounded by named ordinal eras (e.g. Jurassic, Tang dynasty, Paleolithic) identified by URI, or by numeric bounds that are time coordinates in a specified reference system (implemented by the TimePosition data type). This implementation is a simplified profile based on the W3C OWL time specification (https://www.w3.org/TR/owl-time/), using the http://www.w3.org/2006/time# namespace, which is included in the default context for this profile.
+
+Source definition: A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different [OWL-Time 2016 (published version): http://www.w3.org/2006/time#ProperInterval]""" ;
+    sh:targetClass time:ProperInterval ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue time:ProperInterval
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path time:intervalStartedBy ;
+        sh:name "time:intervalStartedBy" ;
+        sh:description """identifier for a named time ordinal era that is older bound of time interval, e.g. 'isc:LowerDevonian'
+
+Source definition: If a proper interval T1 is intervalStarted another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is after the end of T2. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#intervalStartedBy]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path time:intervalFinishedBy ;
+        sh:name "time:intervalFinishedBy" ;
+        sh:description """identifier for a named time ordinal era that is younger bound of time interval, e.g. 'isc:LowerDevonian'
+
+Source definition: If a proper interval T1 is intervalFinishedBy another proper interval T2, then the beginning of T1 is before the beginning of T2, and the end of T1 is coincident with the end of T2. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#intervalFinishedBy]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path time:hasBeginning ;
+        sh:name "time:hasBeginning" ;
+        sh:description """Temporal position for the beginning (older bound) of the interval, located by a numeric value in a temporal reference system
+
+Source definition: Beginning of a temporal entity. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasBeginning]""" ;
+        sh:maxCount 1 ;
+        sh:node shp:time_Instant
+    ] ,
+        [
+        sh:path time:hasEnd ;
+        sh:name "time:hasEnd" ;
+        sh:description """Temporal position for the end (younger bound) of the interval, located by a numeric value in a temporal reference system
+
+Source definition: End of a temporal entity. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasEnd]""" ;
+        sh:maxCount 1 ;
+        sh:node shp:time_Instant
+    ] .
+
+shp:time_TimePosition
+    a sh:NodeShape ;
+    rdfs:label "time:TimePosition" ;
+    sh:description "Source definition: A temporal position described using either a (nominal) value from an ordinal reference system, or a (numeric) value in a temporal coordinate system. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#TimePosition]" ;
+    sh:targetClass time:TimePosition ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue time:TimePosition
+    ] ,
+        [
+        sh:path time:hasTRS ;
+        sh:name "time:hasTRS" ;
+        sh:description """identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime
+
+Source definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path time:numericPosition ;
+        sh:name "time:numericPosition" ;
+        sh:description """Number that locates a temporal position in the reference frame defined by the hasTRS property.
+
+Source definition: The (numeric) value indicating position within a temporal coordinate system [OWL-Time 2016 (published version): http://www.w3.org/2006/time#numericPosition]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] .
+
+shp:rule-ruleDISCConformance-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "ruleDISCConformance on schema:Dataset" ;
+    sh:message "A record of cdifDiscovery declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                sh:hasValue <https://w3id.org/cdif/discovery/1.1>
+            ]
+        ] ) .
+
+shp:rule-R-DISC-01-schema_Place
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-01 on schema:Place" ;
+    sh:message "R-DISC-01: A place needs a name, an identifier, a geo location or a geometry." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Place ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:name ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:identifier ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:geo ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path geosparql:hasGeometry ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-10e-schema_Place
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-10e on schema:Place" ;
+    sh:message "R-CORE-10e: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Place ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:node [
+                    sh:or ( [
+                            sh:not [
+                                sh:nodeKind sh:Literal
+                            ]
+                        ] [
+                            sh:not [
+                                sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-DISC-02-schema_GeoShape
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-02 on schema:GeoShape" ;
+    sh:message "R-DISC-02: A GeoShape needs a box or a line." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:GeoShape ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:box ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:line ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DISC-03-time_ProperInterval
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-03 on time:ProperInterval" ;
+    sh:message "R-DISC-03: An interval is bounded either by eras or by numeric positions, not both." ;
+    sh:severity sh:Violation ;
+    sh:targetClass time:ProperInterval ;
+    sh:not [
+        sh:and ( [
+                sh:or ( [
+                        sh:property [
+                            sh:path time:intervalStartedBy ;
+                            sh:minCount 1
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path time:intervalFinishedBy ;
+                            sh:minCount 1
+                        ]
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:property [
+                            sh:path time:hasBeginning ;
+                            sh:minCount 1
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path time:hasEnd ;
+                            sh:minCount 1
+                        ]
+                    ] )
+            ] )
+    ] .
+
+shp:rule-R-DISC-04-time_ProperInterval
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-04 on time:ProperInterval" ;
+    sh:message "R-DISC-04: An interval has at least one bound." ;
+    sh:severity sh:Violation ;
+    sh:targetClass time:ProperInterval ;
+    sh:or ( [
+            sh:property [
+                sh:path time:intervalStartedBy ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path time:intervalFinishedBy ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path time:hasBeginning ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path time:hasEnd ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DISC-05-sf_Point
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-05 on sf:Point" ;
+    sh:message "R-DISC-05: The WKT of a sf:Point starts with the keyword POINT (after an optional CRS IRI; Z, M or ZM and EMPTY allowed)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass sf:Point ;
+    sh:and ( [
+            sh:property [
+                sh:path geosparql:asWKT ;
+                sh:pattern "^(<[^>]+>\\s+)?POINT(\\s*(Z|M|ZM))?\\s*(\\(|EMPTY)"
+            ]
+        ] ) .
+
+shp:rule-R-DISC-06-sf_LineString
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-06 on sf:LineString" ;
+    sh:message "R-DISC-06: The WKT of a sf:LineString starts with the keyword LINESTRING (after an optional CRS IRI; Z, M or ZM and EMPTY allowed)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass sf:LineString ;
+    sh:and ( [
+            sh:property [
+                sh:path geosparql:asWKT ;
+                sh:pattern "^(<[^>]+>\\s+)?LINESTRING(\\s*(Z|M|ZM))?\\s*(\\(|EMPTY)"
+            ]
+        ] ) .
+
+shp:rule-R-DISC-07-sf_Polygon
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-07 on sf:Polygon" ;
+    sh:message "R-DISC-07: The WKT of a sf:Polygon starts with the keyword POLYGON (after an optional CRS IRI; Z, M or ZM and EMPTY allowed)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass sf:Polygon ;
+    sh:and ( [
+            sh:property [
+                sh:path geosparql:asWKT ;
+                sh:pattern "^(<[^>]+>\\s+)?POLYGON(\\s*(Z|M|ZM))?\\s*(\\(|EMPTY)"
+            ]
+        ] ) .
+
+shp:rule-R-DISC-08-sf_MultiPoint
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-08 on sf:MultiPoint" ;
+    sh:message "R-DISC-08: The WKT of a sf:MultiPoint starts with the keyword MULTIPOINT (after an optional CRS IRI; Z, M or ZM and EMPTY allowed)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass sf:MultiPoint ;
+    sh:and ( [
+            sh:property [
+                sh:path geosparql:asWKT ;
+                sh:pattern "^(<[^>]+>\\s+)?MULTIPOINT(\\s*(Z|M|ZM))?\\s*(\\(|EMPTY)"
+            ]
+        ] ) .
+
+shp:rule-R-DISC-09-sf_MultiLineString
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-09 on sf:MultiLineString" ;
+    sh:message "R-DISC-09: The WKT of a sf:MultiLineString starts with the keyword MULTILINESTRING (after an optional CRS IRI; Z, M or ZM and EMPTY allowed)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass sf:MultiLineString ;
+    sh:and ( [
+            sh:property [
+                sh:path geosparql:asWKT ;
+                sh:pattern "^(<[^>]+>\\s+)?MULTILINESTRING(\\s*(Z|M|ZM))?\\s*(\\(|EMPTY)"
+            ]
+        ] ) .
+
+shp:rule-R-DISC-10-sf_MultiPolygon
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-10 on sf:MultiPolygon" ;
+    sh:message "R-DISC-10: The WKT of a sf:MultiPolygon starts with the keyword MULTIPOLYGON (after an optional CRS IRI; Z, M or ZM and EMPTY allowed)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass sf:MultiPolygon ;
+    sh:and ( [
+            sh:property [
+                sh:path geosparql:asWKT ;
+                sh:pattern "^(<[^>]+>\\s+)?MULTIPOLYGON(\\s*(Z|M|ZM))?\\s*(\\(|EMPTY)"
+            ]
+        ] ) .
+
+shp:rule-R-DISC-11-sf_GeometryCollection
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-11 on sf:GeometryCollection" ;
+    sh:message "R-DISC-11: The WKT of a sf:GeometryCollection starts with the keyword GEOMETRYCOLLECTION (after an optional CRS IRI; Z, M or ZM and EMPTY allowed)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass sf:GeometryCollection ;
+    sh:and ( [
+            sh:property [
+                sh:path geosparql:asWKT ;
+                sh:pattern "^(<[^>]+>\\s+)?GEOMETRYCOLLECTION(\\s*(Z|M|ZM))?\\s*(\\(|EMPTY)"
+            ]
+        ] ) .
+
+shp:rule-R-CORE-10b-cdif_VariableMeasured
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-10b on cdif:VariableMeasured" ;
+    sh:message "R-CORE-10b: A URI- or CURIE-like value of schema:propertyID is written as {\"@id\": ...}, not as a string." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:variableMeasured ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:propertyID ;
+                sh:node [
+                    sh:or ( [
+                            sh:not [
+                                sh:nodeKind sh:Literal
+                            ]
+                        ] [
+                            sh:not [
+                                sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-DISC-12-cdif_VariableMeasured
+    a sh:NodeShape ;
+    rdfs:label "R-DISC-12 on cdif:VariableMeasured" ;
+    sh:message "R-DISC-12: The minimum value of a measured variable is not greater than its maximum value (schema.org: minValue and maxValue are the lower and the upper value of the characteristic)." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:variableMeasured ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:minValue ;
+                sh:lessThanOrEquals schema:maxValue
+            ]
+        ] ) .
+
+shp:rule-recDISCVariableMeasuredPropertyID-cdif_VariableMeasured
+    a sh:NodeShape ;
+    rdfs:label "recDISCVariableMeasuredPropertyID on cdif:VariableMeasured" ;
+    sh:message "schema:propertyID is recommended on cdif:VariableMeasured in cdifDiscovery: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf schema:variableMeasured ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:propertyID ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-rangeGeoCoordinatesLatitude-schema_GeoCoordinates
+    a sh:NodeShape ;
+    rdfs:label "rangeGeoCoordinatesLatitude on schema:GeoCoordinates" ;
+    sh:message "Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:GeoCoordinates ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:latitude ;
+                sh:minInclusive -90 ;
+                sh:maxInclusive 90
+            ]
+        ] ) .
+
+shp:rule-rangeGeoCoordinatesLongitude-schema_GeoCoordinates
+    a sh:NodeShape ;
+    rdfs:label "rangeGeoCoordinatesLongitude on schema:GeoCoordinates" ;
+    sh:message "Every value of schema:longitude on schema:GeoCoordinates must be between -180 and 180 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:GeoCoordinates ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:longitude ;
+                sh:minInclusive -180 ;
+                sh:maxInclusive 180
+            ]
+        ] ) .
+
+shp:cdif_Identifier-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:Identifier (not selected)" ;
+    sh:description "cdif:Identifier: not selected by cdifDiscovery. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNode ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] .
+
+shp:cdif_LabeledLink-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:LabeledLink (not selected)" ;
+    sh:description "cdif:LabeledLink: not selected by cdifDiscovery. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork
+    ] .
+
+shp:skos_Concept-stub
+    a sh:NodeShape ;
+    rdfs:label "skos:Concept (not selected)" ;
+    sh:description "skos:Concept: not selected by cdifDiscovery. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept
+    ] .

@@ -4,7 +4,7 @@ Every element gets its xmi:id (D42) when it is created and is registered in its 
 are referenced by xmi:id, or by HREF + name for the UML standard primitive types (String, Integer, Boolean; D46, D48),
 which the XMI writer (Stage 3) writes as href to the OMG PrimitiveTypes library.
 
-Unnamed sub-elements (generalization, ownedEnd, lowerValue, upperValue, defaultValue, specification, ownedComment)
+Unnamed sub-elements (generalization, ownedEnd, lowerValue, upperValue, defaultValue, ownedComment)
 get their ids from the owner's id plus the fixed suffix (D42 (1)); the writer computes them, the model does not
 register them, except the association's ownedEnd, which is a Property in its own right.
 """

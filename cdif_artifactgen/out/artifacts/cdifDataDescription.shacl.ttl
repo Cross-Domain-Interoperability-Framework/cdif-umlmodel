@@ -1,0 +1,2273 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
+@prefix cdif: <https://w3id.org/cdif/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/cdif/data_description/1.1/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/cdif/data_description/1.1/shapes>
+    a owl:Ontology ;
+    rdfs:label "CDIF Data Description 1.1 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifDataDescription (https://w3id.org/cdif/data_description/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_description/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+
+shp:cdi_CategoryStatistics
+    a sh:NodeShape ;
+    rdfs:label "cdi:CategoryStatistics" ;
+    sh:description """Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+
+Source definition: Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]""" ;
+    sh:targetClass cdi:CategoryStatistics ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:CategoryStatistics
+    ] ,
+        [
+        sh:path cdif:for ;
+        sh:name "cdif:for" ;
+        sh:description """The Category this CategoryStatistics is for (inline CDIF Concept or an object reference).
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics_for_Category]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:skos_Concept-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:typeOfStatistic ;
+        sh:name "cdif:typeOfStatistic" ;
+        sh:description """Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
+
+Source definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:skos_Concept-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:statistic ;
+        sh:name "cdif:statistic" ;
+        sh:description "Per-category Statistic value objects, embedded (D60 (3))." ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdi_Statistic
+    ] ,
+        [
+        sh:path cdif:hasWeight ;
+        sh:name "cdif:hasWeight" ;
+        sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:appliesTo ;
+        sh:name "cdif:appliesTo" ;
+        sh:description "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable." ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:hasCategoryStatistics ;
+        sh:name "cdif:hasCategoryStatistics" ;
+        sh:description "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle." ;
+        sh:node shp:cdi_CategoryStatistics
+    ] .
+
+shp:cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "cdi:DescriptorVariable" ;
+    sh:description """A presentational variable found only in long-format datasets. Its values reference the variables whose values populate the row: a descriptor variable answers "which represented variable's value is in this row's value column?". Referenced from cdif:isDefinedByDescriptorVariable on a variable descriptor component.
+
+Source definition: Variable that provides codes for variable identification in the context of a data structure. Variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable]""" ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:DescriptorVariable
+    ] ,
+        [
+        sh:path cdif:name ;
+        sh:name "cdif:name" ;
+        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
+
+Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:hasValuesFrom ;
+        sh:name "cdif:hasValuesFrom" ;
+        sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdi_DescriptorValueDomain-stub
+    ] ,
+        [
+        sh:path cdif:physicalDataType ;
+        sh:name "cdif:physicalDataType" ;
+        sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
+
+Source definition: The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:role ;
+        sh:name "cdif:role" ;
+        sh:description """Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Enumeration: {UnitIdentifier, Measure, Attribute, Dimension, Descriptor, ReferenceVariable}
+
+Source definition: Role of the variable when no reusable data structure is available or necessary. The role can be any of the types of data structure components supported, e.g. identifier, measure, dimension, attribute, etc. (that means the data structure is not reused across physical data sets) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-role]""" ;
+        sh:maxCount 1 ;
+        sh:in ( "UnitIdentifier" "Measure" "Attribute" "Dimension" "Descriptor" "ReferenceVariable" )
+    ] ,
+        [
+        sh:path cdif:simpleUnitOfMeasure ;
+        sh:name "cdif:simpleUnitOfMeasure" ;
+        sh:description """Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.
+
+Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:uses ;
+        sh:name "cdif:uses" ;
+        sh:description """Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'
+
+Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:function ;
+        sh:name "cdif:function" ;
+        sh:description """Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm
+
+Source definition: Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]""" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:platformType ;
+        sh:name "cdif:platformType" ;
+        sh:description """The application or technical system context in which the variable has been realized, typically a statistical processing package or processing environment.type: string or cdifConceptOrTerm
+
+Source definition: Describes the application or technical system context in which the variable has been realized. Typically a statistical processing package or other processing environment. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-platformType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:source ;
+        sh:name "cdif:source" ;
+        sh:description """Reference capturing provenance information for this InstanceVariable, either a string citation or object reference to the source resource.
+
+Source definition: Reference capturing provenance information of the instance variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-source]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:isDescribedByStatisticsCollection ;
+        sh:name "cdif:isDescribedByStatisticsCollection" ;
+        sh:description """A StatisticsCollection holding summary / category statistics for this InstanceVariable. type: cdif:StatisticsCollection or object reference
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable_isDescribedBy_StatisticsCollection]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_StatisticsCollection
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:describedUnitOfMeasure ;
+        sh:name "cdif:describedUnitOfMeasure" ;
+        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:qualifies ;
+        sh:name "cdif:qualifies" ;
+        sh:description "Other components that this attribute qualifies." ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:takesSentinelValuesFrom ;
+        sh:name "cdif:takesSentinelValuesFrom" ;
+        sh:description """Sentinel (missing / not-applicable) values for this variable.
+
+Source definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]""" ;
+        sh:or ( [
+                sh:node shp:cdi_SentinelValueDomain
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSubstantiveValuesFrom ;
+        sh:name "cdif:takesSubstantiveValuesFrom" ;
+        sh:description """The set of valid, meaningful values for this variable.
+
+Source definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_SubstantiveValueDomain
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_RepresentedVariable-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "cdi:InstanceVariable" ;
+    sh:description "Source definition: Use of a represented variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable]" ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:InstanceVariable
+    ] ,
+        [
+        sh:path cdif:physicalDataType ;
+        sh:name "cdif:physicalDataType" ;
+        sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
+
+Source definition: The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:role ;
+        sh:name "cdif:role" ;
+        sh:description """Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Enumeration: {UnitIdentifier, Measure, Attribute, Dimension, Descriptor, ReferenceVariable}
+
+Source definition: Role of the variable when no reusable data structure is available or necessary. The role can be any of the types of data structure components supported, e.g. identifier, measure, dimension, attribute, etc. (that means the data structure is not reused across physical data sets) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-role]""" ;
+        sh:maxCount 1 ;
+        sh:in ( "UnitIdentifier" "Measure" "Attribute" "Dimension" "Descriptor" "ReferenceVariable" )
+    ] ,
+        [
+        sh:path cdif:simpleUnitOfMeasure ;
+        sh:name "cdif:simpleUnitOfMeasure" ;
+        sh:description """Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.
+
+Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]
+
+Profile note (cdifDataDescription): The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system)or needed (as in the case of broad agreement within the community of use [i.e., ISOcountry codes, currencies, etc. in SDMX]). Use cdif:describedUnitOfMeasure if there is a unit of measure definition from a published vocabulary that can be cited.  type: string""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:uses ;
+        sh:name "cdif:uses" ;
+        sh:description """Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'
+
+Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:function ;
+        sh:name "cdif:function" ;
+        sh:description """Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm
+
+Source definition: Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]""" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:platformType ;
+        sh:name "cdif:platformType" ;
+        sh:description """The application or technical system context in which the variable has been realized, typically a statistical processing package or processing environment.type: string or cdifConceptOrTerm
+
+Source definition: Describes the application or technical system context in which the variable has been realized. Typically a statistical processing package or other processing environment. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-platformType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:source ;
+        sh:name "cdif:source" ;
+        sh:description """Reference capturing provenance information for this InstanceVariable, either a string citation or object reference to the source resource.
+
+Source definition: Reference capturing provenance information of the instance variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-source]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:isDescribedByStatisticsCollection ;
+        sh:name "cdif:isDescribedByStatisticsCollection" ;
+        sh:description """A StatisticsCollection holding summary / category statistics for this InstanceVariable. type: cdif:StatisticsCollection or object reference
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable_isDescribedBy_StatisticsCollection]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_StatisticsCollection
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:describedUnitOfMeasure ;
+        sh:name "cdif:describedUnitOfMeasure" ;
+        sh:description """Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]
+
+Profile note (cdifDataDescription): The unit in which the data values are measured, expressed as a controlled-vocabulary entry. For a plain-string unit, use cdif:simpleUnitOfMeasure instead. type: cdifConceptOrTerm""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:qualifies ;
+        sh:name "cdif:qualifies" ;
+        sh:description "Other components that this attribute qualifies." ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:takesSentinelValuesFrom ;
+        sh:name "cdif:takesSentinelValuesFrom" ;
+        sh:description """Sentinel (missing / not-applicable) values for this variable.
+
+Source definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]
+
+Profile note (cdifDataDescription): an enumerated domain that specifies possible sentinel values used by a variable. Sentinel values are special values used to indicate various invalid conditions for a variable, e.g. below detection, missing value.  type: array of SentinelValueDomain or object reference to a SentinelValue Domain""" ;
+        sh:or ( [
+                sh:node shp:cdi_SentinelValueDomain
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSubstantiveValuesFrom ;
+        sh:name "cdif:takesSubstantiveValuesFrom" ;
+        sh:description """The set of valid, meaningful values for this variable.
+
+Source definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]
+
+Profile note (cdifDataDescription): Specification of the set of valid, meaningful values for a variable. Might be an enumeration/controlled vocabulary, a numeric limit, or constraints on strings - e.g. length, regular expressions. Array of SubstantiveValueDomain or object reference to SubstantiveValueDomain""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_SubstantiveValueDomain
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_RepresentedVariable-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_SentinelValueDomain
+    a sh:NodeShape ;
+    rdfs:label "cdi:SentinelValueDomain" ;
+    sh:description """The value domain of a variable's sentinel values: codes that stand for missing, not applicable or otherwise special values rather than for substantive data. It has the same shape as cdi:SubstantiveValueDomain (both specialize the abstract cdi:ValueDomain, D17); the two are distinguished by their @type, cdi:SentinelValueDomain or cdi:SubstantiveValueDomain (D11).
+
+Source definition: Value domain for a sentinel conceptual domain. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SentinelValueDomain]""" ;
+    sh:targetClass cdi:SentinelValueDomain ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:SentinelValueDomain
+    ] ,
+        [
+        sh:path cdif:takesValuesFrom ;
+        sh:name "cdif:takesValuesFrom" ;
+        sh:description """value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is  wrapper for a cdif codelist object.
+
+Source definition: Any subtype of an enumeration domain enumerating the set of valid values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain_takesValuesFrom_EnumerationDomain]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_EnumerationDomain
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueDomain-displayLabel]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:recommendedDataType ;
+        sh:name "cdif:recommendedDataType" ;
+        sh:description """The data type(s) that are recommended for use with this domain. type: array of xsdDataTypes.
+
+Source definition: The data types that are recommended for use with this domain. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueDomain-recommendedDataType]""" ;
+        sh:in ( "xsd:anyURI" "xsd:base64Binary" "xsd:boolean" "xsd:byte" "xsd:date" "xsd:dateTime" "xsd:decimal" "xsd:double" "xsd:float" "xsd:gDay" "xsd:gMonth" "xsd:gMonthDay" "xsd:gYear" "xsd:gYearMonth" "xsd:hexBinary" "xsd:int" "xsd:integer" "xsd:language" "xsd:long" "xsd:Name" "xsd:NCName" "xsd:NMTOKEN" "xsd:negativeInteger" "xsd:nonNegativeInteger" "xsd:nonPositiveInteger" "xsd:normalizedString" "xsd:positiveInteger" "xsd:short" "xsd:string" "xsd:time" "xsd:token" "xsd:unsignedByte" "xsd:unsignedInt" "xsd:unsignedLong" "xsd:unsignedShort" )
+    ] ,
+        [
+        sh:path cdif:isDescribedBy ;
+        sh:name "cdif:isDescribedBy" ;
+        sh:description """A cdif:ValueAndConceptDescription object or reference to a ValueAndConceptDescription. This is a formal description (ranges, patterns, classification level, expressions) of the values this domain admits.
+
+Source definition: A formal description of the set of valid values - for described value domains. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain_isDescribedBy_ValueAndConceptDescription]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_ValueAndConceptDescription
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_Statistic
+    a sh:NodeShape ;
+    rdfs:label "cdi:Statistic" ;
+    sh:description "Source definition: The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:property [
+        sh:path cdif:computationBase ;
+        sh:name "cdif:computationBase" ;
+        sh:description "Source definition: Defines the cases included in determining the statistic. The options are total = all cases, valid and missing (invalid); validOnly = Only valid values, missing (invalid) are not included in the calculation; missingOnly = Only missing (invalid) cases included in the calculation. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-computationBase]" ;
+        sh:maxCount 1 ;
+        sh:in ( "MissingOnly" "Total" "ValidOnly" )
+    ] ,
+        [
+        sh:path cdif:content ;
+        sh:name "cdif:content" ;
+        sh:description "Source definition: The value of the statistic expressed as a real number. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-content]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] ,
+        [
+        sh:path cdif:isWeighted ;
+        sh:name "cdif:isWeighted" ;
+        sh:description "Source definition: Set to True if the statistic is weighted. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-isWeighted]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:typeOfNumericValue ;
+        sh:name "cdif:typeOfNumericValue" ;
+        sh:description "Source definition: Indicate the type of numeric value as decimal, float, double. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-typeOfNumericValue]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:cdi_Statistics
+    a sh:NodeShape ;
+    rdfs:label "cdi:Statistics" ;
+    sh:description """A named bundle of one or more Statistic value objects for an instance variable, optionally weighted, optionally broken down by Category.
+
+Source definition: Statistics related to an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics]""" ;
+    sh:targetClass cdi:Statistics ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:Statistics
+    ] ,
+        [
+        sh:path cdif:typeOfStatistic ;
+        sh:name "cdif:typeOfStatistic" ;
+        sh:description """Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
+
+Source definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:skos_Concept-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:statistic ;
+        sh:name "cdif:statistic" ;
+        sh:description """Per-category Statistic value objects, embedded (D60 (3)).
+
+Source definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]""" ;
+        sh:maxCount 1 ;
+        sh:minCount 1
+    ] ,
+        [
+        sh:path ( cdif:statistic [
+                sh:zeroOrMorePath rdf:rest
+            ] rdf:first ) ;
+        sh:name "cdif:statistic (list members)" ;
+        sh:node shp:cdi_Statistic ;
+        sh:minCount 1
+    ] ,
+        [
+        sh:path cdif:hasWeight ;
+        sh:name "cdif:hasWeight" ;
+        sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:appliesTo ;
+        sh:name "cdif:appliesTo" ;
+        sh:description "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable." ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:hasCategoryStatistics ;
+        sh:name "cdif:hasCategoryStatistics" ;
+        sh:description "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle." ;
+        sh:node shp:cdi_CategoryStatistics
+    ] .
+
+shp:cdi_StatisticsCollection
+    a sh:NodeShape ;
+    rdfs:label "cdi:StatisticsCollection" ;
+    sh:description """Groups one or more Statistics nodes for an instance variable. A typical use is a dataset-level collection holding row-count / mean / stddev Statistics for each measured variable.
+
+Source definition: Collection of summary and category statistics for an instance variable [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection]""" ;
+    sh:targetClass cdi:StatisticsCollection ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:StatisticsCollection
+    ] ,
+        [
+        sh:path cdif:hasStatistics ;
+        sh:name "cdif:hasStatistics" ;
+        sh:description "Array of Statistic value objects carried by this collection (inline or @id-ref)." ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_Statistics
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasWeight ;
+        sh:name "cdif:hasWeight" ;
+        sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection_hasWeight_InstanceVariable]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:indexedBy ;
+        sh:name "cdif:indexedBy" ;
+        sh:description "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index— the collection-level coordinate space. Array of object references." ;
+        sh:nodeKind sh:IRI
+    ] .
+
+shp:cdi_SubstantiveValueDomain
+    a sh:NodeShape ;
+    rdfs:label "cdi:SubstantiveValueDomain" ;
+    sh:description """The substantive (meaningful-value) domain of a represented variable. It has the same shape as cdi:SentinelValueDomain; the two are distinguished by their @type (D11). May be an enumerated codelist or a value space described by cdi:ValueAndConceptDescription.
+
+Source definition: Value domain for a substantive conceptual domain. Typically a description and/or enumeration of allowed values of interest. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain]""" ;
+    sh:targetClass cdi:SubstantiveValueDomain ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:SubstantiveValueDomain
+    ] ,
+        [
+        sh:path cdif:takesValuesFrom ;
+        sh:name "cdif:takesValuesFrom" ;
+        sh:description """value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is  wrapper for a cdif codelist object.
+
+Source definition: Any subtype of an enumeration domain enumerating the set of valid values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain_takesValuesFrom_EnumerationDomain]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_EnumerationDomain
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueDomain-displayLabel]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:recommendedDataType ;
+        sh:name "cdif:recommendedDataType" ;
+        sh:description """The data type(s) that are recommended for use with this domain. type: array of xsdDataTypes.
+
+Source definition: The data types that are recommended for use with this domain. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueDomain-recommendedDataType]""" ;
+        sh:in ( "xsd:anyURI" "xsd:base64Binary" "xsd:boolean" "xsd:byte" "xsd:date" "xsd:dateTime" "xsd:decimal" "xsd:double" "xsd:float" "xsd:gDay" "xsd:gMonth" "xsd:gMonthDay" "xsd:gYear" "xsd:gYearMonth" "xsd:hexBinary" "xsd:int" "xsd:integer" "xsd:language" "xsd:long" "xsd:Name" "xsd:NCName" "xsd:NMTOKEN" "xsd:negativeInteger" "xsd:nonNegativeInteger" "xsd:nonPositiveInteger" "xsd:normalizedString" "xsd:positiveInteger" "xsd:short" "xsd:string" "xsd:time" "xsd:token" "xsd:unsignedByte" "xsd:unsignedInt" "xsd:unsignedLong" "xsd:unsignedShort" )
+    ] ,
+        [
+        sh:path cdif:isDescribedBy ;
+        sh:name "cdif:isDescribedBy" ;
+        sh:description """A cdif:ValueAndConceptDescription object or reference to a ValueAndConceptDescription. This is a formal description (ranges, patterns, classification level, expressions) of the values this domain admits.
+
+Source definition: A formal description of the set of valid values - for described value domains. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain_isDescribedBy_ValueAndConceptDescription]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_ValueAndConceptDescription
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_ValueAndConceptDescription
+    a sh:NodeShape ;
+    rdfs:label "cdi:ValueAndConceptDescription" ;
+    sh:description """A Formal description of a set of values.
+
+Source definition: Formal description of a set of values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription]""" ;
+    sh:targetClass cdi:ValueAndConceptDescription ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:ValueAndConceptDescription
+    ] ,
+        [
+        sh:path cdif:classificationLevel ;
+        sh:name "cdif:classificationLevel" ;
+        sh:description """Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type. type: Enumeration {Continuous, Interval, Nominal, Ordinal, Ratio}
+
+Source definition: Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-classificationLevel]""" ;
+        sh:maxCount 1 ;
+        sh:in ( "Continuous" "Interval" "Nominal" "Ordinal" "Ratio" )
+    ] ,
+        [
+        sh:path cdif:description ;
+        sh:name "cdif:description" ;
+        sh:description """A description of the value restrictions for this domainin human-readable language. type: string
+
+Source definition: A formal description of the set of values in human-readable language. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-description]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:formatPattern ;
+        sh:name "cdif:formatPattern" ;
+        sh:description """A pattern for a number as described in Unicode Locale Data Markup Language (LDML) (http://www.unicode.org/reports/tr35/tr35.html) Part 3: Numbers (http://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Format_Patterns) and Part 4. Dates (http://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns). Examples would be #,##0.### to describe the pattern for a decimal number, or yyyy.MM.ddTHH:mm:ss zzz for a datetime pattern..  type: string
+
+Source definition: A pattern for a number as described in Unicode Locale Data Markup Language (LDML) (http://www.unicode.org/reports/tr35/tr35.html) Part 3: Numbers (http://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Format_Patterns) and Part 4. Dates (http://www.unicode.org/reports/tr35/tr35-dates.html#Date_Format_Patterns) . Examples would be #,##0.### to describe the pattern for a decimal number, or yyyy.MM.dd G 'at' HH:mm:ss zzz for a datetime pattern. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-formatPattern]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:logicalExpression ;
+        sh:name "cdif:logicalExpression" ;
+        sh:description """A logical expression where the values of "x" making the expression true are the members of the set of valid values. For example, "(all reals x such that x > 0)" describes the real numbers greater than 0. type: string
+
+Source definition: A logical expression where the values of "x" making the expression true are the members of the set of valid values. For example, "(all reals x such that x > 0)" describes the real numbers greater than 0. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-logicalExpression]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:maximumValueExclusive ;
+        sh:name "cdif:maximumValueExclusive" ;
+        sh:description """A string denoting the maximum possible value (excluding this value). From the W3C  Recommendation "Metadata Vocabulary for Tabular Data" section 5.11.2: "maxExclusive: An atomic property that contains a single number or string that is the maximum valid value (exclusive). The value of this property becomes the maximum exclusive annotation for the described datatype. See Value Constraints in tabular-data-model (https://www.w3.org/TR/tabular-metadata/) for details." type: string
+
+Source definition: A string denoting the maximum possible value (excluding this value). From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "maxExclusive: An atomic property that contains a single number or string that is the maximum valid value (exclusive). The value of this property becomes the maximum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-maximumValueExclusive]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:maximumValueInclusive ;
+        sh:name "cdif:maximumValueInclusive" ;
+        sh:description """A string denoting the maximum possible value (including this value). From the W3C  Recommendation "Metadata Vocabulary for Tabular Data" section 5.11.2: "maxExclusive: An atomic property that contains a single number or string that is the maximum valid value (exclusive). The value of this property becomes the maximum exclusive annotation for the described datatype. See Value Constraints in tabular-data-model (https://www.w3.org/TR/tabular-metadata/) for details." type: string
+
+Source definition: A string denoting the maximum possible value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "maximum: An atomic property that contains a single number or string that is the maximum valid value (inclusive); equivalent to maxInclusive. The value of this property becomes the maximum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-maximumValueInclusive]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:minimumValueExclusive ;
+        sh:name "cdif:minimumValueExclusive" ;
+        sh:description """A string denoting the minimum possible value (excluding this value) (see above for origin). type: string
+
+Source definition: A string denoting the minimum possible value (excluding this value). From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "minExclusive: An atomic property that contains a single number or string that is the minimum valid value (exclusive). The value of this property becomes the minimum exclusive annotation for the described datatype. See Value Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-minimumValueExclusive]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:minimumValueInclusive ;
+        sh:name "cdif:minimumValueInclusive" ;
+        sh:description """A string denoting the minimum possible value (including this value) (see above for origin). type: string
+
+Source definition: A string denoting the minimum possible value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "minimum: An atomic property that contains a single number or string that is the minimum valid value (inclusive); equivalent to minInclusive. The value of this property becomes the minimum annotation for the described datatype. See Value Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-minimumValueInclusive]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:regularExpression ;
+        sh:name "cdif:regularExpression" ;
+        sh:description """A regular expression (https://en.wikipedia.org/wiki/Regular_expression) that defines the valid syntax for valid value strings. type: string
+
+Source definition: A regular expression where strings matching the expression belong to the set of valid values. Use typeOfContent to specify the syntax of the regularExpression found in content. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-regularExpression]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:cdif_EnumerationDomain
+    a sh:NodeShape ;
+    rdfs:label "cdif:EnumerationDomain" ;
+    sh:description "A wrapper acting as an extension point to allow a cdif Codelist to be documented as enumerated value domain." ;
+    sh:targetClass cdif:EnumerationDomain ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:EnumerationDomain
+    ] ,
+        [
+        sh:path cdif:identifier ;
+        sh:name "cdif:identifier" ;
+        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain-identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:references ;
+        sh:name "cdif:references" ;
+        sh:description """a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain.
+
+Source definition: Category set associated with the enumeration. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain_references_CategorySet]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:skos_ConceptScheme-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:purpose ;
+        sh:name "cdif:purpose" ;
+        sh:description """Intent or reason for the Enumerated Domain.    type: string
+
+Source definition: Intent or reason for the object/the description of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain-purpose]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:cdif_LocatorMapping
+    a sh:NodeShape ;
+    rdfs:label "cdif:LocatorMapping" ;
+    sh:description "extends cdif:PhysicalMapping. Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions." ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:LocatorMapping
+    ] ,
+        [
+        sh:path cdif:locator ;
+        sh:name "cdif:locator" ;
+        sh:description """Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). type: string
+
+Source definition: Logical expression which resolves to the value(s) whose position within the file is being described. May be a query string, a path expressions, etc. Must be meaningful in the context of the systems which are designed to operate on the type of structure of the file (i.e., an XPath expression for an XML file, SQL for relational data, etc.) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LocatorMapping-locator]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:index ;
+        sh:name "cdif:index" ;
+        sh:description """Non-negative integer that orders the fields in the data structure (column number). type: integer minimum: 0 description:
+
+Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMappingPosition-value]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:format ;
+        sh:name "cdif:format" ;
+        sh:description """type: string description: A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY.
+
+Source definition: This defines the format of the physical representation of the value. From https://www.w3.org/TR/tabular-metadata/ 5.11.2 format: "An atomic property that contains either a single string or an object that defines the format of a value of this type, used when parsing a string value as described in Parsing Cells in [tabular-data-model]. The value of this property becomes the format annotation for the described datatype." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4.2 "Formats for numeric datatypes" this may include decimalChar, groupChar, pattern "By default, numeric values must be in the formats defined in [xmlschema11-2]. It is not uncommon for numbers within tabular data to be formatted for human consumption, which may involve using commas for decimal points, grouping digits in the number using commas, or adding percent signs to the number." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4. Formats for Booleans " Boolean values may be represented in many ways aside from the standard 1 and 0 or true and false." See https://www.w3.org/TR/tabular-metadata/ 6.4.4. Formats for dates and times "By default, dates and times are assumed to be in the format defined in [xmlschema11-2]. However dates and times are commonly represented in tabular data in other formats." See https://www.w3.org/TR/tabular-metadata/ 6.4.5 Formats for durations "Durations MUST be formatted and interpreted as defined in [xmlschema11-2], using the [ISO8601] format -?PnYnMnDTnHnMnS. For example, the duration P1Y1D is used for a year and a day; the duration PT2H30M for 2 hours and 30 minutes." See https://www.w3.org/TR/tabular-metadata/ 6.4.6 Formats for other types "If the datatype base is not numeric, boolean, a date/time type, or a duration type, the datatype format annotation provides a regular expression for the string values, with syntax and processing defined by [ECMASCRIPT]. If the supplied value is not a valid regular expression, implementations MUST issue a warning and proceed as if no format had been provided." From DDI3.2 ManagedNumericRepresentation@format "A format for number expressed as a string." From DDI3.2 ManagedDateTimeRepresentation_DateFieldFormat "Describes the format of the date field, in formats such as YYYY/MM or MM-DD-YY, etc. If this element is omitted, then the format is assumed to be the XML Schema format corresponding to the type attribute value." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-format]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:physicalDataType ;
+        sh:name "cdif:physicalDataType" ;
+        sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
+
+Source definition: The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:numberPattern ;
+        sh:name "cdif:numberPattern" ;
+        sh:description """Number format pattern for the field. Note that text-format properties (column width, decimal/digit-group separators, display label) are specified in a TextMapping subclass instance. type: string
+
+Source definition: A pattern description of the format of a numeric value. In W3C part of the datatype format From https://www.w3.org/TR/tabular-metadata/ tabular 6.4.2 pattern: "A number format pattern as defined in [UAX35] http://www.unicode.org/reports/tr35/tr35-31/tr35-numbers.html#Number_Format_Patterns. Implementations MUST recognise number format patterns containing the symbols 0, #, the specified decimalChar (or "." if unspecified), the specified groupChar (or "," if unspecified), E, +, % and ‰. Implementations MAY additionally recognise number format patterns containing other special pattern characters defined in [UAX35]. If the supplied value is not a string, or if it contains an invalid number format pattern or uses special pattern characters that the implementation does not recognise, implementations MUST issue a warning and proceed as if the property had not been specified. If the datatype format annotation is a single string, this is interpreted in the same way as if it were an object with a pattern property whose value is that string. If the groupChar is specified, but no pattern is supplied, when parsing the string value of a cell against this format specification, implementations MUST recognise and parse numbers that consist of: an optional + or - sign, … Implementations MAY also recognise numeric values that are in any of the standard-decimal, standard-percent or standard-scientific formats listed in the Unicode Common Locale Data Repository. …" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-numberPattern]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:nullSequence ;
+        sh:name "cdif:nullSequence" ;
+        sh:description """character string that flags a null value for this variable. type: string
+
+Source definition: A string indicating a null value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 4.3: "null: the string or strings which cause the value of cells having string value matching any of these values to be null." From the same source, Inherited 5.7: "null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string ''. The value of this property becomes the null annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-nullSequence]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:defaultValue ;
+        sh:name "cdif:defaultValue" ;
+        sh:description """A default string indicating the value to substitute for an empty string. type: string
+
+Source definition: A default string indicating the value to substitute for an empty string. From https://www.w3.org/TR/tabular-metadata/ Inherited 5.7 "default - An atomic property holding a single string that is used to create a default value for the cell in cases where the original string value is an empty string. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the default property is the empty string, "". The value of this property becomes the default annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-defaultValue]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:scale ;
+        sh:name "cdif:scale" ;
+        sh:description """type: integer
+
+Source definition: The scale of the number expressed as an integer. A multiplier to be used in combination with the value to determine the measurement. (E.g., a number expressed in 100's with a value of 5 and a scale of 100 would be 500). [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-scale]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:decimalPositions ;
+        sh:name "cdif:decimalPositions" ;
+        sh:description """number of decimal positions in a decimal number value. type: integer
+
+Source definition: The number of decimal positions expressed as an integer. Used when the decimal position is implied (no decimal separator is present) See DDI 3.2 ManagedNumericRepresentation_decimalPositions [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-decimalPositions]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:minimumLength ;
+        sh:name "cdif:minimumLength" ;
+        sh:description """minimum number of characters in a string value. type: integer
+
+Source definition: The smallest possible value for the length of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "minLength: An atomic property that contains a single integer that is the minimum length of the value. The value of this property becomes the minimum length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-minimumLength]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:maximumLength ;
+        sh:name "cdif:maximumLength" ;
+        sh:description """maximum number of characters in a string value. type: integer
+
+Source definition: The largest possible value of the length of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "maxLength: A numeric atomic property that contains a single integer that is the maximum length of the value. The value of this property becomes the maximum length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-maximumLength]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:isRequired ;
+        sh:name "cdif:isRequired" ;
+        sh:description """flag to indicate if value is required. type: boolean
+
+Source definition: If the value of this property is True indicates that a value is required for the referenced instance variable. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.7 Inherited Properties: "required: A boolean atomic property taking a single value which indicates whether the cell value can be null. See Parsing Cells in [tabular-data-model] for more details. The default is false, which means cells can have null values. The value of this property becomes the required annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-isRequired]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:formatsInstanceVariable ;
+        sh:name "cdif:formatsInstanceVariable" ;
+        sh:description """Object reference to a variable defined in schema:variableMeasured.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping_formats_InstanceVariable]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+shp:cdif_PhysicalMapping
+    a sh:NodeShape ;
+    rdfs:label "cdif:PhysicalMapping" ;
+    sh:description "Defines implementation-specific properties for the representation of a variable in a dataset. Uses 2026 DDI-CDI update flat per-column mapping structure." ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:PhysicalMapping
+    ] ,
+        [
+        sh:path cdif:index ;
+        sh:name "cdif:index" ;
+        sh:description """Non-negative integer that orders the fields in the data structure (column number). type: integer minimum: 0 description:
+
+Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMappingPosition-value]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:format ;
+        sh:name "cdif:format" ;
+        sh:description """type: string description: A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY.
+
+Source definition: This defines the format of the physical representation of the value. From https://www.w3.org/TR/tabular-metadata/ 5.11.2 format: "An atomic property that contains either a single string or an object that defines the format of a value of this type, used when parsing a string value as described in Parsing Cells in [tabular-data-model]. The value of this property becomes the format annotation for the described datatype." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4.2 "Formats for numeric datatypes" this may include decimalChar, groupChar, pattern "By default, numeric values must be in the formats defined in [xmlschema11-2]. It is not uncommon for numbers within tabular data to be formatted for human consumption, which may involve using commas for decimal points, grouping digits in the number using commas, or adding percent signs to the number." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4. Formats for Booleans " Boolean values may be represented in many ways aside from the standard 1 and 0 or true and false." See https://www.w3.org/TR/tabular-metadata/ 6.4.4. Formats for dates and times "By default, dates and times are assumed to be in the format defined in [xmlschema11-2]. However dates and times are commonly represented in tabular data in other formats." See https://www.w3.org/TR/tabular-metadata/ 6.4.5 Formats for durations "Durations MUST be formatted and interpreted as defined in [xmlschema11-2], using the [ISO8601] format -?PnYnMnDTnHnMnS. For example, the duration P1Y1D is used for a year and a day; the duration PT2H30M for 2 hours and 30 minutes." See https://www.w3.org/TR/tabular-metadata/ 6.4.6 Formats for other types "If the datatype base is not numeric, boolean, a date/time type, or a duration type, the datatype format annotation provides a regular expression for the string values, with syntax and processing defined by [ECMASCRIPT]. If the supplied value is not a valid regular expression, implementations MUST issue a warning and proceed as if no format had been provided." From DDI3.2 ManagedNumericRepresentation@format "A format for number expressed as a string." From DDI3.2 ManagedDateTimeRepresentation_DateFieldFormat "Describes the format of the date field, in formats such as YYYY/MM or MM-DD-YY, etc. If this element is omitted, then the format is assumed to be the XML Schema format corresponding to the type attribute value." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-format]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:physicalDataType ;
+        sh:name "cdif:physicalDataType" ;
+        sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
+
+Source definition: The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:numberPattern ;
+        sh:name "cdif:numberPattern" ;
+        sh:description """Number format pattern for the field. Note that text-format properties (column width, decimal/digit-group separators, display label) are specified in a TextMapping subclass instance. type: string
+
+Source definition: A pattern description of the format of a numeric value. In W3C part of the datatype format From https://www.w3.org/TR/tabular-metadata/ tabular 6.4.2 pattern: "A number format pattern as defined in [UAX35] http://www.unicode.org/reports/tr35/tr35-31/tr35-numbers.html#Number_Format_Patterns. Implementations MUST recognise number format patterns containing the symbols 0, #, the specified decimalChar (or "." if unspecified), the specified groupChar (or "," if unspecified), E, +, % and ‰. Implementations MAY additionally recognise number format patterns containing other special pattern characters defined in [UAX35]. If the supplied value is not a string, or if it contains an invalid number format pattern or uses special pattern characters that the implementation does not recognise, implementations MUST issue a warning and proceed as if the property had not been specified. If the datatype format annotation is a single string, this is interpreted in the same way as if it were an object with a pattern property whose value is that string. If the groupChar is specified, but no pattern is supplied, when parsing the string value of a cell against this format specification, implementations MUST recognise and parse numbers that consist of: an optional + or - sign, … Implementations MAY also recognise numeric values that are in any of the standard-decimal, standard-percent or standard-scientific formats listed in the Unicode Common Locale Data Repository. …" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-numberPattern]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:nullSequence ;
+        sh:name "cdif:nullSequence" ;
+        sh:description """character string that flags a null value for this variable. type: string
+
+Source definition: A string indicating a null value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 4.3: "null: the string or strings which cause the value of cells having string value matching any of these values to be null." From the same source, Inherited 5.7: "null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string ''. The value of this property becomes the null annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-nullSequence]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:defaultValue ;
+        sh:name "cdif:defaultValue" ;
+        sh:description """A default string indicating the value to substitute for an empty string. type: string
+
+Source definition: A default string indicating the value to substitute for an empty string. From https://www.w3.org/TR/tabular-metadata/ Inherited 5.7 "default - An atomic property holding a single string that is used to create a default value for the cell in cases where the original string value is an empty string. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the default property is the empty string, "". The value of this property becomes the default annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-defaultValue]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:scale ;
+        sh:name "cdif:scale" ;
+        sh:description """type: integer
+
+Source definition: The scale of the number expressed as an integer. A multiplier to be used in combination with the value to determine the measurement. (E.g., a number expressed in 100's with a value of 5 and a scale of 100 would be 500). [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-scale]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:decimalPositions ;
+        sh:name "cdif:decimalPositions" ;
+        sh:description """number of decimal positions in a decimal number value. type: integer
+
+Source definition: The number of decimal positions expressed as an integer. Used when the decimal position is implied (no decimal separator is present) See DDI 3.2 ManagedNumericRepresentation_decimalPositions [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-decimalPositions]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:minimumLength ;
+        sh:name "cdif:minimumLength" ;
+        sh:description """minimum number of characters in a string value. type: integer
+
+Source definition: The smallest possible value for the length of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "minLength: An atomic property that contains a single integer that is the minimum length of the value. The value of this property becomes the minimum length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-minimumLength]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:maximumLength ;
+        sh:name "cdif:maximumLength" ;
+        sh:description """maximum number of characters in a string value. type: integer
+
+Source definition: The largest possible value of the length of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "maxLength: A numeric atomic property that contains a single integer that is the maximum length of the value. The value of this property becomes the maximum length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-maximumLength]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:isRequired ;
+        sh:name "cdif:isRequired" ;
+        sh:description """flag to indicate if value is required. type: boolean
+
+Source definition: If the value of this property is True indicates that a value is required for the referenced instance variable. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.7 Inherited Properties: "required: A boolean atomic property taking a single value which indicates whether the cell value can be null. See Parsing Cells in [tabular-data-model] for more details. The default is false, which means cells can have null values. The value of this property becomes the required annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-isRequired]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:formatsInstanceVariable ;
+        sh:name "cdif:formatsInstanceVariable" ;
+        sh:description """Object reference to a variable defined in schema:variableMeasured.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping_formats_InstanceVariable]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+shp:cdif_PrimaryKey
+    a sh:NodeShape ;
+    rdfs:label "cdif:PrimaryKey" ;
+    sh:description "An ordered set of represented variables whose values uniquely identify a record in the dataset. Array order in cdif:isComposedOf is the key position; no intermediate ComponentPosition wrapper is used." ;
+    sh:targetClass cdif:PrimaryKey ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:PrimaryKey
+    ] ,
+        [
+        sh:path cdif:isComposedOf ;
+        sh:name "cdif:isComposedOf" ;
+        sh:maxCount 1 ;
+        sh:minCount 1
+    ] ,
+        [
+        sh:path ( cdif:isComposedOf [
+                sh:zeroOrMorePath rdf:rest
+            ] rdf:first ) ;
+        sh:name "cdif:isComposedOf (list members)" ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1
+    ] .
+
+shp:cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "cdif:TextMapping" ;
+    sh:description "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting)." ;
+    sh:targetClass cdif:TextMapping ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:TextMapping
+    ] ,
+        [
+        sh:path cdif:length ;
+        sh:name "cdif:length" ;
+        sh:description """The column width if the tabular text is fixed width (TextMapping.length). type: integer
+
+Source definition: Length in characters of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2 "length: A numeric atomic property that contains a single integer that is the exact length of the value. The value of this property becomes the length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." Corresponds to DDI2.5 var/location/width and DDI 3.2 PhysicalLocation/Width. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TextMapping-length]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:defaultDecimalSeparator ;
+        sh:name "cdif:defaultDecimalSeparator" ;
+        sh:description """Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator). type: string
+
+Source definition: Default value is "." (period). The character separating the integer part from the fractional part of a decimal or real number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 6.4.2: "decimalChar: A string whose value is used to represent a decimal point within the number. If the supplied value is not a string, implementations MUST issue a warning and proceed as if the property had not been specified." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TextMapping-defaultDecimalSeparator]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:defaultDigitGroupSeparator ;
+        sh:name "cdif:defaultDigitGroupSeparator" ;
+        sh:description """Digit-group (thousands) separator (TextMapping.defaultDigitGroupSeparator). type: string
+
+Source definition: Default value is null. A character separating groups of digits (for readability). In W3C part of the datatype format From https://www.w3.org/TR/tabular-metadata/ tabular 6.4.2 groupChar: "A string whose value is used to group digits within the number. If the supplied value is not a string, implementations MUST issue a warning and proceed as if the property had not been specified." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TextMapping-defaultDigitGroupSeparator]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description "A human-readable display label for the value domain. type: string" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:index ;
+        sh:name "cdif:index" ;
+        sh:description """Non-negative integer that orders the fields in the data structure (column number). type: integer minimum: 0 description:
+
+Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMappingPosition-value]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:format ;
+        sh:name "cdif:format" ;
+        sh:description """type: string description: A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY.
+
+Source definition: This defines the format of the physical representation of the value. From https://www.w3.org/TR/tabular-metadata/ 5.11.2 format: "An atomic property that contains either a single string or an object that defines the format of a value of this type, used when parsing a string value as described in Parsing Cells in [tabular-data-model]. The value of this property becomes the format annotation for the described datatype." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4.2 "Formats for numeric datatypes" this may include decimalChar, groupChar, pattern "By default, numeric values must be in the formats defined in [xmlschema11-2]. It is not uncommon for numbers within tabular data to be formatted for human consumption, which may involve using commas for decimal points, grouping digits in the number using commas, or adding percent signs to the number." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4. Formats for Booleans " Boolean values may be represented in many ways aside from the standard 1 and 0 or true and false." See https://www.w3.org/TR/tabular-metadata/ 6.4.4. Formats for dates and times "By default, dates and times are assumed to be in the format defined in [xmlschema11-2]. However dates and times are commonly represented in tabular data in other formats." See https://www.w3.org/TR/tabular-metadata/ 6.4.5 Formats for durations "Durations MUST be formatted and interpreted as defined in [xmlschema11-2], using the [ISO8601] format -?PnYnMnDTnHnMnS. For example, the duration P1Y1D is used for a year and a day; the duration PT2H30M for 2 hours and 30 minutes." See https://www.w3.org/TR/tabular-metadata/ 6.4.6 Formats for other types "If the datatype base is not numeric, boolean, a date/time type, or a duration type, the datatype format annotation provides a regular expression for the string values, with syntax and processing defined by [ECMASCRIPT]. If the supplied value is not a valid regular expression, implementations MUST issue a warning and proceed as if no format had been provided." From DDI3.2 ManagedNumericRepresentation@format "A format for number expressed as a string." From DDI3.2 ManagedDateTimeRepresentation_DateFieldFormat "Describes the format of the date field, in formats such as YYYY/MM or MM-DD-YY, etc. If this element is omitted, then the format is assumed to be the XML Schema format corresponding to the type attribute value." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-format]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:physicalDataType ;
+        sh:name "cdif:physicalDataType" ;
+        sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
+
+Source definition: The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:numberPattern ;
+        sh:name "cdif:numberPattern" ;
+        sh:description """Number format pattern for the field. Note that text-format properties (column width, decimal/digit-group separators, display label) are specified in a TextMapping subclass instance. type: string
+
+Source definition: A pattern description of the format of a numeric value. In W3C part of the datatype format From https://www.w3.org/TR/tabular-metadata/ tabular 6.4.2 pattern: "A number format pattern as defined in [UAX35] http://www.unicode.org/reports/tr35/tr35-31/tr35-numbers.html#Number_Format_Patterns. Implementations MUST recognise number format patterns containing the symbols 0, #, the specified decimalChar (or "." if unspecified), the specified groupChar (or "," if unspecified), E, +, % and ‰. Implementations MAY additionally recognise number format patterns containing other special pattern characters defined in [UAX35]. If the supplied value is not a string, or if it contains an invalid number format pattern or uses special pattern characters that the implementation does not recognise, implementations MUST issue a warning and proceed as if the property had not been specified. If the datatype format annotation is a single string, this is interpreted in the same way as if it were an object with a pattern property whose value is that string. If the groupChar is specified, but no pattern is supplied, when parsing the string value of a cell against this format specification, implementations MUST recognise and parse numbers that consist of: an optional + or - sign, … Implementations MAY also recognise numeric values that are in any of the standard-decimal, standard-percent or standard-scientific formats listed in the Unicode Common Locale Data Repository. …" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-numberPattern]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:nullSequence ;
+        sh:name "cdif:nullSequence" ;
+        sh:description """character string that flags a null value for this variable. type: string
+
+Source definition: A string indicating a null value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 4.3: "null: the string or strings which cause the value of cells having string value matching any of these values to be null." From the same source, Inherited 5.7: "null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string ''. The value of this property becomes the null annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-nullSequence]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:defaultValue ;
+        sh:name "cdif:defaultValue" ;
+        sh:description """A default string indicating the value to substitute for an empty string. type: string
+
+Source definition: A default string indicating the value to substitute for an empty string. From https://www.w3.org/TR/tabular-metadata/ Inherited 5.7 "default - An atomic property holding a single string that is used to create a default value for the cell in cases where the original string value is an empty string. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the default property is the empty string, "". The value of this property becomes the default annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-defaultValue]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:scale ;
+        sh:name "cdif:scale" ;
+        sh:description """type: integer
+
+Source definition: The scale of the number expressed as an integer. A multiplier to be used in combination with the value to determine the measurement. (E.g., a number expressed in 100's with a value of 5 and a scale of 100 would be 500). [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-scale]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:decimalPositions ;
+        sh:name "cdif:decimalPositions" ;
+        sh:description """number of decimal positions in a decimal number value. type: integer
+
+Source definition: The number of decimal positions expressed as an integer. Used when the decimal position is implied (no decimal separator is present) See DDI 3.2 ManagedNumericRepresentation_decimalPositions [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-decimalPositions]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:minimumLength ;
+        sh:name "cdif:minimumLength" ;
+        sh:description """minimum number of characters in a string value. type: integer
+
+Source definition: The smallest possible value for the length of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "minLength: An atomic property that contains a single integer that is the minimum length of the value. The value of this property becomes the minimum length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-minimumLength]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:maximumLength ;
+        sh:name "cdif:maximumLength" ;
+        sh:description """maximum number of characters in a string value. type: integer
+
+Source definition: The largest possible value of the length of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2: "maxLength: A numeric atomic property that contains a single integer that is the maximum length of the value. The value of this property becomes the maximum length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-maximumLength]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:isRequired ;
+        sh:name "cdif:isRequired" ;
+        sh:description """flag to indicate if value is required. type: boolean
+
+Source definition: If the value of this property is True indicates that a value is required for the referenced instance variable. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.7 Inherited Properties: "required: A boolean atomic property taking a single value which indicates whether the cell value can be null. See Parsing Cells in [tabular-data-model] for more details. The default is false, which means cells can have null values. The value of this property becomes the required annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-isRequired]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:formatsInstanceVariable ;
+        sh:name "cdif:formatsInstanceVariable" ;
+        sh:description """Object reference to a variable defined in schema:variableMeasured.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping_formats_InstanceVariable]""" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+shp:schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "schema:DataDownload" ;
+    sh:description """file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.
+
+Source definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]""" ;
+    sh:targetClass schema:DataDownload ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DataDownload
+    ] ,
+        [
+        sh:path cdif:hasPhysicalMapping ;
+        sh:name "cdif:hasPhysicalMapping" ;
+        sh:description """Distribution-level characterization — properties describing the physical file(s) on schema:distribution (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. Note on file-size properties. Earlier drafts defined cdif:fileSize / cdif:fileSizeUofM; t
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet_has_PhysicalMapping]""" ;
+        sh:or ( [
+                sh:node shp:cdif_PhysicalMapping
+            ] [
+                sh:node shp:cdif_TextMapping
+            ] [
+                sh:node shp:cdif_LocatorMapping
+            ] )
+    ] ,
+        [
+        sh:path cdif:characterSet ;
+        sh:name "cdif:characterSet" ;
+        sh:description "Source definition: Default character set used in the physical data set. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet-characterSet]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset" ;
+    sh:description """A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]
+
+Profile notes (cdifDataDescription): A Data Description record adds the following properties on the root schema:Dataset class:""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] ,
+        [
+        sh:path cdif:hasPrimaryKey ;
+        sh:name "cdif:hasPrimaryKey" ;
+        sh:description "Variables in the structure that uniquely identify a record." ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_PrimaryKey
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:statistics ;
+        sh:name "cdif:statistics" ;
+        sh:description "summary statistics for the dataset: each entry is a cdi:Statistics bundle, cdi:CategoryStatistics, or a cdi:StatisticsCollection, given inline or as an @id reference to a node declared elsewhere in the document." ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_Statistics
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_CategoryStatistics
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_StatisticsCollection
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:variableMeasured ;
+        sh:name "schema:variableMeasured" ;
+        sh:description "Source definition: The variableMeasured property can indicate (repeated as necessary) the variables that are measured in some dataset, either described as text or as pairs of identifier and description using PropertyValue, or more explicitly as a StatisticalVariable. [schema.org: https://schema.org/variableMeasured]" ;
+        sh:minCount 1 ;
+        sh:node shp:cdi_InstanceVariable
+    ] .
+
+shp:schema_Dataset-target
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset (target, D59 (1))" ;
+    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:node shp:schema_Dataset
+        ] ) .
+
+shp:rule-ruleDDConformance-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "ruleDDConformance on schema:Dataset" ;
+    sh:message "A record of cdifDataDescription declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                sh:hasValue <https://w3id.org/cdif/data_description/1.1>
+            ]
+        ] ) .
+
+shp:rule-R-DD-01-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-DD-01 on schema:Dataset" ;
+    sh:message "R-DD-01: A record declaring Data Description conformance describes at least one variable." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:not [
+                        sh:property [
+                            sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                            sh:hasValue <https://w3id.org/cdif/data_description/1.1>
+                        ]
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:variableMeasured ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-DD-05-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-DD-05 on schema:Dataset" ;
+    sh:message "R-DD-05: A qualified variable is one of the same dataset's variables." ;
+    sh:severity sh:Warning ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:sparql [
+                a sh:SPARQLConstraint ;
+                sh:select "SELECT $this ?value WHERE { $this <http://schema.org/variableMeasured>/<https://w3id.org/cdif/qualifies> ?value . FILTER NOT EXISTS { $this <http://schema.org/variableMeasured> ?value } }"
+            ]
+        ] ) .
+
+shp:rule-R-DD-08-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-DD-08 on schema:Dataset" ;
+    sh:message "R-DD-08: Statistics attached to the dataset are dataset-level aggregates." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:statistics ;
+                sh:node [
+                    sh:and ( [
+                            sh:property [
+                                sh:path cdif:appliesTo ;
+                                sh:maxCount 0
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path cdif:indexedBy ;
+                                sh:maxCount 0
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-DD-09-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-DD-09 on schema:Dataset" ;
+    sh:message "R-DD-09: In a record composing Discovery and Data Description, each variable is typed both ways." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:deactivated true ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:not [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:minCount 0
+                        ]
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:variableMeasured ;
+                        sh:node [
+                            sh:and ( [
+                                    sh:property [
+                                        sh:path rdf:type ;
+                                        sh:hasValue cdi:InstanceVariable
+                                    ]
+                                ] [
+                                    sh:property [
+                                        sh:path rdf:type ;
+                                        sh:hasValue schema:PropertyValue
+                                    ]
+                                ] )
+                        ]
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-DD-10-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-DD-10 on schema:Dataset" ;
+    sh:message "R-DD-10: The members of a dataset-level primary key are instance variables." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:node [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:InstanceVariable
+                    ]
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-DD-02-cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DD-02 on cdi:InstanceVariable" ;
+    sh:message "R-DD-02: When an instance variable points to its represented variable, the represented-variable properties live there and are not repeated." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path cdif:isDefinedByRepresentedVariable ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:takesSubstantiveValuesFrom ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:takesSentinelValuesFrom ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:hasIntendedDataType ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:describedUnitOfMeasure ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:unitOfMeasureKind ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:measures ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:externalDefinition ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:usesConcept ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:definition ;
+                sh:maxCount 0
+            ]
+        ] ) .
+
+shp:rule-R-DD-03-cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DD-03 on cdi:InstanceVariable" ;
+    sh:message "R-DD-03: An attribute variable says which variable it qualifies." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path cdif:role ;
+                    sh:hasValue "Attribute"
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:qualifies ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-04-cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DD-04 on cdi:InstanceVariable" ;
+    sh:message "R-DD-04: qualifies is used only on attribute variables." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path cdif:role ;
+                        sh:hasValue "Attribute"
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:qualifies ;
+                sh:maxCount 0
+            ]
+        ] ) .
+
+shp:rule-recDDInstanceVariablePhysicalDataType-cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "recDDInstanceVariablePhysicalDataType on cdi:InstanceVariable" ;
+    sh:message "cdif:physicalDataType is recommended on cdi:InstanceVariable in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:physicalDataType ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-02-cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DD-02 on cdi:DescriptorVariable" ;
+    sh:message "R-DD-02: When an instance variable points to its represented variable, the represented-variable properties live there and are not repeated." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path cdif:isDefinedByRepresentedVariable ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:takesSubstantiveValuesFrom ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:takesSentinelValuesFrom ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:hasIntendedDataType ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:describedUnitOfMeasure ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:unitOfMeasureKind ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:measures ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:externalDefinition ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:usesConcept ;
+                sh:maxCount 0
+            ] ,
+                [
+                sh:path cdif:definition ;
+                sh:maxCount 0
+            ]
+        ] ) .
+
+shp:rule-R-DD-03-cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DD-03 on cdi:DescriptorVariable" ;
+    sh:message "R-DD-03: An attribute variable says which variable it qualifies." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path cdif:role ;
+                    sh:hasValue "Attribute"
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:qualifies ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-04-cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DD-04 on cdi:DescriptorVariable" ;
+    sh:message "R-DD-04: qualifies is used only on attribute variables." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path cdif:role ;
+                        sh:hasValue "Attribute"
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:qualifies ;
+                sh:maxCount 0
+            ]
+        ] ) .
+
+shp:rule-recDDInstanceVariablePhysicalDataType-cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "recDDInstanceVariablePhysicalDataType on cdi:DescriptorVariable" ;
+    sh:message "cdif:physicalDataType is recommended on cdi:InstanceVariable in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:physicalDataType ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-06-cdi_SubstantiveValueDomain
+    a sh:NodeShape ;
+    rdfs:label "R-DD-06 on cdi:SubstantiveValueDomain" ;
+    sh:message "R-DD-06: A substantive value domain names its codes or a recommended data type." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:SubstantiveValueDomain ;
+    sh:or ( [
+            sh:property [
+                sh:path cdif:takesValuesFrom ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:recommendedDataType ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recDDSubstantiveValueDomainDisplayLabel-cdi_SubstantiveValueDomain
+    a sh:NodeShape ;
+    rdfs:label "recDDSubstantiveValueDomainDisplayLabel on cdi:SubstantiveValueDomain" ;
+    sh:message "cdif:displayLabel is recommended on cdi:SubstantiveValueDomain in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:SubstantiveValueDomain ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:displayLabel ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-07-cdi_SentinelValueDomain
+    a sh:NodeShape ;
+    rdfs:label "R-DD-07 on cdi:SentinelValueDomain" ;
+    sh:message "R-DD-07: A sentinel value domain names its codes or a recommended data type." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:SentinelValueDomain ;
+    sh:or ( [
+            sh:property [
+                sh:path cdif:takesValuesFrom ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:recommendedDataType ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recDDSentinelValueDomainDisplayLabel-cdi_SentinelValueDomain
+    a sh:NodeShape ;
+    rdfs:label "recDDSentinelValueDomainDisplayLabel on cdi:SentinelValueDomain" ;
+    sh:message "cdif:displayLabel is recommended on cdi:SentinelValueDomain in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:SentinelValueDomain ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:displayLabel ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-12-cdif_PhysicalMapping
+    a sh:NodeShape ;
+    rdfs:label "R-DD-12 on cdif:PhysicalMapping" ;
+    sh:message "R-DD-12: The minimum length of a string value is not greater than its maximum length (DD IG: the minimum and maximum number of characters in a string value)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:minimumLength ;
+                sh:lessThanOrEquals cdif:maximumLength
+            ]
+        ] ) .
+
+shp:rule-recDDPhysicalMappingFormatsInstanceVariable-cdif_PhysicalMapping
+    a sh:NodeShape ;
+    rdfs:label "recDDPhysicalMappingFormatsInstanceVariable on cdif:PhysicalMapping" ;
+    sh:message "cdif:formatsInstanceVariable is recommended on cdif:PhysicalMapping in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:formatsInstanceVariable ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingIndex-cdif_PhysicalMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingIndex on cdif:PhysicalMapping" ;
+    sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:index ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingDecimalPositions-cdif_PhysicalMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingDecimalPositions on cdif:PhysicalMapping" ;
+    sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:decimalPositions ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingMinimumLength-cdif_PhysicalMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingMinimumLength on cdif:PhysicalMapping" ;
+    sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:minimumLength ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingMaximumLength-cdif_PhysicalMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingMaximumLength on cdif:PhysicalMapping" ;
+    sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:maximumLength ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-R-DD-12-cdif_LocatorMapping
+    a sh:NodeShape ;
+    rdfs:label "R-DD-12 on cdif:LocatorMapping" ;
+    sh:message "R-DD-12: The minimum length of a string value is not greater than its maximum length (DD IG: the minimum and maximum number of characters in a string value)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:minimumLength ;
+                sh:lessThanOrEquals cdif:maximumLength
+            ]
+        ] ) .
+
+shp:rule-recDDPhysicalMappingFormatsInstanceVariable-cdif_LocatorMapping
+    a sh:NodeShape ;
+    rdfs:label "recDDPhysicalMappingFormatsInstanceVariable on cdif:LocatorMapping" ;
+    sh:message "cdif:formatsInstanceVariable is recommended on cdif:PhysicalMapping in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:formatsInstanceVariable ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingIndex-cdif_LocatorMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingIndex on cdif:LocatorMapping" ;
+    sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:index ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingDecimalPositions-cdif_LocatorMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingDecimalPositions on cdif:LocatorMapping" ;
+    sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:decimalPositions ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingMinimumLength-cdif_LocatorMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingMinimumLength on cdif:LocatorMapping" ;
+    sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:minimumLength ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingMaximumLength-cdif_LocatorMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingMaximumLength on cdif:LocatorMapping" ;
+    sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:maximumLength ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-R-DD-12-cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "R-DD-12 on cdif:TextMapping" ;
+    sh:message "R-DD-12: The minimum length of a string value is not greater than its maximum length (DD IG: the minimum and maximum number of characters in a string value)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:TextMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:minimumLength ;
+                sh:lessThanOrEquals cdif:maximumLength
+            ]
+        ] ) .
+
+shp:rule-recDDPhysicalMappingFormatsInstanceVariable-cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "recDDPhysicalMappingFormatsInstanceVariable on cdif:TextMapping" ;
+    sh:message "cdif:formatsInstanceVariable is recommended on cdif:PhysicalMapping in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdif:TextMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:formatsInstanceVariable ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingIndex-cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingIndex on cdif:TextMapping" ;
+    sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:TextMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:index ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingDecimalPositions-cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingDecimalPositions on cdif:TextMapping" ;
+    sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:TextMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:decimalPositions ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingMinimumLength-cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingMinimumLength on cdif:TextMapping" ;
+    sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:TextMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:minimumLength ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangePhysicalMappingMaximumLength-cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "rangePhysicalMappingMaximumLength on cdif:TextMapping" ;
+    sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:TextMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:maximumLength ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangeTextMappingLength-cdif_TextMapping
+    a sh:NodeShape ;
+    rdfs:label "rangeTextMappingLength on cdif:TextMapping" ;
+    sh:message "Every value of cdif:length on cdif:TextMapping must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:TextMapping ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:length ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-recDDEnumerationDomainName-cdif_EnumerationDomain
+    a sh:NodeShape ;
+    rdfs:label "recDDEnumerationDomainName on cdif:EnumerationDomain" ;
+    sh:message "schema:name is recommended on cdif:EnumerationDomain in cdifDataDescription: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdif:EnumerationDomain ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:name ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:cdi_DescriptorValueDomain-stub
+    a sh:NodeShape ;
+    rdfs:label "cdi:DescriptorValueDomain (not selected)" ;
+    sh:description "cdi:DescriptorValueDomain: not selected by cdifDataDescription. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:DescriptorValueDomain
+    ] .
+
+shp:cdi_RepresentedVariable-stub
+    a sh:NodeShape ;
+    rdfs:label "cdi:RepresentedVariable (not selected)" ;
+    sh:description "cdi:RepresentedVariable: not selected by cdifDataDescription. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:RepresentedVariable
+    ] .
+
+shp:cdif_Identifier-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:Identifier (not selected)" ;
+    sh:description "cdif:Identifier: not selected by cdifDataDescription. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNode ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] .
+
+shp:schema_DefinedTerm-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:DefinedTerm (not selected)" ;
+    sh:description "schema:DefinedTerm: not selected by cdifDataDescription. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DefinedTerm
+    ] .
+
+shp:skos_Concept-stub
+    a sh:NodeShape ;
+    rdfs:label "skos:Concept (not selected)" ;
+    sh:description "skos:Concept: not selected by cdifDataDescription. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept
+    ] .
+
+shp:skos_ConceptScheme-stub
+    a sh:NodeShape ;
+    rdfs:label "skos:ConceptScheme (not selected)" ;
+    sh:description "skos:ConceptScheme: not selected by cdifDataDescription. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:ConceptScheme
+    ] .

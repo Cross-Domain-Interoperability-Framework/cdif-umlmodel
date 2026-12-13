@@ -1,0 +1,120 @@
+{
+  "id": "F16",
+  "covers": [
+    "(inverse of P)",
+    "P equals Q"
+  ],
+  "source": "cdifCodelist.RuleInformation.ruleCL02",
+  "rule": "profile=cdifCodelist; appliesTo=skos:Concept; kind=consistency; severity=violation; then=(inverse of skos:broader) equals skos:narrower",
+  "appliesTo": "skos.Concept",
+  "modelFacts": {
+    "skos:broader": "[0..*] none",
+    "skos:narrower": "[0..*] shared"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "ruleCL02 (graph-only for JSON Schema): R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted)."
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleCL02> a sh:NodeShape ;\n    sh:targetClass skos:Concept ;\n    sh:severity sh:Violation ;\n    sh:message \"R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted).\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted).\" ; sh:path [ sh:inversePath skos:broader ] ; sh:equals skos:narrower ] .\n",
+    "pydantic": "not checked (inverse path is graph-only)"
+  },
+  "instances": [
+    {
+      "name": "consistent",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@graph": [
+          {
+            "@id": "https://example.org/c/top",
+            "@type": "skos:Concept",
+            "skos:narrower": {
+              "@id": "https://example.org/c/sub"
+            }
+          },
+          {
+            "@id": "https://example.org/c/sub",
+            "@type": "skos:Concept",
+            "skos:broader": {
+              "@id": "https://example.org/c/top"
+            }
+          }
+        ]
+      },
+      "focus": "/@graph/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "n/a"
+      },
+      "why": ""
+    },
+    {
+      "name": "missing-narrower",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@graph": [
+          {
+            "@id": "https://example.org/c/top",
+            "@type": "skos:Concept"
+          },
+          {
+            "@id": "https://example.org/c/sub",
+            "@type": "skos:Concept",
+            "skos:broader": {
+              "@id": "https://example.org/c/top"
+            }
+          }
+        ]
+      },
+      "focus": "/@graph/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Violation",
+        "pydantic": "n/a"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "Instances leave out the other required Concept properties; the fixture checks the rule shape alone.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

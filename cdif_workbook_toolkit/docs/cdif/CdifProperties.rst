@@ -552,7 +552,7 @@ Definition
 
 .. bootstrap: from the cdifDataDescription IG (cdi:CategoryStatistics); review
 
-Per-category Statistic value objects. In line Statistic instance or object reference.
+Per-category Statistic value objects, embedded (D60 (3)).
 
 statistics
 ~~~~~~~~~~

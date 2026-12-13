@@ -17,13 +17,15 @@ Decisions implemented here (cited at the place they apply):
 """
 from __future__ import annotations
 from collections import defaultdict
-from .load import Workbook, PRIMITIVES, card, INF, local, prefix
-from .names import Namer, dep_name, catalogue_class, pattern_attr, range_attr
+from .load import Workbook, PRIMITIVES, LEXICAL_PATTERNS, card, INF, local, prefix
+from .names import Namer, dep_name, catalogue_class, pattern_attr, range_attr, literal_attr, property_attr
 from .model import (Model, Package, Class, DataType, PrimitiveType, Enumeration, EnumerationLiteral, Property,
                     Association, Dependency, Generalization, ValueSpec, HREF, UML_PRIMITIVES, STAR, literal)
 from .load import _merge_emb as merge_embedding
 
 INFO_SOURCES = {'PackageInformation': 'Namespaces, D48', 'PatternInformation': 'Patterns, D36', 'KeyInformation': 'Property catalogue: Serialized key, D41 (4)',
+                'LiteralInformation': 'Enumerations: Value, D23, D81 (3)',
+                'PropertyInformation': 'Properties: Property (vocabulary of a foreign property), D82 (1)',
                 'RuleInformation': 'Rules, Profile selection: recommended, Properties: Min value / Max value; D22, D56, D66',
                 'SelectionInformation': 'Profile selection, D75'}
 AGGREGATION = {'embedded': 'composite', 'reference': 'none', 'either': 'shared'}       # D19
@@ -109,7 +111,8 @@ class UniverseBuilder:
         self.model_information()
         owned = {self.nm.pkg(c) for c in wb.classes} | {self.nm.pkg(k) for k in wb.catalogue} | \
                 {self.nm.pkg(p) for p in wb.patterns} | {self.nm.pkg(p) for p, v in PRIMITIVES.items() if v['package'] != 'UML'}
-        for ns in wb.namespace_list:                                   # Namespaces order (D48 (2)); GQ-03 skips empty
+        owned |= {wb.namespaces[x].xmi_prefix for x in wb.referenced_prefixes()}     # D84 (4): a prefix a rule or Type value uses
+        for ns in wb.namespace_list:                                   # Namespaces order (D48 (2)); GQ-03 skips unused (D84 (4))
             if ns.active and ns.xmi_prefix in owned:
                 pkg = m.add(uni, Package(id=ns.xmi_prefix, name=ns.prefix)); self.pkgs[ns.prefix] = pkg
                 self.note(ns, pkg.id); self.package_information(pkg, ns)
@@ -147,6 +150,8 @@ class UniverseBuilder:
             pt = self.m.add(self.pkgs[prefix(p)], PrimitiveType(id=self.tref(p), name=local(p), origin=['wb_schema.PRIMITIVES']))
             if v['base']:
                 pt.generalizations.append(Generalization(self.tref(v['base'])))
+            if p in LEXICAL_PATTERNS:                                         # D83 (1): the lexical space, for D46 R2
+                self.info_attr(self.info_type(self.pkgs[prefix(p)], 'PatternInformation'), pattern_attr(p), 'common:Regex', LEXICAL_PATTERNS[p])
 
     def patterns(self):
         """D36, D63: one PrimitiveType per pattern, specializing its Base type; the regexes in PatternInformation."""
@@ -170,9 +175,12 @@ class UniverseBuilder:
                 e.generalizations.append(Generalization(self.tref(c.specializes)))
             if c.kind == 'enumeration':                                # D23, GQ-23
                 for l in wb.enums.get(c.name, []):
-                    lit = EnumerationLiteral(id=f'{e.id}.{l.name}', name=l.name,
-                                             specification=ValueSpec('LiteralString', l.value) if l.value and l.value != l.name else None)
+                    lit = EnumerationLiteral(id=f'{e.id}.{l.name}', name=l.name)
                     self.m.register(lit); lit.owner = e; e.literals.append(lit); self.note(l, lit.id)
+                    if l.value and l.value != l.name:                  # D81 (3): the exact value, not the literal's
+                        la = self.info_attr(self.info_type(self.pkgs[prefix(c.name)], 'LiteralInformation'),   # specification
+                                            literal_attr(c.name, l.name), 'String', l.value)
+                        self.note(l, la.id)
         for c in wb.class_list:                                        # D38, GQ-16: id where Identity differs from the parent's
             if not c.active or c.identity not in ('required', 'optional'):
                 continue
@@ -202,6 +210,9 @@ class UniverseBuilder:
                 if (a, r.name) in wb.properties:
                     p.redefined.append(f'{self.tref(a)}.{role}'); break
             self.note(r, p.id)
+            if prefix(r.name) != prefix(r.cls):                        # D82 (1): the property's CURIE, stated
+                pa = self.info_attr(self.info_type(pkg, 'PropertyInformation'), property_attr(r.cls, r.name), 'String', r.name)
+                self.note(r, pa.id)
             if self.nm.is_assoc(r.value_type):
                 p.aggregation = 'composite' if wb.type_kind(r.value_type) == 'union' else AGGREGATION[r.embedding]
                 a = self.association(pkg, owner.id, p, self.nm.assoc_name(r.cls, role, r.value_type)); self.note(r, a.id)

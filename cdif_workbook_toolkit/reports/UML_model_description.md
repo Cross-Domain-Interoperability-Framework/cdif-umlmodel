@@ -2,7 +2,7 @@
 
 Dec 7, 2026 · @Joachim Wackerow (detailed version with examples; first version Dec 7, 2026)
 
-The CDIF UML model is one XMI file, [`out/cdif-model.xmi`](../out/cdif-model.xmi), generated from the CDIF profile workbook by `python3 -m generator` (D27). It holds the CDIF Universe (every class and property CDIF uses, defined once) and the seven CDIF 1.1 profiles (which select and narrow the Universe). It is UML 2.5.1 / XMI 2.5.1 in canonical form (D48), with readable, deterministic identifiers (D42); the Eclipse UML2 Diagnostician reports 0 errors and 0 warnings. The model uses plain UML without stereotypes or tagged values; six UML items it uses are not in the UCMIS item list, and how to handle them is open as D81 (section 7).
+The CDIF UML model is one XMI file, [`out/cdif-model.xmi`](../out/cdif-model.xmi), generated from the CDIF profile workbook by `python3 -m generator` (D27). It holds the CDIF Universe (every class and property CDIF uses, defined once) and the seven CDIF 1.1 profiles (which select and narrow the Universe). It is UML 2.5.1 / XMI 2.5.1 in canonical form (D48), with readable, deterministic identifiers (D42); the Eclipse UML2 Diagnostician reports 0 errors and 0 warnings (after D83, 9 Dec). The model uses plain UML without stereotypes or tagged values; it follows UCMIS extended by four items (Dependency, redefinedProperty, integer and boolean default values, a default on a class attribute), proposed as a UCMIS extension by D81 (section 7).
 
 Contents:
 
@@ -12,7 +12,7 @@ Contents:
 4. Conventions of the XMI
 5. Special solutions, with examples
 6. Checks and validation
-7. The six UCMIS gaps (D81)
+7. UCMIS conformance (D81)
 8. Where to find what
 
 The XMI excerpts in this document are taken from the generated file and shortened: `xmi:uuid` attributes and comments are left out, and the `lowerValue` / `upperValue` elements of a property are shown as one XML comment, e.g. `<!-- multiplicity [0..1] -->`. The JSON-LD excerpts are illustrative instances that the model allows; key names are the property CURIEs.
@@ -61,47 +61,48 @@ A class sits in the package of the vocabulary of its RDF type (D11): `cdi:Instan
 
 | Package | Class | DataType | Enumeration | PrimitiveType | Association | Dependency | Content |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| schema | 35 | 3 | | | 108 | 10 | Dataset, DataDownload, Person, Organization, Place, DefinedTerm, Action types, … |
+| schema | 35 | 4 | | | 108 | 10 | Dataset, DataDownload, Person, Organization, Place, DefinedTerm, Action types, … |
 | dcterms | 1 | 1 | | | 1 | | dcterms properties catalogue |
+| dcat | | 1 | | | | | PackageInformation only: the prefix of dcat:CatalogRecord in ruleCORE09 and ruleCORE11 (D84 (4)); the planned dcat-based Discovery profile adds its classes here |
 | spdx | 2 | 1 | | | 1 | | Checksum |
 | prov | 3 | 1 | | | 4 | | Activity, Entity |
-| xsd | | 1 | | 7 | | | anyURI, decimal, date, dateTime, gYear, gYearMonth, language |
-| skos | 3 | 1 | | | 28 | 1 | Concept, ConceptScheme |
-| time | 4 | 1 | | | 12 | 1 | ProperInterval, Instant, TimePosition |
-| dqv | 2 | 1 | | | 5 | | QualityMeasurement, Metric |
-| sf | 8 | 1 | | | | 1 | Geometry hierarchy (D50) |
+| xsd | | 2 | | 7 | | | anyURI, decimal, date, dateTime, gYear, gYearMonth, language; their lexical patterns |
+| skos | 3 | 2 | | | 36 | 1 | Concept, ConceptScheme |
+| time | 4 | 2 | | | 12 | 1 | ProperInterval, Instant, TimePosition |
+| dqv | 2 | 1 | | | 5 | | QualityMeasurement |
+| sf | 8 | 2 | | | | 1 | Geometry hierarchy (D50) |
 | geosparql | 1 | 1 | | 1 | 1 | | wktLiteral |
-| cdi | 27 | 2 | 2 | | 51 | 21 | InstanceVariable, data structures and components, value domains, statistics |
-| cdif | 13 | 4 | 3 | | 63 | 16 | CatalogRecord, Identifier, Contributor, PrimaryKey, ForeignKey, mappings, entry points |
-| unions | 37 | 1 | | | 82 | | the union classes (D54) |
+| cdi | 27 | 3 | 2 | | 52 | 21 | InstanceVariable, data structures and components, value domains, statistics |
+| cdif | 15 | 4 | 3 | | 63 | 16 | CatalogRecord, Identifier, Contributor, PrimaryKey, ForeignKey, mappings, entry points |
+| unions | 36 | 1 | | | 85 | | the union classes (D54) |
 | patterns | | 2 | | 4 | | | HttpUrl, Email, HexBinary, Iso8601Interval |
 | common | 2 | 3 | | 2 | | | Resource, LanguageTaggedValue, Regex, RuleText |
 
-The DataType column includes each package's information data types (PackageInformation, and where needed PatternInformation, KeyInformation, RuleInformation). Each vocabulary package also has one abstract catalogue class (`SchemaProperties`, `CdifProperties`, …; section 5.7).
+The DataType column includes each package's information data types (PackageInformation, and where needed PatternInformation, KeyInformation, LiteralInformation, PropertyInformation, RuleInformation). Each vocabulary package also has one abstract catalogue class (`SchemaProperties`, `CdifProperties`, …; section 5.7).
 
 ### 2.3 Profile packages
 
 | Profile | Depends on | Selected classes | Selected properties | Profile classes | Profile unions | Narrowed members |
 | --- | --- | --- | --- | --- | --- | --- |
-| cdifCore | – | 32 | 157 | 1 | 0 | schema:Dataset schema:distribution |
+| cdifCore | – | 32 | 157 | 0 | 0 | – |
 | cdifDiscovery | cdifCore | 19 | 51 | 1 | 1 | schema:Dataset schema:variableMeasured |
-| cdifDataDescription | cdifCore | 16 | 112 | 4 | 2 | Dataset variableMeasured; InstanceVariable and DescriptorVariable describedUnitOfMeasure; TextMapping displayLabel |
-| cdifDataStructure | cdifCore, cdifDiscovery, cdifDataDescription | 22 | 86 | 0 | 0 | – |
+| cdifDataDescription | cdifCore | 16 | 114 | 6 | 2 | Dataset variableMeasured; InstanceVariable and DescriptorVariable describedUnitOfMeasure; TextMapping displayLabel; Statistics and CategoryStatistics statistic |
+| cdifDataStructure | cdifCore, cdifDiscovery, cdifDataDescription | 22 | 88 | 0 | 0 | – |
 | cdifCodelist | – | 2 | 21 | 1 | 0 | skos:Concept skos:notation |
 | cdifConceptScheme | – | 2 | 23 | 2 | 0 | ConceptScheme and Concept skos:definition |
-| cdifManifest | cdifCore | 5 | 21 | 3 | 0 | Dataset distribution; MediaObject and DataDownload name |
+| cdifManifest | cdifCore | 5 | 21 | 2 | 0 | MediaObject and DataDownload name |
 
-A profile package holds only what the profile itself sets (D75). The Data Structure profile narrows nothing, so its package has only its three information data types and three dependsOn dependencies.
+A profile package holds only what the profile itself sets (D75). The Core and Data Structure profiles narrow nothing (Core's `schema:distribution` is [0..*] as in the Universe since D84 (6)), so the Data Structure package has only its three information data types and three dependsOn dependencies.
 
 ### 2.4 Totals and what is not covered
 
 | Content | Count |
 | --- | --- |
-| Universe classifiers (workbook) | 91 classes, 4 data types, 5 enumerations, 37 unions |
-| Properties on classes | 273, plus 180 entries in the property catalogue |
+| Universe classifiers (workbook) | 93 classes, 2 data types, 5 enumerations, 36 unions |
+| Properties on classes | 278, plus 184 entries in the property catalogue |
 | Pattern types | 4, plus the xsd primitive types |
-| Rules (cross-property conditions) | 59 |
-| UML elements in the XMI | 153 Class, 46 DataType, 14 PrimitiveType, 5 Enumeration (58 literals), 1,472 Property, 366 Association, 63 Generalization, 56 Dependency, 24 Package, 1,337 Comment |
+| Rules (cross-property conditions) | 61 in the workbook; 90 in the XMI with the generated recommendation, range and conformance rules |
+| UML elements in the XMI | 154 Class, 53 DataType, 14 PrimitiveType, 5 Enumeration (58 literals), 1,681 Property, 376 Association, 63 Generalization, 56 Dependency, 25 Package, 1,545 Comment |
 
 Not covered: the CDIFProvenance profile (dropped, D08) and the properties of `cdi:TabularTextDataSet` (D32, open with the CDIF authors; the class exists only as an optional co-type of DataDownload).
 
@@ -112,32 +113,30 @@ UCMIS (UML Class Model Interoperable Subset, review version 1.0) lists the UML i
 | UML item | Attributes used | Used for | UCMIS |
 | --- | --- | --- | --- |
 | Model | name, packagedElement, ownedComment | CDIFModels | yes |
-| Package | name, packagedElement, ownedComment | CDIFUniverse, CDIFProfiles, 15 Universe and 7 profile packages | yes |
-| Class | name, isAbstract, generalization, ownedAttribute, ownedComment | vocabulary classes, context classes, union classes, catalogue classes, profile classes | yes |
+| Package | name, packagedElement, ownedComment | CDIFUniverse, CDIFProfiles, 16 Universe and 7 profile packages | yes |
+| Class | name, isAbstract, generalization, ownedAttribute, ownedComment | vocabulary classes, context classes, union classes, catalogue classes, profile classes; value classes without `id` (cdif:Identifier, cdif:DescriptorValueEntry, D81 (6)) | yes |
 | Generalization | general (one per classifier) | single inheritance of classes, profile classes and profile unions; primitive and pattern types | yes |
-| DataType | name, ownedAttribute, generalization | structured values (Identifier, LanguageTaggedValue, Statistic, DescriptorValueEntry) and the information data types | yes |
+| DataType | name, ownedAttribute | structured values (LanguageTaggedValue, Statistic) and the information data types (PackageInformation, PatternInformation, KeyInformation, LiteralInformation, PropertyInformation, RuleInformation, SelectionInformation) | yes |
 | Enumeration, EnumerationLiteral | name, ownedLiteral | closed value sets: CategoryRelationCode, ComputationBaseList, HttpMethod, VariableRole, XsdDataType (D23) | yes |
 | PrimitiveType | name, generalization | xsd types, pattern types, geosparql:wktLiteral, Regex, RuleText (D46, D36, D76) | yes |
-| Property (Class attribute) | name, type, lowerValue, upperValue, aggregation, association, isOrdered | attributes and navigable association ends | yes |
-| Property (DataType attribute) | name, type, lowerValue, upperValue, isReadOnly, defaultValue (LiteralString), isOrdered | members of data types; the values of the information data types | yes |
-| Association | name, memberEnd, ownedEnd (name, type, lowerValue, upperValue, association) | every relationship to a class or a union | yes |
+| Property (Class attribute) | name, type, lowerValue, upperValue, aggregation, association, isOrdered, redefinedProperty, defaultValue | attributes and navigable association ends | yes |
+| Property (DataType attribute) | name, type, lowerValue, upperValue, isReadOnly, defaultValue (LiteralString, LiteralInteger, LiteralBoolean) | members of data types; the values of the information data types | yes |
+| Association | name, memberEnd, ownedEnd (unnamed: type, lowerValue, upperValue, association) | every relationship to a class or a union | yes |
 | LiteralInteger, LiteralUnlimitedNatural | value | multiplicities | yes |
 | LiteralString | value | default values | yes |
 | Comment | annotatedElement, body | rST documentation of every element (D26, D79) | yes |
 | href to OMG PrimitiveTypes.xmi | String, Integer, Boolean | basic types | yes |
-| **Dependency** (56) | name, client, supplier | rdfType, coType, uses, dependsOn | no: UCMIS has Abstraction (stereotypes «Derive», «Refine», «Trace» only) |
-| **Property.redefinedProperty** (16) | | profile narrowing | no |
-| **EnumerationLiteral.specification** (35) | LiteralString | the exact value of a literal | no |
-| **defaultValue as LiteralInteger (46) or LiteralBoolean (1)** | | majorVersion/minorVersion; `cdi:Statistic` isWeighted | no: LiteralString only |
-| **defaultValue on a Class attribute** (1) | | `time:TimePosition` hasTRS | no: only on DataType attributes |
-| **aggregation on a DataType attribute** (2) | | `cdif:Identifier` propertyID (composite), `cdif:DescriptorValueEntry` isDefinedBy (shared) | no: only on Class attributes and association ends |
+| **Dependency** (56) | name, client, supplier | rdfType, coType, uses, dependsOn | extension (D81 (1)): UCMIS has Abstraction («Derive», «Refine», «Trace» only) |
+| **Property.redefinedProperty** (16) | | profile narrowing | extension (D81 (2)) |
+| **defaultValue as LiteralInteger (46) or LiteralBoolean (1)** | | majorVersion/minorVersion; `cdi:Statistic` isWeighted | extension (D81 (4)): UCMIS has LiteralString only |
+| **defaultValue on a Class attribute** (1) | | `time:TimePosition` hasTRS | extension (D81 (5)): UCMIS only on DataType attributes |
 
 Never used: stereotypes, tagged values, profiles in the UML sense, interfaces, operations, constraints and OCL, association classes, n-ary associations, multiple inheritance, `isID`, `isUnique`, `isDerived`, qualified associations.
 
 ## 4. Conventions of the XMI
 
-- **Canonical style** (D48): every UML attribute is written as a child element (`<name>Dataset</name>`, `<isAbstract>true</isAbstract>`), never as an XML attribute; elements appear in a fixed order; packages are sorted as in the Namespaces and Profiles sheets, classifiers by name. Namespaces: `xmlns:xmi="http://www.omg.org/spec/XMI/20131001"`, `xmlns:uml="http://www.omg.org/spec/UML/20131001"`.
-- **Identifiers** (D42): `xmi:id` is the package's XMI prefix plus the qualified name (`schema.Dataset.name`); unnamed elements get fixed suffixes (`.ownedEnd`, `.lowerValue`, `.upperValue`, `.defaultValue`, `.specification`, `.generalization`, `.ownedComment`); `xmi:uuid` is the package's XMI namespace IRI + `#` + `xmi:id` (`https://w3id.org/cdif/schema/xmi/#schema.Dataset.name`). Identifiers stay the same across versions as long as the qualified name does.
+- **Canonical style** (D48): every UML attribute is written as a child element (`<name>Dataset</name>`, `<isAbstract>true</isAbstract>`), never as an XML attribute; elements appear in a fixed order; packages are sorted as in the Namespaces and Profiles sheets, classifiers and properties in workbook row order (D48 (5)). Namespaces: `xmlns:xmi="http://www.omg.org/spec/XMI/20131001"`, `xmlns:uml="http://www.omg.org/spec/UML/20131001"`.
+- **Identifiers** (D42): `xmi:id` is the package's XMI prefix plus the qualified name (`schema.Dataset.name`); unnamed elements get fixed suffixes (`.ownedEnd`, `.lowerValue`, `.upperValue`, `.defaultValue`, `.generalization`, `.ownedComment`); `xmi:uuid` is the package's XMI namespace IRI + `#` + `xmi:id` (`https://w3id.org/cdif/schema/xmi/#schema.Dataset.name`). Identifiers stay the same across versions as long as the qualified name does.
 - **Names** (D13, D41): every name is an identifier (letters and digits); property names are the local names of their CURIEs (`schema:name` → `name`); associations and dependencies are named `<Source>_<role>_<Target>`; no other name contains an underscore.
 - **Multiplicity**: `lowerValue` is a LiteralInteger (no value = 0), `upperValue` a LiteralUnlimitedNatural (`*` for unbounded); a missing element means 1.
 - **Navigability**: the navigable end of an association is an `ownedAttribute` of the source class; the other end is an unnamed `ownedEnd` of the association, never serialized.
@@ -209,7 +208,7 @@ A property uses the union as its type, e.g. `cdi:RepresentedVariable` `described
 { "cdif:describedUnitOfMeasure": "metre" }
 ```
 
-**Generated counterparts.** JSON Schema: `anyOf` of `$ref` to the DefinedTerm schema, an `{"@id"}` object or the Concept schema, and `type: string`. SHACL: `sh:or` of `sh:class schema:DefinedTerm`, `sh:class skos:Concept` (`sh:nodeKind sh:BlankNodeOrIRI`) and `sh:datatype xsd:string`. Pydantic: `Union[DefinedTerm, IdRef, Concept, str]`.
+**Generated counterparts.** JSON Schema: `anyOf` of `$ref` to the DefinedTerm schema, an `{"@id"}` object or the Concept schema, and `type: string`. SHACL: `sh:or` of `sh:node` of the DefinedTerm shape, `sh:nodeKind sh:IRI` (the reference), `sh:node` of the Concept shape and `sh:datatype xsd:string`; never `sh:class`, since a referenced node is often not in the data graph (D21). Pydantic: `Union[DefinedTerm, IdRef, Concept, str]`.
 
 **Distinguishability** (U8, D73, D74): after flattening, the class alternatives of a union that types a value must have different `@type` values; several lexically constrained string types (patterns, xsd lexical types) may coexist, a plain String only alone among the string types. A union used only as the widest type of a catalogue property is exempt.
 
@@ -260,8 +259,10 @@ The unnamed opposite end (`ownedEnd`) is \[0..1\] when the navigable end is comp
 **Instances.**
 
 ```json
-{ "@type": "schema:Dataset",
-  "schema:subjectOf": { "@type": "schema:Dataset", "schema:additionalType": "dcat:CatalogRecord", "schema:about": { "@id": "#ds" } } }
+{ "@id": "#ds", "@type": "schema:Dataset",
+  "schema:subjectOf": { "@type": "schema:Dataset", "schema:additionalType": [ { "@id": "dcat:CatalogRecord" } ],
+                        "schema:about": { "@id": "#ds" },
+                        "dcterms:conformsTo": [ { "@id": "https://w3id.org/cdif/core/1.1" } ] } }
 
 { "@type": "cdif:ForeignKey", "cdif:references": { "@id": "#pk-stations" },
   "cdif:isComposedOf": { "@list": [ { "@id": "#var-station-id" } ] } }
@@ -269,7 +270,7 @@ The unnamed opposite end (`ownedEnd`) is \[0..1\] when the navigable end is comp
 
 ### 5.3 Node identifiers (`@id`)
 
-**Need.** Some classes must have an `@id` (a Dataset), some may have one (a PrimaryKey that is referenced), some must not (a value object).
+**Need.** Some classes must have an `@id` (a Dataset), some may have one (a PrimaryKey that is referenced), some must not (a value object such as cdif:Identifier or cdif:DescriptorValueEntry, which D81 (6) made classes so that their association ends may carry an aggregation kind; a concrete class with Identity forbidden may also have no Type values, C05).
 
 **Solution** (D38, D76 (6)): the Classes column Identity becomes an attribute `id : xsd:anyURI`, \[1\] for required and \[0..1\] for optional; there is no attribute when Identity is forbidden. The attribute is declared only where Identity differs from the nearest identified ancestor, so subclasses inherit it (55 id attributes, none redefined). The generators write it as `@id`.
 
@@ -312,7 +313,7 @@ The unnamed opposite end (`ownedEnd`) is \[0..1\] when the navigable end is comp
 
 **Need.** One RDF class is used in different shapes. `schema:Role` wraps a contributor with a role; `schema:PropertyValue` is used both for identifiers and for measured variables; `schema:Dataset` is used for the dataset and for its catalog record. One UML class per RDF class would merge unrelated properties and cardinalities.
 
-**Solution** (D40, D44, D65 (4)): a **context class** per shape, in the cdif package, with its own properties; a Dependency `<Class>_rdfType_<Supplier>` names the RDF class written as `@type`. Five context classes: `cdif:Contributor` (schema:Role), `cdif:CatalogRecord` (schema:Dataset), `cdif:LabeledLink` (schema:CreativeWork), `cdif:ActionEntryPoint` and `cdif:LinkEntryPoint` (schema:EntryPoint). The data types `cdif:Identifier` and `cdif:VariableMeasured` are written as `schema:PropertyValue` in the same way (their Type values).
+**Solution** (D40, D44, D65 (4)): a **context class** per shape, in the cdif package, with its own properties; a Dependency `<Class>_rdfType_<Supplier>` names the RDF class written as `@type`. Five context classes: `cdif:Contributor` (schema:Role), `cdif:CatalogRecord` (schema:Dataset), `cdif:LabeledLink` (schema:CreativeWork), `cdif:ActionEntryPoint` and `cdif:LinkEntryPoint` (schema:EntryPoint). The classes `cdif:Identifier` and `cdif:VariableMeasured` are written as `schema:PropertyValue` in the same way (their Type values).
 
 ```xml
 <packagedElement xmi:id="cdif.Contributor" xmi:type="uml:Class">
@@ -341,10 +342,10 @@ The unnamed opposite end (`ownedEnd`) is \[0..1\] when the navigable end is comp
 ```
 
 ```json
-{ "schema:contributor": {
+{ "schema:contributor": [ {
     "@type": "schema:Role",
     "schema:roleName": "Data curator",
-    "schema:contributor": { "@type": "schema:Person", "schema:name": "B. Curator" } } }
+    "schema:contributor": { "@type": "schema:Person", "schema:name": "B. Curator" } } ] }
 ```
 
 The supplier `schema:Role` is a type anchor: a class without properties that only provides the IRI.
@@ -373,7 +374,7 @@ The supplier `schema:Role` is a type anchor: a class without properties that onl
 
 **Need.** A property such as `schema:identifier` is used on many classes with different value types. Its definition, its widest type and its link to the source vocabulary should exist once.
 
-**Solution** (D15, D24, D63, D72 GQ-17): each vocabulary package has an **abstract catalogue class** `<Prefix>Properties` holding every property of that vocabulary CDIF uses, with its widest type and maximum (derived from the class rows; a class property may only narrow it). A class that uses properties of another vocabulary depends on that catalogue with `<Class>_uses_<Prefix>Properties` (41 such dependencies); properties of the class's own vocabulary need no link. The catalogue member carries the documentation and the source definition.
+**Solution** (D15, D24, D63, D72 GQ-17): each vocabulary package whose properties CDIF uses (all but cdi, sf and xsd) has an **abstract catalogue class** `<Prefix>Properties` holding every property of that vocabulary CDIF uses, with its widest type and maximum (derived from the class rows; a class property may only narrow it). A class that uses properties of another vocabulary depends on that catalogue with `<Class>_uses_<Prefix>Properties` (39 such dependencies); properties of the class's own vocabulary need no link. Since the `_uses_` link alone cannot tell which vocabulary a property name belongs to when two catalogues have it, the package's read-only `PropertyInformation` data type states the CURIE of every class property from another vocabulary (132 attributes, named class + property: `cdif.PropertyInformation.catalogRecordDescription` = `schema:description`; D82 (1)). The catalogue member carries the documentation and the source definition.
 
 ```xml
 <packagedElement xmi:id="schema.SchemaProperties" xmi:type="uml:Class">
@@ -415,7 +416,7 @@ Conformance (D63): a class property's type conforms to the catalogue's widest ty
 
 ```json
 { "schema:dateModified": "2026-11-30",
-  "geosparql:asWKT": { "@type": "geosparql:wktLiteral", "@value": "POINT(10.0 53.5)" } }
+  "geosparql:asWKT": [ { "@type": "geosparql:wktLiteral", "@value": "POINT(10.0 53.5)" } ] }
 ```
 
 **Language-tagged text** (D25) is not a primitive: the union `unions:LangStringOrString` has the alternatives String and the data type `common:LanguageTaggedValue` (value : String, language : xsd:language), written with the JSON-LD keys `@value` and `@language`:
@@ -428,7 +429,7 @@ Conformance (D63): a class property's type conforms to the catalogue's widest ty
 
 **Need.** Strings with a fixed form (HTTP URLs, e-mail addresses, hex checksums, ISO 8601 intervals) need a regular expression the generators turn into `pattern` / `sh:pattern`, without tagged values.
 
-**Solution** (D36, D63): a PrimitiveType per pattern in the reserved package `patterns`, specializing its base type (String or xsd:anyURI); the regular expression is the default value of an attribute of `PatternInformation` (lowerCamel name of the pattern), typed `common:Regex`.
+**Solution** (D36, D63): a PrimitiveType per pattern in the reserved package `patterns`, specializing its base type (String or xsd:anyURI); the regular expression is the default value of an attribute of `PatternInformation` (lowerCamel name of the pattern), typed `common:Regex`. The string-based xsd types have their lexical space in the same way in `xsd.PatternInformation` (`date`, `dateTime`, `gYear`, `gYearMonth`, `language`, `anyURI`; D46 R2, D83 (1)), since instances write their values as plain strings.
 
 ```xml
 <packagedElement xmi:id="patterns.HttpUrl" xmi:type="uml:PrimitiveType">
@@ -486,23 +487,32 @@ Used by, e.g., `cdif:Identifier` url, `cdif:LabeledLink` url, `schema:ContactPoi
 
 **Need.** Some closed value sets have values that are not valid UML names: `xsd:anyURI`, `\r\n`.
 
-**Solution** (D23, D72 GQ-23): the literal's name is an identifier; the exact value is the literal's `specification` (a LiteralString), used by the generators for `enum` / `sh:in`. (This is one of the D81 gaps.)
+**Solution** (D23, D81 (3)): the literal's name is an identifier. The exact value goes into the read-only data type **LiteralInformation** of the enumeration's package, one attribute per literal whose value differs from its name, named enumeration (lowerCamel) + literal (capitalised), with the value as default (a LiteralString), like KeyInformation (5.10). The generators use it for `enum` / `sh:in`; a literal without an attribute serializes as its name. (Until D81 the value was the literal's `specification`, which UCMIS does not include.) 35 attributes, all in `cdif.LiteralInformation`.
 
 ```xml
 <packagedElement xmi:id="cdif.XsdDataType" xmi:type="uml:Enumeration">
   <name>XsdDataType</name>
   <ownedLiteral xmi:id="cdif.XsdDataType.anyURI" xmi:type="uml:EnumerationLiteral">
     <name>anyURI</name>
-    <specification xmi:id="cdif.XsdDataType.anyURI.specification" xmi:type="uml:LiteralString">
-      <value>xsd:anyURI</value>
-    </specification>
   </ownedLiteral>
+  <!-- … -->
+</packagedElement>
+<packagedElement xmi:id="cdif.LiteralInformation" xmi:type="uml:DataType">
+  <name>LiteralInformation</name>
+  <ownedAttribute xmi:id="cdif.LiteralInformation.xsdDataTypeAnyURI" xmi:type="uml:Property">
+    <name>xsdDataTypeAnyURI</name>
+    <isReadOnly>true</isReadOnly>
+    <defaultValue xmi:id="cdif.LiteralInformation.xsdDataTypeAnyURI.defaultValue" xmi:type="uml:LiteralString">
+      <value>xsd:anyURI</value>
+    </defaultValue>
+    <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+  </ownedAttribute>
   <!-- … -->
 </packagedElement>
 ```
 
 ```json
-{ "@type": "cdi:SubstantiveValueDomain", "cdif:recommendedDataType": "xsd:decimal" }
+{ "@type": "cdi:SubstantiveValueDomain", "cdif:recommendedDataType": [ "xsd:decimal" ] }
 ```
 
 ### 5.12 Package metadata
@@ -559,6 +569,8 @@ The same form carries four kinds of rule attributes:
 | rec\<CODE>\<Class>\<Prop> | recommended rows of Profile selection (D56, D78 (4)) | recDSRepresentedVariableName |
 | range\<Class>\<Prop> | Min value / Max value of Properties (D66, D76 (4)) | rangeGeoCoordinatesLatitude |
 | rule\<CODE>Conformance | Profiles conformsTo, unless the profile's own rules state it (D78 (5)) | ruleDSConformance |
+
+There are 90 rules. Each has a Definition comment that generators use as its message (`sh:message`, Pydantic error text; D83 (7)); for the generated kinds the text is specific ("schema:description is recommended on schema:Dataset in cdifCore: a record without it gets a warning"). D83 (2) and (5) added the predicates `PATH less than PATH`, `PATH at most PATH` (SHACL `sh:lessThan`, `sh:lessThanOrEquals`) and `is an IRI in namespace <IRI>`; the first rules using them are R-DISC-12 (`schema:minValue at most schema:maxValue`) and R-DD-12 (`cdif:minimumLength at most cdif:maximumLength`). Strings are non-empty and repeatable unordered values unique by convention (D83 (3), (4)); the SHACL entry point checks that a record has one root node (D83 (8)).
 
 ```xml
 <ownedAttribute xmi:id="cdifDataStructure.RuleInformation.ruleDS02" xmi:type="uml:Property">
@@ -699,7 +711,9 @@ So the Universe allows `"cdif:describedUnitOfMeasure": "metre"`; a record that d
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "CDIF Data Structure 1.1 - entry point",
   "allOf": [ { "$ref": "cdifDataStructure.schema.json" }, { "$ref": "cdifCore.schema.json" },
-             { "$ref": "cdifDiscovery.schema.json" }, { "$ref": "cdifDataDescription.schema.json" } ] }
+             { "$ref": "cdifDiscovery.schema.json" }, { "$ref": "cdifDataDescription.schema.json" },
+             { "anyOf": [ { "$ref": "#/$defs/closed-schema.Dataset" } ] } ],
+  "$defs": { "closed-schema.Dataset": { "type": "object", "additionalProperties": false, "properties": { … } }, … } }
 ```
 
 ```turtle
@@ -709,6 +723,8 @@ So the Universe allows `"cdif:describedUnitOfMeasure": "metre"`; a record that d
     owl:imports <https://w3id.org/cdif/discovery/1.1/shapes> ;
     owl:imports <https://w3id.org/cdif/data_description/1.1/shapes> .
 ```
+
+The profile schemas and shapes are open; the entry point adds the **closed check** (D82 (3)): per class a record can reach, only the properties in the union of the composed selections (a reached but unselected class: its Universe properties). In JSON Schema these are closed `$defs` entries (`additionalProperties: false`) combined with the `allOf` above; in SHACL `sh:closed` shapes per Type value. So a Data Structure record may carry Core, Discovery and Data Description properties, but no others, at any depth. (The 1.1 schemas are closed per profile, which made them impossible to combine.)
 
 **Why this design.** D12's first approach (each profile package holding the merged profile) produced 1,225 redefinitions and 754 profile associations, of which 12 narrowed anything; the diagrams were unreadable, and chaining profile classes to the depended-on profiles would need multiple inheritance. The published 1.1 schemas also contain only their own profile; their missing entry point accepted `{}` as a valid Discovery record. With D75 the profile packages hold 12 profile classes, 3 profile unions and 98 SelectionInformation entries.
 
@@ -746,38 +762,38 @@ encodingFormat
    Identifier for format from a registry
 ```
 
-1,337 elements have a comment; every body is checked as valid rST (docutils, warning level).
+1,545 elements have a comment; every body is checked as valid rST (docutils, warning level).
 
 ## 6. Checks and validation
 
-| Check | Where | Result (7 Dec) |
+| Check | Where | Result (9 Dec) |
 | --- | --- | --- |
 | Workbook row checks and the Checks sheet | CDIF_profile_workbook.xlsx | 0 problems, 1 open row (D32) |
 | Catalogue derivation and conformance (D63) | extract/catalogue_widest.py | 0 non-conforming |
 | Profile composition (D57) | extract/compose_check.py | 0 conflicts |
 | Generator checks C01–C19, W01–W02 | python3 -m generator, Stage 1 | 0 errors, 2 warnings (D32) |
 | XMI structure (ids unique, references resolve, canonical order) | generator/validate_xmi.py | 0 problems |
-| UML constraints (generalization, redefinition consistency, multiplicity_of_composite, …) | generator/tools/check_uml.py | 0 problems |
-| Eclipse UML2 Diagnostician | generator/tools/uml2val (Maven) | 0 errors, 0 warnings |
+| UML constraints (generalization, redefinition consistency, multiplicity_of_composite, …) and the UCMIS item list plus the D81 extension | generator/tools/check_uml.py | 0 problems |
+| Eclipse UML2 Diagnostician | generator/tools/uml2val (Maven) | 0 errors, 0 warnings (after D83, 9 Dec) |
 | Documentation (every docs entry placed, valid rST) | Stage 5; docs_tools/check_docs.py | 0 errors |
-| Divergence from the draft model and the 1.1 artifacts | Stage 6 | 1,130 differences, each with its decision refs |
-| Unit tests | generator/tests (81 tests) | all pass |
+| Divergence from the draft model and the 1.1 artifacts | Stage 6 | 1,133 differences, each with its decision refs |
+| Unit tests | generator/tests (94 tests) | all pass |
 | EA round trip | generator/tools/compare_xmi.py, EA_ROUNDTRIP.md | pending |
 
-## 7. The six UCMIS gaps (D81)
+## 7. UCMIS conformance (D81)
 
-The six items in section 3 that UCMIS does not include are open as D81 in the decision sheet. The recommendation is to conform where it costs little and to extend UCMIS only by redefinedProperty, which profile narrowing (section 5.14) needs.
+D81 (decided 9 Dec) settles the six items the model used that UCMIS does not include: four are kept and proposed as a UCMIS extension, two are replaced by UCMIS items. `generator/tools/check_uml.py` checks every element type of the XMI against the UCMIS item list plus the four extension items, and reports any EnumerationLiteral.specification or aggregation on a DataType attribute.
 
-| # | Item | Where | Options | Recommended | Effect of the recommendation |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Dependency | rdfType, coType, uses, dependsOn (56) | (a) unstereotyped Abstraction, same names and ends; (b) keep Dependency, extend UCMIS | (a) | `xmi:type="uml:Abstraction"`; names, clients and suppliers unchanged; generators unchanged |
-| 2 | redefinedProperty | profile classes and profile unions (16) | (a) extend UCMIS by redefinedProperty; (b) narrowing as rules only, no profile classes or unions | (a) | none; a UCMIS extension proposal |
-| 3 | EnumerationLiteral.specification | literals whose value is not a name (35) | (a) values in a read-only information data type per package, as KeyInformation; (b) values in the literal's comment; (c) extend UCMIS | (a) | literals keep only their names; e.g. an attribute `cdifXsdDataTypeAnyURI = 'xsd:anyURI'` |
-| 4 | LiteralInteger / LiteralBoolean defaults | majorVersion, minorVersion (46), isWeighted (1) | (a) LiteralString ("1", "false"), read by the attribute's type; (b) extend UCMIS | (a) | `<defaultValue xmi:type="uml:LiteralString"><value>1</value>` |
-| 5 | defaultValue on a class attribute | time:TimePosition hasTRS (1) | (a) move the default into the property's Explanatory notes; (b) extend UCMIS | (a) | no schema default; validation unchanged (a JSON Schema default has no validation effect; SHACL has none) |
-| 6 | aggregation on DataType attributes | cdif:Identifier propertyID, cdif:DescriptorValueEntry isDefinedBy (2) | (a) the two classifiers become Classes with Identity forbidden; (b) drop the aggregation and fix embedding by convention; (c) extend UCMIS | (a) | two DataTypes become Classes without `id`; data types then hold only primitive, enumeration and data type members |
+| # | Item | Where | Decision | Effect |
+| --- | --- | --- | --- | --- |
+| 1 | Dependency | rdfType, coType, uses, dependsOn (56) | extend UCMIS | none |
+| 2 | redefinedProperty | profile classes and profile unions (16) | extend UCMIS | none |
+| 3 | EnumerationLiteral.specification | literals whose value is not a name (35) | replaced: LiteralInformation data type | literals keep only their names; `cdif.LiteralInformation.xsdDataTypeAnyURI = 'xsd:anyURI'` (5.11) |
+| 4 | LiteralInteger / LiteralBoolean defaults | majorVersion, minorVersion (46), isWeighted (1) | extend UCMIS | none |
+| 5 | defaultValue on a class attribute | time:TimePosition hasTRS (1) | extend UCMIS | none |
+| 6 | aggregation on DataType attributes | cdif:Identifier propertyID, cdif:DescriptorValueEntry isDefinedBy (2) | replaced: the two become Classes with Identity forbidden | no `id` attribute, no `@id`; DescriptorValueEntry has no Type values, so no `@type` is required (C05 exempts value classes) |
 
-Implementing D81 changes the generator and two workbook rows, and needs a new Eclipse check and the EA round trip.
+The extension proposal for the UCMIS maintainers (reports/UCMIS_extension_proposal.md): Dependency (unstereotyped, between classifiers and packages); Property.redefinedProperty; LiteralInteger and LiteralBoolean as defaultValue; defaultValue on Class attributes. The Eclipse UML2 Diagnostician reports 0 errors and 0 warnings on the D83 model; the EA round trip should confirm that EA keeps the four extension items.
 
 ## 8. Where to find what
 
@@ -785,7 +801,7 @@ Implementing D81 changes the generator and two workbook rows, and needs a new Ec
 | --- | --- |
 | The model | out/cdif-model.xmi |
 | Every sheet and column and its UML counterpart | reports/Workbook_sheets_and_columns.md |
-| Every decision | decisions/decisions.csv (D01–D81); live sheet: CDIF UML Model – Decision Sheet |
+| Every decision | decisions/decisions.csv (D01–D84); live sheet: CDIF UML Model – Decision Sheet |
 | The generator stages, inputs and outputs | GENERATOR_PLAN.md, generator/README.md |
 | Counts per package, profile composition, comments, XMI checks | out/generator_report.md |
 | Differences from the draft model and the 1.1 artifacts | out/divergence_report.md, out/divergence.csv |

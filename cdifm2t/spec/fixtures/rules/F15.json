@@ -1,0 +1,146 @@
+{
+  "id": "F15",
+  "covers": [
+    "count of P equals count of Q",
+    "severity warning"
+  ],
+  "source": "cdifDataStructure.RuleInformation.ruleDS08",
+  "rule": "profile=cdifDataStructure; appliesTo=cdif:ForeignKey; kind=consistency; severity=warning; then=count of cdif:isComposedOf equals count of cdif:references/cdif:isComposedOf",
+  "appliesTo": "cdif.ForeignKey",
+  "modelFacts": {
+    "cdif:isComposedOf": "ordered [1..*]",
+    "cdif:references": "cdif.PrimaryKey [1..1] none"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "Warning ruleDS08: R-DS-08: A foreign key has as many members as the primary key it references."
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDS08> a sh:NodeShape ;\n    sh:targetClass cdif:ForeignKey ;\n    sh:severity sh:Warning ;\n    sh:message \"R-DS-08: A foreign key has as many members as the primary key it references.\" ;\n    sh:sparql [ a sh:SPARQLConstraint ;\n        sh:prefixes <https://w3id.org/cdif/fixtures/prefixes> ;\n        sh:message \"R-DS-08: A foreign key has as many members as the primary key it references.\" ;\n        sh:select \"\"\"SELECT $this WHERE { OPTIONAL { $this cdif:isComposedOf/rdf:rest*/rdf:first ?a } OPTIONAL { $this cdif:references/cdif:isComposedOf/rdf:rest*/rdf:first ?b } } GROUP BY $this HAVING (COUNT(DISTINCT ?a) != COUNT(DISTINCT ?b))\"\"\" ] .\n\n<https://w3id.org/cdif/fixtures/prefixes> owl:imports sh: ;\n    sh:declare [ sh:prefix \"cdi\" ; sh:namespace \"http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"cdif\" ; sh:namespace \"https://w3id.org/cdif/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcat\" ; sh:namespace \"http://www.w3.org/ns/dcat#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcterms\" ; sh:namespace \"http://purl.org/dc/terms/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dqv\" ; sh:namespace \"http://www.w3.org/ns/dqv#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"geosparql\" ; sh:namespace \"http://www.opengis.net/ont/geosparql#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"prov\" ; sh:namespace \"http://www.w3.org/ns/prov#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"schema\" ; sh:namespace \"http://schema.org/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"sf\" ; sh:namespace \"http://www.opengis.net/ont/sf#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"skos\" ; sh:namespace \"http://www.w3.org/2004/02/skos/core#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"spdx\" ; sh:namespace \"http://spdx.org/rdf/terms#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"time\" ; sh:namespace \"http://www.w3.org/2006/time#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"xsd\" ; sh:namespace \"http://www.w3.org/2001/XMLSchema#\"^^xsd:anyURI ] .\n",
+    "pydantic": "warning; references followed inside the record (RT-09)"
+  },
+  "instances": [
+    {
+      "name": "equal",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@graph": [
+          {
+            "@id": "https://example.org/pk",
+            "@type": "cdif:PrimaryKey",
+            "cdif:isComposedOf": {
+              "@list": [
+                {
+                  "@id": "https://example.org/v/a"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "cdif:ForeignKey",
+            "cdif:isComposedOf": {
+              "@list": [
+                {
+                  "@id": "https://example.org/v/b"
+                }
+              ]
+            },
+            "cdif:references": {
+              "@id": "https://example.org/pk"
+            }
+          }
+        ]
+      },
+      "focus": "/@graph/1",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "unequal",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@graph": [
+          {
+            "@id": "https://example.org/pk",
+            "@type": "cdif:PrimaryKey",
+            "cdif:isComposedOf": {
+              "@list": [
+                {
+                  "@id": "https://example.org/v/a"
+                }
+              ]
+            }
+          },
+          {
+            "@type": "cdif:ForeignKey",
+            "cdif:isComposedOf": {
+              "@list": [
+                {
+                  "@id": "https://example.org/v/b"
+                },
+                {
+                  "@id": "https://example.org/v/c"
+                }
+              ]
+            },
+            "cdif:references": {
+              "@id": "https://example.org/pk"
+            }
+          }
+        ]
+      },
+      "focus": "/@graph/1",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Warning",
+        "pydantic": "warning"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

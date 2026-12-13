@@ -23,14 +23,16 @@ Conformance
 
 .. bootstrap: from the IG section "2. Conformance"; review
 
-An instance document that includes this profile must declare conformance:
+An instance document that includes this profile must declare conformance in its catalog record (a ``schema:Dataset`` node with ``schema:additionalType`` ``dcat:CatalogRecord``, D59 (1)), with the profile as an IRI:
 
 .. code-block:: json
 
    "schema:subjectOf": {
-     "@type": ["schema:CreativeWork"], "schema:additionalType":["dcat:CatalogRecord"],
+     "@type": "schema:Dataset",
+     "schema:additionalType": [ { "@id": "dcat:CatalogRecord" } ],
+     "schema:about": { "@id": "ex:dataset" },
      "dcterms:conformsTo": [
-       "https://w3id.org/cdif/data_description/1.1"
+       { "@id": "https://w3id.org/cdif/data_description/1.1" }
      ]
    }
 
@@ -57,12 +59,9 @@ Validation
 
 .. bootstrap: from the IG section "Validation"; review
 
--  **JSON Schema** — ``cdifDataDescriptionStructuredSchema.json`` (Draft 2020-12).
--  **SHACL** — ``dataDescriptionRules.shacl``, a self-contained shapes graph merged from every composing building block plus the profile-level shapes.
+The validation artifacts are generated from the model (D75 (1), D80 (5), D82 (3)):
 
-.. code-block:: bash
+-  **JSON Schema** — ``cdifDataDescription.schema.json`` (Draft 2020-12) checks the profile's own selection and is open: properties outside it pass. The entry point ``cdifDataDescription.entry.schema.json`` combines it with the schemas of the profiles it builds on and is closed: a property that none of the composed profiles selects is rejected.
+-  **SHACL** — the shapes graph ``<conformsTo>/shapes`` holds the profile's own shapes and rules; the entry point ``<conformsTo>/shapes/entry`` imports the graphs of the profiles it builds on and adds the closed shapes and the single-root check (D83 (8)).
 
-   python FrameAndValidate.py examples/exampleCdifDataDescription.json --validate \
-     --schema cdifDataDescriptionStructuredSchema.json --frame cdifDataDescription-frame.jsonld
-
-Validation is **open-world**: properties beyond the profile are permitted.
+A record is validated against the entry point of the profile it declares. The 1.1 validators (``cdifDataDescriptionStructuredSchema.json``, ``dataDescriptionRules.shacl`` and ``FrameAndValidate.py``) stay in the 1.1 repository; they are open-world.

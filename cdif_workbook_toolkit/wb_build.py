@@ -144,7 +144,8 @@ def src_def(curie, owner=None, maps_to=''):
     if not isinstance(curie, str) or ':' not in curie: return ''
     pre, loc = curie.split(':', 1)
     if pre == 'schema' and (curie in SO.props or curie in SO.classes):
-        return f'{SO.definition(curie) or "(no definition in source)"} [schema.org: https://schema.org/{loc}]'
+        d = re.sub(r'\s*(\\n)+\s*', ' ', SO.definition(curie) or '')     # review 2 F50: literal \n of schema.org
+        return f'{d or "(no definition in source)"} [schema.org: https://schema.org/{loc}]'
     if pre == 'cdi':
         d, iri = DD_SRC.class_def(loc) if owner is None else DD_SRC.property_def(owner.split(':', 1)[-1], loc)
         if iri: return f'{d or "(no definition in source)"} [DDI-CDI 1.1b, provisional: {iri}]'

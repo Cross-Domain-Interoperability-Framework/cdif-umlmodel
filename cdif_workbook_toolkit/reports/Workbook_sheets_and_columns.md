@@ -106,12 +106,12 @@ One row per classifier of the Universe: ordinary classes, structured data types,
 | --- | --- | --- | --- | --- | --- |
 | Class | CURIE | Classifier named by the local name, in the package of its vocabulary (D11) | Entry in `$defs` | `sh:NodeShape` | `BaseModel` subclass |
 | Kind = class | An ordinary class | Class | `type: object` with `properties` | NodeShape with property shapes | `BaseModel` |
-| Kind = datatype | A structured value without identity of its own (D47, D60: LanguageTaggedValue, Identifier, Statistic, DescriptorValueEntry) | DataType with attributes | `type: object` | Shape reached by `sh:node` | `BaseModel` |
+| Kind = datatype | A structured value without identity of its own (D47, D60: LanguageTaggedValue, Statistic; Identifier and DescriptorValueEntry are now classes with Identity forbidden, D81 (6)) | DataType with attributes | `type: object` | Shape reached by `sh:node` | `BaseModel` |
 | Kind = union | A union class (see Unions) | Class in the reserved unions package (not abstract, D72 GQ-18) | `anyOf` of the alternatives | `sh:or` of the alternatives | `Union[…]` |
 | Kind = enumeration | A closed value set | Enumeration with literals | `enum` | `sh:in` | `Enum` / `Literal[…]` |
 | Abstract | Never instantiated directly | isAbstract = true | Not offered on its own; ranges over it are unions of the concrete classes (D53) | No `sh:targetClass` | Base class |
 | Specializes | Superclass (single inheritance) | Generalization | Inherited properties copied in (D16: flattened, never allOf) | Inherited property shapes copied in | Class inheritance |
-| Type values | `@type` value(s) every instance carries | Package prefix + name; otherwise the suppliers of \<Class>\_rdfType\_\<Supplier> dependencies (context classes, type anchors; D40, D44, D65 (4)) | `@type` must contain the value(s) | `sh:targetClass`; context classes are reached by `sh:node` | `type_` field (alias `@type`) |
+| Type values | `@type` value(s) every instance carries | Package prefix + name; otherwise the suppliers of \<Class>\_rdfType\_\<Supplier> dependencies (context classes, type anchors; D40, D44, D65 (4)) | `@type` must contain the value(s); a concrete class with Identity forbidden may have none (untyped value object, C05, D81); such a class must not be typed by its own name (D82 (2)) | `sh:targetClass`; context classes are reached by `sh:node` | `type_` field (alias `@type`) |
 | Co-types | Further types an instance may also carry (D18, D58) | Dependency \<Client>\_coType\_\<Supplier> | `if` / `then` on `@type` containing the supplier's type | Both shapes apply to a node typed both | Combined model |
 | Identity | `@id` required, optional or forbidden (D38) | Attribute `id : xsd:anyURI` \[1\] or \[0..1\], declared where Identity differs from the nearest identified ancestor (D76 (6)); none when forbidden | `@id` required, allowed, or excluded | `sh:nodeKind` `sh:IRI` / `sh:BlankNodeOrIRI` / `sh:BlankNode` | `id: str` / `Optional[str]` / no field |
 | Source IG | Provenance: the IG(s) describing the class (D45); membership is only in Profile selection | – | – | – | – |
@@ -128,7 +128,7 @@ One row per property of a class, with the loosest cardinality any profile needs.
 
 | Column | Meaning | UML | JSON Schema | SHACL | Pydantic |
 | --- | --- | --- | --- | --- | --- |
-| Class + Property | Owning class and property CURIE | Property owned by the class, named by the local name (D13) | Entry in `properties`, keyed by the CURIE | `sh:property` with `sh:path` | Field with alias = CURIE |
+| Class + Property | Owning class and property CURIE | Property owned by the class, named by the local name (D13); a property from another vocabulary also gets its CURIE in the package's PropertyInformation (D82 (1)) | Entry in `properties`, keyed by the CURIE | `sh:property` with `sh:path` | Field with alias = CURIE |
 | Value type = primitive or pattern | String, Boolean, Integer, xsd:anyURI, xsd:decimal, xsd:date, xsd:dateTime, xsd:gYear, xsd:gYearMonth, xsd:language, geosparql:wktLiteral, or patterns:… (D46, D50, D36) | Attribute typed by the PrimitiveType | `type` / `format` / `pattern` (see Primitive types) | `sh:datatype` / `sh:pattern` | Python type |
 | Value type = enumeration or datatype | A row in Classes of that kind | Attribute typed by the Enumeration or DataType (D47 (1)) | `enum` / object | `sh:in` / `sh:node` | `Enum` / model |
 | Value type = class | A class from Classes | Association \<Source>\_\<role>\_\<Target>; the navigable end is an ownedAttribute of the class (D13, D47) | `$ref` and/or an `{"@id"}` object (see Embedding) | `sh:class` | The class's model |
@@ -148,7 +148,7 @@ One row per property of a class, with the loosest cardinality any profile needs.
 | Range check | Legacy column (all `n/a`); range extensions are computed on the Property catalogue (D24, D71) | – | – | – | – |
 | Rule refs | Rule IDs that constrain this property | – (the rules are in RuleInformation) | From the rule | From the rule | From the rule |
 | Status, Decision refs, IG text (as found), Schema text (as found), Issue / divergence, Resolution | IG and schema wording, review state and outcome | – | – | – | – |
-| Min value, Max value | Inclusive numeric bounds (D66 (1)): latitude, longitude, index | Range rule range\<Class>\<Prop> in the owning package's RuleInformation ('every value of P is between a and b', D76 (4)) | `minimum` / `maximum` | `sh:minInclusive` / `sh:maxInclusive` | `ge` / `le` |
+| Min value, Max value | Inclusive numeric bounds (D66 (1), D83 (6)): latitude, longitude, index, decimal positions, minimum and maximum length, fixed column width | Range rule range\<Class>\<Prop> in the owning package's RuleInformation ('every value of P is between a and b', D76 (4)) | `minimum` / `maximum` | `sh:minInclusive` / `sh:maxInclusive` | `ge` / `le` |
 | 1.1 key | The JSON key the property had in the 1.1 schemas, where it differs (review batch 2) | – | Converter for 1.1 instances (D29); key translation in the divergence report (D80) | – | – |
 | Source definition (grey) | Definition from the pinned source release (D26, D29: the Maps to term for cdif: properties) | Owned comment (rST) | `description` | `sh:description` | `Field(description=…)` |
 | Key, Check, Catalogue link (grey) | `Class\|Property`; row problems; `implicit` or the \<Class>\_uses\_\<Vocabulary>Properties dependency (D15) | Catalogue link → `uses` Dependency | – | – | – |
@@ -178,7 +178,7 @@ Profiles narrow a union to some of its alternatives (U10): the generator writes 
 
 One row per class a profile uses (Property empty) and one row per property it uses. Each profile lists only its own selection, never the definitions. A profile may narrow the Universe but never widen it; the grey columns show the Universe values for comparison. Rows on a class apply to its Universe subclasses unless a subclass has its own row (D72 GQ-29).
 
-**Composition (D57, D75 (1)).** A profile that depends on others is combined with them as a conjunction: a record that declares several profiles must satisfy all of them. The composition check intersects the rows of the profile and its dependencies (highest Min, lowest Max, strictest Requirement, common value types) and rejects an empty intersection or an own row outside it. The generated entry points (Profiles: Depends on) carry the conjunction into JSON Schema and SHACL.
+**Composition (D57, D75 (1)).** A profile that depends on others is combined with them as a conjunction: a record that declares several profiles must satisfy all of them. The composition check intersects the rows of the profile and its dependencies (highest Min, lowest Max, strictest Requirement, common value types) and rejects an empty intersection or an own row outside it. The generated entry points (Profiles: Depends on) carry the conjunction into JSON Schema and SHACL; the profile schemas are open, and the entry points close the record to the union of the composed selections (D82 (3)).
 
 | Column | Meaning | UML | JSON Schema | SHACL | Pydantic |
 | --- | --- | --- | --- | --- | --- |
@@ -214,7 +214,7 @@ One row per constraint that is not a fact about a single property. In the model 
 | Properties (group kinds) | The properties a group rule ranges over |
 | Enforced in (grey) | Computed from the constructs used (D22): warnings and rules with path comparisons, inverse of, this or unique per language are SHACL only; otherwise schema, shacl, pydantic |
 | Severity | `violation` or `warning` |
-| Status, Decision refs, Description, Schema text (as found), Issue / divergence, Resolution, Check | Review state, documentation (Description becomes the attribute's comment, D79), schema wording, outcome, row problems |
+| Status, Decision refs, Description, Schema text (as found), Issue / divergence, Resolution, Check | Review state, documentation (Description becomes the attribute's comment, D79, and the rule's message text; required, D83 (7)), schema wording, outcome, row problems |
 
 | Kind (rows) | Example | UML | JSON Schema | SHACL | Pydantic |
 | --- | --- | --- | --- | --- | --- |
@@ -263,7 +263,7 @@ Instances write xsd values as plain JSON strings (D46 R2). common:Regex and comm
 
 Every row in Properties must have its property here and may only narrow it (conformance, D63: a type conforms if it equals the widest type, is one of its alternatives, or is a union of conforming alternatives; a pattern conforms to its base type, an xsd lexical type to String). A class property is linked to its entry implicitly when the property is in the class's own vocabulary, otherwise by one class-level dependency \<Class>\_uses\_\<Vocabulary>Properties (Properties: Catalogue link). Union traceability (U11) goes through the catalogue entry, not through property-level dependencies, which EA drops (D73).
 
-**Enumerations** (D23) has one row per literal: the enumeration (a row in Classes with Kind enumeration), the literal name (an identifier), the exact serialized Value where it differs (`xsd:anyURI`, `\r\n`), Source IG, Status, Notes and Check. In UML an Enumeration with EnumerationLiterals; the Value is the literal's specification (LiteralString; D72 GQ-23); JSON Schema `enum`; SHACL `sh:in`; Pydantic `Enum` or `Literal`.
+**Enumerations** (D23) has one row per literal: the enumeration (a row in Classes with Kind enumeration), the literal name (an identifier), the exact serialized Value where it differs (`xsd:anyURI`, `\r\n`), Source IG, Status, Notes and Check. In UML an Enumeration with EnumerationLiterals; a Value is an attribute of the package's read-only LiteralInformation data type, named enumeration + literal (xsdDataTypeAnyURI), with the value as default (D81 (3); formerly the literal's specification, D72 GQ-23); JSON Schema `enum`; SHACL `sh:in`; Pydantic `Enum` or `Literal`.
 
 **Patterns** (D36) has one row per pattern type in the reserved package patterns (patterns:HttpUrl, patterns:Email, patterns:Iso8601Interval, patterns:HexBinary, …): Base type (D63: the type the pattern narrows, String or xsd:anyURI), Regex, Source IG, Status, Notes and Check. In UML a PrimitiveType specializing its base type, plus an attribute of the patterns package's PatternInformation holding the regex as default value (lowerCamel name, D72 GQ-10); JSON Schema `pattern`; SHACL `sh:pattern`; Pydantic a constrained `str`.
 
@@ -324,5 +324,5 @@ Still open:
 
 - **TabularTextDataSet (D32)** is parked for the CDIF authors; its properties are not entered.
 - **Questions for the authors** (reports/Questions\_for\_the\_CDIF\_authors.md): among them the 15 drafted catalogue rationales, the bootstrapped documentation files, and the w3id IRIs used by the entry points (D80 (5)).
-- **UCMIS conformance of six constructs.** The generated XMI uses six items the UCMIS item list does not include: Dependency instead of Abstraction; redefinedProperty; EnumerationLiteral.specification; LiteralInteger and LiteralBoolean default values; a default value on a class attribute (time:hasTRS); aggregation on two data type attributes. Whether to change the model or extend UCMIS is open as D81 (options and recommendation in reports/UML\_model\_description.md, section 4).
+- **UCMIS conformance (D81, decided).** The generated XMI uses UCMIS extended by four items (Dependency; redefinedProperty; LiteralInteger and LiteralBoolean default values; a default value on a class attribute, time:hasTRS), proposed as a UCMIS extension. Literal values went to LiteralInformation and Identifier/DescriptorValueEntry became classes without @id, so EnumerationLiteral.specification and aggregation on data type attributes are gone (reports/UML\_model\_description.md, section 7).
 - **EA round trip.** Pending on the maintainer's machine (generator/tools/EA\_ROUNDTRIP.md); its results may add decisions.

@@ -128,7 +128,7 @@ class ProfileBuilder:
         if need_conf:
             a = self.ub.info_attr(dt, conformance_attr(code), 'common:RuleText', rule_text(
                 [('profile', pr.id), ('appliesTo', pr.roots[0]), ('kind', 'consistency'), ('severity', 'violation'),
-                 ('then', f'schema:subjectOf/dcterms:conformsTo has value "{conf}"')]))
+                 ('then', f'schema:subjectOf/dcterms:conformsTo has value <{conf}>')]))
             self.note(pr, a.id)
         for r in rules:
             a = self.ub.info_attr(dt, rule_attr(r.id), 'common:RuleText', rule_text(

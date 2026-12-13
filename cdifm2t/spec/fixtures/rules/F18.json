@@ -1,0 +1,111 @@
+{
+  "id": "F18",
+  "covers": [
+    "P less than Q / P at most Q"
+  ],
+  "source": "cdifDiscovery.RuleInformation.ruleDISC12",
+  "rule": "profile=cdifDiscovery; appliesTo=cdif:VariableMeasured; kind=consistency; severity=violation; then=schema:minValue at most schema:maxValue",
+  "appliesTo": "cdif.VariableMeasured",
+  "modelFacts": {
+    "schema:minValue": "xsd.decimal [0..1]",
+    "schema:maxValue": "xsd.decimal [0..1]",
+    "Type value": "schema:PropertyValue (context class)"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "ruleDISC12 (comparison, not expressible in JSON Schema): R-DISC-12: The minimum value of a measured variable is not greater than its maximum value (schema.org: minValue and maxValue are the lower and the upper value of the characteristic)."
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDISC12> a sh:NodeShape ;\n    sh:target [ a sh:SPARQLTarget ;\n        sh:prefixes <https://w3id.org/cdif/fixtures/prefixes> ;\n        sh:select \"\"\"SELECT DISTINCT ?this WHERE { ?s ?p ?this . VALUES ?p { schema:variableMeasured } ?this a schema:PropertyValue . }\"\"\" ] ;\n    sh:severity sh:Violation ;\n    sh:message \"R-DISC-12: The minimum value of a measured variable is not greater than its maximum value (schema.org: minValue and maxValue are the lower and the upper value of the characteristic).\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"R-DISC-12: The minimum value of a measured variable is not greater than its maximum value (schema.org: minValue and maxValue are the lower and the upper value of the characteristic).\" ; sh:path schema:minValue ; sh:lessThanOrEquals schema:maxValue ] .\n\n<https://w3id.org/cdif/fixtures/prefixes> owl:imports sh: ;\n    sh:declare [ sh:prefix \"cdi\" ; sh:namespace \"http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"cdif\" ; sh:namespace \"https://w3id.org/cdif/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcat\" ; sh:namespace \"http://www.w3.org/ns/dcat#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcterms\" ; sh:namespace \"http://purl.org/dc/terms/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dqv\" ; sh:namespace \"http://www.w3.org/ns/dqv#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"geosparql\" ; sh:namespace \"http://www.opengis.net/ont/geosparql#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"prov\" ; sh:namespace \"http://www.w3.org/ns/prov#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"schema\" ; sh:namespace \"http://schema.org/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"sf\" ; sh:namespace \"http://www.opengis.net/ont/sf#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"skos\" ; sh:namespace \"http://www.w3.org/2004/02/skos/core#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"spdx\" ; sh:namespace \"http://spdx.org/rdf/terms#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"time\" ; sh:namespace \"http://www.w3.org/2006/time#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"xsd\" ; sh:namespace \"http://www.w3.org/2001/XMLSchema#\"^^xsd:anyURI ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "ordered",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@type": "schema:PropertyValue",
+            "schema:name": "t",
+            "schema:minValue": 1,
+            "schema:maxValue": 5
+          }
+        ]
+      },
+      "focus": "/schema:variableMeasured/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "reversed",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@type": "schema:PropertyValue",
+            "schema:name": "t",
+            "schema:minValue": 9,
+            "schema:maxValue": 5
+          }
+        ]
+      },
+      "focus": "/schema:variableMeasured/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

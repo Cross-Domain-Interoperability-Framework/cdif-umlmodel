@@ -27,7 +27,7 @@ CURIE = re.compile(r'^[A-Za-z][A-Za-z0-9_-]*:[A-Za-z_][A-Za-z0-9_.-]*$')
 TITLES = {
     'C01': ('Names are identifiers', 'D41 (1)'), 'C02': ('Prefixes declared in Namespaces', 'D10, D31, D42 (4)'),
     'C03': ('Every value type defined', 'D46, D72 GQ-20'), 'C04': ('Sheet integrity', 'D27'),
-    'C05': ('Hierarchy, co-types, Type values', 'D17, D18, D40'), 'C06': ('U1 union alternatives', 'D73 U1, U5'),
+    'C05': ('Hierarchy, co-types, Type values', 'D17, D18, D40, D81, D82'), 'C06': ('U1 union alternatives', 'D73 U1, U5'),
     'C07': ('U4 no inheritance of unions', 'D73 U4'), 'C08': ('U7 acyclic union nesting', 'D73 U7'),
     'C09': ('U8 distinguishability', 'D73 U8, D46, D63, D74'), 'C10': ('Catalogue conformance and max', 'D15, D63'),
     'C11': ('Profile composition', 'D57, D72 GQ-29'), 'C12': ('Selection rows resolve and only narrow', 'D12 (7), D75'),
@@ -35,6 +35,7 @@ TITLES = {
     'C15': ('Member names distinguishable', 'D13, D41 (3)'), 'C16': ('Relationship names unique per package', 'D13, D41 (2), D58'),
     'C17': ('xmi:id unique, no suffix names', 'D42, D74'), 'C18': ('Range values', 'D66'),
     'C19': ('Profiles: roots, dependencies, value form', 'D57, D65, D66'),
+    'C20': ('Profiles: required Universe properties selected', 'D57, D84 (review 2 F52)'),
     'W01': ('Open rows', 'D01'), 'W02': ('Pending decision', 'D32'),
 }
 
@@ -243,13 +244,17 @@ class Checker:
                 elif sup.kind != c.kind: self.err('C05', c, f'{c.kind} specializes {sup.kind} {sup.name}')
                 if wb.hierarchy_cycle(c.name): self.err('C05', c, 'Specializes forms a cycle')
             if c.abstract and c.type_values: self.err('C05', c, 'abstract class with Type values (abstract classes never appear as @type, GQ-15)')
+            if c.kind == 'class' and c.identity == 'forbidden' and c.type_values == [c.name]:     # D82 (2)
+                self.err('C05', c, 'value class (Identity forbidden) typed by its own name: in the XMI it would read as untyped (D82 (2)); '
+                                   'type it through another class or leave Type values empty')
             if c.type_values_error: self.err('C05', c, f'Type values: {c.type_values_error}')
             for t in c.type_values or []:
                 if t not in wb.classes: self.err('C05', c, f'Type value {t} is not an active class (D40: needs a class or type anchor row, D65 (4))')
                 elif t != c.name and wb.classes[t].type_values and wb.classes[t].type_values != [t]:
                     self.err('C05', c, f'Type value {t} is itself a context class; point to the anchor class')
-            if c.kind == 'class' and not c.abstract and c.type_values is None and c.name != 'common:Resource':
-                self.err('C05', c, 'concrete class without Type values (D40)')
+            if c.kind == 'class' and not c.abstract and c.type_values is None and c.name != 'common:Resource' \
+                    and c.identity != 'forbidden':                         # D81: a value class may be untyped
+                self.err('C05', c, 'concrete class without Type values (D40; only value classes, Identity forbidden, may have none, D81)')
             for t in c.co_types:
                 if t not in wb.classes or wb.classes[t].kind != 'class': self.err('C05', c, f'co-type {t} is not an active class (D18)')
 
@@ -380,6 +385,28 @@ class Checker:
                     self.err('C12', s, f'{s.profile}: {s.cls} {s.prop} {fmt_card(lo, hi)} widens the Universe {fmt_card(ulo, uhi)}')
             except ValueError:
                 pass
+
+    def c20_required_selected(self):
+        """Review 2 (F52): a profile that selects a class selects every property the Universe requires of it (own or
+        inherited, Min > 0); otherwise a closed record of that profile cannot hold a required value."""
+        wb = self.wb
+        for prof in wb.profiles:
+            comp: dict[str, set] = {}
+            for d in dict.fromkeys(wb.deps(prof) + [prof]):      # D57: a profile selects what its dependencies select
+                for c, ps in wb.selected(d).items():
+                    comp.setdefault(c, set()).update(ps)
+            for cls in wb.selected(prof):
+                props = comp[cls]
+                if cls not in wb.classes:
+                    continue
+                for name, u in wb.class_props(cls).items():
+                    try:
+                        need = card(u.min, 0) > 0
+                    except ValueError:
+                        need = False
+                    if need and name not in props:
+                        self.err('C20', f'Profile selection {prof} {cls}',
+                                 f'{prof}: selects {cls} but not {name}, which the Universe requires ({u.min}..{u.max})')
 
     def c19_profiles(self):
         wb = self.wb

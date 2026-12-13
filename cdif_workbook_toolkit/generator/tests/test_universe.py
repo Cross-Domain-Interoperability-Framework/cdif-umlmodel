@@ -12,7 +12,7 @@ from generator.build_universe import build_universe          # noqa: E402
 from generator.names import Namer                            # noqa: E402
 from generator.model import HREF, UML_PRIMITIVES, STAR       # noqa: E402
 
-INFO = ('.PackageInformation', '.PatternInformation', '.KeyInformation', '.RuleInformation')
+INFO = ('.PackageInformation', '.PatternInformation', '.KeyInformation', '.LiteralInformation', '.PropertyInformation', '.RuleInformation')
 
 
 class Universe(unittest.TestCase):
@@ -159,3 +159,66 @@ class Universe(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class D81(unittest.TestCase):
+    """D81 (3), (6): literal values in LiteralInformation, no literal specification, UCMIS item check passes."""
+    @classmethod
+    def setUpClass(cls):
+        from generator.tools.check_uml import ucmis_problems
+        cls.xmi = os.path.join(os.path.dirname(__file__), '..', '..', 'out', 'cdif-model.xmi')
+        cls.problems = ucmis_problems(cls.xmi) if os.path.exists(cls.xmi) else None
+
+    def test_ucmis_items(self):
+        if self.problems is None: self.skipTest('out/cdif-model.xmi not generated')
+        self.assertEqual(self.problems, [])
+
+    def test_literal_information(self):
+        if self.problems is None: self.skipTest('out/cdif-model.xmi not generated')
+        s = open(self.xmi, encoding='utf-8').read()
+        self.assertIn('xmi:id="cdif.LiteralInformation.xsdDataTypeAnyURI"', s)
+        self.assertNotIn('<specification', s)
+
+
+class D82(unittest.TestCase):
+    """D82 (1): every foreign property has its CURIE in PropertyInformation; the vocabulary check catches a gap."""
+    def test_property_information(self):
+        xmi = os.path.join(os.path.dirname(__file__), '..', '..', 'out', 'cdif-model.xmi')
+        if not os.path.exists(xmi): self.skipTest('out/cdif-model.xmi not generated')
+        from generator.tools.check_uml import vocabulary_problems
+        self.assertEqual(vocabulary_problems(xmi), [])
+        s = open(xmi, encoding='utf-8').read()
+        self.assertIn('<value>schema:description</value>', s[s.find('cdif.PropertyInformation.catalogRecordDescription"'):][:2500])
+        import tempfile
+        broken = s.replace('xmi:id="schema.PropertyInformation.datasetHasPrimaryKey"', 'xmi:id="schema.PropertyInformation.xDatasetHasPrimaryKey"')
+        broken = broken.replace('<name>datasetHasPrimaryKey</name>', '<name>xDatasetHasPrimaryKey</name>')
+        with tempfile.NamedTemporaryFile('w', suffix='.xmi', delete=False, encoding='utf-8') as fh:
+            fh.write(broken)
+        try:
+            self.assertTrue(any('schema.Dataset.hasPrimaryKey' in p for p in vocabulary_problems(fh.name)))
+        finally:
+            os.unlink(fh.name)
+
+
+class D83(unittest.TestCase):
+    """D83 (1), (2), (5), (7): xsd lexical patterns in the XMI, the new grammar predicates, rule texts."""
+    def test_grammar(self):
+        from generator.rule_grammar import parse_effect
+        self.assertEqual(parse_effect('schema:minValue at most schema:maxValue')[1][0][0], 'atMostPath')
+        self.assertEqual(parse_effect('time:a less than time:b')[1][0][0], 'lessThan')
+        e = parse_effect('every value of schema:license is an IRI in namespace <http://spdx.org/licenses/>')
+        self.assertEqual(e[1][0][3], ('inNamespace', '<http://spdx.org/licenses/>'))
+
+    def test_xmi(self):
+        import re
+        xmi = os.path.join(os.path.dirname(__file__), '..', '..', 'out', 'cdif-model.xmi')
+        if not os.path.exists(xmi): self.skipTest('out/cdif-model.xmi not generated')
+        s = open(xmi, encoding='utf-8').read()
+        for t in ('anyURI', 'date', 'dateTime', 'gYear', 'gYearMonth', 'language'):
+            self.assertIn(f'xmi:id="xsd.PatternInformation.{t}"', s)
+        self.assertIn('ruleDISC12', s); self.assertIn('rangeTextMappingLength', s)
+        self.assertIn('is recommended on schema:Dataset in cdifCore', s)
+        self.assertNotIn('Numeric bounds of the property (D66).', s)
+        from wb_schema import LEXICAL_PATTERNS as L
+        self.assertTrue(re.match(L['xsd:dateTime'], '2024-01-31T10:00:00Z')); self.assertFalse(re.match(L['xsd:dateTime'], '2024-01-31T10:00'))
+        self.assertTrue(re.match(L['xsd:gYearMonth'], '2024-02')); self.assertFalse(re.match(L['xsd:gYearMonth'], '2024-13'))

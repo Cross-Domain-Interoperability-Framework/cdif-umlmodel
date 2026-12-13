@@ -1,0 +1,105 @@
+{
+  "id": "S03",
+  "covers": [
+    "is in scheme <IRI>"
+  ],
+  "source": "synthetic|appliesTo=cdi:InstanceVariable; kind=consistency; severity=violation; then=every value of cdif:usesConcept is in scheme <https://example.org/scheme>",
+  "rule": "appliesTo=cdi:InstanceVariable; kind=consistency; severity=violation; then=every value of cdif:usesConcept is in scheme <https://example.org/scheme>",
+  "appliesTo": "cdi.InstanceVariable",
+  "modelFacts": {
+    "cdif:usesConcept": "skos.Concept [0..*] shared"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "S03 (needs the referenced node, not expressible in JSON Schema)"
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#S03> a sh:NodeShape ;\n    sh:targetClass cdi:InstanceVariable ;\n    sh:severity sh:Violation ;\n    sh:message \"concepts from the scheme\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"concepts from the scheme\" ; sh:path cdif:usesConcept ; sh:node [ sh:property [ sh:path skos:inScheme ; sh:hasValue <https://example.org/scheme> ] ] ] .\n",
+    "pydantic": "evaluated, following the IdRef inside the record (Q-25)"
+  },
+  "instances": [
+    {
+      "name": "in-scheme",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:InstanceVariable",
+        "cdif:usesConcept": {
+          "@type": "skos:Concept",
+          "@id": "https://example.org/c/1",
+          "skos:inScheme": {
+            "@id": "https://example.org/scheme"
+          }
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "other-scheme",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:InstanceVariable",
+        "cdif:usesConcept": {
+          "@type": "skos:Concept",
+          "@id": "https://example.org/c/1",
+          "skos:inScheme": {
+            "@id": "https://example.org/other"
+          }
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}
