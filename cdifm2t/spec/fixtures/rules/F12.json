@@ -1,0 +1,139 @@
+{
+  "id": "F12",
+  "covers": [
+    "every value of P PRED",
+    "is between a and b",
+    "Universe rule (no profile)"
+  ],
+  "source": "schema.RuleInformation.rangeGeoCoordinatesLatitude",
+  "rule": "appliesTo=schema:GeoCoordinates; kind=consistency; severity=violation; then=every value of schema:latitude is between -90 and 90",
+  "appliesTo": "schema.GeoCoordinates",
+  "modelFacts": {
+    "schema:latitude": "xsd.decimal [1..1]"
+  },
+  "expected": {
+    "jsonSchema": {
+      "properties": {
+        "schema:latitude": {
+          "if": {
+            "type": "array"
+          },
+          "then": {
+            "items": {
+              "if": {
+                "type": "object"
+              },
+              "then": {
+                "properties": {
+                  "@value": {
+                    "minimum": -90,
+                    "maximum": 90
+                  }
+                }
+              },
+              "else": {
+                "minimum": -90,
+                "maximum": 90
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "type": "object"
+            },
+            "then": {
+              "properties": {
+                "@value": {
+                  "minimum": -90,
+                  "maximum": 90
+                }
+              }
+            },
+            "else": {
+              "minimum": -90,
+              "maximum": 90
+            }
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#rangeGeoCoordinatesLatitude> a sh:NodeShape ;\n    sh:targetClass schema:GeoCoordinates ;\n    sh:severity sh:Violation ;\n    sh:message \"Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66).\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66).\" ; sh:path schema:latitude ; sh:minInclusive -90 ; sh:maxInclusive 90 ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "in-range",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:GeoCoordinates",
+        "schema:latitude": 52.5,
+        "schema:longitude": 13.4
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "out-of-range",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:GeoCoordinates",
+        "schema:latitude": 152.5,
+        "schema:longitude": 13.4
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

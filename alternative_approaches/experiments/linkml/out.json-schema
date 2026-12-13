@@ -1,0 +1,380 @@
+{
+    "$defs": {
+        "CatalogRecord": {
+            "additionalProperties": false,
+            "description": "Context class - also typed schema:Dataset (D59), distinguished by additionalType.",
+            "properties": {
+                "about": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "additionalType": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "conformsTo": {
+                    "items": {
+                        "format": "uri",
+                        "type": "string"
+                    },
+                    "type": "array"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "type": {
+                    "enum": [
+                        "schema:Dataset",
+                        "http://schema.org/Dataset"
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "conformsTo"
+            ],
+            "title": "CatalogRecord",
+            "type": "object"
+        },
+        "DataDownload": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "contentUrl": {
+                    "format": "uri",
+                    "pattern": "^https?://",
+                    "type": "string"
+                },
+                "encodingFormat": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "enum": [
+                        "schema:DataDownload",
+                        "http://schema.org/DataDownload"
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "contentUrl"
+            ],
+            "title": "DataDownload",
+            "type": "object"
+        },
+        "Dataset": {
+            "additionalProperties": false,
+            "description": "",
+            "if": {
+                "properties": {
+                    "subjectOf": {}
+                },
+                "required": [
+                    "subjectOf"
+                ]
+            },
+            "properties": {
+                "creator": {
+                    "items": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            }
+                        ]
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "distribution": {
+                    "items": {
+                        "$ref": "#/$defs/DataDownload"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "type": "string"
+                },
+                "keywords": {
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": "string"
+                },
+                "subjectOf": {
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CatalogRecord"
+                        },
+                        {
+                            "type": "null"
+                        }
+                    ]
+                },
+                "type": {
+                    "enum": [
+                        "schema:Dataset",
+                        "http://schema.org/Dataset"
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "identifier"
+            ],
+            "then": {
+                "properties": {
+                    "distribution": {
+                        "items": {},
+                        "type": "array"
+                    }
+                },
+                "required": [
+                    "distribution"
+                ]
+            },
+            "title": "Dataset",
+            "type": "object"
+        },
+        "Organization": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "enum": [
+                        "schema:Organization",
+                        "http://schema.org/Organization"
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "title": "Organization",
+            "type": "object"
+        },
+        "Person": {
+            "additionalProperties": false,
+            "description": "",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "identifier": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "name": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "type": {
+                    "enum": [
+                        "schema:Person",
+                        "http://schema.org/Person"
+                    ],
+                    "items": {
+                        "type": "string"
+                    },
+                    "type": [
+                        "array",
+                        "null"
+                    ]
+                }
+            },
+            "required": [
+                "id"
+            ],
+            "then": {
+                "anyOf": [
+                    {
+                        "properties": {
+                            "name": {}
+                        },
+                        "required": [
+                            "name"
+                        ]
+                    },
+                    {
+                        "properties": {
+                            "identifier": {}
+                        },
+                        "required": [
+                            "identifier"
+                        ]
+                    }
+                ]
+            },
+            "title": "Person",
+            "type": "object"
+        }
+    },
+    "$id": "https://w3id.org/cdif/slice",
+    "$schema": "https://json-schema.org/draft/2019-09/schema",
+    "additionalProperties": false,
+    "description": "",
+    "if": {
+        "properties": {
+            "subjectOf": {}
+        },
+        "required": [
+            "subjectOf"
+        ]
+    },
+    "metamodel_version": "1.12.0",
+    "properties": {
+        "creator": {
+            "items": {
+                "anyOf": [
+                    {
+                        "type": "string"
+                    }
+                ]
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "distribution": {
+            "items": {
+                "$ref": "#/$defs/DataDownload"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "id": {
+            "type": "string"
+        },
+        "identifier": {
+            "type": "string"
+        },
+        "keywords": {
+            "items": {
+                "type": "string"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        },
+        "name": {
+            "type": "string"
+        },
+        "subjectOf": {
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/CatalogRecord"
+                },
+                {
+                    "type": "null"
+                }
+            ]
+        },
+        "type": {
+            "enum": [
+                "schema:Dataset",
+                "http://schema.org/Dataset"
+            ],
+            "items": {
+                "type": "string"
+            },
+            "type": [
+                "array",
+                "null"
+            ]
+        }
+    },
+    "required": [
+        "id",
+        "name",
+        "identifier"
+    ],
+    "then": {
+        "properties": {
+            "distribution": {
+                "items": {},
+                "type": "array"
+            }
+        },
+        "required": [
+            "distribution"
+        ]
+    },
+    "title": "cdif_slice",
+    "type": "object",
+    "version": null
+}
+

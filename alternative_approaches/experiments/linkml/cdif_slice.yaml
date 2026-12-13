@@ -1,0 +1,119 @@
+id: https://w3id.org/cdif/slice
+name: cdif_slice
+description: A small slice of the CDIF Core profile, to test LinkML's generators.
+prefixes:
+  linkml: https://w3id.org/linkml/
+  schema: http://schema.org/
+  dcat: http://www.w3.org/ns/dcat#
+  dcterms: http://purl.org/dc/terms/
+  cdif: https://w3id.org/cdif/
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  xsd: http://www.w3.org/2001/XMLSchema#
+default_prefix: cdif
+default_range: string
+imports:
+  - linkml:types
+
+classes:
+  Dataset:
+    class_uri: schema:Dataset
+    tree_root: true
+    slots: [id, type, name, identifier, keywords, creator, distribution, subjectOf]
+    slot_usage:
+      name: {required: true}
+      identifier: {required: true}
+    rules:
+      - description: A catalog record declares conformance to CDIF Core (R-CORE-08 analogue).
+        preconditions:
+          slot_conditions:
+            subjectOf: {value_presence: PRESENT}
+        postconditions:
+          slot_conditions:
+            distribution: {required: true}
+  CatalogRecord:
+    description: Context class - also typed schema:Dataset (D59), distinguished by additionalType.
+    class_uri: schema:Dataset
+    slots: [id, type, additionalType, about, conformsTo]
+    slot_usage:
+      conformsTo: {required: true}
+  Person:
+    class_uri: schema:Person
+    slots: [id, type, name, identifier]
+    rules:
+      - description: A person needs a name or an identifier (R-CORE-03).
+        postconditions:
+          any_of:
+            - slot_conditions: {name: {required: true}}
+            - slot_conditions: {identifier: {required: true}}
+  Organization:
+    class_uri: schema:Organization
+    slots: [id, type, name, identifier]
+  DataDownload:
+    class_uri: schema:DataDownload
+    slots: [type, contentUrl, encodingFormat]
+    slot_usage:
+      contentUrl: {required: true}
+
+slots:
+  id:
+    identifier: true
+    range: uriorcurie
+  type:
+    slot_uri: rdf:type
+    designates_type: true
+    range: uriorcurie
+    multivalued: true
+  name:
+    slot_uri: schema:name
+  identifier:
+    slot_uri: schema:identifier
+  keywords:
+    slot_uri: schema:keywords
+    multivalued: true
+    range: LangString
+  creator:
+    slot_uri: schema:creator
+    multivalued: true
+    list_elements_ordered: true
+    inlined: true
+    inlined_as_list: true
+    any_of:
+      - range: Person
+      - range: Organization
+  distribution:
+    slot_uri: schema:distribution
+    multivalued: true
+    inlined_as_list: true
+    range: DataDownload
+  subjectOf:
+    slot_uri: schema:subjectOf
+    range: CatalogRecord
+    inlined: true
+  additionalType:
+    slot_uri: schema:additionalType
+    range: uriorcurie
+    multivalued: true
+  about:
+    slot_uri: schema:about
+    range: Dataset
+    inlined: false
+  conformsTo:
+    slot_uri: dcterms:conformsTo
+    range: uri
+    multivalued: true
+  contentUrl:
+    slot_uri: schema:contentUrl
+    range: uri
+    pattern: "^https?://"
+  encodingFormat:
+    slot_uri: schema:encodingFormat
+  value:
+    slot_uri: rdf:value
+  language:
+    slot_uri: dcterms:language
+
+types:
+  LangString:
+    uri: rdf:langString
+    base: str
+    description: Attempt at a language-tagged string type.

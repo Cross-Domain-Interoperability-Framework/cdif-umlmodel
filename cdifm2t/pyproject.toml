@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdifm2t"
+version = "0.1.0"
+description = "Generator of CDIF JSON Schema, SHACL, JSON-LD context and Pydantic models from the CDIF UML model"
+requires-python = ">=3.11"
+dependencies = ["lxml>=5", "docutils>=0.20"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema>=4.20", "rdflib>=7", "pyshacl>=0.26", "pydantic>=2.6", "mypy>=1.8", "ruff>=0.4"]
+
+[project.scripts]
+cdifm2t = "cdifm2t.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["cdifm2t*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["cdifm2t/_vendor"]
+
+[tool.mypy]
+python_version = "3.11"
+exclude = ["cdifm2t/_vendor/"]
+
+[[tool.mypy.overrides]]
+module = ["docutils.*", "lxml.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["cdifm2t._vendor.*"]
+ignore_errors = true

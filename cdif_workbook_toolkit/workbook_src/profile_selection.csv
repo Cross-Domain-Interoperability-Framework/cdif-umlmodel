@@ -116,7 +116,7 @@ cdifCore,schema:Dataset,schema:dateModified,yes,required,1,1,,,from IG,
 cdifCore,schema:Dataset,schema:conditionsOfAccess,yes,optional,0,*,,,from IG,
 cdifCore,schema:Dataset,schema:license,yes,optional,0,1,,,from IG,
 cdifCore,schema:Dataset,schema:url,yes,optional,0,1,,,from IG,
-cdifCore,schema:Dataset,schema:distribution,yes,optional,0,1,,,from IG,
+cdifCore,schema:Dataset,schema:distribution,yes,optional,0,*,,,from IG,"D84 (6): [0..*] as the Universe, the 1.1 Core JSON Schema, schema.org, D69 (8) and ruleDS01; the Core IG's missing 'Repeatable' is an IG correction."
 cdifCore,schema:Dataset,schema:subjectOf,yes,required,1,1,,,from IG,
 cdifCore,schema:Action,,yes,,,,,,from IG,
 cdifCore,schema:Action,schema:name,yes,required,1,1,,,from IG,
@@ -271,7 +271,7 @@ cdifDataDescription,cdi:Statistics,cdif:hasCategoryStatistics,yes,optional,0,*,,
 cdifDataDescription,cdi:CategoryStatistics,,yes,,,,,,from IG,
 cdifDataDescription,cdi:CategoryStatistics,cdif:for,yes,required,1,1,,,from IG,
 cdifDataDescription,cdi:CategoryStatistics,cdif:typeOfStatistic,yes,optional,0,1,,,from IG,
-cdifDataDescription,cdi:CategoryStatistics,cdif:statistic,yes,required,1,*,,,from IG,
+cdifDataDescription,cdi:CategoryStatistics,cdif:statistic,yes,required,1,1,,,from IG,D84 (1): 1..1 within the Universe 0..1 (D52 (3)).
 cdifDataDescription,cdi:CategoryStatistics,cdif:hasWeight,yes,optional,0,1,,,from IG,
 cdifDataDescription,cdi:StatisticsCollection,,yes,,,,,,from IG,
 cdifDataDescription,cdi:StatisticsCollection,cdif:hasStatistics,yes,required,1,*,,,from IG,
@@ -338,7 +338,7 @@ cdifDiscovery,schema:DefinedTerm,schema:inDefinedTermSet,yes,optional,0,1,,,from
 cdifManifest,schema:Dataset,,yes,,,,,,from IG,
 cdifManifest,schema:Dataset,schema:subjectOf,yes,required,1,1,,,from IG,
 cdifManifest,schema:Dataset,schema:hasPart,yes,optional,0,*,,,from IG,
-cdifManifest,schema:Dataset,schema:distribution,yes,recommended,0,1,,,from IG,"D39/D56: recommended (1.1 SHACL warning, distribution shape)."
+cdifManifest,schema:Dataset,schema:distribution,yes,recommended,0,*,,,from IG,"D39/D56: recommended (1.1 SHACL warning, distribution shape). D84 (6): [0..*] as the Universe, the 1.1 Core JSON Schema, schema.org, D69 (8) and ruleDS01; the Core IG's missing 'Repeatable' is an IG correction."
 cdifManifest,schema:MediaObject,,yes,,,,,,from IG,
 cdifManifest,schema:MediaObject,schema:name,yes,required,1,1,,,from IG,
 cdifManifest,schema:MediaObject,schema:description,yes,optional,0,1,,,from IG,
@@ -400,6 +400,8 @@ cdifDataStructure,cdi:DescriptorValueDomain,cdif:takesValuesFrom,yes,required,1,
 cdifDataStructure,cdi:DescriptorVariable,,yes,,,,,,from IG,
 cdifDataStructure,cdi:DescriptorValueDomain,,yes,,,,,,from IG,
 cdifDataStructure,cdif:DescriptorValueEntry,,yes,,,,,,from IG,
+cdifDataStructure,cdif:DescriptorValueEntry,cdif:value,yes,required,1,1,,,decided,Review 2 (F52): required in the Universe; selected so that the closed entry point admits it.
+cdifDataStructure,cdif:DescriptorValueEntry,cdif:isDefinedBy,yes,required,1,1,,,decided,Review 2 (F52): required in the Universe; selected so that the closed entry point admits it.
 cdifDataStructure,cdi:UnitType,,yes,,,,,,from IG,
 cdifDataDescription,cdi:Statistic,cdif:computationBase,yes,optional,0,1,,,from IG,
 cdifDataDescription,cdi:Statistic,cdif:content,yes,optional,0,1,,,from IG,
@@ -482,6 +484,8 @@ cdifCore,schema:UpdateAction,schema:queryInput,yes,optional,0,*,,,decided,D64: a
 cdifDataStructure,cdi:DescriptorVariable,cdif:takesSubstantiveValuesFrom,no,,,,,,dropped,"D75 (4): exclusion is rule R-DS-12, not a [0..0] redefinition (D69 (5) amended)."
 cdifCore,schema:DataDownload,schema:contentSize,yes,optional,0,1,,,decided,D70.
 cdifDataDescription,schema:DataDownload,cdif:characterSet,yes,optional,0,1,,,decided,D70.
+cdifDataDescription,cdi:DescriptorVariable,cdif:name,yes,required,1,*,,,decided,Review 2 (F52): required in the Universe; selected so that the closed entry point admits it.
+cdifDataDescription,cdi:DescriptorVariable,cdif:hasValuesFrom,yes,required,1,1,,,decided,Review 2 (F52): required in the Universe; selected so that the closed entry point admits it.
 cdifConceptScheme,skos:ConceptScheme,schema:subjectOf,yes,optional,0,1,,,decided,D70.
 cdifCodelist,skos:ConceptScheme,schema:subjectOf,yes,optional,0,1,,,decided,D70.
 cdifConceptScheme,skos:ConceptScheme,schema:version,yes,optional,0,1,,,decided,D70.

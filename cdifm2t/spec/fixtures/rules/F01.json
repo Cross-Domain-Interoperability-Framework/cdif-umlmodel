@@ -1,0 +1,315 @@
+{
+  "id": "F01",
+  "covers": [
+    "Path P1/P2",
+    "P has value V (IRI)",
+    "D59 exclusion"
+  ],
+  "source": "cdifCore.RuleInformation.ruleCORE08",
+  "rule": "profile=cdifCore; appliesTo=schema:Dataset; kind=consistency; severity=violation; then=schema:subjectOf/dcterms:conformsTo has value <https://w3id.org/cdif/core/1.1>",
+  "appliesTo": "schema.Dataset",
+  "modelFacts": {
+    "schema:subjectOf": "cdif.CatalogRecord [1..1] composite",
+    "dcterms:conformsTo (CatalogRecord)": "common:Resource [1..*] none",
+    "Type value": "schema:Dataset, shared with context class cdif:CatalogRecord"
+  },
+  "expected": {
+    "jsonSchema": {
+      "required": [
+        "schema:subjectOf"
+      ],
+      "properties": {
+        "schema:subjectOf": {
+          "if": {
+            "type": "array"
+          },
+          "then": {
+            "contains": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/reference"
+                },
+                {
+                  "required": [
+                    "dcterms:conformsTo"
+                  ],
+                  "properties": {
+                    "dcterms:conformsTo": {
+                      "if": {
+                        "type": "array"
+                      },
+                      "then": {
+                        "contains": {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "properties": {
+                            "@id": {
+                              "enum": [
+                                "https://w3id.org/cdif/core/1.1",
+                                "cdif:core/1.1"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "else": {
+                        "type": "object",
+                        "required": [
+                          "@id"
+                        ],
+                        "properties": {
+                          "@id": {
+                            "enum": [
+                              "https://w3id.org/cdif/core/1.1",
+                              "cdif:core/1.1"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "else": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/reference"
+              },
+              {
+                "required": [
+                  "dcterms:conformsTo"
+                ],
+                "properties": {
+                  "dcterms:conformsTo": {
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "contains": {
+                        "type": "object",
+                        "required": [
+                          "@id"
+                        ],
+                        "properties": {
+                          "@id": {
+                            "enum": [
+                              "https://w3id.org/cdif/core/1.1",
+                              "cdif:core/1.1"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "else": {
+                      "type": "object",
+                      "required": [
+                        "@id"
+                      ],
+                      "properties": {
+                        "@id": {
+                          "enum": [
+                            "https://w3id.org/cdif/core/1.1",
+                            "cdif:core/1.1"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleCORE08> a sh:NodeShape ;\n    sh:targetClass schema:Dataset ;\n    sh:severity sh:Violation ;\n    sh:message \"R-CORE-08: The catalog record declares conformance to CDIF Core.\" ;\n    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ]\n        [ sh:property [ sh:severity sh:Violation ; sh:message \"R-CORE-08: The catalog record declares conformance to CDIF Core.\" ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/core/1.1> ] ] ) .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "conforms",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:subjectOf": {
+          "@type": "schema:Dataset",
+          "schema:additionalType": {
+            "@id": "dcat:CatalogRecord"
+          },
+          "schema:about": {
+            "@id": "https://example.org/ds/1"
+          },
+          "dcterms:conformsTo": {
+            "@id": "https://w3id.org/cdif/core/1.1"
+          }
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "conforms-curie",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:subjectOf": {
+          "@type": "schema:Dataset",
+          "schema:additionalType": {
+            "@id": "dcat:CatalogRecord"
+          },
+          "schema:about": {
+            "@id": "https://example.org/ds/1"
+          },
+          "dcterms:conformsTo": [
+            {
+              "@id": "https://w3id.org/cdif/discovery/1.1"
+            },
+            {
+              "@id": "cdif:core/1.1"
+            }
+          ]
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": "cdif:core/1.1 expands to the conformance IRI"
+    },
+    {
+      "name": "wrong-profile",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:subjectOf": {
+          "@type": "schema:Dataset",
+          "schema:additionalType": {
+            "@id": "dcat:CatalogRecord"
+          },
+          "schema:about": {
+            "@id": "https://example.org/ds/1"
+          },
+          "dcterms:conformsTo": {
+            "@id": "https://w3id.org/cdif/discovery/1.1"
+          }
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    },
+    {
+      "name": "string-not-iri",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:subjectOf": {
+          "@type": "schema:Dataset",
+          "schema:additionalType": {
+            "@id": "dcat:CatalogRecord"
+          },
+          "schema:about": {
+            "@id": "https://example.org/ds/1"
+          },
+          "dcterms:conformsTo": "https://w3id.org/cdif/core/1.1"
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": "a plain string is a literal in RDF, not the IRI (RT-05)"
+    }
+  ],
+  "notes": "The catalog record node is itself typed schema:Dataset; the D59 exclusion keeps the rule off that node.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4802 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cdifCore.schema.json",
+  "title": "CDIF Core 1.1 - profile schema",
+  "description": "Profile artifact of cdifCore (https://w3id.org/cdif/core/1.1). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifCore.entry.schema.json, which adds the profiles this one depends on (none), the closed check and the root check (D75 (1), D84 (2)). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThis document includes all of the classes and properties for the CDIF Core profile implementation using the schema.org vocabulary. The Core profile provides the mandatory and optional base properties for any CDIF metadata record. The profile consists of 1) a set of classes and properties containing content that is required in every valid CDIF document instance; and 2) a set of classes and properties that are expected to be applicable to a wide variety of resources across knowledge domains. Although classes and properties in the second group are optional, this profile provides recommendations for implementation that will enable interoperability. As used here, classes are named objects with a set of named properties, each of which has an expected data type that specifies its value. Datatypes can be simple literals (number, string, boolean), references to objects that are not serialized inline, or instances of a class. Conformance to the profile entails populating all mandatory content, and using the recommended classes and properties for the optional content. The implementation target is an rdf serialization, which is an open world logical model; users are thus free to add additional properties that they find useful for dataset documentation in their community, but these can be ignored by other users without penalty.\n\nThe JSON syntax is defined by the ECMA JSON specification (https://www.ecma-international.org/publications-and-standards/standards/ecma-404/), and JSON-LD is specified in the JSON-LD 1.1 recommendation (https://www.w3.org/TR/json-ld11/) from the World Wide Web Consortium (W3C). This serialization is designed for linked data applications that will translate the JSON into a set of {subject, predicate, object} triples that can be loaded into an RDF database for processing. The JSON-LD context binds JSON keys to URIs for more precise semantics, and the use of URIs to identify entities and property values in the metadata will maximize the linkage with resources on the wider web to build an ever-expanding global knowledge graph.",
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/schema.Dataset"
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "idRef": {
+      "type": "object",
+      "description": "A reference: an IRI node identifier only (D21, D55).",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@id"
+      ],
+      "additionalProperties": false
+    },
+    "langString": {
+      "type": "object",
+      "description": "A language-tagged string (D25, D60 (2)): rdf:langString.",
+      "properties": {
+        "@value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "@language": {
+          "type": "string",
+          "pattern": "^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$"
+        }
+      },
+      "required": [
+        "@value",
+        "@language"
+      ]
+    },
+    "wktLiteral": {
+      "type": "object",
+      "description": "A GeoSPARQL WKT literal (D46, D50).",
+      "properties": {
+        "@type": {
+          "const": "geosparql:wktLiteral"
+        },
+        "@value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type",
+        "@value"
+      ]
+    },
+    "cdif.ActionEntryPoint": {
+      "$comment": "class cdif:ActionEntryPoint (Classes row 47)",
+      "type": "object",
+      "description": "The target of a schema:Action: the URL template for invoking the action, with HTTP method and content type (D33). Serialized as schema:EntryPoint.\n\nSource definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:EntryPoint"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:EntryPoint"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:urlTemplate": {
+          "description": "Source definition: An url template (RFC6570) that will be used to construct the target of the execution of the action. [schema.org: https://schema.org/urlTemplate]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:httpMethod": {
+          "description": "Source definition: An HTTP method that specifies the appropriate HTTP method for a request to an HTTP EntryPoint. Values are capitalized strings as used in HTTP. [schema.org: https://schema.org/httpMethod]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "GET",
+              "PUT",
+              "POST",
+              "PATCH",
+              "DELETE",
+              "COPY",
+              "HEAD",
+              "OPTIONS",
+              "PROPFIND"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:contentType": {
+          "description": "Source definition: The supported content type(s) for an EntryPoint response. [schema.org: https://schema.org/contentType]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type",
+        "schema:urlTemplate"
+      ]
+    },
+    "cdif.CatalogRecord": {
+      "$comment": "class cdif:CatalogRecord (Classes row 45)",
+      "type": "object",
+      "description": "This is the class used to provide information about the metadata record itself.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- R-CORE-11: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI). [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Dataset"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Dataset"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:additionalType": {
+          "description": "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "$ref": "#/$defs/idRef"
+        },
+        "dcterms:conformsTo": {
+          "description": "Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.\n\nSource definition: An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:maintainer": {
+          "description": "Source definition: A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on \"upstream\" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            }
+          ]
+        },
+        "schema:sdDatePublished": {
+          "description": "Source definition: Indicates the date on which the current structured data was generated / published. Typically used alongside sdPublisher. [schema.org: https://schema.org/sdDatePublished]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+        },
+        "schema:includedInDataCatalog": {
+          "description": "Source definition: A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]",
+          "$ref": "#/$defs/schema.DataCatalog"
+        }
+      },
+      "required": [
+        "@type",
+        "@id",
+        "schema:additionalType",
+        "schema:about",
+        "dcterms:conformsTo"
+      ],
+      "allOf": [
+        {
+          "properties": {
+            "schema:additionalType": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "contains": {
+                    "type": "object",
+                    "required": [
+                      "@id"
+                    ],
+                    "properties": {
+                      "@id": {
+                        "enum": [
+                          "dcat:CatalogRecord",
+                          "http://www.w3.org/ns/dcat#CatalogRecord"
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "@list"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "@list": {
+                          "contains": {
+                            "type": "object",
+                            "required": [
+                              "@id"
+                            ],
+                            "properties": {
+                              "@id": {
+                                "enum": [
+                                  "dcat:CatalogRecord",
+                                  "http://www.w3.org/ns/dcat#CatalogRecord"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "not": {
+                        "type": "array"
+                      }
+                    },
+                    {
+                      "not": {
+                        "type": "object",
+                        "required": [
+                          "@list"
+                        ]
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "@id"
+                      ],
+                      "properties": {
+                        "@id": {
+                          "enum": [
+                            "dcat:CatalogRecord",
+                            "http://www.w3.org/ns/dcat#CatalogRecord"
+                          ]
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema:additionalType"
+          ],
+          "description": "R-CORE-11: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI). [violation]"
+        }
+      ]
+    },
+    "cdif.Contributor": {
+      "$comment": "class cdif:Contributor (Classes row 44)",
+      "type": "object",
+      "description": "For more granularity on how an agent contributed to a resource, use schema:Role. The schema.org documentation does not state that the Role type is an expected data type for the contributor property, but that is addressed in this blog post (http://blog.schema.org/2014/06/introducing-role.html). see also ESIPfed Science on Schema.org roles of people note (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#roles-of-people).\n\nSource definition: Represents additional information about a relationship or property. For example a Role can be used to say that a 'member' role linking some SportsTeam to a player occurred during a particular time period. Or that a Person's 'actor' role in a Movie was for some particular characterName. Such properties can be attached to a Role entity, which is then associated with the main entities using ordinary properties like 'member' or 'actor'. See also blog post. [schema.org: https://schema.org/Role]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Role"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Role"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:roleName": {
+          "description": "Source definition: A role played, performed or filled by a person or organization. For example, the team of creators for a comic book might fill the roles named 'inker', 'penciller', and 'letterer'; or an athlete in a SportsTeam might play in the position named 'Quarterback'. [schema.org: https://schema.org/roleName]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:contributor": {
+          "description": "Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type",
+        "schema:roleName",
+        "schema:contributor"
+      ]
+    },
+    "cdif.Identifier": {
+      "$comment": "class cdif:Identifier (Classes row 18)",
+      "type": "object",
+      "description": "Identifier of a component or variable in a global context.\n\nSource definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]\n\nRules (D84 (3)):\n- R-CORE-06: An identifier needs a value or a url. [violation, enforced]\n- R-CORE-10a: A URI- or CURIE-like value of schema:propertyID is written as {\"@id\": ...}, not as a string. [violation, enforced]\n- schema:propertyID is recommended on cdif:Identifier in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:PropertyValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:PropertyValue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": false,
+        "schema:value": {
+          "description": "Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https?://[^\\s]+$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:propertyID": {
+          "description": "Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:value"
+              ],
+              "properties": {
+                "schema:value": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:url"
+              ],
+              "properties": {
+                "schema:url": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-06: An identifier needs a value or a url. [violation]"
+        },
+        {
+          "properties": {
+            "schema:propertyID": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "if": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@value"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@value"
+                          ],
+                          "properties": {
+                            "@value": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "not": {
+                            "required": [
+                              "@value"
+                            ]
+                          },
+                          "properties": {
+                            "@id": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "if": {
+                          "anyOf": [
+                            {
+                              "not": {
+                                "type": "object"
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "@value"
+                              ]
+                            }
+                          ]
+                        },
+                        "then": {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@value"
+                                ],
+                                "properties": {
+                                  "@value": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "not": {
+                                  "required": [
+                                    "@value"
+                                  ]
+                                },
+                                "properties": {
+                                  "@id": {
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "if": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@value"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@value"
+                          ],
+                          "properties": {
+                            "@value": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "not": {
+                            "required": [
+                              "@value"
+                            ]
+                          },
+                          "properties": {
+                            "@id": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "R-CORE-10a: A URI- or CURIE-like value of schema:propertyID is written as {\"@id\": ...}, not as a string. [violation]"
+        }
+      ]
+    },
+    "cdif.LabeledLink": {
+      "$comment": "class cdif:LabeledLink (Classes row 24)",
+      "type": "object",
+      "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:CreativeWork"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:CreativeWork"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https?://[^\\s]+$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type",
+        "schema:url"
+      ]
+    },
+    "cdif.LinkEntryPoint": {
+      "$comment": "class cdif:LinkEntryPoint (Classes row 46)",
+      "type": "object",
+      "description": "Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.\n\nSource definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:EntryPoint"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:EntryPoint"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https?://[^\\s]+$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type",
+        "schema:url"
+      ]
+    },
+    "prov.Activity": {
+      "$comment": "class prov:Activity (Classes row 48)",
+      "type": "object",
+      "description": "Source definition: An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities. [PROV-O 2013: http://www.w3.org/ns/prov#Activity]\n\nRules (D84 (3)):\n- prov:used is recommended on prov:Activity in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "prov:Activity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "prov:Activity"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "prov:used": {
+          "description": "Source definition: (definition of the qualified class prov:Usage) Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity. [PROV-O 2013: http://www.w3.org/ns/prov#used]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/prov.Entity"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.Action": {
+      "$comment": "class schema:Action (Classes row 34)",
+      "type": "object",
+      "description": "Source definition: An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce a result. Specific action sub-type documentation specifies the exact expectation of each argument/role. See also blog post and Actions overview document. [schema.org: https://schema.org/Action]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Action"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Action"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.AssessAction": {
+      "$comment": "class schema:AssessAction (Classes row 120)",
+      "type": "object",
+      "description": "Source definition: The act of forming one's opinion, reaction or sentiment. [schema.org: https://schema.org/AssessAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:AssessAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:AssessAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.ConsumeAction": {
+      "$comment": "class schema:ConsumeAction (Classes row 121)",
+      "type": "object",
+      "description": "Source definition: The act of ingesting information/resources/food. [schema.org: https://schema.org/ConsumeAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:ConsumeAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:ConsumeAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.ContactPoint": {
+      "$comment": "class schema:ContactPoint (Classes row 41)",
+      "type": "object",
+      "description": "Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.\n\nSource definition: A contact point&#x2014;for example, a Customer Complaints department. [schema.org: https://schema.org/ContactPoint]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:ContactPoint"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:ContactPoint"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:email": {
+          "description": "Source definition: Email address. [schema.org: https://schema.org/email]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+        }
+      },
+      "required": [
+        "@type",
+        "schema:email"
+      ]
+    },
+    "schema.ControlAction": {
+      "$comment": "class schema:ControlAction (Classes row 122)",
+      "type": "object",
+      "description": "Source definition: An agent controls a device or application. [schema.org: https://schema.org/ControlAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:ControlAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:ControlAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.CreateAction": {
+      "$comment": "class schema:CreateAction (Classes row 123)",
+      "type": "object",
+      "description": "Source definition: The act of deliberately creating/producing/generating/building a result out of the agent. [schema.org: https://schema.org/CreateAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:CreateAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:CreateAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.DataCatalog": {
+      "$comment": "class schema:DataCatalog (Classes row 35)",
+      "type": "object",
+      "description": "An accessible collection of data. The data might be metadata (about other resources) or datasets.\n\nSource definition: A collection of datasets. [schema.org: https://schema.org/DataCatalog]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:DataCatalog"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:DataCatalog"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^https?://[^\\s]+$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.DataDownload": {
+      "$comment": "class schema:DataDownload (Classes row 20)",
+      "type": "object",
+      "description": "file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.\n\nSource definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:DataDownload"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:DataDownload"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:contentUrl": {
+          "description": "Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]\n\nProfile note (cdifCore): String to identify this download option in user interface",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]\n\nProfile note (cdifCore): string providing information to document this download option in user interface",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]\n\nProfile note (cdifCore): Identifier for format from a registry",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "spdx:checksum": {
+          "description": "Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.\n\nSource definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]",
+          "$ref": "#/$defs/spdx.Checksum"
+        },
+        "dcterms:conformsTo": {
+          "description": "Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.\n\nSource definition: An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:contentSize": {
+          "description": "Source definition: File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type",
+        "schema:contentUrl"
+      ]
+    },
+    "schema.Dataset": {
+      "$comment": "class schema:Dataset (Classes row 19)",
+      "type": "object",
+      "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nProfile notes (cdifCore): This profile applies to description of resources that can be described using the properties defined in the CDIF core information model. For implementation using the schema.org vocabulary, these are typed as schema:Dataset.\n\nRules (D84 (3)):\n- R-CORE-01: A dataset needs a landing page (url) or at least one distribution. [violation, enforced]\n- R-CORE-02: A dataset needs a licence or conditions of access. [violation, enforced]\n- R-CORE-08: The catalog record declares conformance to CDIF Core. [violation, enforced]\n- R-CORE-09: schema:subjectOf sits only on the documented resource, never on a catalog record. [violation, enforced]\n- R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string. [violation, enforced]\n- schema:description is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:keywords is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:creator is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Dataset"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Dataset"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.LabeledLink"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:subjectOf": {
+          "description": "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]",
+          "$ref": "#/$defs/cdif.CatalogRecord"
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:additionalType": {
+          "description": "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DefinedTerm"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:sameAs": {
+          "description": "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/cdif.Identifier"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:version": {
+          "description": "Source definition: The version of the CreativeWork embodied by a specified resource. [schema.org: https://schema.org/version]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "schema:inLanguage": {
+          "description": "Source definition: The language of the content or performance or used in an action. Please use one of the language codes from the IETF BCP 47 standard. See also availableLanguage. [schema.org: https://schema.org/inLanguage]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:datePublished": {
+          "description": "Source definition: Date of first publication or broadcast. For example the date a CreativeWork was broadcast or a Certification was issued. [schema.org: https://schema.org/datePublished]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:relatedLink": {
+          "description": "Source definition: A link related to this web page, for example to other related web pages. [schema.org: https://schema.org/relatedLink]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.LinkRole"
+          },
+          "uniqueItems": true
+        },
+        "schema:publishingPrinciples": {
+          "description": "Source definition: The publishingPrinciples property indicates (typically via URL) a document describing the editorial principles of an Organization (or individual, e.g. a Person writing a blog) that relate to their activities as a publisher, e.g. ethics or diversity policies. When applied to a CreativeWork (e.g. NewsArticle) the principles are those of the party primarily responsible for the creation of the CreativeWork. While such policies are most typically expressed in natural language, sometimes related information (e.g. indicating a funder) can be expressed using schema.org terminology. [schema.org: https://schema.org/publishingPrinciples]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:keywords": {
+          "description": "Source definition: Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DefinedTerm"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:creator": {
+          "description": "Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]",
+          "type": "object",
+          "properties": {
+            "@list": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Person"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Organization"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "required": [
+            "@list"
+          ]
+        },
+        "schema:contributor": {
+          "description": "Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "$ref": "#/$defs/cdif.Contributor"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:publisher": {
+          "description": "Source definition: The publisher of the article in question. [schema.org: https://schema.org/publisher]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            }
+          ]
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:funding": {
+          "description": "Source definition: A Grant that directly or indirectly provide funding or sponsorship for this item. See also ownershipFundingInfo. [schema.org: https://schema.org/funding]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.MonetaryGrant"
+          },
+          "uniqueItems": true
+        },
+        "prov:wasGeneratedBy": {
+          "description": "For Discovery profile provide brief information about instruments, software or experimental protocols used, using the value of prov:used either a string or object reference.\n\nSource definition: (definition of the qualified class prov:Generation) Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation. [PROV-O 2013: http://www.w3.org/ns/prov#wasGeneratedBy]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/prov.Activity"
+          },
+          "uniqueItems": true
+        },
+        "prov:wasDerivedFrom": {
+          "description": "Brief information about sources of data used in aggregate datasets. String bibliographic citations, URIs as object references, or LabeledLink, implemented as schema:CreativeWork, to provide a title, description and URL.\n\nSource definition: A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. [PROV-O 2013: http://www.w3.org/ns/prov#wasDerivedFrom]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "@id",
+        "schema:name",
+        "schema:identifier",
+        "schema:dateModified",
+        "schema:subjectOf"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:url"
+              ],
+              "properties": {
+                "schema:url": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:distribution"
+              ],
+              "properties": {
+                "schema:distribution": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-01: A dataset needs a landing page (url) or at least one distribution. [violation]"
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:license"
+              ],
+              "properties": {
+                "schema:license": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:conditionsOfAccess"
+              ],
+              "properties": {
+                "schema:conditionsOfAccess": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-02: A dataset needs a licence or conditions of access. [violation]"
+        },
+        {
+          "properties": {
+            "schema:subjectOf": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "contains": {
+                    "properties": {
+                      "dcterms:conformsTo": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "contains": {
+                              "type": "object",
+                              "required": [
+                                "@id"
+                              ],
+                              "properties": {
+                                "@id": {
+                                  "enum": [
+                                    "https://w3id.org/cdif/core/1.1",
+                                    "cdif:core/1.1"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "@list": {
+                                    "contains": {
+                                      "type": "object",
+                                      "required": [
+                                        "@id"
+                                      ],
+                                      "properties": {
+                                        "@id": {
+                                          "enum": [
+                                            "https://w3id.org/cdif/core/1.1",
+                                            "cdif:core/1.1"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "not": {
+                                  "type": "array"
+                                }
+                              },
+                              {
+                                "not": {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "properties": {
+                                  "@id": {
+                                    "enum": [
+                                      "https://w3id.org/cdif/core/1.1",
+                                      "cdif:core/1.1"
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "dcterms:conformsTo"
+                    ]
+                  }
+                },
+                {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "@list"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "@list": {
+                          "contains": {
+                            "properties": {
+                              "dcterms:conformsTo": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "contains": {
+                                      "type": "object",
+                                      "required": [
+                                        "@id"
+                                      ],
+                                      "properties": {
+                                        "@id": {
+                                          "enum": [
+                                            "https://w3id.org/cdif/core/1.1",
+                                            "cdif:core/1.1"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "allOf": [
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@list"
+                                        ]
+                                      },
+                                      {
+                                        "properties": {
+                                          "@list": {
+                                            "contains": {
+                                              "type": "object",
+                                              "required": [
+                                                "@id"
+                                              ],
+                                              "properties": {
+                                                "@id": {
+                                                  "enum": [
+                                                    "https://w3id.org/cdif/core/1.1",
+                                                    "cdif:core/1.1"
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "allOf": [
+                                      {
+                                        "not": {
+                                          "type": "array"
+                                        }
+                                      },
+                                      {
+                                        "not": {
+                                          "type": "object",
+                                          "required": [
+                                            "@list"
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@id"
+                                        ],
+                                        "properties": {
+                                          "@id": {
+                                            "enum": [
+                                              "https://w3id.org/cdif/core/1.1",
+                                              "cdif:core/1.1"
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "dcterms:conformsTo"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "not": {
+                        "type": "array"
+                      }
+                    },
+                    {
+                      "not": {
+                        "type": "object",
+                        "required": [
+                          "@list"
+                        ]
+                      }
+                    },
+                    {
+                      "properties": {
+                        "dcterms:conformsTo": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "contains": {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "properties": {
+                                  "@id": {
+                                    "enum": [
+                                      "https://w3id.org/cdif/core/1.1",
+                                      "cdif:core/1.1"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "allOf": [
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                },
+                                {
+                                  "properties": {
+                                    "@list": {
+                                      "contains": {
+                                        "type": "object",
+                                        "required": [
+                                          "@id"
+                                        ],
+                                        "properties": {
+                                          "@id": {
+                                            "enum": [
+                                              "https://w3id.org/cdif/core/1.1",
+                                              "cdif:core/1.1"
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "allOf": [
+                                {
+                                  "not": {
+                                    "type": "array"
+                                  }
+                                },
+                                {
+                                  "not": {
+                                    "type": "object",
+                                    "required": [
+                                      "@list"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@id"
+                                  ],
+                                  "properties": {
+                                    "@id": {
+                                      "enum": [
+                                        "https://w3id.org/cdif/core/1.1",
+                                        "cdif:core/1.1"
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "dcterms:conformsTo"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema:subjectOf"
+          ],
+          "description": "R-CORE-08: The catalog record declares conformance to CDIF Core. [violation]"
+        },
+        {
+          "properties": {
+            "schema:subjectOf": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "properties": {
+                          "schema:additionalType": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "contains": {
+                                  "type": "object",
+                                  "required": [
+                                    "@id"
+                                  ],
+                                  "properties": {
+                                    "@id": {
+                                      "enum": [
+                                        "dcat:CatalogRecord",
+                                        "http://www.w3.org/ns/dcat#CatalogRecord"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "allOf": [
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@list"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "@list": {
+                                        "contains": {
+                                          "type": "object",
+                                          "required": [
+                                            "@id"
+                                          ],
+                                          "properties": {
+                                            "@id": {
+                                              "enum": [
+                                                "dcat:CatalogRecord",
+                                                "http://www.w3.org/ns/dcat#CatalogRecord"
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "allOf": [
+                                  {
+                                    "not": {
+                                      "type": "array"
+                                    }
+                                  },
+                                  {
+                                    "not": {
+                                      "type": "object",
+                                      "required": [
+                                        "@list"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@id"
+                                    ],
+                                    "properties": {
+                                      "@id": {
+                                        "enum": [
+                                          "dcat:CatalogRecord",
+                                          "http://www.w3.org/ns/dcat#CatalogRecord"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "schema:additionalType"
+                        ]
+                      }
+                    },
+                    {
+                      "required": [
+                        "schema:about"
+                      ],
+                      "properties": {
+                        "schema:about": {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "array",
+                                "maxItems": 0
+                              },
+                              {
+                                "allOf": [
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@list"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "@list": {
+                                        "maxItems": 0
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "anyOf": [
+                          {
+                            "not": {
+                              "properties": {
+                                "schema:additionalType": {
+                                  "anyOf": [
+                                    {
+                                      "type": "array",
+                                      "contains": {
+                                        "type": "object",
+                                        "required": [
+                                          "@id"
+                                        ],
+                                        "properties": {
+                                          "@id": {
+                                            "enum": [
+                                              "dcat:CatalogRecord",
+                                              "http://www.w3.org/ns/dcat#CatalogRecord"
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    },
+                                    {
+                                      "allOf": [
+                                        {
+                                          "type": "object",
+                                          "required": [
+                                            "@list"
+                                          ]
+                                        },
+                                        {
+                                          "properties": {
+                                            "@list": {
+                                              "contains": {
+                                                "type": "object",
+                                                "required": [
+                                                  "@id"
+                                                ],
+                                                "properties": {
+                                                  "@id": {
+                                                    "enum": [
+                                                      "dcat:CatalogRecord",
+                                                      "http://www.w3.org/ns/dcat#CatalogRecord"
+                                                    ]
+                                                  }
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "allOf": [
+                                        {
+                                          "not": {
+                                            "type": "array"
+                                          }
+                                        },
+                                        {
+                                          "not": {
+                                            "type": "object",
+                                            "required": [
+                                              "@list"
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "type": "object",
+                                          "required": [
+                                            "@id"
+                                          ],
+                                          "properties": {
+                                            "@id": {
+                                              "enum": [
+                                                "dcat:CatalogRecord",
+                                                "http://www.w3.org/ns/dcat#CatalogRecord"
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "schema:additionalType"
+                              ]
+                            }
+                          },
+                          {
+                            "required": [
+                              "schema:about"
+                            ],
+                            "properties": {
+                              "schema:about": {
+                                "not": {
+                                  "anyOf": [
+                                    {
+                                      "type": "null"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "maxItems": 0
+                                    },
+                                    {
+                                      "allOf": [
+                                        {
+                                          "type": "object",
+                                          "required": [
+                                            "@list"
+                                          ]
+                                        },
+                                        {
+                                          "properties": {
+                                            "@list": {
+                                              "maxItems": 0
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "properties": {
+                          "schema:additionalType": {
+                            "anyOf": [
+                              {
+                                "type": "array",
+                                "contains": {
+                                  "type": "object",
+                                  "required": [
+                                    "@id"
+                                  ],
+                                  "properties": {
+                                    "@id": {
+                                      "enum": [
+                                        "dcat:CatalogRecord",
+                                        "http://www.w3.org/ns/dcat#CatalogRecord"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              {
+                                "allOf": [
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@list"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "@list": {
+                                        "contains": {
+                                          "type": "object",
+                                          "required": [
+                                            "@id"
+                                          ],
+                                          "properties": {
+                                            "@id": {
+                                              "enum": [
+                                                "dcat:CatalogRecord",
+                                                "http://www.w3.org/ns/dcat#CatalogRecord"
+                                              ]
+                                            }
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              },
+                              {
+                                "allOf": [
+                                  {
+                                    "not": {
+                                      "type": "array"
+                                    }
+                                  },
+                                  {
+                                    "not": {
+                                      "type": "object",
+                                      "required": [
+                                        "@list"
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@id"
+                                    ],
+                                    "properties": {
+                                      "@id": {
+                                        "enum": [
+                                          "dcat:CatalogRecord",
+                                          "http://www.w3.org/ns/dcat#CatalogRecord"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "schema:additionalType"
+                        ]
+                      }
+                    },
+                    {
+                      "required": [
+                        "schema:about"
+                      ],
+                      "properties": {
+                        "schema:about": {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "type": "array",
+                                "maxItems": 0
+                              },
+                              {
+                                "allOf": [
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@list"
+                                    ]
+                                  },
+                                  {
+                                    "properties": {
+                                      "@list": {
+                                        "maxItems": 0
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "description": "R-CORE-09: schema:subjectOf sits only on the documented resource, never on a catalog record. [violation]"
+        },
+        {
+          "properties": {
+            "schema:additionalType": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "if": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@value"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@value"
+                          ],
+                          "properties": {
+                            "@value": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "not": {
+                            "required": [
+                              "@value"
+                            ]
+                          },
+                          "properties": {
+                            "@id": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "if": {
+                          "anyOf": [
+                            {
+                              "not": {
+                                "type": "object"
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "@value"
+                              ]
+                            }
+                          ]
+                        },
+                        "then": {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@value"
+                                ],
+                                "properties": {
+                                  "@value": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "not": {
+                                  "required": [
+                                    "@value"
+                                  ]
+                                },
+                                "properties": {
+                                  "@id": {
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "if": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@value"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@value"
+                          ],
+                          "properties": {
+                            "@value": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "not": {
+                            "required": [
+                              "@value"
+                            ]
+                          },
+                          "properties": {
+                            "@id": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string. [violation]"
+        }
+      ]
+    },
+    "schema.DefinedTerm": {
+      "$comment": "class schema:DefinedTerm (Classes row 21)",
+      "type": "object",
+      "description": "A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.\n\nSource definition: A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]\n\nRules (D84 (3)):\n- R-CORE-05: A defined term needs a name, an identifier or a term code. [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:DefinedTerm"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:DefinedTerm"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:termCode": {
+          "description": "Source definition: A code that identifies this DefinedTerm within a DefinedTermSet. [schema.org: https://schema.org/termCode]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:inDefinedTermSet": {
+          "description": "Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:name"
+              ],
+              "properties": {
+                "schema:name": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:identifier"
+              ],
+              "properties": {
+                "schema:identifier": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:termCode"
+              ],
+              "properties": {
+                "schema:termCode": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-05: A defined term needs a name, an identifier or a term code. [violation]"
+        }
+      ]
+    },
+    "schema.DeleteAction": {
+      "$comment": "class schema:DeleteAction (Classes row 124)",
+      "type": "object",
+      "description": "Source definition: The act of editing a recipient by removing one of its objects. [schema.org: https://schema.org/DeleteAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:DeleteAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:DeleteAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.FindAction": {
+      "$comment": "class schema:FindAction (Classes row 125)",
+      "type": "object",
+      "description": "Source definition: The act of finding an object. Related actions: * SearchAction: FindAction is generally lead by a SearchAction, but not necessarily. [schema.org: https://schema.org/FindAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:FindAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:FindAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.InteractAction": {
+      "$comment": "class schema:InteractAction (Classes row 126)",
+      "type": "object",
+      "description": "Source definition: The act of interacting with another person or organization. [schema.org: https://schema.org/InteractAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:InteractAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:InteractAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.LinkRole": {
+      "$comment": "class schema:LinkRole (Classes row 42)",
+      "type": "object",
+      "description": "This is the type used for links that have an associated semantic conveyed by the linkRelationship.\n\nSource definition: A Role that represents a Web link, e.g. as expressed via the 'url' property. Its linkRelationship property can indicate URL-based and plain textual link types, e.g. those in IANA link registry or others such as 'amphtml'. This structure provides a placeholder where details from HTML's link element can be represented outside of HTML, e.g. in JSON-LD feeds. [schema.org: https://schema.org/LinkRole]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:LinkRole"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:LinkRole"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:linkRelationship": {
+          "description": "Source definition: Indicates the relationship type of a Web link. [schema.org: https://schema.org/linkRelationship]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.LinkEntryPoint"
+        }
+      },
+      "required": [
+        "@type",
+        "schema:linkRelationship",
+        "schema:target"
+      ]
+    },
+    "schema.MonetaryGrant": {
+      "$comment": "class schema:MonetaryGrant (Classes row 36)",
+      "type": "object",
+      "description": "Source definition: A monetary grant. [schema.org: https://schema.org/MonetaryGrant]\n\nRules (D84 (3)):\n- R-CORE-07: A grant needs a funder, an identifier or a name. [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:MonetaryGrant"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:MonetaryGrant"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:funder": {
+          "description": "Source definition: A person or organization that supports (sponsors) something through some kind of financial contribution. [schema.org: https://schema.org/funder]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            }
+          ]
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:funder"
+              ],
+              "properties": {
+                "schema:funder": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:identifier"
+              ],
+              "properties": {
+                "schema:identifier": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:name"
+              ],
+              "properties": {
+                "schema:name": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-07: A grant needs a funder, an identifier or a name. [violation]"
+        }
+      ]
+    },
+    "schema.MoveAction": {
+      "$comment": "class schema:MoveAction (Classes row 127)",
+      "type": "object",
+      "description": "Source definition: The act of an agent relocating to a place. Related actions: * TransferAction: Unlike TransferAction, the subject of the move is a living Person or Organization rather than an inanimate object. [schema.org: https://schema.org/MoveAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:MoveAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:MoveAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.Organization": {
+      "$comment": "class schema:Organization (Classes row 37)",
+      "type": "object",
+      "description": "Source definition: An organization such as a school, NGO, corporation, club, etc. [schema.org: https://schema.org/Organization]\n\nRules (D84 (3)):\n- R-CORE-04: An organization needs a name or an identifier. [violation, enforced]\n- R-CORE-10d: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string. [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Organization"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Organization"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:additionalType": {
+          "description": "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DefinedTerm"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:alternateName": {
+          "description": "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:sameAs": {
+          "description": "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:name"
+              ],
+              "properties": {
+                "schema:name": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:identifier"
+              ],
+              "properties": {
+                "schema:identifier": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-04: An organization needs a name or an identifier. [violation]"
+        },
+        {
+          "properties": {
+            "schema:additionalType": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "if": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@value"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@value"
+                          ],
+                          "properties": {
+                            "@value": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "not": {
+                            "required": [
+                              "@value"
+                            ]
+                          },
+                          "properties": {
+                            "@id": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "if": {
+                          "anyOf": [
+                            {
+                              "not": {
+                                "type": "object"
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "required": [
+                                "@value"
+                              ]
+                            }
+                          ]
+                        },
+                        "then": {
+                          "not": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@value"
+                                ],
+                                "properties": {
+                                  "@value": {
+                                    "type": "string",
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "not": {
+                                  "required": [
+                                    "@value"
+                                  ]
+                                },
+                                "properties": {
+                                  "@id": {
+                                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "if": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "@value"
+                        ]
+                      }
+                    ]
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@value"
+                          ],
+                          "properties": {
+                            "@value": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "not": {
+                            "required": [
+                              "@value"
+                            ]
+                          },
+                          "properties": {
+                            "@id": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "description": "R-CORE-10d: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string. [violation]"
+        }
+      ]
+    },
+    "schema.Person": {
+      "$comment": "class schema:Person (Classes row 38)",
+      "type": "object",
+      "description": "Object representing a person.\n\nSource definition: A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Person]\n\nRules (D84 (3)):\n- R-CORE-03: A person needs a name or an identifier. [violation, enforced]\n- schema:contactPoint is recommended on schema:Person in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Person"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Person"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ]
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:alternateName": {
+          "description": "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:affiliation": {
+          "description": "Source definition: An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]",
+          "$ref": "#/$defs/schema.Organization"
+        },
+        "schema:contactPoint": {
+          "description": "Source definition: A contact point for a person or organization. [schema.org: https://schema.org/contactPoint]",
+          "$ref": "#/$defs/schema.ContactPoint"
+        },
+        "schema:sameAs": {
+          "description": "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:name"
+              ],
+              "properties": {
+                "schema:name": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:identifier"
+              ],
+              "properties": {
+                "schema:identifier": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-03: A person needs a name or an identifier. [violation]"
+        }
+      ]
+    },
+    "schema.PlayAction": {
+      "$comment": "class schema:PlayAction (Classes row 128)",
+      "type": "object",
+      "description": "Source definition: The act of playing/exercising/training/performing for enjoyment, leisure, recreation, competition or exercise. Related actions: * ListenAction: Unlike ListenAction (which is under ConsumeAction), PlayAction refers to performing for an audience or at an event, rather than consuming music. * WatchAction: Unlike WatchAction (which is under ConsumeAction), PlayAction refers to showing/displaying for an audience or at an event, rather than consuming visual content. [schema.org: https://schema.org/PlayAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:PlayAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:PlayAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.PropertyValueSpecification": {
+      "$comment": "class schema:PropertyValueSpecification (Classes row 39)",
+      "type": "object",
+      "description": "Description of the kind of value expected for a parameter value.\n\nSource definition: A Property value specification. [schema.org: https://schema.org/PropertyValueSpecification]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:PropertyValueSpecification"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:PropertyValueSpecification"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:valueName": {
+          "description": "Source definition: Indicates the name of the PropertyValueSpecification to be used in URL templates and form encoding in a manner analogous to HTML's input@name. [schema.org: https://schema.org/valueName]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:valueRequired": {
+          "description": "Source definition: Whether the property must be filled in to complete the action. Default is false. [schema.org: https://schema.org/valueRequired]",
+          "type": "boolean"
+        },
+        "schema:valuePattern": {
+          "description": "Source definition: Specifies a regular expression for testing literal values according to the HTML spec. [schema.org: https://schema.org/valuePattern]",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type",
+        "schema:valueName",
+        "schema:description"
+      ]
+    },
+    "schema.SearchAction": {
+      "$comment": "class schema:SearchAction (Classes row 129)",
+      "type": "object",
+      "description": "Source definition: The act of searching for an object. Related actions: * FindAction: SearchAction generally leads to a FindAction, but not necessarily. [schema.org: https://schema.org/SearchAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:SearchAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:SearchAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.TransferAction": {
+      "$comment": "class schema:TransferAction (Classes row 130)",
+      "type": "object",
+      "description": "Source definition: The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another. [schema.org: https://schema.org/TransferAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:TransferAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:TransferAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.UpdateAction": {
+      "$comment": "class schema:UpdateAction (Classes row 131)",
+      "type": "object",
+      "description": "Source definition: The act of managing by changing/editing the state of the object. [schema.org: https://schema.org/UpdateAction]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:UpdateAction"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:UpdateAction"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:target": {
+          "description": "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]",
+          "$ref": "#/$defs/cdif.ActionEntryPoint"
+        },
+        "schema:result": {
+          "description": "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]",
+          "$ref": "#/$defs/schema.DataDownload"
+        },
+        "schema:object": {
+          "description": "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]",
+          "$ref": "#/$defs/idRef"
+        },
+        "schema:query-input": {
+          "description": "set of explanations of the parameters in the URL template for the target EntryPoint.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.PropertyValueSpecification"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name",
+        "schema:target"
+      ]
+    },
+    "schema.WebAPI": {
+      "$comment": "class schema:WebAPI (Classes row 40)",
+      "type": "object",
+      "description": "Provides information to request data through a web accessible service endpoint. This implementation uses the schema.org Action to document url or url template and parameters. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query parameters to filter the source data, request particular output formats or other options offered by the interface.\n\nSource definition: An application programming interface accessible over Web/Internet technologies. [schema.org: https://schema.org/WebAPI]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:WebAPI"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:WebAPI"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:serviceType": {
+          "description": "Source definition: The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:termsOfService": {
+          "description": "Source definition: Human-readable terms of service documentation. [schema.org: https://schema.org/termsOfService]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        },
+        "schema:documentation": {
+          "description": "Source definition: Further documentation describing the Web API in more detail. [schema.org: https://schema.org/documentation]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.LabeledLink"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:potentialAction": {
+          "description": "Source definition: Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Action"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AssessAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ConsumeAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ControlAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreateAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DeleteAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.FindAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.InteractAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.MoveAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.PlayAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SearchAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.TransferAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.UpdateAction"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      },
+      "required": [
+        "@type",
+        "schema:serviceType",
+        "schema:termsOfService",
+        "schema:potentialAction"
+      ]
+    },
+    "spdx.Checksum": {
+      "$comment": "class spdx:Checksum (Classes row 43)",
+      "type": "object",
+      "description": "Source definition: A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "spdx:Checksum"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "spdx:Checksum"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "spdx:algorithm": {
+          "description": "Name or identifier for the algorithm used to calculate the checksum.\n\nSource definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]",
+          "type": "string",
+          "minLength": 1
+        },
+        "spdx:checksumValue": {
+          "description": "the checksum string.\n\nSource definition: The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^([0-9A-Fa-f]{2})*$"
+        }
+      },
+      "required": [
+        "@type",
+        "spdx:algorithm",
+        "spdx:checksumValue"
+      ]
+    },
+    "prov.Entity": {
+      "$comment": "stub prov:Entity (Classes row 138; A3)",
+      "type": "object",
+      "description": "prov:Entity: not selected by cdifCore. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "prov:Entity"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "prov:Entity"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    }
+  }
+}

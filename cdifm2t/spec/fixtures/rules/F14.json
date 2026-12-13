@@ -1,0 +1,341 @@
+{
+  "id": "F14",
+  "covers": [
+    "every value of P where (F)",
+    "Path P1/P2",
+    "Step through an ordered property",
+    "abstract appliesTo (copy-down)"
+  ],
+  "source": "cdifDataStructure.RuleInformation.ruleDS11",
+  "rule": "profile=cdifDataStructure; appliesTo=cdi:DataStructure; kind=consistency; severity=violation; then=every value of cdif:hasPrimaryKey/cdif:isComposedOf where (@type contains cdi:RepresentedVariable) and every value of cdif:hasForeignKey/cdif:isComposedOf where (@type contains cdi:RepresentedVariable)",
+  "appliesTo": "cdi.DataStructure",
+  "modelFacts": {
+    "abstract": "cdi.DataStructure; the rule is copied into its concrete subclasses (Dimensional, Long, Wide, Key)",
+    "cdif:hasPrimaryKey": "cdif.PrimaryKey [0..1] shared",
+    "cdif:isComposedOf": "ordered, [1..*]"
+  },
+  "expected": {
+    "jsonSchema": {
+      "allOf": [
+        {
+          "properties": {
+            "cdif:hasPrimaryKey": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/reference"
+                    },
+                    {
+                      "properties": {
+                        "cdif:isComposedOf": {
+                          "properties": {
+                            "@list": {
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "$ref": "#/$defs/reference"
+                                  },
+                                  {
+                                    "required": [
+                                      "@type"
+                                    ],
+                                    "properties": {
+                                      "@type": {
+                                        "if": {
+                                          "type": "array"
+                                        },
+                                        "then": {
+                                          "contains": {
+                                            "enum": [
+                                              "cdi:RepresentedVariable",
+                                              "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                            ]
+                                          }
+                                        },
+                                        "else": {
+                                          "enum": [
+                                            "cdi:RepresentedVariable",
+                                            "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "else": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/reference"
+                  },
+                  {
+                    "properties": {
+                      "cdif:isComposedOf": {
+                        "properties": {
+                          "@list": {
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/$defs/reference"
+                                },
+                                {
+                                  "required": [
+                                    "@type"
+                                  ],
+                                  "properties": {
+                                    "@type": {
+                                      "if": {
+                                        "type": "array"
+                                      },
+                                      "then": {
+                                        "contains": {
+                                          "enum": [
+                                            "cdi:RepresentedVariable",
+                                            "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                          ]
+                                        }
+                                      },
+                                      "else": {
+                                        "enum": [
+                                          "cdi:RepresentedVariable",
+                                          "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "cdif:hasForeignKey": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/reference"
+                    },
+                    {
+                      "properties": {
+                        "cdif:isComposedOf": {
+                          "properties": {
+                            "@list": {
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "$ref": "#/$defs/reference"
+                                  },
+                                  {
+                                    "required": [
+                                      "@type"
+                                    ],
+                                    "properties": {
+                                      "@type": {
+                                        "if": {
+                                          "type": "array"
+                                        },
+                                        "then": {
+                                          "contains": {
+                                            "enum": [
+                                              "cdi:RepresentedVariable",
+                                              "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                            ]
+                                          }
+                                        },
+                                        "else": {
+                                          "enum": [
+                                            "cdi:RepresentedVariable",
+                                            "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "else": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/reference"
+                  },
+                  {
+                    "properties": {
+                      "cdif:isComposedOf": {
+                        "properties": {
+                          "@list": {
+                            "items": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/$defs/reference"
+                                },
+                                {
+                                  "required": [
+                                    "@type"
+                                  ],
+                                  "properties": {
+                                    "@type": {
+                                      "if": {
+                                        "type": "array"
+                                      },
+                                      "then": {
+                                        "contains": {
+                                          "enum": [
+                                            "cdi:RepresentedVariable",
+                                            "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                          ]
+                                        }
+                                      },
+                                      "else": {
+                                        "enum": [
+                                          "cdi:RepresentedVariable",
+                                          "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDS11-WideDataStructure> a sh:NodeShape ;\n    sh:targetClass cdi:WideDataStructure ;\n    sh:severity sh:Violation ;\n    sh:message \"R-DS-11: The members of a structure's primary and foreign keys are represented variables (DS IG).\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"R-DS-11: The members of a structure's primary and foreign keys are represented variables (DS IG).\" ; sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;\n        sh:node [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:RepresentedVariable ] ] ] ,\n      [ sh:severity sh:Violation ; sh:message \"R-DS-11: The members of a structure's primary and foreign keys are represented variables (DS IG).\" ; sh:path ( cdif:hasForeignKey cdif:isComposedOf [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;\n        sh:node [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:RepresentedVariable ] ] ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "represented",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:WideDataStructure",
+        "cdif:hasPrimaryKey": {
+          "@type": "cdif:PrimaryKey",
+          "cdif:isComposedOf": {
+            "@list": [
+              {
+                "@type": "cdi:RepresentedVariable",
+                "cdif:name": "id"
+              }
+            ]
+          }
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "instance-variable",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:WideDataStructure",
+        "cdif:hasPrimaryKey": {
+          "@type": "cdif:PrimaryKey",
+          "cdif:isComposedOf": {
+            "@list": [
+              {
+                "@type": "cdi:InstanceVariable",
+                "cdif:name": "id"
+              }
+            ]
+          }
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "One rule shape per concrete subclass with its own Type value (shown for WideDataStructure); the shape name gets the subclass suffix.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

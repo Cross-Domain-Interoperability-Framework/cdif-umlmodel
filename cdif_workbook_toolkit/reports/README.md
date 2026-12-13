@@ -20,12 +20,16 @@ Reports produced since the workbook became the source (late November 2026). The 
 | `review_batch1_changes.md`, `review_batch1b_changes.md`, `review_batch2_changes.md`, `review_batch3_changes.md` | Every row changed by each review batch (`extract/apply_review_batch*.py`) |
 | `generator_questions.md` | Generator questions GQ-01–38 and their answers (D72, D73) |
 | `docs_bootstrap_report.md` | Result of the documentation bootstrap (D43) |
-| `DDI-CDI_SHACL_validation_2026-12-07.md` | The `cdi:` classes checked against the DDI-CDI 1.1 beta SHACL (`ddi_shacl_check.py` prints the numbers) |
 
 ## Explainers (exported from Claude Docs)
 
 | File | Content |
 |---|---|
-| `Workbook_sheets_and_columns.md` | CDIF profile workbook: sheets, columns and their counterparts (UML, JSON Schema, SHACL, Pydantic); current to D80 (6 Dec) |
-| `UML_model_description.md` | The generated UML model: coverage, UML items used and their UCMIS conformance, special solutions, the six UCMIS gaps (D81, open) |
-| `Questions_for_the_CDIF_authors.md` | Open questions for the CDIF authors, current to D80 (7 Dec); what was decided since the first version (1 Dec) is listed at the end |
+| `Workbook_sheets_and_columns.md` | CDIF profile workbook: sheets, columns and their counterparts (UML, JSON Schema, SHACL, Pydantic); current to D81 (9 Dec) |
+| `UML_model_description.md` | The generated UML model: coverage, UML items used and their UCMIS conformance, special solutions, UCMIS conformance (D81) |
+| `Questions_for_the_CDIF_authors.md` | Open questions for the CDIF authors, current to D81 (9 Dec); what was decided since the first version (1 Dec) is listed at the end |
+| `Interface_specification_for_downstream_generators.md` | What a downstream generator (ucmism2t: JSON Schema, SHACL, Pydantic, docs) reads from `out/cdif-model.xmi` and how; mapping per target; conformance tests; the decisions behind it (D82, D83); final, 9 Dec |
+| `Artifact_specification_draft.md` | Exploratory draft for D86 option c: the generated artifacts (JSON Schema, SHACL, Pydantic, entry points, documentation) specified from the resolved model rather than from the XMI; layering, resolved-model concepts, mapping rules, conformance tests, relation to the interface specification and open points; not decided, 10 Dec |
+| `UCMIS_extension_proposal.md` | The four items the CDIF model proposes for the UCMIS item list (Dependency, redefinedProperty, integer and boolean defaults, defaults on Class attributes): need, use, XMI examples, alternatives, tool results, proposed table rows (D81; 9 Dec) |
+
+The comparison of directions for the model (UCMIS, Eclipse UML with a CDIF profile, LinkML, artifacts straight from the workbook), the note on special solutions without the EA round trip and the LinkML experiment are in the separate repository `alternative_approaches`.

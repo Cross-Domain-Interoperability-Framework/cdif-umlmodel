@@ -86,7 +86,7 @@ except ImportError:
 PREFIXES = """
 PREFIX schema: <http://schema.org/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
-PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/>
+PREFIX cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/>
 PREFIX cdif: <https://w3id.org/cdif/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 PREFIX dcat: <http://www.w3.org/ns/dcat#>
@@ -179,8 +179,8 @@ CONFORMANCE_CLASSES = [
         "shacl": "cdifDataType/cdifDataStructureComponent/rules.shacl",
     },
     {
-        "uri": "https://w3id.org/cdif/provenance/2.0",
-        "replaces": ["https://w3id.org/cdif/provenance/1.1", "https://w3id.org/cdif/provenance/1.0"],
+        "uri": "https://w3id.org/cdif/provenance/1.0",
+        "replaces": ["https://w3id.org/cdif/provenance/2.0", "https://w3id.org/cdif/provenance/1.1"],
         # NOT merely prov:wasGeneratedBy (that minimal prov:Activity + prov:used
         # is declared in cdifCore). The cdifProv class is marked by a dual-typed
         # prov:Activity + schema:Action with at least one of schema:instrument,

@@ -1,0 +1,22 @@
+# `cdifm2t/shacl/` – SHACL writer
+
+Writes, per profile, the open shapes graph and the entry graph (spec section 5). Shape IRIs are
+`<shapes graph>#<xmi:id with . replaced by _>`, as in the toolkit's reference set. All Turtle is written as
+deterministic text, not through an RDF serializer, so that two runs give identical bytes (NF-03).
+
+| File | Purpose | Requirements |
+| --- | --- | --- |
+| `__init__.py` | package marker | |
+| `turtle.py` | deterministic Turtle text: prefix block, IRIs and CURIEs, literals, nested blank nodes, RDF lists, subjects | NF-03 |
+| `profile.py` | `<profile>.shacl.ttl` (details below) | SH-01 to SH-09, RT-08 |
+| `entry.py` | `<profile>.entry.shacl.ttl`: `owl:imports` of the shapes graphs of the closure, closed shapes over the reach (with `sh:or` where classes share a Type value, co-type clients, list heads for ordered properties), `singleRoot`, the at-least-one-root shape on the conformance IRI (Q-27), and composed-rule shapes | SH-10 |
+
+`profile.py` builds:
+- class shapes, targeted where the Type value is the class's own CURIE, otherwise reached by `sh:node`;
+- property shapes, including lists for ordered properties;
+- the `-target` wrappers with the D59 catalog-record exclusion;
+- one rule shape per rule, with a SPARQL target for classes reached only by `sh:node`;
+- the rule coverage rows.
+
+The tests check the entry graphs for isomorphism with the reference set and run SHACL-for-SHACL on every graph. They
+validate the test records with pyshacl on the full composition (`tests/test_entry_points.py`, `tests/test_artifacts.py`).

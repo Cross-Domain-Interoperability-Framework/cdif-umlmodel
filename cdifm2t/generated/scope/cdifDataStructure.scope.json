@@ -1,0 +1,958 @@
+{
+  "profile": "cdifDataStructure",
+  "title": "CDIF Data Structure",
+  "conformsTo": "https://w3id.org/cdif/data_structure/1.1",
+  "modelRelease": "1.1",
+  "roots": [
+    "schema.Dataset",
+    "cdi.WideDataStructure",
+    "cdi.LongDataStructure",
+    "cdi.DimensionalDataStructure"
+  ],
+  "repeatableValueForm": "array",
+  "dependsOn": [
+    "cdifCore",
+    "cdifDataDescription",
+    "cdifDiscovery"
+  ],
+  "composition": [
+    "cdifDataStructure",
+    "cdifCore",
+    "cdifDiscovery",
+    "cdifDataDescription"
+  ],
+  "classes": {
+    "cdi.AttributeComponent": {
+      "curie": "cdi:AttributeComponent",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:AttributeComponent"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isDefinedByRepresentedVariable",
+          "property": "cdi.AttributeComponent.isDefinedByRepresentedVariable",
+          "min": 0,
+          "max": 1,
+          "type": "unions.RepresentedOrInstanceVariable"
+        },
+        {
+          "key": "cdif:qualifies",
+          "property": "cdi.AttributeComponent.qualifies",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConcreteDataStructureComponent"
+        },
+        {
+          "key": "cdif:identifier",
+          "property": "cdi.AttributeComponent.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "cdif:semantic",
+          "property": "cdi.AttributeComponent.semantic",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConceptOrTermOrURI"
+        }
+      ]
+    },
+    "cdi.DataStructure": {
+      "curie": "cdi:DataStructure",
+      "kind": "abstract",
+      "typeValues": [],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:hasDataStructureComponent",
+          "property": "cdi.DataStructure.hasDataStructureComponent",
+          "min": 1,
+          "max": "*",
+          "type": "unions.ConcreteDataStructureComponent"
+        },
+        {
+          "key": "cdif:hasPrimaryKey",
+          "property": "cdi.DataStructure.hasPrimaryKey",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.PrimaryKey"
+        },
+        {
+          "key": "cdif:hasForeignKey",
+          "property": "cdi.DataStructure.hasForeignKey",
+          "min": 0,
+          "max": "*",
+          "type": "cdif.ForeignKey"
+        }
+      ]
+    },
+    "cdi.DataStructureComponent": {
+      "curie": "cdi:DataStructureComponent",
+      "kind": "abstract",
+      "typeValues": [],
+      "identity": "optional",
+      "properties": []
+    },
+    "cdi.DescriptorValueDomain": {
+      "curie": "cdi:DescriptorValueDomain",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:DescriptorValueDomain"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:takesValuesFrom",
+          "property": "cdi.DescriptorValueDomain.takesValuesFrom",
+          "min": 1,
+          "max": "*",
+          "type": "cdif.DescriptorValueEntry"
+        }
+      ]
+    },
+    "cdi.DescriptorVariable": {
+      "curie": "cdi:DescriptorVariable",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:DescriptorVariable"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:name",
+          "property": "cdi.DescriptorVariable.name",
+          "min": 1,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:hasValuesFrom",
+          "property": "cdi.DescriptorVariable.hasValuesFrom",
+          "min": 1,
+          "max": 1,
+          "type": "cdi.DescriptorValueDomain"
+        },
+        {
+          "key": "cdif:displayLabel",
+          "property": "cdi.RepresentedVariable.displayLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "cdif:definition",
+          "property": "cdi.RepresentedVariable.definition",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:externalDefinition",
+          "property": "cdi.RepresentedVariable.externalDefinition",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.LabeledLink"
+        },
+        {
+          "key": "cdif:descriptiveText",
+          "property": "cdi.RepresentedVariable.descriptiveText",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:identifier",
+          "property": "cdi.RepresentedVariable.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "cdif:hasIntendedDataType",
+          "property": "cdi.RepresentedVariable.hasIntendedDataType",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrURI"
+        },
+        {
+          "key": "cdif:describedUnitOfMeasure",
+          "property": "cdi.RepresentedVariable.describedUnitOfMeasure",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "cdif:simpleUnitOfMeasure",
+          "property": "cdi.RepresentedVariable.simpleUnitOfMeasure",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:unitOfMeasureKind",
+          "property": "cdi.RepresentedVariable.unitOfMeasureKind",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "cdif:measures",
+          "property": "cdi.RepresentedVariable.measures",
+          "min": 0,
+          "max": 1,
+          "type": "cdi.UnitType"
+        },
+        {
+          "key": "cdif:takesSubstantiveValuesFrom",
+          "property": "cdi.RepresentedVariable.takesSubstantiveValuesFrom",
+          "min": 0,
+          "max": 1,
+          "type": "cdi.SubstantiveValueDomain"
+        },
+        {
+          "key": "cdif:takesSentinelValuesFrom",
+          "property": "cdi.RepresentedVariable.takesSentinelValuesFrom",
+          "min": 0,
+          "max": "*",
+          "type": "cdi.SentinelValueDomain"
+        },
+        {
+          "key": "cdif:usesConcept",
+          "property": "cdi.RepresentedVariable.usesConcept",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        }
+      ]
+    },
+    "cdi.DimensionComponent": {
+      "curie": "cdi:DimensionComponent",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:DimensionComponent"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isDefinedByRepresentedVariable",
+          "property": "cdi.DimensionComponent.isDefinedByRepresentedVariable",
+          "min": 1,
+          "max": 1,
+          "type": "unions.RepresentedOrInstanceVariable"
+        }
+      ]
+    },
+    "cdi.DimensionGroup": {
+      "curie": "cdi:DimensionGroup",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:DimensionGroup"
+      ],
+      "identity": "required",
+      "properties": [
+        {
+          "key": "cdif:hasDimensionComponent",
+          "property": "cdi.DimensionGroup.hasDimensionComponent",
+          "min": 1,
+          "max": "*",
+          "type": "cdi.DimensionComponent"
+        },
+        {
+          "key": "cdif:name",
+          "property": "cdi.DimensionGroup.name",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        }
+      ]
+    },
+    "cdi.DimensionalDataStructure": {
+      "curie": "cdi:DimensionalDataStructure",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:DimensionalDataStructure"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:hasDataStructureComponent",
+          "property": "cdi.DataStructure.hasDataStructureComponent",
+          "min": 1,
+          "max": "*",
+          "type": "unions.ConcreteDataStructureComponent"
+        },
+        {
+          "key": "cdif:usesDimensionGroup",
+          "property": "cdi.DimensionalDataStructure.usesDimensionGroup",
+          "min": 0,
+          "max": "*",
+          "type": "cdi.DimensionGroup"
+        },
+        {
+          "key": "cdif:hasPrimaryKey",
+          "property": "cdi.DataStructure.hasPrimaryKey",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.PrimaryKey"
+        },
+        {
+          "key": "cdif:hasForeignKey",
+          "property": "cdi.DataStructure.hasForeignKey",
+          "min": 0,
+          "max": "*",
+          "type": "cdif.ForeignKey"
+        }
+      ]
+    },
+    "cdi.IdentifierComponent": {
+      "curie": "cdi:IdentifierComponent",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:IdentifierComponent"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isDefinedByRepresentedVariable",
+          "property": "cdi.IdentifierComponent.isDefinedByRepresentedVariable",
+          "min": 1,
+          "max": 1,
+          "type": "unions.RepresentedOrInstanceVariable"
+        }
+      ]
+    },
+    "cdi.InstanceVariable": {
+      "curie": "cdi:InstanceVariable",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:InstanceVariable"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:name",
+          "property": "cdi.RepresentedVariable.name",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:displayLabel",
+          "property": "cdi.RepresentedVariable.displayLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "cdif:definition",
+          "property": "cdi.RepresentedVariable.definition",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:externalDefinition",
+          "property": "cdi.RepresentedVariable.externalDefinition",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.LabeledLink"
+        },
+        {
+          "key": "cdif:descriptiveText",
+          "property": "cdi.RepresentedVariable.descriptiveText",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:identifier",
+          "property": "cdi.RepresentedVariable.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "cdif:hasIntendedDataType",
+          "property": "cdi.RepresentedVariable.hasIntendedDataType",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrURI"
+        },
+        {
+          "key": "cdif:describedUnitOfMeasure",
+          "property": "cdi.RepresentedVariable.describedUnitOfMeasure",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "cdif:simpleUnitOfMeasure",
+          "property": "cdi.RepresentedVariable.simpleUnitOfMeasure",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:unitOfMeasureKind",
+          "property": "cdi.RepresentedVariable.unitOfMeasureKind",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "cdif:measures",
+          "property": "cdi.RepresentedVariable.measures",
+          "min": 0,
+          "max": 1,
+          "type": "cdi.UnitType"
+        },
+        {
+          "key": "cdif:takesSubstantiveValuesFrom",
+          "property": "cdi.RepresentedVariable.takesSubstantiveValuesFrom",
+          "min": 0,
+          "max": 1,
+          "type": "cdi.SubstantiveValueDomain"
+        },
+        {
+          "key": "cdif:takesSentinelValuesFrom",
+          "property": "cdi.RepresentedVariable.takesSentinelValuesFrom",
+          "min": 0,
+          "max": "*",
+          "type": "cdi.SentinelValueDomain"
+        },
+        {
+          "key": "cdif:usesConcept",
+          "property": "cdi.RepresentedVariable.usesConcept",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        }
+      ]
+    },
+    "cdi.LongDataStructure": {
+      "curie": "cdi:LongDataStructure",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:LongDataStructure"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:hasDataStructureComponent",
+          "property": "cdi.DataStructure.hasDataStructureComponent",
+          "min": 1,
+          "max": "*",
+          "type": "unions.ConcreteDataStructureComponent"
+        },
+        {
+          "key": "cdif:hasPrimaryKey",
+          "property": "cdi.DataStructure.hasPrimaryKey",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.PrimaryKey"
+        },
+        {
+          "key": "cdif:hasForeignKey",
+          "property": "cdi.DataStructure.hasForeignKey",
+          "min": 0,
+          "max": "*",
+          "type": "cdif.ForeignKey"
+        }
+      ]
+    },
+    "cdi.MeasureComponent": {
+      "curie": "cdi:MeasureComponent",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:MeasureComponent"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isDefinedByRepresentedVariable",
+          "property": "cdi.MeasureComponent.isDefinedByRepresentedVariable",
+          "min": 0,
+          "max": 1,
+          "type": "unions.RepresentedOrInstanceVariable"
+        },
+        {
+          "key": "cdif:name",
+          "property": "cdi.MeasureComponent.name",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:identifier",
+          "property": "cdi.MeasureComponent.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "cdif:semantic",
+          "property": "cdi.MeasureComponent.semantic",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConceptOrTermOrURI"
+        }
+      ]
+    },
+    "cdi.RepresentedVariable": {
+      "curie": "cdi:RepresentedVariable",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:RepresentedVariable"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:name",
+          "property": "cdi.RepresentedVariable.name",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:displayLabel",
+          "property": "cdi.RepresentedVariable.displayLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "cdif:definition",
+          "property": "cdi.RepresentedVariable.definition",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:externalDefinition",
+          "property": "cdi.RepresentedVariable.externalDefinition",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.LabeledLink"
+        },
+        {
+          "key": "cdif:descriptiveText",
+          "property": "cdi.RepresentedVariable.descriptiveText",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:identifier",
+          "property": "cdi.RepresentedVariable.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "cdif:hasIntendedDataType",
+          "property": "cdi.RepresentedVariable.hasIntendedDataType",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrURI"
+        },
+        {
+          "key": "cdif:describedUnitOfMeasure",
+          "property": "cdi.RepresentedVariable.describedUnitOfMeasure",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "cdif:simpleUnitOfMeasure",
+          "property": "cdi.RepresentedVariable.simpleUnitOfMeasure",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:unitOfMeasureKind",
+          "property": "cdi.RepresentedVariable.unitOfMeasureKind",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "cdif:measures",
+          "property": "cdi.RepresentedVariable.measures",
+          "min": 0,
+          "max": 1,
+          "type": "cdi.UnitType"
+        },
+        {
+          "key": "cdif:takesSubstantiveValuesFrom",
+          "property": "cdi.RepresentedVariable.takesSubstantiveValuesFrom",
+          "min": 0,
+          "max": 1,
+          "type": "cdi.SubstantiveValueDomain"
+        },
+        {
+          "key": "cdif:takesSentinelValuesFrom",
+          "property": "cdi.RepresentedVariable.takesSentinelValuesFrom",
+          "min": 0,
+          "max": "*",
+          "type": "cdi.SentinelValueDomain"
+        },
+        {
+          "key": "cdif:usesConcept",
+          "property": "cdi.RepresentedVariable.usesConcept",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        }
+      ]
+    },
+    "cdi.UnitType": {
+      "curie": "cdi:UnitType",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:UnitType"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:displayLabel",
+          "property": "cdi.UnitType.displayLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "cdif:definition",
+          "property": "cdi.UnitType.definition",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:externalDefinition",
+          "property": "cdi.UnitType.externalDefinition",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.LabeledLink"
+        },
+        {
+          "key": "cdif:descriptiveText",
+          "property": "cdi.UnitType.descriptiveText",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "cdi.VariableDescriptorComponent": {
+      "curie": "cdi:VariableDescriptorComponent",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:VariableDescriptorComponent"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isDefinedByDescriptorVariable",
+          "property": "cdi.VariableDescriptorComponent.isDefinedByDescriptorVariable",
+          "min": 1,
+          "max": 1,
+          "type": "cdi.DescriptorVariable"
+        },
+        {
+          "key": "cdif:refersTo",
+          "property": "cdi.VariableDescriptorComponent.refersTo",
+          "min": 1,
+          "max": 1,
+          "type": "cdi.VariableValueComponent"
+        },
+        {
+          "key": "cdif:identifier",
+          "property": "cdi.VariableDescriptorComponent.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "cdif:semantic",
+          "property": "cdi.VariableDescriptorComponent.semantic",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConceptOrTermOrURI"
+        }
+      ]
+    },
+    "cdi.VariableValueComponent": {
+      "curie": "cdi:VariableValueComponent",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:VariableValueComponent"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isDefinedByRepresentedVariable",
+          "property": "cdi.VariableValueComponent.isDefinedByRepresentedVariable",
+          "min": 0,
+          "max": 1,
+          "type": "unions.RepresentedOrInstanceVariable"
+        },
+        {
+          "key": "cdif:semantic",
+          "property": "cdi.VariableValueComponent.semantic",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConceptOrTermOrURI"
+        }
+      ]
+    },
+    "cdi.WideDataStructure": {
+      "curie": "cdi:WideDataStructure",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:WideDataStructure"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:hasDataStructureComponent",
+          "property": "cdi.DataStructure.hasDataStructureComponent",
+          "min": 1,
+          "max": "*",
+          "type": "unions.ConcreteDataStructureComponent"
+        },
+        {
+          "key": "cdif:hasPrimaryKey",
+          "property": "cdi.DataStructure.hasPrimaryKey",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.PrimaryKey"
+        },
+        {
+          "key": "cdif:hasForeignKey",
+          "property": "cdi.DataStructure.hasForeignKey",
+          "min": 0,
+          "max": "*",
+          "type": "cdif.ForeignKey"
+        }
+      ]
+    },
+    "cdif.DescriptorValueEntry": {
+      "curie": "cdif:DescriptorValueEntry",
+      "kind": "value",
+      "typeValues": [],
+      "identity": "forbidden",
+      "properties": [
+        {
+          "key": "cdif:value",
+          "property": "cdif.DescriptorValueEntry.value",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:isDefinedBy",
+          "property": "cdif.DescriptorValueEntry.isDefinedBy",
+          "min": 1,
+          "max": 1,
+          "type": "cdi.RepresentedVariable"
+        }
+      ]
+    },
+    "cdif.ForeignKey": {
+      "curie": "cdif:ForeignKey",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdif:ForeignKey"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isComposedOf",
+          "property": "cdif.ForeignKey.isComposedOf",
+          "min": 1,
+          "max": "*",
+          "type": "unions.RepresentedOrInstanceVariableRef"
+        },
+        {
+          "key": "cdif:references",
+          "property": "cdif.ForeignKey.references",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.PrimaryKey"
+        }
+      ]
+    },
+    "cdif.Identifier": {
+      "curie": "cdif:Identifier",
+      "kind": "value",
+      "typeValues": [
+        "schema:PropertyValue"
+      ],
+      "identity": "forbidden",
+      "properties": [
+        {
+          "key": "schema:propertyID",
+          "property": "cdif.Identifier.propertyID",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ResourceOrString"
+        },
+        {
+          "key": "schema:value",
+          "property": "cdif.Identifier.value",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:url",
+          "property": "cdif.Identifier.url",
+          "min": 0,
+          "max": 1,
+          "type": "patterns.HttpUrl"
+        }
+      ]
+    },
+    "cdif.PrimaryKey": {
+      "curie": "cdif:PrimaryKey",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdif:PrimaryKey"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isComposedOf",
+          "property": "cdif.PrimaryKey.isComposedOf",
+          "min": 1,
+          "max": "*",
+          "type": "unions.RepresentedOrInstanceVariableRef"
+        }
+      ]
+    },
+    "schema.DataDownload": {
+      "curie": "schema:DataDownload",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:DataDownload"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:isStructuredBy",
+          "property": "schema.DataDownload.isStructuredBy",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConcreteDataStructure"
+        }
+      ]
+    }
+  },
+  "profileClasses": {},
+  "profileUnions": {},
+  "rules": [
+    "recDSIdentifierPropertyID",
+    "recDSRepresentedVariableName",
+    "ruleDS01",
+    "ruleDS02",
+    "ruleDS03",
+    "ruleDS04",
+    "ruleDS06",
+    "ruleDS07",
+    "ruleDS08",
+    "ruleDS09",
+    "ruleDS10",
+    "ruleDS11",
+    "ruleDS12",
+    "ruleDSConformance"
+  ],
+  "entryReach": [
+    "cdi.AttributeComponent",
+    "cdi.CategoryStatistics",
+    "cdi.DescriptorValueDomain",
+    "cdi.DescriptorVariable",
+    "cdi.DimensionComponent",
+    "cdi.DimensionGroup",
+    "cdi.DimensionalDataStructure",
+    "cdi.IdentifierComponent",
+    "cdi.InstanceVariable",
+    "cdi.LongDataStructure",
+    "cdi.MeasureComponent",
+    "cdi.RepresentedVariable",
+    "cdi.SentinelValueDomain",
+    "cdi.Statistic",
+    "cdi.Statistics",
+    "cdi.StatisticsCollection",
+    "cdi.SubstantiveValueDomain",
+    "cdi.UnitType",
+    "cdi.ValueAndConceptDescription",
+    "cdi.VariableDescriptorComponent",
+    "cdi.VariableValueComponent",
+    "cdi.WideDataStructure",
+    "cdif.ActionEntryPoint",
+    "cdif.CatalogRecord",
+    "cdif.Contributor",
+    "cdif.DescriptorValueEntry",
+    "cdif.EnumerationDomain",
+    "cdif.ForeignKey",
+    "cdif.Identifier",
+    "cdif.LabeledLink",
+    "cdif.LinkEntryPoint",
+    "cdif.LocatorMapping",
+    "cdif.PhysicalMapping",
+    "cdif.PrimaryKey",
+    "cdif.TextMapping",
+    "cdif.VariableMeasured",
+    "common.LanguageTaggedValue",
+    "dqv.QualityMeasurement",
+    "prov.Activity",
+    "prov.Entity",
+    "schema.Action",
+    "schema.AssessAction",
+    "schema.ConsumeAction",
+    "schema.ContactPoint",
+    "schema.ControlAction",
+    "schema.CreateAction",
+    "schema.CreativeWork",
+    "schema.DataCatalog",
+    "schema.DataDownload",
+    "schema.Dataset",
+    "schema.DefinedTerm",
+    "schema.DeleteAction",
+    "schema.FindAction",
+    "schema.GeoCoordinates",
+    "schema.GeoShape",
+    "schema.InteractAction",
+    "schema.LinkRole",
+    "schema.MediaObject",
+    "schema.MonetaryGrant",
+    "schema.MoveAction",
+    "schema.Organization",
+    "schema.Person",
+    "schema.Place",
+    "schema.PlayAction",
+    "schema.PropertyValueSpecification",
+    "schema.QuantitativeValue",
+    "schema.SearchAction",
+    "schema.TransferAction",
+    "schema.UpdateAction",
+    "schema.WebAPI",
+    "sf.GeometryCollection",
+    "sf.LineString",
+    "sf.MultiLineString",
+    "sf.MultiPoint",
+    "sf.MultiPolygon",
+    "sf.Point",
+    "sf.Polygon",
+    "skos.Concept",
+    "skos.ConceptScheme",
+    "spdx.Checksum",
+    "time.Instant",
+    "time.ProperInterval",
+    "time.TimePosition"
+  ]
+}

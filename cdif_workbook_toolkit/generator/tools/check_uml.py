@@ -104,6 +104,66 @@ def composite_problems(fn):
     return out
 
 
+# UCMIS review version 1.0 item list, extended by the four items D81 adopts (1, 2, 4, 5)
+UCMIS_TYPES = {'uml:Model', 'uml:Package', 'uml:Class', 'uml:Property', 'uml:Abstraction', 'uml:Association',
+               'uml:Generalization', 'uml:DataType', 'uml:Enumeration', 'uml:EnumerationLiteral', 'uml:LiteralInteger',
+               'uml:LiteralString', 'uml:LiteralUnlimitedNatural', 'uml:PrimitiveType', 'uml:Comment'}
+D81_EXTENSION = {'uml:Dependency', 'uml:LiteralBoolean'}          # (1) Dependency, (4) LiteralBoolean default
+
+
+def ucmis_problems(fn):
+    """D81: every XMI element type is in the UCMIS item list or the D81 extension (Dependency, redefinedProperty,
+    LiteralInteger/LiteralBoolean default values, defaultValue on Class attributes); in particular no
+    EnumerationLiteral.specification and no aggregation on DataType attributes (D81 (3), (6))."""
+    root = ET.parse(fn).getroot()
+    out = []
+    for e in root.iter():
+        t = xmi_attr(e, 'type')
+        if t and t not in UCMIS_TYPES | D81_EXTENSION and not e.get('href'):
+            out.append(f"UCMIS: element type {t} ({xmi_attr(e, 'id')}) is not in UCMIS or the D81 extension")
+        if t == 'uml:EnumerationLiteral' and any(c.tag.split('}')[-1] == 'specification' for c in e):
+            out.append(f"UCMIS: EnumerationLiteral.specification on {xmi_attr(e, 'id')} (D81 (3): LiteralInformation)")
+        if t == 'uml:DataType':
+            for a in e:
+                if a.tag.split('}')[-1] == 'ownedAttribute' and child_text(a, 'aggregation') not in (None, '', 'none'):
+                    out.append(f"UCMIS: aggregation on the DataType attribute {xmi_attr(a, 'id')} (D81 (6))")
+    return out
+
+
+def vocabulary_problems(fn):
+    """D82 (1): every attribute of a Universe vocabulary class (not id, not catalogue classes, not reserved packages)
+    has its vocabulary stated: an attribute of the package's PropertyInformation named class (lowerCamel) + property
+    (capitalised), or a member of the same name in the package's own catalogue class <Prefix>Properties."""
+    root = ET.parse(fn).getroot()
+    tag = lambda e: e.tag.split('}')[-1]
+    universe = next((e for e in root.iter() if tag(e) == 'packagedElement' and child_text(e, 'name') == 'CDIFUniverse'), None)
+    if universe is None:
+        return []
+    out = []
+    for pkg in universe:
+        if tag(pkg) != 'packagedElement' or child_text(pkg, 'name') in ('unions', 'patterns', 'common'):
+            continue
+        elems = [e for e in pkg if tag(e) == 'packagedElement']
+        cat = next((e for e in elems if xmi_attr(e, 'type') == 'uml:Class' and (child_text(e, 'name') or '').endswith('Properties')
+                    and child_text(e, 'isAbstract') == 'true'), None)
+        cat_names = {child_text(a, 'name') for a in cat if tag(a) == 'ownedAttribute'} if cat is not None else set()
+        pi = next((e for e in elems if xmi_attr(e, 'type') == 'uml:DataType' and child_text(e, 'name') == 'PropertyInformation'), None)
+        pi_names = {child_text(a, 'name') for a in pi if tag(a) == 'ownedAttribute'} if pi is not None else set()
+        for c in elems:
+            if xmi_attr(c, 'type') != 'uml:Class' or c is cat:
+                continue
+            cn = child_text(c, 'name')
+            for a in c:
+                n = child_text(a, 'name') if tag(a) == 'ownedAttribute' else None
+                if not n or n == 'id':
+                    continue
+                if cn[:1].lower() + cn[1:] + n[:1].upper() + n[1:] in pi_names:
+                    continue
+                if n not in cat_names:
+                    out.append(f"D82 (1): {xmi_attr(a, 'id')} has no vocabulary: neither PropertyInformation nor the package's catalogue states it")
+    return out
+
+
 def main(fn):
     classifiers, props, generals, deps, names = load(fn)
     owned = collections.defaultdict(list)
@@ -145,6 +205,8 @@ def main(fn):
                 problems.append(f"isConsistentWith (multiplicity): {p['id']} [{fmt(p['lower'])}..{fmt(p['upper'])}] "
                                 f"not within {r} [{fmt(props[r]['lower'])}..{fmt(props[r]['upper'])}]")
     problems += composite_problems(fn)
+    problems += ucmis_problems(fn)
+    problems += vocabulary_problems(fn)
     seen = collections.Counter((o, n) for o, n, _ in deps)
     for (o, n), k in seen.items():
         if k > 1: problems.append(f"members_distinguishable: package {o} has {k} dependencies named '{n}'")

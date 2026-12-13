@@ -1,0 +1,1826 @@
+{
+  "$defs": {
+    "cdif.CatalogRecord": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:Dataset",
+                  "http://schema.org/Dataset"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:Dataset",
+                    "http://schema.org/Dataset"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "This is the class used to provide information about the metadata record itself.\n\nA body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:includedInDataCatalog": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.DataCatalog"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DataCatalog"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.DataCatalog"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:maintainer": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Person"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Organization"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type"
+      ],
+      "title": "CatalogRecord",
+      "type": "object"
+    },
+    "cdif.Identifier": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:PropertyValue",
+                  "http://schema.org/PropertyValue"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:PropertyValue",
+                    "http://schema.org/PropertyValue"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "Identifier of a component or variable in a global context.\n\nA property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]",
+      "properties": {
+        "@context": {},
+        "@id": false
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Identifier",
+      "type": "object"
+    },
+    "common.LanguageTaggedValue": {
+      "additionalProperties": false,
+      "properties": {
+        "@language": {
+          "pattern": "^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$",
+          "type": "string"
+        },
+        "@value": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "@value",
+        "@language"
+      ],
+      "title": "LanguageTaggedValue",
+      "type": "object"
+    },
+    "context": {
+      "anyOf": [
+        {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "properties": {
+                "cdi": {
+                  "const": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
+                },
+                "cdif": {
+                  "const": "https://w3id.org/cdif/"
+                },
+                "dcat": {
+                  "const": "http://www.w3.org/ns/dcat#"
+                },
+                "dcterms": {
+                  "const": "http://purl.org/dc/terms/"
+                },
+                "dqv": {
+                  "const": "http://www.w3.org/ns/dqv#"
+                },
+                "geosparql": {
+                  "const": "http://www.opengis.net/ont/geosparql#"
+                },
+                "prov": {
+                  "const": "http://www.w3.org/ns/prov#"
+                },
+                "schema": {
+                  "const": "http://schema.org/"
+                },
+                "sf": {
+                  "const": "http://www.opengis.net/ont/sf#"
+                },
+                "skos": {
+                  "const": "http://www.w3.org/2004/02/skos/core#"
+                },
+                "spdx": {
+                  "const": "http://spdx.org/rdf/terms#"
+                },
+                "time": {
+                  "const": "http://www.w3.org/2006/time#"
+                },
+                "xsd": {
+                  "const": "http://www.w3.org/2001/XMLSchema#"
+                }
+              },
+              "type": "object"
+            }
+          ]
+        },
+        {
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "properties": {
+                  "cdi": {
+                    "const": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
+                  },
+                  "cdif": {
+                    "const": "https://w3id.org/cdif/"
+                  },
+                  "dcat": {
+                    "const": "http://www.w3.org/ns/dcat#"
+                  },
+                  "dcterms": {
+                    "const": "http://purl.org/dc/terms/"
+                  },
+                  "dqv": {
+                    "const": "http://www.w3.org/ns/dqv#"
+                  },
+                  "geosparql": {
+                    "const": "http://www.opengis.net/ont/geosparql#"
+                  },
+                  "prov": {
+                    "const": "http://www.w3.org/ns/prov#"
+                  },
+                  "schema": {
+                    "const": "http://schema.org/"
+                  },
+                  "sf": {
+                    "const": "http://www.opengis.net/ont/sf#"
+                  },
+                  "skos": {
+                    "const": "http://www.w3.org/2004/02/skos/core#"
+                  },
+                  "spdx": {
+                    "const": "http://spdx.org/rdf/terms#"
+                  },
+                  "time": {
+                    "const": "http://www.w3.org/2006/time#"
+                  },
+                  "xsd": {
+                    "const": "http://www.w3.org/2001/XMLSchema#"
+                  }
+                },
+                "type": "object"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      ]
+    },
+    "idRef": {
+      "additionalProperties": false,
+      "properties": {
+        "@id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "@id"
+      ],
+      "type": "object"
+    },
+    "schema.ContactPoint": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:ContactPoint",
+                  "http://schema.org/ContactPoint"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:ContactPoint",
+                    "http://schema.org/ContactPoint"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.\n\nA contact point&#x2014;for example, a Customer Complaints department. [schema.org: https://schema.org/ContactPoint]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "ContactPoint",
+      "type": "object"
+    },
+    "schema.DataCatalog": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:DataCatalog",
+                  "http://schema.org/DataCatalog"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:DataCatalog",
+                    "http://schema.org/DataCatalog"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "An accessible collection of data. The data might be metadata (about other resources) or datasets.\n\nA collection of datasets. [schema.org: https://schema.org/DataCatalog]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "DataCatalog",
+      "type": "object"
+    },
+    "schema.DefinedTerm": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:DefinedTerm",
+                  "http://schema.org/DefinedTerm"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:DefinedTerm",
+                    "http://schema.org/DefinedTerm"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.\n\nA word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "DefinedTerm",
+      "type": "object"
+    },
+    "schema.Organization": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:Organization",
+                  "http://schema.org/Organization"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:Organization",
+                    "http://schema.org/Organization"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "An organization such as a school, NGO, corporation, club, etc. [schema.org: https://schema.org/Organization]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:additionalType": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.DefinedTerm"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Organization",
+      "type": "object"
+    },
+    "schema.Person": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:Person",
+                  "http://schema.org/Person"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:Person",
+                    "http://schema.org/Person"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "Object representing a person.\n\nA person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Person]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:affiliation": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Organization"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:contactPoint": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.ContactPoint"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ContactPoint"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.ContactPoint"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Person",
+      "type": "object"
+    },
+    "skos.Concept": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "skos:Concept",
+                  "http://www.w3.org/2004/02/skos/core#Concept"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "skos:Concept",
+                    "http://www.w3.org/2004/02/skos/core#Concept"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.\n\nAn idea or notion; a unit of thought. [SKOS 2009: http://www.w3.org/2004/02/skos/core#Concept]\n\nruleCL02 (violation): R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted). (checked in SHACL only)\nruleCL03 (violation): R-CL-03: At most one prefLabel per language on a concept (Codelist IG). (checked in SHACL only)\nruleCL05 (violation): R-CL-05: A concept is not its own broader concept. (checked in SHACL only)",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "skos:altLabel": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]"
+        },
+        "skos:broader": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Broader (parent) concepts. Any concept that is the target of skos:narrower on another concept must declare skos:broader pointing back. See Bidirectional hierarchy below. Each item is {\"@id\": \"parent-concept-uri\"}.\n\nRelates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]"
+        },
+        "skos:definition": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Formal definition of this concept.\n\nA statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]"
+        },
+        "skos:inScheme": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "The concept scheme(s) this concept belongs to. Each must be {\"@id\": \"scheme-uri\"}.\n\nRelates a resource (for example a concept) to a concept scheme in which it is included. [SKOS 2009: http://www.w3.org/2004/02/skos/core#inScheme]"
+        },
+        "skos:narrower": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Narrower (child) concepts. If present, each inline child concept must have skos:broader pointing back to this concept. Items can be full inline concept objects (for building the JSON tree) or {\"@id\": \"child-uri\"} references.\n\nRelates a concept to a concept that is more specific in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrower]"
+        },
+        "skos:notation": {
+          "description": "Narrowed in cdifCodelist: [1..1] String (Universe: [0..*] String).",
+          "minLength": 1,
+          "type": "string"
+        },
+        "skos:note": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "General note.\n\nA general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]"
+        },
+        "skos:prefLabel": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]"
+        },
+        "skos:topConceptOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Scheme(s) for which this is a top concept.\n\nRelates a concept to the concept scheme that it is a top level concept of. [SKOS 2009: http://www.w3.org/2004/02/skos/core#topConceptOf]"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "skos:inScheme",
+        "skos:prefLabel",
+        "skos:notation"
+      ],
+      "title": "Concept",
+      "type": "object"
+    },
+    "skos.ConceptScheme": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "skos:ConceptScheme",
+                  "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "skos:ConceptScheme",
+                    "http://www.w3.org/2004/02/skos/core#ConceptScheme"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "schema:license": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:license"
+              ]
+            },
+            {
+              "properties": {
+                "schema:conditionsOfAccess": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:conditionsOfAccess"
+              ]
+            }
+          ]
+        },
+        {
+          "properties": {
+            "schema:subjectOf": {
+              "else": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "properties": {
+                      "dcterms:conformsTo": {
+                        "else": {
+                          "properties": {
+                            "@id": {
+                              "enum": [
+                                "https://w3id.org/cdif/codelist/1.1",
+                                "cdif:codelist/1.1"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "@id"
+                          ],
+                          "type": "object"
+                        },
+                        "if": {
+                          "type": "array"
+                        },
+                        "then": {
+                          "contains": {
+                            "properties": {
+                              "@id": {
+                                "enum": [
+                                  "https://w3id.org/cdif/codelist/1.1",
+                                  "cdif:codelist/1.1"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "@id"
+                            ],
+                            "type": "object"
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "dcterms:conformsTo"
+                    ]
+                  }
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/idRef"
+                    },
+                    {
+                      "properties": {
+                        "dcterms:conformsTo": {
+                          "else": {
+                            "properties": {
+                              "@id": {
+                                "enum": [
+                                  "https://w3id.org/cdif/codelist/1.1",
+                                  "cdif:codelist/1.1"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "@id"
+                            ],
+                            "type": "object"
+                          },
+                          "if": {
+                            "type": "array"
+                          },
+                          "then": {
+                            "contains": {
+                              "properties": {
+                                "@id": {
+                                  "enum": [
+                                    "https://w3id.org/cdif/codelist/1.1",
+                                    "cdif:codelist/1.1"
+                                  ]
+                                }
+                              },
+                              "required": [
+                                "@id"
+                              ],
+                              "type": "object"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "dcterms:conformsTo"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "schema:subjectOf"
+          ]
+        }
+      ],
+      "description": "The root object representing the concept scheme.\n\nA set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]\n\nruleCL04 (violation): R-CL-04: At most one prefLabel per language on the codelist. (checked in SHACL only)",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:conditionsOfAccess": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]"
+        },
+        "schema:creator": {
+          "additionalProperties": false,
+          "description": "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]",
+          "properties": {
+            "@list": {
+              "items": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Person"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Organization"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "type": "array"
+            }
+          },
+          "required": [
+            "@list"
+          ],
+          "type": "object"
+        },
+        "schema:dateModified": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            }
+          ],
+          "description": "The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]"
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]"
+        },
+        "schema:license": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]"
+        },
+        "schema:subjectOf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.CatalogRecord"
+            },
+            {
+              "$ref": "#/$defs/idRef"
+            }
+          ],
+          "description": "A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]"
+        },
+        "schema:url": {
+          "description": "URL of the item. [schema.org: https://schema.org/url]",
+          "minLength": 1,
+          "pattern": "^\\S*$",
+          "type": "string"
+        },
+        "skos:altLabel": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]"
+        },
+        "skos:definition": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Formal definition of this concept.\n\nA statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]"
+        },
+        "skos:hasTopConcept": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.\n\nRelates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]"
+        },
+        "skos:note": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "General note.\n\nA general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]"
+        },
+        "skos:prefLabel": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "skos:prefLabel",
+        "skos:hasTopConcept",
+        "schema:identifier",
+        "schema:dateModified"
+      ],
+      "title": "ConceptScheme",
+      "type": "object"
+    },
+    "typedLiteral": {
+      "additionalProperties": false,
+      "properties": {
+        "@language": {
+          "type": "string"
+        },
+        "@type": {
+          "type": "string"
+        },
+        "@value": {}
+      },
+      "required": [
+        "@value"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "cdifCodelist.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/skos.ConceptScheme"
+    }
+  ],
+  "description": "This document describes all classes and properties for the CDIF Codelist profile, which defines how classification schemes used to populate data values are represented as SKOS ConceptSchemes in JSON-LD. The profile composes the base SKOS ConceptScheme and Concept building blocks with CDIF-specific constraints: CDIF core metadata properties for the schema, notation (code) values and labels for all concepts. If the terme in the codelist are hierarchical, both broader and narrower relations must be asserted.\n\nThe implementation uses the SKOS (Simple Knowledge Organization System) (https://www.w3.org/TR/skos-reference/) vocabulary with JSON-LD serialization. This profile aligns with the approach described in 'Modelling of Eurostat's Statistical Classifications in ShowVoc' (https://cros.ec.europa.eu/book-page/modeling-eurostats-statistical-classifications-showvoc).",
+  "properties": {
+    "@context": {
+      "$ref": "#/$defs/context"
+    }
+  },
+  "required": [
+    "@context"
+  ],
+  "title": "CDIF Codelist 1.1",
+  "type": "object"
+}

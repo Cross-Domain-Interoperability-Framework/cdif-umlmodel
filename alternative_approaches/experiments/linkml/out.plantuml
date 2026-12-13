@@ -1,0 +1,39 @@
+@startuml
+skinparam nodesep 10
+hide circle
+hide empty members
+class "Person" [[{None}]] {
+    {field} id : uriorcurie  
+    {field} type : uriorcurie  [0..*]
+    {field} name : string  
+    {field} identifier : string  
+}
+class "Organization" [[{None}]] {
+    {field} id : uriorcurie  
+    {field} type : uriorcurie  [0..*]
+    {field} name : string  
+    {field} identifier : string  
+}
+class "Dataset" [[{None}]] {
+    {field} id : uriorcurie  
+    {field} type : uriorcurie  [0..*]
+    {field} name : string  
+    {field} identifier : string  
+    {field} keywords : LangString  [0..*]
+    {field} creator : string  [0..*]
+}
+class "CatalogRecord" [[{Context class - also typed schema:Dataset (D59), distinguished by additionalType.}]] {
+    {field} id : uriorcurie  
+    {field} type : uriorcurie  [0..*]
+    {field} additionalType : uriorcurie  [0..*]
+    {field} conformsTo : uri  [1..*]
+}
+class "DataDownload" [[{None}]] {
+    {field} type : uriorcurie  [0..*]
+    {field} contentUrl : uri  
+    {field} encodingFormat : string  
+}
+"Dataset" *--> "0..1" "CatalogRecord" : "subjectOf"
+"Dataset" *--> "0..*" "DataDownload" : "distribution"
+"CatalogRecord" --> "0..1" "Dataset" : "about"
+@enduml

@@ -8,14 +8,15 @@ Scheme and Codelist.
 - **The tools:** a checked Excel workbook built from the CSVs, scripts that derive and check the profile composition,
   and a generator (`generator/`) that will write the model as XMI for UCMIS, Enterprise Architect and Papyrus.
 - **The design record:** the review of the published CDIF 1.1 files that started the work (`review-1.1/`), the
-  decisions D01–D81 (`decisions/`), and the reports of the workbook phase (`reports/`).
+  decisions D01–D84 (`decisions/`), and the reports of the workbook phase (`reports/`).
 
-The model follows UCMIS (plain UML without stereotypes or tagged values, single inheritance) except for six items
-that are not in the UCMIS item list: Dependency instead of Abstraction (rdfType, coType, uses, dependsOn);
-redefinedProperty (profile narrowing, D75, D78); EnumerationLiteral.specification (exact literal values, D23);
-LiteralInteger and LiteralBoolean default values; a default value on a class attribute (time:TimePosition hasTRS);
-aggregation on two data type attributes. Whether to change the model or extend UCMIS is open as D81 (see
-[`reports/UML_model_description.md`](reports/UML_model_description.md), section 4). The generated XMI
+The model follows UCMIS (plain UML without stereotypes or tagged values, single inheritance) extended by four
+items that are not in the UCMIS item list (D81, a UCMIS extension proposal): Dependency (rdfType, coType, uses,
+dependsOn); redefinedProperty (profile narrowing, D75, D78); LiteralInteger and LiteralBoolean default values; a
+default value on a class attribute (time:TimePosition hasTRS). Exact literal values are kept in LiteralInformation
+data types, and cdif:Identifier and cdif:DescriptorValueEntry are classes without @id, so no other non-UCMIS item
+remains; `generator/tools/check_uml.py` checks this (see
+[`reports/UML_model_description.md`](reports/UML_model_description.md), sections 4 and 7). The generated XMI
 is normative (D27); the CSVs are where it is edited.
 
 Core documents:
@@ -38,7 +39,7 @@ together with Claude Opus 5.5 (Anthropic).
 review-1.1/  (CDIF 1.1 IGs, JSON Schemas, SHACL, draft model compared; Nov 2026)
      │  findings
      ▼
-decisions/   (D01–D81: authority rule, conventions, content)
+decisions/   (D01–D84: authority rule, conventions, content)
      │  applied by extract/apply_*.py
      ▼
 workbook_src/*.csv + docs/*.rst   ◀── edited through CDIF_profile_workbook.xlsx (wb_build.py / wb_export.py)
@@ -178,11 +179,12 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
 
 ---
 
-## Status (6 Dec 2026)
+## Status (9 Dec 2026)
 
-- Workbook: 1,315 rows, 0 problems, 1 open row. Decisions D01–D81, all decided except **D32** (TabularTextDataSet,
-  with the CDIF authors) and **D81** (UCMIS conformance, open).
+- Workbook: 1,315 rows, 0 problems, 1 open row. Decisions D01–D84, all decided except **D32** (TabularTextDataSet,
+  with the CDIF authors). D84 (open points of the second independent review) and D83 (validation options) decided and implemented 9 Dec. D82 (interface for downstream generators) decided 9 Dec; the interface specification
+  for ucmism2t is final: `reports/Interface_specification_for_downstream_generators.md`. D81 (UCMIS conformance) decided 9 Dec: UCMIS extended by four items, two model changes.
 - Generator: Stages 1–6 done: checks (0 errors, 2 warnings for D32), the Universe model, and `out/cdif-model.xmi`
-  (deterministic, 0 structural and UML-constraint problems; Eclipse UML2 Diagnostician: 0 errors, 0 warnings after D77), now with the seven profile packages (D75, D78) and 1,337 rST ownedComments from docs/ (Stage 5; Eclipse UML2 Diagnostician again 0 errors, 0 warnings); Stage 6: `out/divergence_report.md` (1,130 differences against the draft model and the 1.1 JSON Schemas and SHACL, each with decision refs) and the D75 (1) entry points.
+  (deterministic, 0 structural and UML-constraint problems; Eclipse UML2 Diagnostician: 0 errors, 0 warnings after D77), now with the seven profile packages (D75, D78) and 1,337 rST ownedComments from docs/ (Stage 5; Eclipse UML2 Diagnostician again 0 errors, 0 warnings); Stage 6: `out/divergence_report.md` (1,134 differences against the draft model and the 1.1 JSON Schemas and SHACL, each with decision refs) and the D75 (1) entry points. D81 implemented 9 Dec (LiteralInformation, value classes, UCMIS item check); D82 implemented 9 Dec (PropertyInformation, untyped value classes, closed entry points); D83 implemented 9 Dec (xsd lexical patterns, comparison and namespace predicates, 6 new rules, rule messages, single-root check); 90 tests. Eclipse UML2 Diagnostician on the D83 model: 0 errors, 0 warnings.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.

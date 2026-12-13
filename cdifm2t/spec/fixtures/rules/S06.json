@@ -1,0 +1,159 @@
+{
+  "id": "S06",
+  "covers": [
+    "some item of P where (C) through an ordered property"
+  ],
+  "source": "synthetic|appliesTo=schema:Dataset; kind=consistency; severity=violation; then=some item of schema:creator where (@type contains schema:Person)",
+  "rule": "appliesTo=schema:Dataset; kind=consistency; severity=violation; then=some item of schema:creator where (@type contains schema:Person)",
+  "appliesTo": "schema.Dataset",
+  "modelFacts": {
+    "schema:creator": "unions.Agent [0..*] composite, ordered"
+  },
+  "expected": {
+    "jsonSchema": {
+      "required": [
+        "schema:creator"
+      ],
+      "properties": {
+        "schema:creator": {
+          "required": [
+            "@list"
+          ],
+          "properties": {
+            "@list": {
+              "contains": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/reference"
+                  },
+                  {
+                    "required": [
+                      "@type"
+                    ],
+                    "properties": {
+                      "@type": {
+                        "if": {
+                          "type": "array"
+                        },
+                        "then": {
+                          "contains": {
+                            "enum": [
+                              "schema:Person",
+                              "http://schema.org/Person"
+                            ]
+                          }
+                        },
+                        "else": {
+                          "enum": [
+                            "schema:Person",
+                            "http://schema.org/Person"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#S06> a sh:NodeShape ;\n    sh:targetClass schema:Dataset ;\n    sh:severity sh:Violation ;\n    sh:message \"a person among the creators\" ;\n    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ]\n        [ sh:property [ sh:severity sh:Violation ; sh:message \"a person among the creators\" ; sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:qualifiedMinCount 1 ;\n        sh:qualifiedValueShape [ sh:property [ sh:path rdf:type ; sh:hasValue schema:Person ] ] ] ] ) .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "person",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:creator": {
+          "@list": [
+            {
+              "@type": "schema:Organization",
+              "schema:name": "O"
+            },
+            {
+              "@type": "schema:Person",
+              "schema:name": "P"
+            }
+          ]
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "organizations-only",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:creator": {
+          "@list": [
+            {
+              "@type": "schema:Organization",
+              "schema:name": "O"
+            }
+          ]
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

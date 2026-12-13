@@ -1,0 +1,319 @@
+{
+  "profile": "cdifManifest",
+  "title": "CDIF Manifest",
+  "conformsTo": "https://w3id.org/cdif/manifest/1.1",
+  "modelRelease": "1.1",
+  "roots": [
+    "schema.Dataset"
+  ],
+  "repeatableValueForm": "array",
+  "dependsOn": [
+    "cdifCore"
+  ],
+  "composition": [
+    "cdifManifest",
+    "cdifCore"
+  ],
+  "classes": {
+    "schema.DataDownload": {
+      "curie": "schema:DataDownload",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:DataDownload"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:hasPart",
+          "property": "schema.DataDownload.hasPart",
+          "min": 0,
+          "max": "*",
+          "type": "schema.MediaObject"
+        },
+        {
+          "key": "cdif:hasPhysicalMapping",
+          "property": "schema.DataDownload.hasPhysicalMapping",
+          "min": 0,
+          "max": "*",
+          "type": "unions.PhysicalMappingOrTextMappingOrLocatorMapping"
+        },
+        {
+          "key": "schema:name",
+          "property": "schema.MediaObject.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String",
+          "narrowedBy": "cdifManifest.MediaObject.name"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.MediaObject.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:encodingFormat",
+          "property": "schema.MediaObject.encodingFormat",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:size",
+          "property": "schema.MediaObject.size",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
+        },
+        {
+          "key": "schema:about",
+          "property": "schema.MediaObject.about",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "spdx:checksum",
+          "property": "schema.MediaObject.checksum",
+          "min": 0,
+          "max": 1,
+          "type": "spdx.Checksum"
+        }
+      ]
+    },
+    "schema.Dataset": {
+      "curie": "schema:Dataset",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Dataset"
+      ],
+      "identity": "required",
+      "properties": [
+        {
+          "key": "schema:subjectOf",
+          "property": "schema.Dataset.subjectOf",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.CatalogRecord",
+          "propertyNote": "(required) conformance statement in the subjectOf/dcat:catalogRecord must include \"dcterms:conformsTo\" includes \"https://w3id.org/cdif/manifest/1.1\""
+        },
+        {
+          "key": "schema:hasPart",
+          "property": "schema.Dataset.hasPart",
+          "min": 0,
+          "max": "*",
+          "type": "unions.PackagePart"
+        },
+        {
+          "key": "schema:distribution",
+          "property": "schema.Dataset.distribution",
+          "min": 0,
+          "max": "*",
+          "type": "unions.Distribution",
+          "propertyNote": "A bundle distribution is marked positively, by including schema:Collection in its @type alongside schema:DataDownload. When that marker is present the distribution MUST carry schema:hasPart enumerating the member files, each a schema:MediaObject. The archive's media type goes in schema:encodingFormat and is not the trigger — an earlier version keyed off application/zip, which meant the rule silently failed to apply to tar, 7z, or any other bundle format."
+        }
+      ]
+    },
+    "schema.MediaObject": {
+      "curie": "schema:MediaObject",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:MediaObject"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.MediaObject.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String",
+          "narrowedBy": "cdifManifest.MediaObject.name"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.MediaObject.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:encodingFormat",
+          "property": "schema.MediaObject.encodingFormat",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:size",
+          "property": "schema.MediaObject.size",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
+        },
+        {
+          "key": "schema:about",
+          "property": "schema.MediaObject.about",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "spdx:checksum",
+          "property": "schema.MediaObject.checksum",
+          "min": 0,
+          "max": 1,
+          "type": "spdx.Checksum"
+        }
+      ]
+    },
+    "schema.QuantitativeValue": {
+      "curie": "schema:QuantitativeValue",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:QuantitativeValue"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:value",
+          "property": "schema.QuantitativeValue.value",
+          "min": 1,
+          "max": 1,
+          "type": "xsd.decimal"
+        },
+        {
+          "key": "schema:unitText",
+          "property": "schema.QuantitativeValue.unitText",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "spdx.Checksum": {
+      "curie": "spdx:Checksum",
+      "kind": "ordinary",
+      "typeValues": [
+        "spdx:Checksum"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "spdx:algorithm",
+          "property": "spdx.Checksum.algorithm",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String",
+          "propertyNote": "(Required) Name or identifier for the algorithm used to calculate the checksum. type: string"
+        },
+        {
+          "key": "spdx:checksumValue",
+          "property": "spdx.Checksum.checksumValue",
+          "min": 1,
+          "max": 1,
+          "type": "patterns.HexBinary",
+          "propertyNote": "(required) the checksum string. type: string"
+        }
+      ]
+    }
+  },
+  "profileClasses": {
+    "schema.DataDownload": "cdifManifest.DataDownload",
+    "schema.MediaObject": "cdifManifest.MediaObject"
+  },
+  "profileUnions": {},
+  "rules": [
+    "recMFDataDownloadHasPhysicalMapping",
+    "recMFDatasetDistribution",
+    "ruleMF01",
+    "ruleMF02",
+    "ruleMFConformance"
+  ],
+  "entryReach": [
+    "cdi.AttributeComponent",
+    "cdi.CategoryStatistics",
+    "cdi.DescriptorValueDomain",
+    "cdi.DescriptorVariable",
+    "cdi.DimensionComponent",
+    "cdi.DimensionGroup",
+    "cdi.DimensionalDataStructure",
+    "cdi.IdentifierComponent",
+    "cdi.InstanceVariable",
+    "cdi.LongDataStructure",
+    "cdi.MeasureComponent",
+    "cdi.RepresentedVariable",
+    "cdi.SentinelValueDomain",
+    "cdi.Statistic",
+    "cdi.Statistics",
+    "cdi.StatisticsCollection",
+    "cdi.SubstantiveValueDomain",
+    "cdi.UnitType",
+    "cdi.ValueAndConceptDescription",
+    "cdi.VariableDescriptorComponent",
+    "cdi.VariableValueComponent",
+    "cdi.WideDataStructure",
+    "cdif.ActionEntryPoint",
+    "cdif.CatalogRecord",
+    "cdif.Contributor",
+    "cdif.DescriptorValueEntry",
+    "cdif.EnumerationDomain",
+    "cdif.ForeignKey",
+    "cdif.Identifier",
+    "cdif.LabeledLink",
+    "cdif.LinkEntryPoint",
+    "cdif.LocatorMapping",
+    "cdif.PhysicalMapping",
+    "cdif.PrimaryKey",
+    "cdif.TextMapping",
+    "cdif.VariableMeasured",
+    "common.LanguageTaggedValue",
+    "dqv.QualityMeasurement",
+    "prov.Activity",
+    "prov.Entity",
+    "schema.Action",
+    "schema.AssessAction",
+    "schema.ConsumeAction",
+    "schema.ContactPoint",
+    "schema.ControlAction",
+    "schema.CreateAction",
+    "schema.CreativeWork",
+    "schema.DataCatalog",
+    "schema.DataDownload",
+    "schema.Dataset",
+    "schema.DefinedTerm",
+    "schema.DeleteAction",
+    "schema.FindAction",
+    "schema.GeoCoordinates",
+    "schema.GeoShape",
+    "schema.InteractAction",
+    "schema.LinkRole",
+    "schema.MediaObject",
+    "schema.MonetaryGrant",
+    "schema.MoveAction",
+    "schema.Organization",
+    "schema.Person",
+    "schema.Place",
+    "schema.PlayAction",
+    "schema.PropertyValueSpecification",
+    "schema.QuantitativeValue",
+    "schema.SearchAction",
+    "schema.TransferAction",
+    "schema.UpdateAction",
+    "schema.WebAPI",
+    "sf.GeometryCollection",
+    "sf.LineString",
+    "sf.MultiLineString",
+    "sf.MultiPoint",
+    "sf.MultiPolygon",
+    "sf.Point",
+    "sf.Polygon",
+    "skos.Concept",
+    "skos.ConceptScheme",
+    "spdx.Checksum",
+    "time.Instant",
+    "time.ProperInterval",
+    "time.TimePosition"
+  ]
+}
