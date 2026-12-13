@@ -1,0 +1,208 @@
+{
+  "profile": "cdifCodelist",
+  "title": "CDIF Codelist",
+  "conformsTo": "https://w3id.org/cdif/codelist/1.1",
+  "modelRelease": "1.1",
+  "roots": [
+    "skos.ConceptScheme"
+  ],
+  "repeatableValueForm": "single-or-array",
+  "dependsOn": [],
+  "composition": [
+    "cdifCodelist"
+  ],
+  "classes": {
+    "skos.Concept": {
+      "curie": "skos:Concept",
+      "kind": "ordinary",
+      "typeValues": [
+        "skos:Concept"
+      ],
+      "identity": "required",
+      "properties": [
+        {
+          "key": "skos:inScheme",
+          "property": "skos.Concept.inScheme",
+          "min": 1,
+          "max": "*",
+          "type": "skos.ConceptScheme"
+        },
+        {
+          "key": "skos:definition",
+          "property": "skos.Concept.definition",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:broader",
+          "property": "skos.Concept.broader",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        },
+        {
+          "key": "skos:narrower",
+          "property": "skos.Concept.narrower",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        },
+        {
+          "key": "skos:altLabel",
+          "property": "skos.Concept.altLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:note",
+          "property": "skos.Concept.note",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:topConceptOf",
+          "property": "skos.Concept.topConceptOf",
+          "min": 0,
+          "max": "*",
+          "type": "skos.ConceptScheme"
+        },
+        {
+          "key": "skos:prefLabel",
+          "property": "skos.Concept.prefLabel",
+          "min": 1,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:notation",
+          "property": "skos.Concept.notation",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String",
+          "narrowedBy": "cdifCodelist.Concept.notation"
+        }
+      ]
+    },
+    "skos.ConceptScheme": {
+      "curie": "skos:ConceptScheme",
+      "kind": "ordinary",
+      "typeValues": [
+        "skos:ConceptScheme"
+      ],
+      "identity": "required",
+      "properties": [
+        {
+          "key": "skos:prefLabel",
+          "property": "skos.ConceptScheme.prefLabel",
+          "min": 1,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:hasTopConcept",
+          "property": "skos.ConceptScheme.hasTopConcept",
+          "min": 1,
+          "max": "*",
+          "type": "skos.Concept"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "skos.ConceptScheme.identifier",
+          "min": 1,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "schema:dateModified",
+          "property": "skos.ConceptScheme.dateModified",
+          "min": 1,
+          "max": 1,
+          "type": "unions.DateOrDateTime"
+        },
+        {
+          "key": "schema:license",
+          "property": "skos.ConceptScheme.license",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ResourceOrString"
+        },
+        {
+          "key": "schema:conditionsOfAccess",
+          "property": "skos.ConceptScheme.conditionsOfAccess",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:url",
+          "property": "skos.ConceptScheme.url",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.anyURI"
+        },
+        {
+          "key": "schema:creator",
+          "property": "skos.ConceptScheme.creator",
+          "min": 0,
+          "max": "*",
+          "type": "unions.Agent"
+        },
+        {
+          "key": "skos:definition",
+          "property": "skos.ConceptScheme.definition",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:altLabel",
+          "property": "skos.ConceptScheme.altLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:note",
+          "property": "skos.ConceptScheme.note",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "schema:subjectOf",
+          "property": "skos.ConceptScheme.subjectOf",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.CatalogRecord"
+        }
+      ]
+    }
+  },
+  "profileClasses": {
+    "skos.Concept": "cdifCodelist.Concept"
+  },
+  "profileUnions": {},
+  "rules": [
+    "ruleCL01",
+    "ruleCL02",
+    "ruleCL03",
+    "ruleCL04",
+    "ruleCL05",
+    "ruleCLConformance"
+  ],
+  "entryReach": [
+    "cdif.CatalogRecord",
+    "cdif.Identifier",
+    "common.LanguageTaggedValue",
+    "schema.ContactPoint",
+    "schema.DataCatalog",
+    "schema.DefinedTerm",
+    "schema.Organization",
+    "schema.Person",
+    "skos.Concept",
+    "skos.ConceptScheme"
+  ]
+}

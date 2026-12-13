@@ -137,7 +137,8 @@ Design principles:
 - The 68 rule fixture instances give the expected result in all targets.
 - The 1.1 comparison reproduces 642 of the 647 schema, shacl and profile rows of the toolkit's `divergence.csv`. The
   other 5 are a toolkit finding (see *Open issues*).
-- A full run takes about 4 seconds.
+- A full run takes about 3 seconds.
+- The output of the latest run is committed in [`generated/`](generated/), with its reports and test logs.
 
 ## Installation and quick start
 
@@ -258,6 +259,7 @@ Each folder has a README describing its files.
 | [`cdifm2t/`](cdifm2t/) | the tool: reader, resolved model, writers per target, reports, command line |
 | [`tests/`](tests/) | pytest suite and test data (the model release and the reference entry points) |
 | [`tools/`](tools/) | the comparison with 1.1 and the traceability generator |
+| [`generated/`](generated/) | committed snapshot of a full run on CDIF 1.1: all artifacts, the Pydantic package, the reports, and the test and check logs (13 Dec 2026). Regenerate after a change; do not edit |
 | `pyproject.toml` | package metadata, dependencies, ruff, mypy and pytest settings |
 | `.gitignore` | build, cache and output folders |
 

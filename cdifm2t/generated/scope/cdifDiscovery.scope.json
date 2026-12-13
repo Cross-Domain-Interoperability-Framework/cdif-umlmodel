@@ -1,0 +1,675 @@
+{
+  "profile": "cdifDiscovery",
+  "title": "CDIF Discovery",
+  "conformsTo": "https://w3id.org/cdif/discovery/1.1",
+  "modelRelease": "1.1",
+  "roots": [
+    "schema.Dataset"
+  ],
+  "repeatableValueForm": "array",
+  "dependsOn": [
+    "cdifCore"
+  ],
+  "composition": [
+    "cdifDiscovery",
+    "cdifCore"
+  ],
+  "classes": {
+    "cdif.VariableMeasured": {
+      "curie": "cdif:VariableMeasured",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:PropertyValue"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "cdif.VariableMeasured.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:description",
+          "property": "cdif.VariableMeasured.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:alternateName",
+          "property": "cdif.VariableMeasured.alternateName",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:propertyID",
+          "property": "cdif.VariableMeasured.propertyID",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "schema:measurementTechnique",
+          "property": "cdif.VariableMeasured.measurementTechnique",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "schema:unitText",
+          "property": "cdif.VariableMeasured.unitText",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:unitCode",
+          "property": "cdif.VariableMeasured.unitCode",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "schema:minValue",
+          "property": "cdif.VariableMeasured.minValue",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.decimal"
+        },
+        {
+          "key": "schema:maxValue",
+          "property": "cdif.VariableMeasured.maxValue",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.decimal"
+        },
+        {
+          "key": "schema:url",
+          "property": "cdif.VariableMeasured.url",
+          "min": 0,
+          "max": 1,
+          "type": "unions.LabeledLinkOrURI"
+        }
+      ]
+    },
+    "dqv.QualityMeasurement": {
+      "curie": "dqv:QualityMeasurement",
+      "kind": "ordinary",
+      "typeValues": [
+        "dqv:QualityMeasurement"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "dqv:isMeasurementOf",
+          "property": "dqv.QualityMeasurement.isMeasurementOf",
+          "min": 1,
+          "max": 1,
+          "type": "unions.DefinedTermOrResourceOrString"
+        },
+        {
+          "key": "dqv:value",
+          "property": "dqv.QualityMeasurement.value",
+          "min": 1,
+          "max": 1,
+          "type": "unions.DefinedTermOrString"
+        }
+      ]
+    },
+    "schema.Dataset": {
+      "curie": "schema:Dataset",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Dataset"
+      ],
+      "identity": "required",
+      "properties": [
+        {
+          "key": "schema:measurementTechnique",
+          "property": "schema.Dataset.measurementTechnique",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "schema:variableMeasured",
+          "property": "schema.Dataset.variableMeasured",
+          "min": 0,
+          "max": "*",
+          "type": "cdifDiscovery.VariableMeasuredOrInstanceVariable",
+          "narrowedBy": "cdifDiscovery.Dataset.variableMeasured"
+        },
+        {
+          "key": "schema:spatialCoverage",
+          "property": "schema.Dataset.spatialCoverage",
+          "min": 0,
+          "max": "*",
+          "type": "schema.Place"
+        },
+        {
+          "key": "schema:temporalCoverage",
+          "property": "schema.Dataset.temporalCoverage",
+          "min": 0,
+          "max": "*",
+          "type": "unions.TemporalCoverageValue"
+        },
+        {
+          "key": "dqv:hasQualityMeasurement",
+          "property": "schema.Dataset.hasQualityMeasurement",
+          "min": 0,
+          "max": "*",
+          "type": "dqv.QualityMeasurement"
+        }
+      ]
+    },
+    "schema.DefinedTerm": {
+      "curie": "schema:DefinedTerm",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:DefinedTerm"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.DefinedTerm.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "schema.DefinedTerm.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        },
+        {
+          "key": "schema:termCode",
+          "property": "schema.DefinedTerm.termCode",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String",
+          "propertyNote": "A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation."
+        },
+        {
+          "key": "schema:inDefinedTermSet",
+          "property": "schema.DefinedTerm.inDefinedTermSet",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "schema.GeoCoordinates": {
+      "curie": "schema:GeoCoordinates",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:GeoCoordinates"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:latitude",
+          "property": "schema.GeoCoordinates.latitude",
+          "min": 1,
+          "max": 1,
+          "type": "xsd.decimal"
+        },
+        {
+          "key": "schema:longitude",
+          "property": "schema.GeoCoordinates.longitude",
+          "min": 1,
+          "max": 1,
+          "type": "xsd.decimal"
+        }
+      ]
+    },
+    "schema.GeoShape": {
+      "curie": "schema:GeoShape",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:GeoShape"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:box",
+          "property": "schema.GeoShape.box",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:line",
+          "property": "schema.GeoShape.line",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "schema.Place": {
+      "curie": "schema:Place",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Place"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Place.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "schema.Place.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        },
+        {
+          "key": "schema:alternateName",
+          "property": "schema.Place.alternateName",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrString"
+        },
+        {
+          "key": "schema:additionalType",
+          "property": "schema.Place.additionalType",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrResourceOrString"
+        },
+        {
+          "key": "schema:geo",
+          "property": "schema.Place.geo",
+          "min": 0,
+          "max": 1,
+          "type": "unions.GeoCoordinatesOrGeoShape"
+        },
+        {
+          "key": "geosparql:hasGeometry",
+          "property": "schema.Place.hasGeometry",
+          "min": 0,
+          "max": 1,
+          "type": "unions.SimpleFeatureGeometry"
+        }
+      ]
+    },
+    "schema.PropertyValueSpecification": {
+      "curie": "schema:PropertyValueSpecification",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:PropertyValueSpecification"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:valueName",
+          "property": "schema.PropertyValueSpecification.valueName",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.PropertyValueSpecification.description",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:valueRequired",
+          "property": "schema.PropertyValueSpecification.valueRequired",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "schema:valuePattern",
+          "property": "schema.PropertyValueSpecification.valuePattern",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "sf.Geometry": {
+      "curie": "sf:Geometry",
+      "kind": "abstract",
+      "typeValues": [],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "sf.GeometryCollection": {
+      "curie": "sf:GeometryCollection",
+      "kind": "ordinary",
+      "typeValues": [
+        "sf:GeometryCollection"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "sf.LineString": {
+      "curie": "sf:LineString",
+      "kind": "ordinary",
+      "typeValues": [
+        "sf:LineString"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "sf.MultiLineString": {
+      "curie": "sf:MultiLineString",
+      "kind": "ordinary",
+      "typeValues": [
+        "sf:MultiLineString"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "sf.MultiPoint": {
+      "curie": "sf:MultiPoint",
+      "kind": "ordinary",
+      "typeValues": [
+        "sf:MultiPoint"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "sf.MultiPolygon": {
+      "curie": "sf:MultiPolygon",
+      "kind": "ordinary",
+      "typeValues": [
+        "sf:MultiPolygon"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "sf.Point": {
+      "curie": "sf:Point",
+      "kind": "ordinary",
+      "typeValues": [
+        "sf:Point"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "sf.Polygon": {
+      "curie": "sf:Polygon",
+      "kind": "ordinary",
+      "typeValues": [
+        "sf:Polygon"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "geosparql:asWKT",
+          "property": "sf.Geometry.asWKT",
+          "min": 1,
+          "max": "*",
+          "type": "geosparql.wktLiteral"
+        }
+      ]
+    },
+    "time.Instant": {
+      "curie": "time:Instant",
+      "kind": "ordinary",
+      "typeValues": [
+        "time:Instant"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "time:inTimePosition",
+          "property": "time.Instant.inTimePosition",
+          "min": 1,
+          "max": 1,
+          "type": "time.TimePosition"
+        }
+      ]
+    },
+    "time.ProperInterval": {
+      "curie": "time:ProperInterval",
+      "kind": "ordinary",
+      "typeValues": [
+        "time:ProperInterval"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:description",
+          "property": "time.ProperInterval.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "time:intervalStartedBy",
+          "property": "time.ProperInterval.intervalStartedBy",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "time:intervalFinishedBy",
+          "property": "time.ProperInterval.intervalFinishedBy",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "time:hasBeginning",
+          "property": "time.ProperInterval.hasBeginning",
+          "min": 0,
+          "max": 1,
+          "type": "time.Instant"
+        },
+        {
+          "key": "time:hasEnd",
+          "property": "time.ProperInterval.hasEnd",
+          "min": 0,
+          "max": 1,
+          "type": "time.Instant"
+        }
+      ]
+    },
+    "time.TimePosition": {
+      "curie": "time:TimePosition",
+      "kind": "ordinary",
+      "typeValues": [
+        "time:TimePosition"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "time:hasTRS",
+          "property": "time.TimePosition.hasTRS",
+          "min": 1,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "time:numericPosition",
+          "property": "time.TimePosition.numericPosition",
+          "min": 1,
+          "max": 1,
+          "type": "xsd.decimal"
+        }
+      ]
+    }
+  },
+  "profileClasses": {
+    "schema.Dataset": "cdifDiscovery.Dataset"
+  },
+  "profileUnions": {
+    "unions.VariableMeasuredOrInstanceVariable": "cdifDiscovery.VariableMeasuredOrInstanceVariable"
+  },
+  "rules": [
+    "recDISCVariableMeasuredPropertyID",
+    "ruleCORE10b",
+    "ruleCORE10e",
+    "ruleDISC01",
+    "ruleDISC02",
+    "ruleDISC03",
+    "ruleDISC04",
+    "ruleDISC05",
+    "ruleDISC06",
+    "ruleDISC07",
+    "ruleDISC08",
+    "ruleDISC09",
+    "ruleDISC10",
+    "ruleDISC11",
+    "ruleDISC12",
+    "ruleDISCConformance"
+  ],
+  "entryReach": [
+    "cdi.AttributeComponent",
+    "cdi.CategoryStatistics",
+    "cdi.DescriptorValueDomain",
+    "cdi.DescriptorVariable",
+    "cdi.DimensionComponent",
+    "cdi.DimensionGroup",
+    "cdi.DimensionalDataStructure",
+    "cdi.IdentifierComponent",
+    "cdi.InstanceVariable",
+    "cdi.LongDataStructure",
+    "cdi.MeasureComponent",
+    "cdi.RepresentedVariable",
+    "cdi.SentinelValueDomain",
+    "cdi.Statistic",
+    "cdi.Statistics",
+    "cdi.StatisticsCollection",
+    "cdi.SubstantiveValueDomain",
+    "cdi.UnitType",
+    "cdi.ValueAndConceptDescription",
+    "cdi.VariableDescriptorComponent",
+    "cdi.VariableValueComponent",
+    "cdi.WideDataStructure",
+    "cdif.ActionEntryPoint",
+    "cdif.CatalogRecord",
+    "cdif.Contributor",
+    "cdif.DescriptorValueEntry",
+    "cdif.EnumerationDomain",
+    "cdif.ForeignKey",
+    "cdif.Identifier",
+    "cdif.LabeledLink",
+    "cdif.LinkEntryPoint",
+    "cdif.LocatorMapping",
+    "cdif.PhysicalMapping",
+    "cdif.PrimaryKey",
+    "cdif.TextMapping",
+    "cdif.VariableMeasured",
+    "common.LanguageTaggedValue",
+    "dqv.QualityMeasurement",
+    "prov.Activity",
+    "prov.Entity",
+    "schema.Action",
+    "schema.AssessAction",
+    "schema.ConsumeAction",
+    "schema.ContactPoint",
+    "schema.ControlAction",
+    "schema.CreateAction",
+    "schema.CreativeWork",
+    "schema.DataCatalog",
+    "schema.DataDownload",
+    "schema.Dataset",
+    "schema.DefinedTerm",
+    "schema.DeleteAction",
+    "schema.FindAction",
+    "schema.GeoCoordinates",
+    "schema.GeoShape",
+    "schema.InteractAction",
+    "schema.LinkRole",
+    "schema.MediaObject",
+    "schema.MonetaryGrant",
+    "schema.MoveAction",
+    "schema.Organization",
+    "schema.Person",
+    "schema.Place",
+    "schema.PlayAction",
+    "schema.PropertyValueSpecification",
+    "schema.QuantitativeValue",
+    "schema.SearchAction",
+    "schema.TransferAction",
+    "schema.UpdateAction",
+    "schema.WebAPI",
+    "sf.GeometryCollection",
+    "sf.LineString",
+    "sf.MultiLineString",
+    "sf.MultiPoint",
+    "sf.MultiPolygon",
+    "sf.Point",
+    "sf.Polygon",
+    "skos.Concept",
+    "skos.ConceptScheme",
+    "spdx.Checksum",
+    "time.Instant",
+    "time.ProperInterval",
+    "time.TimePosition"
+  ]
+}

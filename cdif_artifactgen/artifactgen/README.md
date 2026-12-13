@@ -2,7 +2,7 @@
 
 Writes the CDIF JSON Schema, SHACL and Pydantic profile artifacts **directly from the resolved workbook model**, without
 reading the XMI (option D of the direction comparison, with D86 option c). Exploratory: it informs D86 and decides nothing.
-Specification: `reports/Artifact_specification_draft.md`.
+Specification: `reports/Artifact_specification_draft.md`, revision 1 (Dec 13, 2026), which brings in the prototype's assumptions and findings as marked changes R1-1 to R1-21 (section 13); `reports/Artifact_specification_draft_rev1.diff` shows them against the Dec 10 draft. Where the report names an assumption (A) or finding (F), section 13 of the specification gives the change that takes it up.
 
 ```bash
 python3 -m artifactgen                    # writes out/artifacts/ (about 10 s), compares with 1.1, writes the reports

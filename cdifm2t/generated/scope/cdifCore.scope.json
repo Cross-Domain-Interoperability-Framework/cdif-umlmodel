@@ -1,0 +1,1546 @@
+{
+  "profile": "cdifCore",
+  "title": "CDIF Core",
+  "conformsTo": "https://w3id.org/cdif/core/1.1",
+  "modelRelease": "1.1",
+  "roots": [
+    "schema.Dataset"
+  ],
+  "repeatableValueForm": "array",
+  "dependsOn": [],
+  "composition": [
+    "cdifCore"
+  ],
+  "classes": {
+    "cdif.ActionEntryPoint": {
+      "curie": "cdif:ActionEntryPoint",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:EntryPoint"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:urlTemplate",
+          "property": "cdif.ActionEntryPoint.urlTemplate",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:httpMethod",
+          "property": "cdif.ActionEntryPoint.httpMethod",
+          "min": 0,
+          "max": "*",
+          "type": "cdif.HttpMethod"
+        },
+        {
+          "key": "schema:contentType",
+          "property": "cdif.ActionEntryPoint.contentType",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:description",
+          "property": "cdif.ActionEntryPoint.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "cdif.CatalogRecord": {
+      "curie": "cdif:CatalogRecord",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Dataset"
+      ],
+      "identity": "required",
+      "properties": [
+        {
+          "key": "schema:additionalType",
+          "property": "cdif.CatalogRecord.additionalType",
+          "min": 1,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:about",
+          "property": "cdif.CatalogRecord.about",
+          "min": 1,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "dcterms:conformsTo",
+          "property": "cdif.CatalogRecord.conformsTo",
+          "min": 1,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:description",
+          "property": "cdif.CatalogRecord.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:maintainer",
+          "property": "cdif.CatalogRecord.maintainer",
+          "min": 0,
+          "max": 1,
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:sdDatePublished",
+          "property": "cdif.CatalogRecord.sdDatePublished",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.date"
+        },
+        {
+          "key": "schema:includedInDataCatalog",
+          "property": "cdif.CatalogRecord.includedInDataCatalog",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataCatalog"
+        }
+      ]
+    },
+    "cdif.Contributor": {
+      "curie": "cdif:Contributor",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Role"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:roleName",
+          "property": "cdif.Contributor.roleName",
+          "min": 1,
+          "max": 1,
+          "type": "unions.DefinedTermOrString"
+        },
+        {
+          "key": "schema:contributor",
+          "property": "cdif.Contributor.contributor",
+          "min": 1,
+          "max": 1,
+          "type": "unions.Agent"
+        }
+      ]
+    },
+    "cdif.Identifier": {
+      "curie": "cdif:Identifier",
+      "kind": "value",
+      "typeValues": [
+        "schema:PropertyValue"
+      ],
+      "identity": "forbidden",
+      "properties": [
+        {
+          "key": "schema:value",
+          "property": "cdif.Identifier.value",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:url",
+          "property": "cdif.Identifier.url",
+          "min": 0,
+          "max": 1,
+          "type": "patterns.HttpUrl"
+        },
+        {
+          "key": "schema:propertyID",
+          "property": "cdif.Identifier.propertyID",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ResourceOrString"
+        }
+      ]
+    },
+    "cdif.LabeledLink": {
+      "curie": "cdif:LabeledLink",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:CreativeWork"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:url",
+          "property": "cdif.LabeledLink.url",
+          "min": 1,
+          "max": 1,
+          "type": "patterns.HttpUrl"
+        },
+        {
+          "key": "schema:name",
+          "property": "cdif.LabeledLink.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:description",
+          "property": "cdif.LabeledLink.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "cdif.LinkEntryPoint": {
+      "curie": "cdif:LinkEntryPoint",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:EntryPoint"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:encodingFormat",
+          "property": "cdif.LinkEntryPoint.encodingFormat",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:name",
+          "property": "cdif.LinkEntryPoint.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:url",
+          "property": "cdif.LinkEntryPoint.url",
+          "min": 1,
+          "max": 1,
+          "type": "patterns.HttpUrl"
+        }
+      ]
+    },
+    "prov.Activity": {
+      "curie": "prov:Activity",
+      "kind": "ordinary",
+      "typeValues": [
+        "prov:Activity"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "prov:used",
+          "property": "prov.Activity.used",
+          "min": 0,
+          "max": "*",
+          "type": "unions.EntityOrResourceOrString"
+        }
+      ]
+    },
+    "schema.Action": {
+      "curie": "schema:Action",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Action"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.AssessAction": {
+      "curie": "schema:AssessAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:AssessAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.ConsumeAction": {
+      "curie": "schema:ConsumeAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:ConsumeAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.ContactPoint": {
+      "curie": "schema:ContactPoint",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:ContactPoint"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:email",
+          "property": "schema.ContactPoint.email",
+          "min": 1,
+          "max": 1,
+          "type": "patterns.Email"
+        }
+      ]
+    },
+    "schema.ControlAction": {
+      "curie": "schema:ControlAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:ControlAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.CreateAction": {
+      "curie": "schema:CreateAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:CreateAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.DataCatalog": {
+      "curie": "schema:DataCatalog",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:DataCatalog"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.DataCatalog.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:url",
+          "property": "schema.DataCatalog.url",
+          "min": 0,
+          "max": 1,
+          "type": "patterns.HttpUrl"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "schema.DataCatalog.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        }
+      ]
+    },
+    "schema.DataDownload": {
+      "curie": "schema:DataDownload",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:DataDownload"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:contentUrl",
+          "property": "schema.DataDownload.contentUrl",
+          "min": 1,
+          "max": 1,
+          "type": "xsd.anyURI"
+        },
+        {
+          "key": "schema:name",
+          "property": "schema.MediaObject.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String",
+          "propertyNote": "String to identify this download option in user interface"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.MediaObject.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String",
+          "propertyNote": "string providing information to document this download option in user interface"
+        },
+        {
+          "key": "schema:encodingFormat",
+          "property": "schema.MediaObject.encodingFormat",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String",
+          "propertyNote": "Identifier for format from a registry"
+        },
+        {
+          "key": "spdx:checksum",
+          "property": "schema.MediaObject.checksum",
+          "min": 0,
+          "max": 1,
+          "type": "spdx.Checksum"
+        },
+        {
+          "key": "dcterms:conformsTo",
+          "property": "schema.DataDownload.conformsTo",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:provider",
+          "property": "schema.DataDownload.provider",
+          "min": 0,
+          "max": "*",
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:contentSize",
+          "property": "schema.DataDownload.contentSize",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "schema.Dataset": {
+      "curie": "schema:Dataset",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Dataset"
+      ],
+      "identity": "required",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Dataset.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "schema.Dataset.identifier",
+          "min": 1,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        },
+        {
+          "key": "schema:dateModified",
+          "property": "schema.Dataset.dateModified",
+          "min": 1,
+          "max": 1,
+          "type": "unions.DateOrDateTime"
+        },
+        {
+          "key": "schema:conditionsOfAccess",
+          "property": "schema.Dataset.conditionsOfAccess",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LabeledLinkOrString"
+        },
+        {
+          "key": "schema:license",
+          "property": "schema.Dataset.license",
+          "min": 0,
+          "max": 1,
+          "type": "unions.LabeledLinkOrString"
+        },
+        {
+          "key": "schema:url",
+          "property": "schema.Dataset.url",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.anyURI"
+        },
+        {
+          "key": "schema:distribution",
+          "property": "schema.Dataset.distribution",
+          "min": 0,
+          "max": "*",
+          "type": "unions.Distribution"
+        },
+        {
+          "key": "schema:subjectOf",
+          "property": "schema.Dataset.subjectOf",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.CatalogRecord"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.Dataset.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:additionalType",
+          "property": "schema.Dataset.additionalType",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrResourceOrString"
+        },
+        {
+          "key": "schema:sameAs",
+          "property": "schema.Dataset.sameAs",
+          "min": 0,
+          "max": "*",
+          "type": "unions.IdentifierOrResourceOrString"
+        },
+        {
+          "key": "schema:version",
+          "property": "schema.Dataset.version",
+          "min": 0,
+          "max": 1,
+          "type": "unions.StringOrDecimal"
+        },
+        {
+          "key": "schema:inLanguage",
+          "property": "schema.Dataset.inLanguage",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:datePublished",
+          "property": "schema.Dataset.datePublished",
+          "min": 0,
+          "max": 1,
+          "type": "unions.DateOrDateTime"
+        },
+        {
+          "key": "schema:relatedLink",
+          "property": "schema.Dataset.relatedLink",
+          "min": 0,
+          "max": "*",
+          "type": "schema.LinkRole"
+        },
+        {
+          "key": "schema:publishingPrinciples",
+          "property": "schema.Dataset.publishingPrinciples",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LabeledLinkOrString"
+        },
+        {
+          "key": "schema:keywords",
+          "property": "schema.Dataset.keywords",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrString"
+        },
+        {
+          "key": "schema:creator",
+          "property": "schema.Dataset.creator",
+          "min": 0,
+          "max": "*",
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:contributor",
+          "property": "schema.Dataset.contributor",
+          "min": 0,
+          "max": "*",
+          "type": "unions.AgentOrContributor"
+        },
+        {
+          "key": "schema:publisher",
+          "property": "schema.Dataset.publisher",
+          "min": 0,
+          "max": 1,
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:provider",
+          "property": "schema.Dataset.provider",
+          "min": 0,
+          "max": "*",
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:funding",
+          "property": "schema.Dataset.funding",
+          "min": 0,
+          "max": "*",
+          "type": "schema.MonetaryGrant"
+        },
+        {
+          "key": "prov:wasGeneratedBy",
+          "property": "schema.Dataset.wasGeneratedBy",
+          "min": 0,
+          "max": "*",
+          "type": "prov.Activity"
+        },
+        {
+          "key": "prov:wasDerivedFrom",
+          "property": "schema.Dataset.wasDerivedFrom",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LabeledLinkOrString"
+        }
+      ]
+    },
+    "schema.DefinedTerm": {
+      "curie": "schema:DefinedTerm",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:DefinedTerm"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.DefinedTerm.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "schema.DefinedTerm.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        },
+        {
+          "key": "schema:termCode",
+          "property": "schema.DefinedTerm.termCode",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:inDefinedTermSet",
+          "property": "schema.DefinedTerm.inDefinedTermSet",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "schema.DeleteAction": {
+      "curie": "schema:DeleteAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:DeleteAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.FindAction": {
+      "curie": "schema:FindAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:FindAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.InteractAction": {
+      "curie": "schema:InteractAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:InteractAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.LinkRole": {
+      "curie": "schema:LinkRole",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:LinkRole"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:linkRelationship",
+          "property": "schema.LinkRole.linkRelationship",
+          "min": 1,
+          "max": 1,
+          "type": "unions.DefinedTermOrString"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.LinkRole.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.LinkEntryPoint"
+        }
+      ]
+    },
+    "schema.MonetaryGrant": {
+      "curie": "schema:MonetaryGrant",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:MonetaryGrant"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:identifier",
+          "property": "schema.MonetaryGrant.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        },
+        {
+          "key": "schema:name",
+          "property": "schema.MonetaryGrant.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:funder",
+          "property": "schema.MonetaryGrant.funder",
+          "min": 0,
+          "max": 1,
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.MonetaryGrant.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "schema.MoveAction": {
+      "curie": "schema:MoveAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:MoveAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.Organization": {
+      "curie": "schema:Organization",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Organization"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Organization.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "schema.Organization.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        },
+        {
+          "key": "schema:additionalType",
+          "property": "schema.Organization.additionalType",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrResourceOrString"
+        },
+        {
+          "key": "schema:alternateName",
+          "property": "schema.Organization.alternateName",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.Organization.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:sameAs",
+          "property": "schema.Organization.sameAs",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ResourceOrString"
+        }
+      ]
+    },
+    "schema.Person": {
+      "curie": "schema:Person",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:Person"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Person.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "schema.Person.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrURI"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.Person.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:alternateName",
+          "property": "schema.Person.alternateName",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:affiliation",
+          "property": "schema.Person.affiliation",
+          "min": 0,
+          "max": 1,
+          "type": "schema.Organization"
+        },
+        {
+          "key": "schema:contactPoint",
+          "property": "schema.Person.contactPoint",
+          "min": 0,
+          "max": 1,
+          "type": "schema.ContactPoint"
+        },
+        {
+          "key": "schema:sameAs",
+          "property": "schema.Person.sameAs",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ResourceOrString"
+        }
+      ]
+    },
+    "schema.PlayAction": {
+      "curie": "schema:PlayAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:PlayAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.PropertyValueSpecification": {
+      "curie": "schema:PropertyValueSpecification",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:PropertyValueSpecification"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:valueName",
+          "property": "schema.PropertyValueSpecification.valueName",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:description",
+          "property": "schema.PropertyValueSpecification.description",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:valueRequired",
+          "property": "schema.PropertyValueSpecification.valueRequired",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "schema:valuePattern",
+          "property": "schema.PropertyValueSpecification.valuePattern",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        }
+      ]
+    },
+    "schema.SearchAction": {
+      "curie": "schema:SearchAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:SearchAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.TransferAction": {
+      "curie": "schema:TransferAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:TransferAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.UpdateAction": {
+      "curie": "schema:UpdateAction",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:UpdateAction"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "schema.Action.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:target",
+          "property": "schema.Action.target",
+          "min": 1,
+          "max": 1,
+          "type": "cdif.ActionEntryPoint"
+        },
+        {
+          "key": "schema:result",
+          "property": "schema.Action.result",
+          "min": 0,
+          "max": 1,
+          "type": "schema.DataDownload"
+        },
+        {
+          "key": "schema:object",
+          "property": "schema.Action.object",
+          "min": 0,
+          "max": 1,
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:query-input",
+          "property": "schema.Action.queryInput",
+          "min": 0,
+          "max": "*",
+          "type": "schema.PropertyValueSpecification"
+        }
+      ]
+    },
+    "schema.WebAPI": {
+      "curie": "schema:WebAPI",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:WebAPI"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:serviceType",
+          "property": "schema.WebAPI.serviceType",
+          "min": 1,
+          "max": 1,
+          "type": "unions.DefinedTermOrString"
+        },
+        {
+          "key": "schema:termsOfService",
+          "property": "schema.WebAPI.termsOfService",
+          "min": 1,
+          "max": "*",
+          "type": "unions.LabeledLinkOrString"
+        },
+        {
+          "key": "schema:documentation",
+          "property": "schema.WebAPI.documentation",
+          "min": 0,
+          "max": 1,
+          "type": "unions.LabeledLinkOrString"
+        },
+        {
+          "key": "schema:potentialAction",
+          "property": "schema.WebAPI.potentialAction",
+          "min": 1,
+          "max": "*",
+          "type": "unions.AnyAction"
+        }
+      ]
+    },
+    "spdx.Checksum": {
+      "curie": "spdx:Checksum",
+      "kind": "ordinary",
+      "typeValues": [
+        "spdx:Checksum"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "spdx:algorithm",
+          "property": "spdx.Checksum.algorithm",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "spdx:checksumValue",
+          "property": "spdx.Checksum.checksumValue",
+          "min": 1,
+          "max": 1,
+          "type": "patterns.HexBinary"
+        }
+      ]
+    }
+  },
+  "profileClasses": {},
+  "profileUnions": {},
+  "rules": [
+    "recCOREActivityUsed",
+    "recCOREDatasetCreator",
+    "recCOREDatasetDescription",
+    "recCOREDatasetKeywords",
+    "recCOREIdentifierPropertyID",
+    "recCOREPersonContactPoint",
+    "ruleCORE01",
+    "ruleCORE02",
+    "ruleCORE03",
+    "ruleCORE04",
+    "ruleCORE05",
+    "ruleCORE06",
+    "ruleCORE07",
+    "ruleCORE08",
+    "ruleCORE09",
+    "ruleCORE10a",
+    "ruleCORE10c",
+    "ruleCORE10d",
+    "ruleCORE11"
+  ],
+  "entryReach": [
+    "cdi.AttributeComponent",
+    "cdi.CategoryStatistics",
+    "cdi.DescriptorValueDomain",
+    "cdi.DescriptorVariable",
+    "cdi.DimensionComponent",
+    "cdi.DimensionGroup",
+    "cdi.DimensionalDataStructure",
+    "cdi.IdentifierComponent",
+    "cdi.InstanceVariable",
+    "cdi.LongDataStructure",
+    "cdi.MeasureComponent",
+    "cdi.RepresentedVariable",
+    "cdi.SentinelValueDomain",
+    "cdi.Statistic",
+    "cdi.Statistics",
+    "cdi.StatisticsCollection",
+    "cdi.SubstantiveValueDomain",
+    "cdi.UnitType",
+    "cdi.ValueAndConceptDescription",
+    "cdi.VariableDescriptorComponent",
+    "cdi.VariableValueComponent",
+    "cdi.WideDataStructure",
+    "cdif.ActionEntryPoint",
+    "cdif.CatalogRecord",
+    "cdif.Contributor",
+    "cdif.DescriptorValueEntry",
+    "cdif.EnumerationDomain",
+    "cdif.ForeignKey",
+    "cdif.Identifier",
+    "cdif.LabeledLink",
+    "cdif.LinkEntryPoint",
+    "cdif.LocatorMapping",
+    "cdif.PhysicalMapping",
+    "cdif.PrimaryKey",
+    "cdif.TextMapping",
+    "cdif.VariableMeasured",
+    "common.LanguageTaggedValue",
+    "dqv.QualityMeasurement",
+    "prov.Activity",
+    "prov.Entity",
+    "schema.Action",
+    "schema.AssessAction",
+    "schema.ConsumeAction",
+    "schema.ContactPoint",
+    "schema.ControlAction",
+    "schema.CreateAction",
+    "schema.CreativeWork",
+    "schema.DataCatalog",
+    "schema.DataDownload",
+    "schema.Dataset",
+    "schema.DefinedTerm",
+    "schema.DeleteAction",
+    "schema.FindAction",
+    "schema.GeoCoordinates",
+    "schema.GeoShape",
+    "schema.InteractAction",
+    "schema.LinkRole",
+    "schema.MediaObject",
+    "schema.MonetaryGrant",
+    "schema.MoveAction",
+    "schema.Organization",
+    "schema.Person",
+    "schema.Place",
+    "schema.PlayAction",
+    "schema.PropertyValueSpecification",
+    "schema.QuantitativeValue",
+    "schema.SearchAction",
+    "schema.TransferAction",
+    "schema.UpdateAction",
+    "schema.WebAPI",
+    "sf.GeometryCollection",
+    "sf.LineString",
+    "sf.MultiLineString",
+    "sf.MultiPoint",
+    "sf.MultiPolygon",
+    "sf.Point",
+    "sf.Polygon",
+    "skos.Concept",
+    "skos.ConceptScheme",
+    "spdx.Checksum",
+    "time.Instant",
+    "time.ProperInterval",
+    "time.TimePosition"
+  ]
+}
