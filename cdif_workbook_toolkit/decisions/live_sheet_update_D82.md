@@ -1,0 +1,89 @@
+# Live Decision Sheet: what to copy in (D82, 8 Dec 2026)
+
+Generated from `decisions/decisions.csv`, so the text matches the exported xlsx exactly.
+
+## 1. Add a new row D82
+
+Paste each block into the column named in its heading. Each block is one cell.
+
+### ID
+
+```text
+D82
+```
+
+### Area
+
+```text
+Content
+```
+
+### Decision needed
+
+```text
+Align the model with the CDIF 2.0 schemas: the JSON Schemas and SHACL on the updates branches of the release repositories (synced from metadataBuildingBlocks, 8 Dec 2026), using the review docs/CDIF_toolkit_mBB_decisions_2026-12-07SMRreview.xlsx (rows C1-C22, S1-S56, A1-A20, H1-H4 and rule rows; verdicts ACCEPT, REJECT, DISCUSS).
+```
+
+### Recommended
+
+```text
+Compare the model with 2.0 structurally and by value type (align-2.0/compare.py, values.py) and classify every difference against the review (review_map.csv, other_map.csv): ALIGN where the review rejected the toolkit change or 2.0 implemented an accepted one differently; KEEP where the review row is DISCUSS or open; 2.0-FIX where the review accepted the toolkit or 2.0 is inconsistent (report to mBB); 2.0 changes no review row covers (ALIGN-NEW) confirmed by the maintainer. Apply by script, one per group; then the checks, the workflow A build and the comparison again.
+```
+
+### Your decision
+
+```text
+Decided 8 Dec 2026, as recommended. ALIGN-NEW answers in align-2.0/align_new_review.csv (APPROVE: as in 2.0; KEEP: the toolkit). Maintainer choices: schema:maintainer keeps the object reference; cdif:isStructuredBy and the Concept Scheme schema:subjectOf keep the toolkit (2.0-FIX); DataCatalog schema:identifier is an Identifier or any string; Contributor and ContactPoint follow the 2.0 rule text (R-CORE-12, R-CORE-13); skos:definition on a Codelist concept is recommended, not required. Choices made in applying: schema:creator stays ordered; skos:hasTopConcept is inline or a reference (2.0 differs between Codelist and Concept Scheme); cdif:describedUnitOfMeasure is narrowed to a concept or term by profile selection in Data Description and Data Structure; cdi:ComponentPosition restored; cdi:TabularTextDataSet added (H3); the rule grammar accepts true and false; profiles at version 2.0 (conformsTo https://w3id.org/cdif/<profile>/2.0). Result: compare.py reports no ALIGN or UNMAPPED difference (KEEP 16, 2.0-GAP 7, 2.0-FIX 25, TOOLKIT-ONLY 3, no change 74; other items: SAME 18, KEEP 10, 2.0-FIX 1). Amends D02, D32 (settled), D51, D61.
+```
+
+### Status
+
+```text
+Decided
+```
+
+### Options
+
+```text
+Per difference: ALIGN (change the toolkit to 2.0); KEEP (keep the toolkit: review DISCUSS or open); 2.0-FIX (no toolkit change; report to mBB); 2.0-GAP, SAME, TOOLKIT-ONLY, NO-CHANGE-MODEL, NO-CHANGE-TOOL (no toolkit change). ALIGN-NEW lines: APPROVE (2.0), KEEP (toolkit) or a custom answer.
+```
+
+### Why it matters / what it changes
+
+```text
+The model in workbook_src was built from the CDIF 1.1 release; CDIF 2.0 has since been developed in metadataBuildingBlocks. The model and the 2.0 schemas must agree before the toolkit can generate the 2.0 artifacts, and the review decided per toolkit change which side is right.
+```
+
+### Report
+
+```text
+align-2.0/ (report.md, out/diffs.csv, review_map.csv, other_map.csv, align_new_review.csv); extract/apply_align20_a_names.py ... apply_align20_g_profiles.py with extract/align20.py; workbook_src rows with Decision refs D82; docs/dcat (Role, hadRole), docs/cdif/CdifProperties.rst (indexes added, uses removed); generator/rule_grammar.py (boolean values); metadataBuildingBlocks #195 (Codelist definition Info shape, format uri on two URL properties). 2.0-FIX list for mBB: align-2.0/report.md.
+```
+
+## 2. Append to "Your decision" of four existing rows
+
+Add each text at the end of the row's existing "Your decision" cell, after a space. Earlier text is never replaced.
+
+### D02
+
+```text
+Amended 8 Dec 2026 by D82: cdi:ComponentPosition is restored as the member of cdif:PrimaryKey and cdif:ForeignKey (cdif:indexes, a variable reference; cdif:value, the 1-based position), as in CDIF 2.0 (review C2, S9).
+```
+
+### D32 (also change Status from "Needs discussion" to "Decided")
+
+```text
+Amended 8 Dec 2026 by D82: settled by review H3 (2.0, 2 Dec: delimited or fixed-width, cdif:hasPhysicalMapping required). The model follows option A: cdi:TabularTextDataSet with the 20 DDI-CDI 1.1b properties as cdif: keys (Maps to cdi:TabularTextDataSet-<name>), selected in Data Description; enumerations cdif:TableDirection, cdif:TextDirection, cdif:Trim; rules R-DD-12 (cdif:hasPhysicalMapping 1..*) and R-DD-13 (exactly one of cdif:isDelimited, cdif:isFixedWidth is true).
+```
+
+### D51
+
+```text
+Amended 8 Dec 2026 by D82: dcat:Role and dcat:hadRole are used (labelled link, CDIF 2.0); still no source file pinned, definitions in docs/dcat.
+```
+
+### D61
+
+```text
+Amended 8 Dec 2026 by D82: skos:definition on a Codelist concept is recommended (warning when absent); the 2.0 Codelist SHACL reports it at Info severity (metadataBuildingBlocks #195). Required in Concept Scheme.
+```
