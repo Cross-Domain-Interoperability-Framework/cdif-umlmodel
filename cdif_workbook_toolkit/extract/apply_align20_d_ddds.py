@@ -1,4 +1,4 @@
-"""D82 group D (align-2.0): Data Description and Data Structure, as the 2.0 schemas have them. Run after
+"""D87 group D (align-2.0): Data Description and Data Structure, as the 2.0 schemas have them. Run after
 apply_align20_c_core.py.
 
 Review rows: C2/S9 (key members are cdi:ComponentPosition objects), S13 (refersTo optional), H3 (TabularTextDataSet as in
@@ -74,7 +74,7 @@ for name, values in (('cdif:TableDirection', ['Auto', 'Ltr', 'Rtl']), ('cdif:Tex
     for v in values:
         if not any(l['Enumeration'] == name and l['Literal'] == v for l in b.s['Enumerations']):
             b.s['Enumerations'].append(b.blank('Enumerations', Enumeration=name, Literal=v, Value=v, **{'Source IG': DD}, Status='decided',
-                                               Notes='D82 (H3).'))
+                                               Notes='D87 (H3).'))
 TTD = [('arrayBase', 'Integer', '1', '1'), ('commentPrefix', 'String', '', '1'), ('delimiter', 'String', '', '1'),
        ('escapeCharacter', 'String', '', '1'), ('hasHeader', 'Boolean', 'true', '1'), ('headerIsCaseSensitive', 'Boolean', 'false', '1'),
        ('headerRowCount', 'Integer', '1', '1'), ('isDelimited', 'Boolean', 'true', '1'), ('isFixedWidth', 'Boolean', 'false', '1'),
@@ -87,14 +87,14 @@ for name, vt, dflt, hi in TTD:
     if vt == 'Integer':
         extra['Min value'] = '0'
     b.add_prop('cdi:TabularTextDataSet', f'cdif:{name}', why, DD, vt, hi=hi, **extra)
-    b.select(DD, 'cdi:TabularTextDataSet', f'cdif:{name}', 'H3: optional; R-DD-13 for isDelimited / isFixedWidth.', hi=hi)
-b.add_rule('R-DD-12', why, Profile=DD, **{'Applies to': 'schema:DataDownload'}, Kind='conditional', If='@type contains cdi:TabularTextDataSet',
+    b.select(DD, 'cdi:TabularTextDataSet', f'cdif:{name}', 'H3: optional; R-DD-14 for isDelimited / isFixedWidth.', hi=hi)
+b.add_rule('R-DD-13', why, Profile=DD, **{'Applies to': 'schema:DataDownload'}, Kind='conditional', If='@type contains cdi:TabularTextDataSet',
            Then='cdif:hasPhysicalMapping cardinality 1..*', Severity='violation',
            Description='A tabular text distribution maps its fields (cdif:hasPhysicalMapping).')
-b.add_rule('R-DD-13', why, Profile=DD, **{'Applies to': 'cdi:TabularTextDataSet'}, Kind='consistency',
+b.add_rule('R-DD-14', why, Profile=DD, **{'Applies to': 'cdi:TabularTextDataSet'}, Kind='consistency',
            Then='((cdif:isDelimited has value true and not (cdif:isFixedWidth has value true)) or '
                 '(cdif:isFixedWidth has value true and not (cdif:isDelimited has value true)))',
            Severity='violation', Description='A tabular text dataset is either delimited or fixed width.')
 
 b.save()
-print('D82 group D applied')
+print('D87 group D applied')

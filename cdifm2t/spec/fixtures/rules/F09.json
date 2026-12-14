@@ -1,0 +1,176 @@
+{
+  "id": "F09",
+  "covers": [
+    "@type contains X (condition)",
+    "PATHS cardinality m..n"
+  ],
+  "source": "cdifManifest.RuleInformation.ruleMF01",
+  "rule": "profile=cdifManifest; appliesTo=schema:DataDownload; kind=conditional; severity=violation; if=@type contains schema:Collection; then=schema:hasPart cardinality 1..*",
+  "appliesTo": "schema.DataDownload",
+  "modelFacts": {
+    "schema:hasPart": "schema.MediaObject [0..*] composite",
+    "co-type": "schema:Collection"
+  },
+  "expected": {
+    "jsonSchema": {
+      "if": {
+        "required": [
+          "@type"
+        ],
+        "properties": {
+          "@type": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "contains": {
+                "enum": [
+                  "schema:Collection",
+                  "http://schema.org/Collection"
+                ]
+              }
+            },
+            "else": {
+              "enum": [
+                "schema:Collection",
+                "http://schema.org/Collection"
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "schema:hasPart"
+        ],
+        "properties": {
+          "schema:hasPart": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "minItems": 1
+            }
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleMF01> a sh:NodeShape ;\n    sh:targetClass schema:DataDownload ;\n    sh:severity sh:Violation ;\n    sh:message \"R-MF-01: A bundle distribution lists its member files.\" ;\n    sh:or ( [ sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue schema:Collection ] ] ] [ sh:property [ sh:path schema:hasPart ; sh:minCount 1 ] ] ) .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "plain-download",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:DataDownload",
+        "schema:contentUrl": "https://example.org/a.zip"
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "bundle-with-parts",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": [
+          "schema:DataDownload",
+          "schema:Collection"
+        ],
+        "schema:contentUrl": "https://example.org/a.zip",
+        "schema:hasPart": [
+          {
+            "@type": "schema:MediaObject",
+            "schema:name": "a.csv"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "bundle-empty",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": [
+          "schema:DataDownload",
+          "schema:Collection"
+        ],
+        "schema:contentUrl": "https://example.org/a.zip"
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

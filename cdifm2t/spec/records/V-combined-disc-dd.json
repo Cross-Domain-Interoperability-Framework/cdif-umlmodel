@@ -1,0 +1,86 @@
+{
+  "id": "V-combined-disc-dd",
+  "kind": "valid",
+  "entryPoints": [
+    "cdifDiscovery",
+    "cdifDataDescription"
+  ],
+  "expect": {
+    "cdifDiscovery": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
+    },
+    "cdifDataDescription": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
+    }
+  },
+  "covers": [
+    "TST-05 (2)",
+    "D57 (1)",
+    "D84 (2)"
+  ],
+  "why": "Declares Discovery and Data Description (two profiles outside one dependency chain); a co-typed variable satisfies both narrowings.",
+  "document": {
+    "@context": {
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+      "cdif": "https://w3id.org/cdif/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "dqv": "http://www.w3.org/ns/dqv#",
+      "geosparql": "http://www.opengis.net/ont/geosparql#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "http://schema.org/",
+      "sf": "http://www.opengis.net/ont/sf#",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "spdx": "http://spdx.org/rdf/terms#",
+      "time": "http://www.w3.org/2006/time#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
+    },
+    "@id": "https://example.org/dataset/42",
+    "@type": "schema:Dataset",
+    "schema:name": "Sea surface temperature, Baltic Sea, 2020",
+    "schema:identifier": "https://doi.org/10.5555/example.42",
+    "schema:dateModified": "2026-11-30",
+    "schema:url": "https://example.org/dataset/42.html",
+    "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+    "schema:subjectOf": {
+      "@id": "https://example.org/dataset/42/record",
+      "@type": "schema:Dataset",
+      "schema:additionalType": [
+        {
+          "@id": "dcat:CatalogRecord"
+        }
+      ],
+      "schema:about": {
+        "@id": "https://example.org/dataset/42"
+      },
+      "dcterms:conformsTo": [
+        {
+          "@id": "https://w3id.org/cdif/core/1.1"
+        },
+        {
+          "@id": "https://w3id.org/cdif/discovery/1.1"
+        },
+        {
+          "@id": "https://w3id.org/cdif/data_description/1.1"
+        }
+      ]
+    },
+    "schema:variableMeasured": [
+      {
+        "@id": "https://example.org/dataset/42/var/sst",
+        "@type": [
+          "cdi:InstanceVariable",
+          "schema:PropertyValue"
+        ],
+        "cdif:name": [
+          "sst"
+        ],
+        "schema:name": "sea surface temperature"
+      }
+    ]
+  }
+}

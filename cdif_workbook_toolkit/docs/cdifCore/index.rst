@@ -44,12 +44,7 @@ Building on the object-reference convention above, CDIF profiles enforce a JSON-
 
 Free-label strings (``"temperature"``, ``"MaterialSample"``) remain valid as string values. ``schema:DefinedTerm`` objects (with or without an explicit ``@type: schema:DefinedTerm``) also satisfy the rule.
 
-The rule is enforced by two SHACL shapes in the aggregated ``*Rules.shacl``:
-
--  ``cdifd:PropertyIDUriShouldBeIRIShape`` — targets objects of ``schema:propertyID``.
--  ``cdifd:AdditionalTypeUriShouldBeIRIShape`` — targets objects of ``schema:additionalType``.
-
-Both fire at ``sh:Violation`` severity when a URI-shape string literal appears; documents that fail either shape are not conformant.
+The rule is stated by the rules R-CORE-10a to R-CORE-10e (D62 (3)): every literal value of ``schema:propertyID`` (on ``cdif:Identifier`` and ``cdif:VariableMeasured``) and of ``schema:additionalType`` (on ``schema:Dataset``, ``schema:Organization`` and ``schema:Place``) must not match the URI or CURIE pattern. They are violations; a document that fails one is not conformant.
 
 Correct:
 
@@ -119,7 +114,7 @@ To address this issue, CDIF recommends that statements about the metadata record
      "subjectOf": {
        "@id": "ex:URIforNode2",
        "@type": "Dataset",
-       "additionalType": "dcat:CatalogRecord",
+       "additionalType": { "@id": "dcat:CatalogRecord" },
        "sdDatePublished": "2017-05-23",
        "about": { "@id": "ex:URIforNode1" },
        "description": "metadata about documentation for ex:URIforDescribedResource",
@@ -158,155 +153,67 @@ Polymorphism of PropertyValue
 
 .. bootstrap: from the IG section "Polymorphism of PropertyValue"; review
 
-The schema.org PropertyValue type is used in several different contexts in the implementation of CDIF metadata. This is a result of how the expected values for some important properties are defined in schema.org. In the Discovery profile, PropertyValue is an allowed value type for variableMeasured and for identifier. In some more advanced profiles, PropertyValue is also an allowed value for additionalProperty.
+The schema.org PropertyValue type is used in several different contexts in the implementation of CDIF metadata. This is a result of how the expected values for some important properties are defined in schema.org. In the Discovery profile, PropertyValue is an allowed value type for variableMeasured and for identifier.
 
-The following table compared the properties and requirements for this schema.org type in these different contexts.
+The following table compares the properties and requirements for this schema.org type in the two contexts (``schema:additionalProperty`` is not part of CDIF: D08, D09).
 
-.. raw:: html
+.. list-table::
+   :header-rows: 1
+   :widths: 22 28 25 25
 
-   <table>
-   <colgroup>
-   <col style="width: 28%" />
-   <col style="width: 25%" />
-   <col style="width: 12%" />
-   <col style="width: 17%" />
-   <col style="width: 17%" />
-   </colgroup>
-   <thead>
-   <tr>
-   <th><strong>Property</strong></th>
-   <th><strong>Description</strong></th>
-   <th><strong>identifier</strong></th>
-   <th><strong>variableMeasured</strong></th>
-   <th><strong>additionalProperty</strong></th>
-   </tr>
-   </thead>
-   <tbody>
-   <tr>
-   <td><strong>@type</strong></td>
-   <td>Type declaration (must contain schema:PropertyValue)</td>
-   <td><strong>1..*<br />
-   required</strong><br />
-   contains: PropertyValue</td>
-   <td><strong>1..*<br />
-   required</strong><br />
-   contains: PropertyValue</td>
-   <td><strong>1..*<br />
-   required</strong><br />
-   contains: PropertyValue</td>
-   </tr>
-   <tr>
-   <td><strong>@id</strong></td>
-   <td>URI identifier for this node</td>
-   <td>-</td>
-   <td>0..1<br />
-   string</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td><strong>schema:name</strong></td>
-   <td>Human-readable label</td>
-   <td>-</td>
-   <td><strong>1<br />
-   required</strong><br />
-   string</td>
-   <td><strong>1<br />
-   required</strong><br />
-   string</td>
-   </tr>
-   <tr>
-   <td><strong>schema:description</strong></td>
-   <td>Textual description</td>
-   <td>-</td>
-   <td>0..1<br />
-   string, default: "missing"</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td><strong>schema:alternateName</strong></td>
-   <td>Alternative names</td>
-   <td>-</td>
-   <td>0..*<br />
-   array of strings</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td><strong>schema:propertyID</strong></td>
-   <td>Identifier for the property concept</td>
-   <td>0..1<br />
-   string<br />
-   (identifier scheme name)</td>
-   <td>0..*<br />
-   array of: string | {@id} | DefinedTerm</td>
-   <td><strong>1..*<br />
-   required</strong><br />
-   array of: string | {@id} | DefinedTerm;<br />
-   minItems: 1</td>
-   </tr>
-   <tr>
-   <td><strong>schema:value</strong></td>
-   <td>The property value</td>
-   <td>0..1<br />
-   (conditional)<br />
-   string;<br />
-   required if no schema:url</td>
-   <td>-</td>
-   <td><strong>1<br />
-   required</strong><br />
-   string | number | boolean | object</td>
-   </tr>
-   <tr>
-   <td><strong>schema:url</strong></td>
-   <td>Web-resolvable URL</td>
-   <td>0..1<br />
-   (conditional)<br />
-   string (uri format);<br />
-   required if no schema:value</td>
-   <td>0..1<br />
-   string (uri) | LabeledLink</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td><strong>schema:unitText</strong></td>
-   <td>Unit of measurement as text</td>
-   <td>-</td>
-   <td>0..1<br />
-   string</td>
-   <td>0..1<br />
-   string</td>
-   </tr>
-   <tr>
-   <td><strong>schema:unitCode</strong></td>
-   <td>URI or code for unit of measure</td>
-   <td>-</td>
-   <td>0..1<br />
-   string | {@id} | DefinedTerm</td>
-   <td>0..1<br />
-   string | DefinedTerm</td>
-   </tr>
-   <tr>
-   <td><strong>schema:measurementTechnique</strong></td>
-   <td>How values were obtained</td>
-   <td>-</td>
-   <td>0..1<br />
-   string | {@id} | DefinedTerm</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td><strong>schema:minValue</strong></td>
-   <td>Minimum numeric value</td>
-   <td>-</td>
-   <td>0..1<br />
-   number</td>
-   <td>-</td>
-   </tr>
-   <tr>
-   <td><strong>schema:maxValue</strong></td>
-   <td>Maximum numeric value</td>
-   <td>-</td>
-   <td>0..1<br />
-   number</td>
-   <td>-</td>
-   </tr>
-   </tbody>
-   </table>
+   * - Property
+     - Description
+     - identifier
+     - variableMeasured
+   * - @type
+     - Type declaration (must contain schema:PropertyValue)
+     - 1..\*; required; contains: PropertyValue
+     - 1..\*; required; contains: PropertyValue
+   * - @id
+     - URI identifier for this node
+     - –
+     - 0..1; string
+   * - schema:name
+     - Human-readable label
+     - –
+     - 1; required; string
+   * - schema:description
+     - Textual description
+     - –
+     - 0..1; string, default: "missing"
+   * - schema:alternateName
+     - Alternative names
+     - –
+     - 0..\*; array of strings
+   * - schema:propertyID
+     - Identifier for the property concept
+     - 0..1; string; (identifier scheme name)
+     - 0..\*; array of: string | ``{"@id"}`` | DefinedTerm
+   * - schema:value
+     - The property value
+     - 0..1; (conditional); string; required if no schema:url
+     - –
+   * - schema:url
+     - Web-resolvable URL
+     - 0..1; (conditional); string (uri format); required if no schema:value
+     - 0..1; string (uri) | LabeledLink
+   * - schema:unitText
+     - Unit of measurement as text
+     - –
+     - 0..1; string
+   * - schema:unitCode
+     - URI or code for unit of measure
+     - –
+     - 0..1; string | ``{"@id"}`` | DefinedTerm
+   * - schema:measurementTechnique
+     - How values were obtained
+     - –
+     - 0..1; string | ``{"@id"}`` | DefinedTerm
+   * - schema:minValue
+     - Minimum numeric value
+     - –
+     - 0..1; number
+   * - schema:maxValue
+     - Maximum numeric value
+     - –
+     - 0..1; number

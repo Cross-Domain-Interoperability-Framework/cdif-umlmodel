@@ -1,0 +1,118 @@
+{
+  "id": "F20",
+  "covers": [
+    "is a value of PATH",
+    "severity warning"
+  ],
+  "source": "cdifDataDescription.RuleInformation.ruleDD05",
+  "rule": "profile=cdifDataDescription; appliesTo=schema:Dataset; kind=consistency; severity=warning; then=every value of schema:variableMeasured/cdif:qualifies is a value of schema:variableMeasured",
+  "appliesTo": "schema.Dataset",
+  "modelFacts": {
+    "schema:variableMeasured": "[0..*] composite",
+    "cdif:qualifies": "[0..1] none"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "Warning ruleDD05: R-DD-05: A qualified variable is one of the same dataset's variables."
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDD05> a sh:NodeShape ;\n    sh:targetClass schema:Dataset ;\n    sh:severity sh:Warning ;\n    sh:message \"R-DD-05: A qualified variable is one of the same dataset's variables.\" ;\n    sh:sparql [ a sh:SPARQLConstraint ;\n        sh:prefixes <https://w3id.org/cdif/fixtures/prefixes> ;\n        sh:message \"R-DD-05: A qualified variable is one of the same dataset's variables.\" ;\n        sh:select \"\"\"SELECT $this ?value WHERE { $this schema:variableMeasured/cdif:qualifies ?value . FILTER NOT EXISTS { $this schema:variableMeasured ?value } FILTER NOT EXISTS { $this schema:additionalType dcat:CatalogRecord } }\"\"\" ] .\n\n<https://w3id.org/cdif/fixtures/prefixes> owl:imports sh: ;\n    sh:declare [ sh:prefix \"cdi\" ; sh:namespace \"http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"cdif\" ; sh:namespace \"https://w3id.org/cdif/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcat\" ; sh:namespace \"http://www.w3.org/ns/dcat#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcterms\" ; sh:namespace \"http://purl.org/dc/terms/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dqv\" ; sh:namespace \"http://www.w3.org/ns/dqv#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"geosparql\" ; sh:namespace \"http://www.opengis.net/ont/geosparql#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"prov\" ; sh:namespace \"http://www.w3.org/ns/prov#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"schema\" ; sh:namespace \"http://schema.org/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"sf\" ; sh:namespace \"http://www.opengis.net/ont/sf#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"skos\" ; sh:namespace \"http://www.w3.org/2004/02/skos/core#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"spdx\" ; sh:namespace \"http://spdx.org/rdf/terms#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"time\" ; sh:namespace \"http://www.w3.org/2006/time#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"xsd\" ; sh:namespace \"http://www.w3.org/2001/XMLSchema#\"^^xsd:anyURI ] .\n",
+    "pydantic": "not checked (graph-only)"
+  },
+  "instances": [
+    {
+      "name": "qualifies-sibling",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@id": "https://example.org/v/1",
+            "@type": "cdi:InstanceVariable",
+            "cdif:name": "a"
+          },
+          {
+            "@id": "https://example.org/v/2",
+            "@type": "cdi:InstanceVariable",
+            "cdif:qualifies": {
+              "@id": "https://example.org/v/1"
+            }
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "n/a"
+      },
+      "why": ""
+    },
+    {
+      "name": "qualifies-elsewhere",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@id": "https://example.org/v/2",
+            "@type": "cdi:InstanceVariable",
+            "cdif:qualifies": {
+              "@id": "https://example.org/v/9"
+            }
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Warning",
+        "pydantic": "n/a"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "The D59 exclusion is part of the SPARQL query for SPARQL-based rules on schema:Dataset.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

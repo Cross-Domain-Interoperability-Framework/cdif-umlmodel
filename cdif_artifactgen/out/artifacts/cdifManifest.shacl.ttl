@@ -1,0 +1,469 @@
+@prefix cdif: <https://w3id.org/cdif/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/cdif/manifest/1.1/shapes#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/cdif/manifest/1.1/shapes>
+    a owl:Ontology ;
+    rdfs:label "CDIF Manifest 1.1 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifManifest (https://w3id.org/cdif/manifest/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/manifest/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+
+shp:schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "schema:DataDownload" ;
+    sh:description """file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.
+
+Source definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]""" ;
+    sh:targetClass schema:DataDownload ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DataDownload
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:node shp:schema_MediaObject
+    ] ,
+        [
+        sh:path cdif:hasPhysicalMapping ;
+        sh:name "cdif:hasPhysicalMapping" ;
+        sh:description """Distribution-level characterization — properties describing the physical file(s) on schema:distribution (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. Note on file-size properties. Earlier drafts defined cdif:fileSize / cdif:fileSizeUofM; t
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet_has_PhysicalMapping]""" ;
+        sh:or ( [
+                sh:node shp:cdif_PhysicalMapping-stub
+            ] [
+                sh:node shp:cdif_TextMapping-stub
+            ] [
+                sh:node shp:cdif_LocatorMapping-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:size ;
+        sh:name "schema:size" ;
+        sh:description "Source definition: A standardized size of a product or creative work, specified either through a simple textual string (for example 'XL', '32Wx34L'), a QuantitativeValue with a unitCode, or a comprehensive and structured SizeSpecification; in other cases, the width, height, depth and weight properties may be more applicable. [schema.org: https://schema.org/size]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path spdx:checksum ;
+        sh:name "spdx:checksum" ;
+        sh:description """Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.
+
+Source definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]""" ;
+        sh:maxCount 1 ;
+        sh:node shp:spdx_Checksum
+    ] .
+
+shp:schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset" ;
+    sh:description """A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]
+
+Profile notes (cdifManifest): Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/1.1) and declares schema:hasPart in the two places a package needs it — on the schema:Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] ,
+        [
+        sh:path schema:subjectOf ;
+        sh:name "schema:subjectOf" ;
+        sh:description """Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]
+
+Profile note (cdifManifest): (required) conformance statement in the subjectOf/dcat:catalogRecord must include "dcterms:conformsTo" includes    "https://w3id.org/cdif/manifest/1.1"""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_CatalogRecord-stub
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DataDownload
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Dataset
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_MediaObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description """Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]
+
+Profile note (cdifManifest): A bundle distribution is marked positively, by including schema:Collection in its @type alongside schema:DataDownload. When that marker is present the distribution MUST carry schema:hasPart enumerating the member files, each a schema:MediaObject. The archive's media type goes in schema:encodingFormat and is not the trigger — an earlier version keyed off application/zip, which meant the rule silently failed to apply to tar, 7z, or any other bundle format.""" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] .
+
+shp:schema_Dataset-target
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset (target, D59 (1))" ;
+    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:node shp:schema_Dataset
+        ] ) .
+
+shp:schema_MediaObject
+    a sh:NodeShape ;
+    rdfs:label "schema:MediaObject" ;
+    sh:description "Source definition: A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable dataset i.e. DataDownload. Note that a creative work may have many media objects associated with it on the same web page. For example, a page about a single song (MusicRecording) may have a music video (VideoObject), and a high and low bandwidth audio stream (2 AudioObject's). [schema.org: https://schema.org/MediaObject]" ;
+    sh:targetClass schema:MediaObject ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:MediaObject
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:size ;
+        sh:name "schema:size" ;
+        sh:description "Source definition: A standardized size of a product or creative work, specified either through a simple textual string (for example 'XL', '32Wx34L'), a QuantitativeValue with a unitCode, or a comprehensive and structured SizeSpecification; in other cases, the width, height, depth and weight properties may be more applicable. [schema.org: https://schema.org/size]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path spdx:checksum ;
+        sh:name "spdx:checksum" ;
+        sh:description """Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.
+
+Source definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]""" ;
+        sh:maxCount 1 ;
+        sh:node shp:spdx_Checksum
+    ] .
+
+shp:schema_QuantitativeValue
+    a sh:NodeShape ;
+    rdfs:label "schema:QuantitativeValue" ;
+    sh:description """object that specifies a numeric value and units of measure
+
+Source definition: A point value or interval for product characteristics and other purposes. [schema.org: https://schema.org/QuantitativeValue]""" ;
+    sh:targetClass schema:QuantitativeValue ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:QuantitativeValue
+    ] ,
+        [
+        sh:path schema:value ;
+        sh:name "schema:value" ;
+        sh:description "Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] ,
+        [
+        sh:path schema:unitText ;
+        sh:name "schema:unitText" ;
+        sh:description "Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:spdx_Checksum
+    a sh:NodeShape ;
+    rdfs:label "spdx:Checksum" ;
+    sh:description "Source definition: A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]" ;
+    sh:targetClass spdx:Checksum ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue spdx:Checksum
+    ] ,
+        [
+        sh:path spdx:algorithm ;
+        sh:name "spdx:algorithm" ;
+        sh:description """Name or identifier for the algorithm used to calculate the checksum.
+
+Source definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]
+
+Profile note (cdifManifest): (Required) Name or identifier for the algorithm used to calculate the checksum. type: string""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path spdx:checksumValue ;
+        sh:name "spdx:checksumValue" ;
+        sh:description """the checksum string.
+
+Source definition: The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]
+
+Profile note (cdifManifest): (required) the checksum string. type: string""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^([0-9A-Fa-f]{2})*$" ;
+        sh:minLength 1
+    ] .
+
+shp:rule-ruleMFConformance-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "ruleMFConformance on schema:Dataset" ;
+    sh:message "A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                sh:hasValue <https://w3id.org/cdif/manifest/1.1>
+            ]
+        ] ) .
+
+shp:rule-recMFDatasetDistribution-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "recMFDatasetDistribution on schema:Dataset" ;
+    sh:message "schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:distribution ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-MF-01-schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "R-MF-01 on schema:DataDownload" ;
+    sh:message "R-MF-01: A bundle distribution lists its member files." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:DataDownload ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Collection
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:hasPart ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-MF-02-schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "R-MF-02 on schema:DataDownload" ;
+    sh:message "R-MF-02: A file inside an archive is a MediaObject and not independently retrievable." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:DataDownload ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:hasPart ;
+                sh:node [
+                    sh:and ( [
+                            sh:property [
+                                sh:path rdf:type ;
+                                sh:hasValue schema:MediaObject
+                            ]
+                        ] [
+                            sh:not [
+                                sh:property [
+                                    sh:path rdf:type ;
+                                    sh:hasValue schema:DataDownload
+                                ]
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-recMFDataDownloadHasPhysicalMapping-schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "recMFDataDownloadHasPhysicalMapping on schema:DataDownload" ;
+    sh:message "cdif:hasPhysicalMapping is recommended on schema:DataDownload in cdifManifest: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass schema:DataDownload ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:hasPhysicalMapping ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:cdif_CatalogRecord-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:CatalogRecord (not selected)" ;
+    sh:description "cdif:CatalogRecord: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] .
+
+shp:cdif_LocatorMapping-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:LocatorMapping (not selected)" ;
+    sh:description "cdif:LocatorMapping: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:LocatorMapping
+    ] .
+
+shp:cdif_PhysicalMapping-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:PhysicalMapping (not selected)" ;
+    sh:description "cdif:PhysicalMapping: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:PhysicalMapping
+    ] .
+
+shp:cdif_TextMapping-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:TextMapping (not selected)" ;
+    sh:description "cdif:TextMapping: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:TextMapping
+    ] .
+
+shp:schema_CreativeWork-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:CreativeWork (not selected)" ;
+    sh:description "schema:CreativeWork: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork
+    ] .
+
+shp:schema_WebAPI-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:WebAPI (not selected)" ;
+    sh:description "schema:WebAPI: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:WebAPI
+    ] .

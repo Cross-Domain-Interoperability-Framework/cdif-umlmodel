@@ -9,13 +9,13 @@ cdif:hasDimensionComponent,,cdi:DimensionComponent,0,*,,from IG,
 cdif:hasForeignKey,,cdif:ForeignKey,0,*,,from IG,
 cdif:hasIntendedDataType,,unions:ConceptOrTermOrString,0,1,,from IG,
 cdif:hasPrimaryKey,,cdif:PrimaryKey,0,1,,decided,D63: widest type derived from the class rows; one key with different targets per class is allowed.
-cdif:identifier,,unions:IdentifierOrString,0,1,,dropped,"D59. D82: replaced by schema:identifier (same class), as 2.0 names it."
+cdif:identifier,,unions:IdentifierOrString,0,1,,dropped,"D59. D87: replaced by schema:identifier (same class), as 2.0 names it."
 cdif:isComposedOf,,cdi:ComponentPosition,0,*,,decided,D63: widest type derived from the class rows; one key with different targets per class is allowed.
 cdif:isDefinedByDescriptorVariable,,cdi:DescriptorVariable,0,1,,from IG,
-cdif:isDefinedByRepresentedVariable,,unions:RepresentedOrInstanceVariable,0,1,,decided,"D82: mBB #198 rolls back cdif:isDefinedByVariable: key cdif:isDefinedByRepresentedVariable again (C3, S3), declared on the abstract component."
+cdif:isDefinedByRepresentedVariable,,unions:RepresentedOrInstanceVariable,0,1,,decided,"D87: mBB #198 rolls back cdif:isDefinedByVariable: key cdif:isDefinedByRepresentedVariable again (C3, S3), declared on the abstract component."
 cdif:isStructuredBy,,unions:ConcreteDataStructure,0,1,,from IG,
 cdif:measures,,cdi:UnitType,0,1,,from IG,
-cdif:name,,String,0,*,,dropped,"D82: replaced by schema:name, one plain string (mBB #201)."
+cdif:name,,String,0,*,,dropped,"D87: replaced by schema:name, one plain string (mBB #201)."
 cdif:qualifies,,unions:ConcreteDataStructureComponentOrInstanceVariable,0,*,,decided,D63: widest type derived from the class rows; one key with different targets per class is allowed.
 cdif:references,,unions:ConceptSchemeOrPrimaryKey,0,1,,decided,D63: widest type derived from the class rows; one key with different targets per class is allowed.
 cdif:refersTo,,cdi:VariableValueComponent,0,1,,from IG,
@@ -44,6 +44,10 @@ skos:broader,,skos:Concept,0,*,,from IG,
 skos:narrower,,skos:Concept,0,*,,from IG,
 skos:topConceptOf,,skos:ConceptScheme,0,*,,from IG,
 skos:notation,,String,0,*,,from IG,
+skos:scopeNote,,unions:LangStringOrString,0,*,,decided,"Review 2 (F14), D25."
+skos:changeNote,,unions:LangStringOrString,0,*,,decided,"Review 2 (F14), D25."
+skos:editorialNote,,unions:LangStringOrString,0,*,,decided,"Review 2 (F14), D25."
+skos:historyNote,,unions:LangStringOrString,0,*,,decided,"Review 2 (F14), D25."
 schema:name,,unions:ConceptOrTermOrString,0,1,,from IG,
 schema:distribution,,unions:Distribution,0,*,WebAPI as a distribution of a dataset (D24).,from IG,
 schema:subjectOf,,cdif:CatalogRecord,0,1,,from IG,
@@ -97,7 +101,7 @@ schema:variableMeasured,,unions:VariableMeasuredOrInstanceVariable,0,*,"D24 (dra
 cdif:hasPhysicalMapping,,unions:PhysicalMappingOrTextMappingOrLocatorMapping,0,*,,from IG,
 cdif:physicalDataType,,unions:ConceptOrTermOrString,0,1,,from IG,
 cdif:role,,cdif:VariableRole,0,1,,from IG,
-cdif:uses,,unions:ConceptOrTermOrString,0,1,,dropped,"D62. D82: C4, S5, S18 (review): cdif:uses dropped; InstanceVariable uses the inherited cdif:usesConcept (array)."
+cdif:uses,,unions:ConceptOrTermOrString,0,1,,dropped,"D62. D87: C4, S5, S18 (review): cdif:uses dropped; InstanceVariable uses the inherited cdif:usesConcept (array)."
 cdif:function,,unions:ConceptOrTermOrString,0,*,,from IG,
 cdif:platformType,,unions:ConceptOrTermOrString,0,1,,from IG,
 cdif:source,,unions:ResourceOrString,0,1,,from IG,
@@ -180,43 +184,39 @@ common:value,@value,String,1,1,,decided,D60: JSON-LD keyword.
 common:language,@language,xsd:language,1,1,,decided,D60: JSON-LD keyword.
 schema:contentSize,,String,0,1,,decided,D70.
 cdif:characterSet,,String,0,1,,decided,D70.
-cdif:isDefinedByVariable,,unions:RepresentedOrInstanceVariable,,1,,dropped,"D82: C3 and S3 (review REJECT): key cdif:isDefinedByVariable as in 2.0, declared on the abstract component. D82: renamed back to cdif:isDefinedByRepresentedVariable (mBB #198)."
-schema:agent,,unions:Agent,,1,,decided,"D82: the agent of an activity or participant Role (schema.org Role pattern), as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
-schema:participant,,unions:Agent,,1,,decided,"D82: the agent of an activity or participant Role (schema.org Role pattern), as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
-dcat:hadRole,,unions:RoleOrConceptOrTermOrString,,1,,decided,"D82: dcat:Relationship form of a labelled link, as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
-dcterms:relation,,unions:ResourceOrURI,,1,,decided,"D82: dcat:Relationship form of a labelled link: the related resource, as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
-schema:width,,schema:QuantitativeValue,,1,,decided,"D82: S51 (review ACCEPT): a QuantitativeValue (schema:value required), as in 2.0."
-schema:height,,schema:QuantitativeValue,,1,,decided,"D82: S51 (review ACCEPT): a QuantitativeValue (schema:value required), as in 2.0."
-cdif:categoricalAdditivity,,Boolean,,1,,decided,"D82: from DDI-CDI DimensionComponent, as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
-cdif:indexes,,unions:RepresentedOrInstanceVariable,,1,,decided,"D82: C2, S9: the variable at this position, an @id reference (2.0). DDI-CDI indexes a component; CDIF keys index variables (R-DD-10, R-DS-11)."
-cdif:arrayBase,,Integer,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:commentPrefix,,String,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:delimiter,,String,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:escapeCharacter,,String,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:hasHeader,,Boolean,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:headerIsCaseSensitive,,Boolean,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:headerRowCount,,Integer,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:isDelimited,,Boolean,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:isFixedWidth,,Boolean,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:lineTerminator,,String,,*,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:quoteCharacter,,String,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:skipBlankRows,,Boolean,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:skipDataColumns,,Integer,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:skipInitialSpace,,Boolean,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:skipRows,,Integer,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:tableDirection,,cdif:TableDirection,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:textDirection,,cdif:TextDirection,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:treatConsecutiveDelimitersAsOne,,Boolean,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-cdif:trim,,cdif:Trim,,1,,decided,"D82: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
-skos:broadMatch,,common:Resource,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:closeMatch,,common:Resource,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:exactMatch,,common:Resource,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:narrowMatch,,common:Resource,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:relatedMatch,,common:Resource,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:related,,skos:Concept,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:changeNote,,unions:LangStringOrString,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:editorialNote,,unions:LangStringOrString,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:historyNote,,unions:LangStringOrString,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:scopeNote,,unions:LangStringOrString,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:example,,unions:LangStringOrString,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
-skos:hiddenLabel,,unions:LangStringOrString,,*,,decided,"D82: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+cdif:isDefinedByVariable,,,,,,dropped,"D87: C3 and S3 (review REJECT): key cdif:isDefinedByVariable as in 2.0, declared on the abstract component. D87: renamed back to cdif:isDefinedByRepresentedVariable (mBB #198)."
+schema:agent,,unions:Agent,,1,,decided,"D87: the agent of an activity or participant Role (schema.org Role pattern), as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+schema:participant,,unions:Agent,,1,,decided,"D87: the agent of an activity or participant Role (schema.org Role pattern), as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+dcat:hadRole,,unions:RoleOrConceptOrTermOrString,,1,,decided,"D87: dcat:Relationship form of a labelled link, as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+dcterms:relation,,unions:ResourceOrURI,,1,,decided,"D87: dcat:Relationship form of a labelled link: the related resource, as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+schema:width,,schema:QuantitativeValue,,1,,decided,"D87: S51 (review ACCEPT): a QuantitativeValue (schema:value required), as in 2.0."
+schema:height,,schema:QuantitativeValue,,1,,decided,"D87: S51 (review ACCEPT): a QuantitativeValue (schema:value required), as in 2.0."
+cdif:categoricalAdditivity,,Boolean,,1,,decided,"D87: from DDI-CDI DimensionComponent, as in 2.0; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+cdif:indexes,,unions:RepresentedOrInstanceVariable,,1,,decided,"D87: C2, S9: the variable at this position, an @id reference (2.0). DDI-CDI indexes a component; CDIF keys index variables (R-DD-10, R-DS-11)."
+cdif:arrayBase,,Integer,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:commentPrefix,,String,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:delimiter,,String,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:escapeCharacter,,String,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:hasHeader,,Boolean,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:headerIsCaseSensitive,,Boolean,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:headerRowCount,,Integer,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:isDelimited,,Boolean,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:isFixedWidth,,Boolean,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:lineTerminator,,String,,*,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:quoteCharacter,,String,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:skipBlankRows,,Boolean,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:skipDataColumns,,Integer,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:skipInitialSpace,,Boolean,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:skipRows,,Integer,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:tableDirection,,cdif:TableDirection,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:textDirection,,cdif:TextDirection,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:treatConsecutiveDelimitersAsOne,,Boolean,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+cdif:trim,,cdif:Trim,,1,,decided,"D87: H3 (review ACCEPT): the 2.0 definition (DDI-CDI 1.1b TabularTextDataSet, keys cdif:), a co-type of schema:DataDownload; settles D32 (proposal A)."
+skos:broadMatch,,common:Resource,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+skos:closeMatch,,common:Resource,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+skos:exactMatch,,common:Resource,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+skos:narrowMatch,,common:Resource,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+skos:relatedMatch,,common:Resource,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+skos:related,,skos:Concept,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+skos:example,,unions:LangStringOrString,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."
+skos:hiddenLabel,,unions:LangStringOrString,,*,,decided,"D87: S56 (review ACCEPT): SKOS property of a concept, as in 2.0."

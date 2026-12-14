@@ -1,15 +1,15 @@
 Class,Property,Kind,Review,Disposition,Proposed change,Note
-cdi:TabularTextDataSet,cdif:hasPhysicalMapping,shacl.extra,H3,NO-CHANGE-MODEL,,Rule R-DD-12: a tabular text distribution has cdif:hasPhysicalMapping (declared on schema:DataDownload)
+cdi:TabularTextDataSet,cdif:hasPhysicalMapping,shacl.extra,H3,NO-CHANGE-MODEL,,Rule R-DD-13: a tabular text distribution has cdif:hasPhysicalMapping (declared on schema:DataDownload)
 *,cdif:isDefinedByRepresentedVariable,schema.multiplicity,C3;S3,NO-CHANGE-TOOL,,"Required on Dimension and Identifier components in the toolkit, the 2.0 SHACL and the 2.0 JSON Schema (in the allOf, which compare.py does not read)"
 skos:ConceptScheme,schema:identifier,*,S54,KEEP,,DISCUSS
 skos:ConceptScheme,schema:dateModified,*,S54,KEEP,,DISCUSS
-*,schema:creator,value.ordered,C15;S26,NO-CHANGE-MODEL,,"C15, S26: the model keeps schema:creator ordered; D82 records that a plain array is also accepted (exception to the D35 @list serialization)"
+*,schema:creator,value.ordered,C15;S26,NO-CHANGE-MODEL,,"C15, S26: the model keeps schema:creator ordered; D87 records that a plain array is also accepted (exception to the D35 @list serialization)"
 *,cdif:statistic,value.ordered,,ALIGN,"cdif:statistic: a plain array, not ordered (no @list)","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 *,cdif:semantic,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
 *,cdif:hasIntendedDataType,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
 *,cdif:displayLabel,value.*,C10;S17;S19,KEEP,,DISCUSS: displayLabel / name pattern; 2.0 has a plain string here
 *,schema:url,value.format,C16;S32,2.0-FIX,,"Toolkit done (xsd:anyURI, C16/S32); the inline identifier schema:url without format uri in 2.0 (from cdifCodelist) was fixed by metadataBuildingBlocks #195"
-*,schema:identifier,value.literal,,2.0-FIX,,"Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes"
+*,schema:identifier,value.literal,,2.0-FIX,,"Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D87 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes"
 *,schema:identifier,value.format,,ALIGN,schema:identifier: an Identifier (PropertyValue) or any string (not xsd:anyURI),"Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 schema:Dataset,schema:temporalCoverage,value.format,C21;S43,KEEP,,"DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string"
 cdi:CategoryStatistics,cdif:for,value.*,C7;S21,ALIGN,Value type unions:ConceptOrTermOrString,
@@ -59,8 +59,8 @@ cdi:DescriptorVariable,,schema.class,,NO-CHANGE-MODEL,,The toolkit selects Descr
 cdi:DescriptorVariable,schema:name,shacl.missing,,2.0-GAP,,Required in both JSON Schemas (mBB #201); 2.0 SHACL does not check it
 cdi:InstanceVariable,schema:name,shacl.missing,,2.0-GAP,,Required in both JSON Schemas; 2.0 SHACL does not check it
 cdi:InstanceVariable,*,schema.extra,,ALIGN,"Data Description selects the VariableMeasured (schema:PropertyValue) properties on InstanceVariable itself, as the 2.0 Data Description schema does (allOf: variableMeasured, cdifInstanceVariable); no dependency on Discovery","Not in the review; confirmed by the maintainer, 8 Dec 2026"
-schema:DataDownload,cdif:isDelimited,*,H3,NO-CHANGE-MODEL,"TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32)","Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf)"
-schema:DataDownload,cdif:isFixedWidth,*,H3,NO-CHANGE-MODEL,See cdif:isDelimited,"Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf)"
+schema:DataDownload,cdif:isDelimited,*,H3,NO-CHANGE-MODEL,"TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32)","Toolkit done (D87 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-14 (2.0: oneOf)"
+schema:DataDownload,cdif:isFixedWidth,*,H3,NO-CHANGE-MODEL,See cdif:isDelimited,"Toolkit done (D87 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-14 (2.0: oneOf)"
 schema:DataDownload,schema:hasPart,schema.extra,,NO-CHANGE-TOOL,,"Required in a then-branch (a bundle distribution); conditional, as in the toolkit"
 schema:DataDownload,schema:potentialAction,schema.extra,,NO-CHANGE-TOOL,,Required in a then-branch; conditional
 schema:DataDownload,schema:width,*,S51,ALIGN,"Add schema:width and schema:height (QuantitativeValue, schema:value required) to every distribution",
@@ -119,3 +119,4 @@ skos:ConceptScheme,skos:prefLabel,shacl.multiplicity,R-CS-04,2.0-GAP,,Required i
 schema:Action,,schema.class,S37,NO-CHANGE-MODEL,,2.0 validates the 13 Action types with the schema:Action node
 *,,schema.class,S44,NO-CHANGE-MODEL,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
 schema:DataDownload,*,schema.missing,H3,NO-CHANGE-TOOL,,"cdi:TabularTextDataSet (co-type) properties: 2.0 declares them in the TabularTextDataSet then-branch of the distribution, which the comparison reads as its own node"
+cdi:CategoryStatistics,cdif:statistic,schema.multiplicity,,KEEP,,"D84 (1) and D52 (3) (main, 9 Dec): a CategoryStatistics carries one statistic; 2.0 allows an array (1..*)"

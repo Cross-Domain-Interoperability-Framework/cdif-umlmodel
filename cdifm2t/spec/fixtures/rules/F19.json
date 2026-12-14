@@ -1,0 +1,113 @@
+{
+  "id": "F19",
+  "covers": [
+    "P unique per language"
+  ],
+  "source": "cdifCodelist.RuleInformation.ruleCL03",
+  "rule": "profile=cdifCodelist; appliesTo=skos:Concept; kind=consistency; severity=violation; then=skos:prefLabel unique per language",
+  "appliesTo": "skos.Concept",
+  "modelFacts": {
+    "skos:prefLabel": "unions.LangStringOrString [1..*]"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "ruleCL03 (not expressible in JSON Schema): R-CL-03: At most one prefLabel per language on a concept (Codelist IG)."
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleCL03> a sh:NodeShape ;\n    sh:targetClass skos:Concept ;\n    sh:severity sh:Violation ;\n    sh:message \"R-CL-03: At most one prefLabel per language on a concept (Codelist IG).\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"R-CL-03: At most one prefLabel per language on a concept (Codelist IG).\" ; sh:path skos:prefLabel ; sh:uniqueLang true ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "unique",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@id": "https://example.org/c/1",
+        "@type": "skos:Concept",
+        "skos:prefLabel": [
+          {
+            "@value": "Tree",
+            "@language": "en"
+          },
+          {
+            "@value": "Baum",
+            "@language": "de"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "two-english",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@id": "https://example.org/c/1",
+        "@type": "skos:Concept",
+        "skos:prefLabel": [
+          {
+            "@value": "Tree",
+            "@language": "en"
+          },
+          {
+            "@value": "Shrub",
+            "@language": "en"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

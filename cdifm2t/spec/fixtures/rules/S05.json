@@ -1,0 +1,157 @@
+{
+  "id": "S05",
+  "covers": [
+    "group: exactly-one-of"
+  ],
+  "source": "synthetic|appliesTo=cdi:RepresentedVariable; kind=exactly-one-of; severity=violation; properties=cdif:definition, cdif:externalDefinition",
+  "rule": "appliesTo=cdi:RepresentedVariable; kind=exactly-one-of; severity=violation; properties=cdif:definition, cdif:externalDefinition",
+  "appliesTo": "cdi.RepresentedVariable",
+  "modelFacts": {
+    "cdif:definition": "String [0..1]",
+    "cdif:externalDefinition": "cdif.LabeledLink [0..1]"
+  },
+  "expected": {
+    "jsonSchema": {
+      "oneOf": [
+        {
+          "required": [
+            "cdif:definition"
+          ],
+          "properties": {
+            "cdif:definition": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "required": [
+            "cdif:externalDefinition"
+          ],
+          "properties": {
+            "cdif:externalDefinition": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#S05> a sh:NodeShape ;\n    sh:targetClass cdi:RepresentedVariable ;\n    sh:severity sh:Violation ;\n    sh:message \"exactly one definition\" ;\n    sh:xone ( [ sh:property [ sh:path cdif:definition ; sh:minCount 1 ] ] [ sh:property [ sh:path cdif:externalDefinition ; sh:minCount 1 ] ] ) .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "one",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:RepresentedVariable",
+        "cdif:definition": "d"
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "none",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:RepresentedVariable"
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    },
+    {
+      "name": "both",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:RepresentedVariable",
+        "cdif:definition": "d",
+        "cdif:externalDefinition": {
+          "@type": "cdif:LabeledLink",
+          "schema:url": "https://example.org/d"
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

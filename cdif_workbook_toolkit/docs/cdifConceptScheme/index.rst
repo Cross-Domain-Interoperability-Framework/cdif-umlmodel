@@ -51,14 +51,12 @@ Validation
 
 .. bootstrap: from the IG section "4. Validation"; review
 
--  **JSON Schema** — ``cdifConceptSchemeStructuredSchema.json`` (Draft 2020-12), generated from the source register.
--  **SHACL** — ``conceptSchemeRules.shacl``, which targets ``skos:ConceptScheme`` and checks that a scheme has an IRI identifier, at least one ``skos:prefLabel`` (with ``sh:uniqueLang``), and at least one ``skos:hasTopConcept``.
+The validation artifacts are generated from the model (D75 (1), D80 (5), D82 (3)):
 
-.. code-block:: bash
+-  **JSON Schema** — ``cdifConceptScheme.schema.json`` (Draft 2020-12) checks the profile's own selection and is open: properties outside it pass. The entry point ``cdifConceptScheme.entry.schema.json`` combines it with the schemas of the profiles it builds on and is closed: a property that none of the composed profiles selects is rejected.
+-  **SHACL** — the shapes graph ``<conformsTo>/shapes`` holds the profile's own shapes and rules; the entry point ``<conformsTo>/shapes/entry`` imports the graphs of the profiles it builds on and adds the closed shapes and the single-root check (D83 (8)).
 
-   python FrameAndValidate.py examples/exampleSkosConceptScheme.json --validate
-
-``FrameAndValidate.py`` frames the document with ``cdifConceptScheme-frame.jsonld``, array-wraps the multi-valued SKOS properties, then validates against the JSON Schema. Validation is **open-world**: properties beyond the profile are permitted.
+A record is validated against the entry point of the profile it declares. The 1.1 validators (``cdifConceptSchemeStructuredSchema.json``, ``conceptSchemeRules.shacl`` and ``FrameAndValidate.py``) stay in the 1.1 repository; they are open-world.
 
 Object Reference
 ~~~~~~~~~~~~~~~~

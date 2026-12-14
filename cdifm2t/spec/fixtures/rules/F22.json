@@ -1,0 +1,174 @@
+{
+  "id": "F22",
+  "covers": [
+    "group: mutually-exclusive (with or-groups)"
+  ],
+  "source": "cdifDiscovery.RuleInformation.ruleDISC03",
+  "rule": "profile=cdifDiscovery; appliesTo=time:ProperInterval; kind=mutually-exclusive; severity=violation; properties=(time:intervalStartedBy or time:intervalFinishedBy), (time:hasBeginning or time:hasEnd)",
+  "appliesTo": "time.ProperInterval",
+  "modelFacts": {
+    "time:intervalStartedBy": "common:Resource [0..1] none",
+    "time:hasBeginning": "time.Instant [0..1] composite"
+  },
+  "expected": {
+    "jsonSchema": {
+      "not": {
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "time:intervalStartedBy"
+                ],
+                "properties": {
+                  "time:intervalStartedBy": {
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "time:intervalFinishedBy"
+                ],
+                "properties": {
+                  "time:intervalFinishedBy": {
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "time:hasBeginning"
+                ],
+                "properties": {
+                  "time:hasBeginning": {
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "time:hasEnd"
+                ],
+                "properties": {
+                  "time:hasEnd": {
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "minItems": 1
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDISC03> a sh:NodeShape ;\n    sh:targetClass time:ProperInterval ;\n    sh:severity sh:Violation ;\n    sh:message \"R-DISC-03: An interval is bounded either by eras or by numeric positions, not both.\" ;\n    sh:not [ sh:and ( [ sh:or ( [ sh:property [ sh:path time:intervalStartedBy ; sh:minCount 1 ] ] [ sh:property [ sh:path time:intervalFinishedBy ; sh:minCount 1 ] ] ) ]\n                  [ sh:or ( [ sh:property [ sh:path time:hasBeginning ; sh:minCount 1 ] ] [ sh:property [ sh:path time:hasEnd ; sh:minCount 1 ] ] ) ] ) ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "instants",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "time:ProperInterval",
+        "time:hasBeginning": {
+          "@type": "time:Instant",
+          "time:inXSDDate": "2020-01-01"
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "both-groups",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "time:ProperInterval",
+        "time:intervalStartedBy": {
+          "@id": "https://example.org/i/1"
+        },
+        "time:hasEnd": {
+          "@type": "time:Instant",
+          "time:inXSDDate": "2021-01-01"
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

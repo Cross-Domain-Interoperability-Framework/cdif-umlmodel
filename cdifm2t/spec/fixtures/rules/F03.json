@@ -1,0 +1,225 @@
+{
+  "id": "F03",
+  "covers": [
+    "every value of P where (F) PRED",
+    "is a literal",
+    "not ( PRED )",
+    "matches pattern (value predicate)",
+    "SPARQL target for a context class (RT-08)"
+  ],
+  "source": "cdifCore.RuleInformation.ruleCORE10a",
+  "rule": "profile=cdifCore; appliesTo=cdif:Identifier; kind=consistency; severity=violation; then=\"every value of schema:propertyID where (is a literal) not (matches pattern \\\"^[A-Za-z][A-Za-z0-9+.-]*:\\S+$\\\")\"",
+  "appliesTo": "cdif.Identifier",
+  "modelFacts": {
+    "Type value": "schema:PropertyValue (rdfType), identity forbidden",
+    "reached by": "schema:identifier, schema:sameAs, cdif:identifier (via unions)",
+    "schema:propertyID": "unions.ResourceOrString [0..1]"
+  },
+  "expected": {
+    "jsonSchema": {
+      "properties": {
+        "schema:propertyID": {
+          "if": {
+            "type": "array"
+          },
+          "then": {
+            "items": {
+              "if": {
+                "anyOf": [
+                  {
+                    "type": [
+                      "string",
+                      "number",
+                      "boolean"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "@value"
+                    ]
+                  }
+                ]
+              },
+              "then": {
+                "not": {
+                  "if": {
+                    "type": "object"
+                  },
+                  "then": {
+                    "properties": {
+                      "@value": {
+                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                      }
+                    }
+                  },
+                  "else": {
+                    "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                  }
+                }
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "anyOf": [
+                {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "@value"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "not": {
+                "if": {
+                  "type": "object"
+                },
+                "then": {
+                  "properties": {
+                    "@value": {
+                      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                    }
+                  }
+                },
+                "else": {
+                  "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleCORE10a> a sh:NodeShape ;\n    sh:target [ a sh:SPARQLTarget ;\n        sh:prefixes <https://w3id.org/cdif/fixtures/prefixes> ;\n        sh:select \"\"\"SELECT DISTINCT ?this WHERE { ?s ?p ?this . VALUES ?p { schema:identifier schema:sameAs cdif:identifier } ?this a schema:PropertyValue . }\"\"\" ] ;\n    sh:severity sh:Violation ;\n    sh:message \"R-CORE-10a: A URI- or CURIE-like value of schema:propertyID is written as {\\\"@id\\\": ...}, not as a string.\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"R-CORE-10a: A URI- or CURIE-like value of schema:propertyID is written as {\\\"@id\\\": ...}, not as a string.\" ; sh:path schema:propertyID ;\n        sh:node [ sh:or ( [ sh:not [ sh:nodeKind sh:Literal ] ] [ sh:not [ sh:pattern \"^[A-Za-z][A-Za-z0-9+.-]*:\\\\S+$\" ] ] ) ] ] .\n\n<https://w3id.org/cdif/fixtures/prefixes> owl:imports sh: ;\n    sh:declare [ sh:prefix \"cdi\" ; sh:namespace \"http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"cdif\" ; sh:namespace \"https://w3id.org/cdif/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcat\" ; sh:namespace \"http://www.w3.org/ns/dcat#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dcterms\" ; sh:namespace \"http://purl.org/dc/terms/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"dqv\" ; sh:namespace \"http://www.w3.org/ns/dqv#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"geosparql\" ; sh:namespace \"http://www.opengis.net/ont/geosparql#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"prov\" ; sh:namespace \"http://www.w3.org/ns/prov#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"schema\" ; sh:namespace \"http://schema.org/\"^^xsd:anyURI ] ,\n        [ sh:prefix \"sf\" ; sh:namespace \"http://www.opengis.net/ont/sf#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"skos\" ; sh:namespace \"http://www.w3.org/2004/02/skos/core#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"spdx\" ; sh:namespace \"http://spdx.org/rdf/terms#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"time\" ; sh:namespace \"http://www.w3.org/2006/time#\"^^xsd:anyURI ] ,\n        [ sh:prefix \"xsd\" ; sh:namespace \"http://www.w3.org/2001/XMLSchema#\"^^xsd:anyURI ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "iri-object",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:identifier": {
+          "@type": "schema:PropertyValue",
+          "schema:propertyID": {
+            "@id": "https://registry.identifiers.org/registry/doi"
+          },
+          "schema:value": "10.1/x"
+        }
+      },
+      "focus": "/schema:identifier",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "plain-name",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:identifier": {
+          "@type": "schema:PropertyValue",
+          "schema:propertyID": "DOI",
+          "schema:value": "10.1/x"
+        }
+      },
+      "focus": "/schema:identifier",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "curie-as-string",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:identifier": {
+          "@type": "schema:PropertyValue",
+          "schema:propertyID": "doi:registry",
+          "schema:value": "10.1/x"
+        }
+      },
+      "focus": "/schema:identifier",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "JSON Schema: the subschema sits in the cdif.Identifier entry; the test applies it at the focus pointer.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

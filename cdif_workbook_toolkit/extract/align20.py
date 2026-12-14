@@ -1,13 +1,13 @@
-"""Helpers for the apply_align20_*.py scripts (decision D82: align the model with the CDIF 2.0 schemas, as classified
+"""Helpers for the apply_align20_*.py scripts (decision D87: align the model with the CDIF 2.0 schemas, as classified
 in align-2.0/report.md and confirmed in align-2.0/align_new_review.csv). Each script loads the sheets, edits rows and
-writes them back; every edited row gets Status decided, D82 in Decision refs and a Resolution text citing the review
+writes them back; every edited row gets Status decided, D87 in Decision refs and a Resolution text citing the review
 row (C#, S#, H#, R-*) or 'ALIGN-NEW (8 Dec)' for a 2.0 change confirmed by the maintainer."""
 import csv, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..'); SRC = os.path.join(ROOT, 'workbook_src')
 sys.path.insert(0, ROOT)
 from wb_schema import SHEETS  # noqa: E402
 
-D = 'D82'
+D = 'D87'
 
 
 class Book:

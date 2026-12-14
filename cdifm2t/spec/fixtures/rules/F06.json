@@ -1,0 +1,248 @@
+{
+  "id": "F06",
+  "covers": [
+    "profiles A and B composed",
+    "@type contains X",
+    "every item of P where (C)"
+  ],
+  "source": "cdifDataDescription.RuleInformation.ruleDD09",
+  "rule": "profile=cdifDataDescription; appliesTo=schema:Dataset; kind=conditional; severity=violation; if=profiles cdifDiscovery and cdifDataDescription composed; then=every item of schema:variableMeasured where (@type contains cdi:InstanceVariable and @type contains schema:PropertyValue)",
+  "appliesTo": "schema.Dataset",
+  "modelFacts": {
+    "placement": "entry points whose composition holds cdifDiscovery and cdifDataDescription: cdifDataStructure",
+    "schema:variableMeasured": "unions.VariableMeasuredOrInstanceVariable [0..*] composite"
+  },
+  "expected": {
+    "jsonSchema": {
+      "placement": "cdifDataStructure.entry.schema.json allOf, applied to the schema.Dataset closed entry",
+      "schema": {
+        "properties": {
+          "schema:variableMeasured": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/reference"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "if": {
+                              "type": "array"
+                            },
+                            "then": {
+                              "contains": {
+                                "enum": [
+                                  "cdi:InstanceVariable",
+                                  "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                                ]
+                              }
+                            },
+                            "else": {
+                              "enum": [
+                                "cdi:InstanceVariable",
+                                "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "if": {
+                              "type": "array"
+                            },
+                            "then": {
+                              "contains": {
+                                "enum": [
+                                  "schema:PropertyValue",
+                                  "http://schema.org/PropertyValue"
+                                ]
+                              }
+                            },
+                            "else": {
+                              "enum": [
+                                "schema:PropertyValue",
+                                "http://schema.org/PropertyValue"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/reference"
+                },
+                {
+                  "allOf": [
+                    {
+                      "required": [
+                        "@type"
+                      ],
+                      "properties": {
+                        "@type": {
+                          "if": {
+                            "type": "array"
+                          },
+                          "then": {
+                            "contains": {
+                              "enum": [
+                                "cdi:InstanceVariable",
+                                "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                              ]
+                            }
+                          },
+                          "else": {
+                            "enum": [
+                              "cdi:InstanceVariable",
+                              "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "@type"
+                      ],
+                      "properties": {
+                        "@type": {
+                          "if": {
+                            "type": "array"
+                          },
+                          "then": {
+                            "contains": {
+                              "enum": [
+                                "schema:PropertyValue",
+                                "http://schema.org/PropertyValue"
+                              ]
+                            }
+                          },
+                          "else": {
+                            "enum": [
+                              "schema:PropertyValue",
+                              "http://schema.org/PropertyValue"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/data_structure/1.1/shapes/entry#ruleDD09> a sh:NodeShape ;\n    sh:targetClass schema:Dataset ;\n    sh:severity sh:Violation ;\n    sh:message \"R-DD-09: In a record composing Discovery and Data Description, each variable is typed both ways.\" ;\n    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ]\n        [ sh:property [ sh:severity sh:Violation ; sh:message \"R-DD-09: In a record composing Discovery and Data Description, each variable is typed both ways.\" ; sh:path schema:variableMeasured ;\n        sh:node [ sh:and ( [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:InstanceVariable ] ] [ sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] ] ) ] ] ] ) .\n",
+    "pydantic": "evaluated in validate_entry for cdifDataStructure only"
+  },
+  "instances": [
+    {
+      "name": "co-typed",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@type": [
+              "cdi:InstanceVariable",
+              "schema:PropertyValue"
+            ],
+            "schema:name": "t"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "single-type",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@type": "schema:PropertyValue",
+            "schema:name": "t"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "Never emitted into the cdifDiscovery or cdifDataDescription artifacts (RT-04).",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

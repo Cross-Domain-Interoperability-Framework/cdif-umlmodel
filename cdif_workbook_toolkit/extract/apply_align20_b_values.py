@@ -1,4 +1,4 @@
-"""D82 group B (align-2.0): value types and embeddings, as the 2.0 schemas have them. Run after apply_align20_a_names.py.
+"""D87 group B (align-2.0): value types and embeddings, as the 2.0 schemas have them. Run after apply_align20_a_names.py.
 
 Review rows: S15 (semantic, hasIntendedDataType: any string), C7/S21 (cdif:for), S20/C6 (typeOfStatistic), S29 (roleName,
 linkRelationship), C16/S32 (schema:url: any URI scheme), S48 (Place name), C19/S39 (time:hasTRS); the rest are 2.0
@@ -47,12 +47,18 @@ b.set_prop('schema:Action', 'schema:object', f'an embedded schema:Thing, not an 
 for u in b.s['Unions']:
     if u['Union'] == 'unions:AnyAction':
         u['Embedding'] = 'embedded'
-        u['Notes'] = (u['Notes'] + ' ' if u['Notes'] else '') + f'D82: embedded only, as in 2.0 ({N}).'
+        u['Notes'] = (u['Notes'] + ' ' if u['Notes'] else '') + f'D87: embedded only, as in 2.0 ({N}).'
 b.note(b.cls('unions:AnyAction'), f'every alternative embedded (no bare @id), as in 2.0; {N}.')
 b.set_prop('schema:DefinedTerm', 'schema:inDefinedTermSet', f'a string or an @id reference, as in 2.0; {N}.',
            **{'Value type': 'unions:ResourceOrString'})
 b.set_prop('schema:Place', 'schema:name', 'S48 (review REJECT): a string or a DefinedTerm (gazetteer entry), as in 2.0.',
            **{'Value type': 'unions:DefinedTermOrString'})
+u = b.cls('unions:ResourceOrURI')        # dropped on main by review 2 (F46) because nothing used it; 2.0 needs it again
+u['Status'] = 'decided'
+b.note(u, 'used again: time:hasTRS and dcterms:relation are an @id reference or a URI string, as in 2.0.')
+for x in b.s['Unions']:
+    if x['Union'] == 'unions:ResourceOrURI':
+        x['Status'] = 'decided'
 b.set_prop('time:TimePosition', 'time:hasTRS', 'C19, S39 (review): an @id reference or a URI string, as in 2.0.',
            **{'Value type': 'unions:ResourceOrURI', 'Embedding': 'n/a'})
 b.set_prop('skos:Concept', 'skos:broader', f'an @id reference or an embedded Concept, as in 2.0; {N}.', Embedding='either')
@@ -62,4 +68,4 @@ for c in ('schema:Dataset', 'skos:ConceptScheme'):
                '2.0; an exception to the D35 serialization (@list) for harvested records.')
 
 b.save()
-print('D82 group B applied')
+print('D87 group B applied')

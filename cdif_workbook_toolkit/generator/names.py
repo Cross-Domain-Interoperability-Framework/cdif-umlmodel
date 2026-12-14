@@ -27,6 +27,20 @@ def pattern_attr(p: str) -> str:
     return n.lower() if n.isupper() else n[:1].lower() + n[1:]
 
 
+def literal_attr(enum: str, literal: str) -> str:
+    """D81 (3): LiteralInformation attribute of a literal whose serialized value differs from its name:
+    lowerCamel of the enumeration's local name + the literal name capitalised (cdif:XsdDataType anyURI -> xsdDataTypeAnyURI)."""
+    n = local(enum)
+    return n[:1].lower() + n[1:] + cap(literal)
+
+
+def property_attr(cls: str, prop: str) -> str:
+    """D82 (1): PropertyInformation attribute of a class property from another vocabulary: lowerCamel of the class's
+    local name + the property's local name capitalised (cdif:CatalogRecord schema:description -> catalogRecordDescription)."""
+    n = local(cls)
+    return n[:1].lower() + n[1:] + cap(local(prop))
+
+
 def rule_attr(rule_id: str) -> str:
     """D41 (5), GQ-10: rule + ID without R- and hyphens (R-DS-06 -> ruleDS06, R-CORE-10a -> ruleCORE10a)."""
     rid = rule_id[2:] if rule_id.startswith('R-') else rule_id
@@ -126,6 +140,7 @@ class Namer:
     def plan(self) -> list[Planned]:
         wb, out = self.wb, []
         add = lambda i, k, p, n, o: out.append(Planned(i, k, p, n, o))
+        lit_pkgs: set[str] = set()
         for t in TOP:
             add(t, 'package', '', t, 'D48')
         add('CDIFModels.PackageInformation', 'datatype', 'CDIFModels', 'PackageInformation', 'D65 (2)')
@@ -135,6 +150,7 @@ class Namer:
         # packages that own something (GQ-03): classes, catalogue entries, patterns, primitives
         owned = {self.pkg(c) for c in wb.classes} | {self.pkg(k) for k in wb.catalogue} | {self.pkg(p) for p in wb.patterns}
         owned |= {self.pkg(p) for p, v in PRIMITIVES.items() if v['package'] != 'UML'}
+        owned |= {wb.namespaces[x].xmi_prefix for x in wb.referenced_prefixes()}         # D84 (4): amends GQ-03
         for ns in wb.namespaces.values():
             if ns.xmi_prefix in owned:
                 add(ns.xmi_prefix, 'package', 'CDIFUniverse', ns.prefix, ns.where)
@@ -151,6 +167,11 @@ class Namer:
             add(f'patterns.PatternInformation.{pattern_attr(p.name)}', 'attribute', 'patterns', pattern_attr(p.name), p.where)
         if wb.patterns:
             add('patterns.PatternInformation', 'datatype', 'patterns', 'PatternInformation', 'Patterns')
+        from wb_schema import LEXICAL_PATTERNS                                                                  # D83 (1)
+        for t in LEXICAL_PATTERNS:
+            add(f'{self.pkg(t)}.PatternInformation.{pattern_attr(t)}', 'attribute', self.pkg(t), pattern_attr(t), 'wb_schema.LEXICAL_PATTERNS')
+        for pk in sorted({self.pkg(t) for t in LEXICAL_PATTERNS}):
+            add(f'{pk}.PatternInformation', 'datatype', pk, 'PatternInformation', 'wb_schema.LEXICAL_PATTERNS')
 
         # classes, attributes / ends, associations, dependencies
         for c in wb.classes.values():
@@ -159,6 +180,11 @@ class Namer:
             if c.kind == 'enumeration':
                 for l in wb.enums.get(c.name, []):
                     add(f'{cid}.{l.name}', 'literal', pk, l.name, l.where)
+                    if l.value and l.value != l.name:                                                   # D81 (3)
+                        la = literal_attr(c.name, l.name)
+                        add(f'{pk}.LiteralInformation.{la}', 'attribute', pk, la, l.where)
+                        if pk not in lit_pkgs:
+                            lit_pkgs.add(pk); add(f'{pk}.LiteralInformation', 'datatype', pk, 'LiteralInformation', 'Enumerations')
             if c.kind == 'union':
                 for a in wb.unions.get(c.name, []):
                     add(f'{cid}.{a.name}', 'end' if self.is_assoc(a.type) else 'attribute', pk, a.name, a.where)
@@ -189,6 +215,13 @@ class Namer:
         for (cls, vp), p in sorted(uses.items()):
             pk = self.pkg(cls); n = f'{local(cls)}_uses_{catalogue_class(vp)}'
             add(f'{pk}.{n}', 'dependency', pk, n, p.where)
+        prop_pkgs: set[str] = set()                                                                    # D82 (1)
+        for p in wb.properties.values():
+            if p.cls in wb.classes and prefix(p.name) != prefix(p.cls):
+                pk = self.pkg(p.cls); a = property_attr(p.cls, p.name)
+                if pk not in prop_pkgs:
+                    prop_pkgs.add(pk); add(f'{pk}.PropertyInformation', 'datatype', pk, 'PropertyInformation', 'Properties')
+                add(f'{pk}.PropertyInformation.{a}', 'attribute', pk, a, p.where)
 
         # catalogue classes (D15, GQ-17) and KeyInformation (D41 (4))
         for pfx in sorted({prefix(k) for k in wb.catalogue}):

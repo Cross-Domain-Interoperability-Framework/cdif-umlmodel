@@ -1,0 +1,1247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cdifManifest.schema.json",
+  "title": "CDIF Manifest 1.1 - profile schema",
+  "description": "Profile artifact of cdifManifest (https://w3id.org/cdif/manifest/1.1). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifManifest.entry.schema.json, which adds the profiles this one depends on (cdifCore), the closed check and the root check (D75 (1), D84 (2)). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThe CDIF Manifest profile (cdifManifest) — a simple profile to describe distributions that contain multiple files bundled in a single data download media object for distribution.",
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/schema.Dataset"
+        }
+      ]
+    }
+  ],
+  "$defs": {
+    "idRef": {
+      "type": "object",
+      "description": "A reference: an IRI node identifier only (D21, D55).",
+      "properties": {
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@id"
+      ],
+      "additionalProperties": false
+    },
+    "langString": {
+      "type": "object",
+      "description": "A language-tagged string (D25, D60 (2)): rdf:langString.",
+      "properties": {
+        "@value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "@language": {
+          "type": "string",
+          "pattern": "^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$"
+        }
+      },
+      "required": [
+        "@value",
+        "@language"
+      ]
+    },
+    "wktLiteral": {
+      "type": "object",
+      "description": "A GeoSPARQL WKT literal (D46, D50).",
+      "properties": {
+        "@type": {
+          "const": "geosparql:wktLiteral"
+        },
+        "@value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type",
+        "@value"
+      ]
+    },
+    "schema.DataDownload": {
+      "$comment": "class schema:DataDownload (Classes row 20)",
+      "type": "object",
+      "description": "file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.\n\nSource definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]\n\nRules (D84 (3)):\n- R-MF-01: A bundle distribution lists its member files. [violation, enforced]\n- R-MF-02: A file inside an archive is a MediaObject and not independently retrievable. [violation, enforced]\n- cdif:hasPhysicalMapping is recommended on schema:DataDownload in cdifManifest: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:DataDownload"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:DataDownload"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.MediaObject"
+          },
+          "uniqueItems": true
+        },
+        "cdif:hasPhysicalMapping": {
+          "description": "Distribution-level characterization — properties describing the physical file(s) on schema:distribution (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. Note on file-size properties. Earlier drafts defined cdif:fileSize / cdif:fileSizeUofM; t\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet_has_PhysicalMapping]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/cdif.PhysicalMapping"
+              },
+              {
+                "$ref": "#/$defs/cdif.TextMapping"
+              },
+              {
+                "$ref": "#/$defs/cdif.LocatorMapping"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "schema:size": {
+          "description": "Source definition: A standardized size of a product or creative work, specified either through a simple textual string (for example 'XL', '32Wx34L'), a QuantitativeValue with a unitCode, or a comprehensive and structured SizeSpecification; in other cases, the width, height, depth and weight properties may be more applicable. [schema.org: https://schema.org/size]",
+          "$ref": "#/$defs/schema.QuantitativeValue"
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "spdx:checksum": {
+          "description": "Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.\n\nSource definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]",
+          "$ref": "#/$defs/spdx.Checksum"
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "schema:hasPart"
+                ],
+                "properties": {
+                  "schema:hasPart": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "array",
+                          "maxItems": 0
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "@list"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "@list": {
+                                  "maxItems": 0
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "schema:hasPart": {
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "minItems": 1
+                    },
+                    "else": {
+                      "if": {
+                        "type": "object",
+                        "required": [
+                          "@list"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "@list": {
+                            "minItems": 1
+                          }
+                        }
+                      },
+                      "else": true
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "description": "R-MF-01: A bundle distribution lists its member files. [violation]"
+        },
+        {
+          "properties": {
+            "schema:hasPart": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "allOf": [
+                    {
+                      "required": [
+                        "@type"
+                      ],
+                      "properties": {
+                        "@type": {
+                          "allOf": [
+                            {
+                              "anyOf": [
+                                {
+                                  "const": "schema:MediaObject"
+                                },
+                                {
+                                  "type": "array",
+                                  "contains": {
+                                    "const": "schema:MediaObject"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "allOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "const": "schema:DataDownload"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "contains": {
+                                      "const": "schema:DataDownload"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "allOf": [
+                          {
+                            "required": [
+                              "@type"
+                            ],
+                            "properties": {
+                              "@type": {
+                                "allOf": [
+                                  {
+                                    "anyOf": [
+                                      {
+                                        "const": "schema:MediaObject"
+                                      },
+                                      {
+                                        "type": "array",
+                                        "contains": {
+                                          "const": "schema:MediaObject"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "not": {
+                              "required": [
+                                "@type"
+                              ],
+                              "properties": {
+                                "@type": {
+                                  "allOf": [
+                                    {
+                                      "anyOf": [
+                                        {
+                                          "const": "schema:DataDownload"
+                                        },
+                                        {
+                                          "type": "array",
+                                          "contains": {
+                                            "const": "schema:DataDownload"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "allOf": [
+                    {
+                      "required": [
+                        "@type"
+                      ],
+                      "properties": {
+                        "@type": {
+                          "allOf": [
+                            {
+                              "anyOf": [
+                                {
+                                  "const": "schema:MediaObject"
+                                },
+                                {
+                                  "type": "array",
+                                  "contains": {
+                                    "const": "schema:MediaObject"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "not": {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "allOf": [
+                              {
+                                "anyOf": [
+                                  {
+                                    "const": "schema:DataDownload"
+                                  },
+                                  {
+                                    "type": "array",
+                                    "contains": {
+                                      "const": "schema:DataDownload"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "description": "R-MF-02: A file inside an archive is a MediaObject and not independently retrievable. [violation]"
+        }
+      ]
+    },
+    "schema.Dataset": {
+      "$comment": "class schema:Dataset (Classes row 19)",
+      "type": "object",
+      "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nProfile notes (cdifManifest): Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/1.1) and declares schema:hasPart in the two places a package needs it — on the schema:Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)\n\nRules (D84 (3)):\n- A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Dataset"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Dataset"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:subjectOf": {
+          "description": "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]\n\nProfile note (cdifManifest): (required) conformance statement in the subjectOf/dcat:catalogRecord must include \"dcterms:conformsTo\" includes    \"https://w3id.org/cdif/manifest/1.1\"",
+          "$ref": "#/$defs/cdif.CatalogRecord"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DataDownload"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Dataset"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.MediaObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]\n\nProfile note (cdifManifest): A bundle distribution is marked positively, by including schema:Collection in its @type alongside schema:DataDownload. When that marker is present the distribution MUST carry schema:hasPart enumerating the member files, each a schema:MediaObject. The archive's media type goes in schema:encodingFormat and is not the trigger — an earlier version keyed off application/zip, which meant the rule silently failed to apply to tar, 7z, or any other bundle format.",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "@id",
+        "schema:subjectOf"
+      ],
+      "allOf": [
+        {
+          "properties": {
+            "schema:subjectOf": {
+              "anyOf": [
+                {
+                  "type": "array",
+                  "contains": {
+                    "properties": {
+                      "dcterms:conformsTo": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "contains": {
+                              "type": "object",
+                              "required": [
+                                "@id"
+                              ],
+                              "properties": {
+                                "@id": {
+                                  "enum": [
+                                    "https://w3id.org/cdif/manifest/1.1",
+                                    "cdif:manifest/1.1"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "@list": {
+                                    "contains": {
+                                      "type": "object",
+                                      "required": [
+                                        "@id"
+                                      ],
+                                      "properties": {
+                                        "@id": {
+                                          "enum": [
+                                            "https://w3id.org/cdif/manifest/1.1",
+                                            "cdif:manifest/1.1"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "not": {
+                                  "type": "array"
+                                }
+                              },
+                              {
+                                "not": {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "properties": {
+                                  "@id": {
+                                    "enum": [
+                                      "https://w3id.org/cdif/manifest/1.1",
+                                      "cdif:manifest/1.1"
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "dcterms:conformsTo"
+                    ]
+                  }
+                },
+                {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "@list"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "@list": {
+                          "contains": {
+                            "properties": {
+                              "dcterms:conformsTo": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "contains": {
+                                      "type": "object",
+                                      "required": [
+                                        "@id"
+                                      ],
+                                      "properties": {
+                                        "@id": {
+                                          "enum": [
+                                            "https://w3id.org/cdif/manifest/1.1",
+                                            "cdif:manifest/1.1"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "allOf": [
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@list"
+                                        ]
+                                      },
+                                      {
+                                        "properties": {
+                                          "@list": {
+                                            "contains": {
+                                              "type": "object",
+                                              "required": [
+                                                "@id"
+                                              ],
+                                              "properties": {
+                                                "@id": {
+                                                  "enum": [
+                                                    "https://w3id.org/cdif/manifest/1.1",
+                                                    "cdif:manifest/1.1"
+                                                  ]
+                                                }
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "allOf": [
+                                      {
+                                        "not": {
+                                          "type": "array"
+                                        }
+                                      },
+                                      {
+                                        "not": {
+                                          "type": "object",
+                                          "required": [
+                                            "@list"
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@id"
+                                        ],
+                                        "properties": {
+                                          "@id": {
+                                            "enum": [
+                                              "https://w3id.org/cdif/manifest/1.1",
+                                              "cdif:manifest/1.1"
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            },
+                            "required": [
+                              "dcterms:conformsTo"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "allOf": [
+                    {
+                      "not": {
+                        "type": "array"
+                      }
+                    },
+                    {
+                      "not": {
+                        "type": "object",
+                        "required": [
+                          "@list"
+                        ]
+                      }
+                    },
+                    {
+                      "properties": {
+                        "dcterms:conformsTo": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "contains": {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "properties": {
+                                  "@id": {
+                                    "enum": [
+                                      "https://w3id.org/cdif/manifest/1.1",
+                                      "cdif:manifest/1.1"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "allOf": [
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                },
+                                {
+                                  "properties": {
+                                    "@list": {
+                                      "contains": {
+                                        "type": "object",
+                                        "required": [
+                                          "@id"
+                                        ],
+                                        "properties": {
+                                          "@id": {
+                                            "enum": [
+                                              "https://w3id.org/cdif/manifest/1.1",
+                                              "cdif:manifest/1.1"
+                                            ]
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "allOf": [
+                                {
+                                  "not": {
+                                    "type": "array"
+                                  }
+                                },
+                                {
+                                  "not": {
+                                    "type": "object",
+                                    "required": [
+                                      "@list"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@id"
+                                  ],
+                                  "properties": {
+                                    "@id": {
+                                      "enum": [
+                                        "https://w3id.org/cdif/manifest/1.1",
+                                        "cdif:manifest/1.1"
+                                      ]
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "dcterms:conformsTo"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema:subjectOf"
+          ],
+          "description": "A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation]"
+        }
+      ]
+    },
+    "schema.MediaObject": {
+      "$comment": "class schema:MediaObject (Classes row 74)",
+      "type": "object",
+      "description": "Source definition: A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable dataset i.e. DataDownload. Note that a creative work may have many media objects associated with it on the same web page. For example, a page about a single song (MusicRecording) may have a music video (VideoObject), and a high and low bandwidth audio stream (2 AudioObject's). [schema.org: https://schema.org/MediaObject]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:MediaObject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:MediaObject"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "schema:size": {
+          "description": "Source definition: A standardized size of a product or creative work, specified either through a simple textual string (for example 'XL', '32Wx34L'), a QuantitativeValue with a unitCode, or a comprehensive and structured SizeSpecification; in other cases, the width, height, depth and weight properties may be more applicable. [schema.org: https://schema.org/size]",
+          "$ref": "#/$defs/schema.QuantitativeValue"
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "spdx:checksum": {
+          "description": "Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.\n\nSource definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]",
+          "$ref": "#/$defs/spdx.Checksum"
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name"
+      ]
+    },
+    "schema.QuantitativeValue": {
+      "$comment": "class schema:QuantitativeValue (Classes row 75)",
+      "type": "object",
+      "description": "object that specifies a numeric value and units of measure\n\nSource definition: A point value or interval for product characteristics and other purposes. [schema.org: https://schema.org/QuantitativeValue]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:QuantitativeValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:QuantitativeValue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:value": {
+          "description": "Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]",
+          "type": "number"
+        },
+        "schema:unitText": {
+          "description": "Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@type",
+        "schema:value"
+      ]
+    },
+    "spdx.Checksum": {
+      "$comment": "class spdx:Checksum (Classes row 43)",
+      "type": "object",
+      "description": "Source definition: A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "spdx:Checksum"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "spdx:Checksum"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "spdx:algorithm": {
+          "description": "Name or identifier for the algorithm used to calculate the checksum.\n\nSource definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]\n\nProfile note (cdifManifest): (Required) Name or identifier for the algorithm used to calculate the checksum. type: string",
+          "type": "string",
+          "minLength": 1
+        },
+        "spdx:checksumValue": {
+          "description": "the checksum string.\n\nSource definition: The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]\n\nProfile note (cdifManifest): (required) the checksum string. type: string",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^([0-9A-Fa-f]{2})*$"
+        }
+      },
+      "required": [
+        "@type",
+        "spdx:algorithm",
+        "spdx:checksumValue"
+      ]
+    },
+    "cdif.CatalogRecord": {
+      "$comment": "stub cdif:CatalogRecord (Classes row 45; A3)",
+      "type": "object",
+      "description": "cdif:CatalogRecord: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Dataset"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Dataset"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type",
+        "@id"
+      ]
+    },
+    "cdif.LocatorMapping": {
+      "$comment": "stub cdif:LocatorMapping (Classes row 70; A3)",
+      "type": "object",
+      "description": "cdif:LocatorMapping: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdif:LocatorMapping"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdif:LocatorMapping"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "cdif.PhysicalMapping": {
+      "$comment": "stub cdif:PhysicalMapping (Classes row 68; A3)",
+      "type": "object",
+      "description": "cdif:PhysicalMapping: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdif:PhysicalMapping"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdif:PhysicalMapping"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "cdif.TextMapping": {
+      "$comment": "stub cdif:TextMapping (Classes row 69; A3)",
+      "type": "object",
+      "description": "cdif:TextMapping: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdif:TextMapping"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdif:TextMapping"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.CreativeWork": {
+      "$comment": "stub schema:CreativeWork (Classes row 92; A3)",
+      "type": "object",
+      "description": "schema:CreativeWork: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:CreativeWork"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:CreativeWork"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.WebAPI": {
+      "$comment": "stub schema:WebAPI (Classes row 40; A3)",
+      "type": "object",
+      "description": "schema:WebAPI: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:WebAPI"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:WebAPI"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    }
+  }
+}

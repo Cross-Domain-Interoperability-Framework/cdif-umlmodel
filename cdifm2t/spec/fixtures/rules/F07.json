@@ -1,0 +1,405 @@
+{
+  "id": "F07",
+  "covers": [
+    "conditional (if/then)",
+    "some item of P where (C)",
+    "@type contains X",
+    "P present"
+  ],
+  "source": "cdifDataStructure.RuleInformation.ruleDS01",
+  "rule": "profile=cdifDataStructure; appliesTo=schema:Dataset; kind=conditional; severity=violation; if=schema:subjectOf/dcterms:conformsTo has value <https://w3id.org/cdif/data_structure/1.1>; then=some item of schema:distribution where (@type contains schema:DataDownload and cdif:isStructuredBy present)",
+  "appliesTo": "schema.Dataset",
+  "modelFacts": {
+    "schema:distribution": "unions.Distribution [0..*] composite"
+  },
+  "expected": {
+    "jsonSchema": {
+      "if": {
+        "required": [
+          "schema:subjectOf"
+        ],
+        "properties": {
+          "schema:subjectOf": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "contains": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/reference"
+                  },
+                  {
+                    "required": [
+                      "dcterms:conformsTo"
+                    ],
+                    "properties": {
+                      "dcterms:conformsTo": {
+                        "if": {
+                          "type": "array"
+                        },
+                        "then": {
+                          "contains": {
+                            "type": "object",
+                            "required": [
+                              "@id"
+                            ],
+                            "properties": {
+                              "@id": {
+                                "enum": [
+                                  "https://w3id.org/cdif/data_structure/1.1",
+                                  "cdif:data_structure/1.1"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "else": {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "properties": {
+                            "@id": {
+                              "enum": [
+                                "https://w3id.org/cdif/data_structure/1.1",
+                                "cdif:data_structure/1.1"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "else": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/reference"
+                },
+                {
+                  "required": [
+                    "dcterms:conformsTo"
+                  ],
+                  "properties": {
+                    "dcterms:conformsTo": {
+                      "if": {
+                        "type": "array"
+                      },
+                      "then": {
+                        "contains": {
+                          "type": "object",
+                          "required": [
+                            "@id"
+                          ],
+                          "properties": {
+                            "@id": {
+                              "enum": [
+                                "https://w3id.org/cdif/data_structure/1.1",
+                                "cdif:data_structure/1.1"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      "else": {
+                        "type": "object",
+                        "required": [
+                          "@id"
+                        ],
+                        "properties": {
+                          "@id": {
+                            "enum": [
+                              "https://w3id.org/cdif/data_structure/1.1",
+                              "cdif:data_structure/1.1"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "schema:distribution"
+        ],
+        "properties": {
+          "schema:distribution": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "contains": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/reference"
+                  },
+                  {
+                    "allOf": [
+                      {
+                        "required": [
+                          "@type"
+                        ],
+                        "properties": {
+                          "@type": {
+                            "if": {
+                              "type": "array"
+                            },
+                            "then": {
+                              "contains": {
+                                "enum": [
+                                  "schema:DataDownload",
+                                  "http://schema.org/DataDownload"
+                                ]
+                              }
+                            },
+                            "else": {
+                              "enum": [
+                                "schema:DataDownload",
+                                "http://schema.org/DataDownload"
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "required": [
+                          "cdif:isStructuredBy"
+                        ],
+                        "properties": {
+                          "cdif:isStructuredBy": {
+                            "if": {
+                              "type": "array"
+                            },
+                            "then": {
+                              "minItems": 1
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "else": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/reference"
+                },
+                {
+                  "allOf": [
+                    {
+                      "required": [
+                        "@type"
+                      ],
+                      "properties": {
+                        "@type": {
+                          "if": {
+                            "type": "array"
+                          },
+                          "then": {
+                            "contains": {
+                              "enum": [
+                                "schema:DataDownload",
+                                "http://schema.org/DataDownload"
+                              ]
+                            }
+                          },
+                          "else": {
+                            "enum": [
+                              "schema:DataDownload",
+                              "http://schema.org/DataDownload"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "required": [
+                        "cdif:isStructuredBy"
+                      ],
+                      "properties": {
+                        "cdif:isStructuredBy": {
+                          "if": {
+                            "type": "array"
+                          },
+                          "then": {
+                            "minItems": 1
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDS01> a sh:NodeShape ;\n    sh:targetClass schema:Dataset ;\n    sh:severity sh:Violation ;\n    sh:message \"R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure.\" ;\n    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ]\n        [ sh:or ( [ sh:not [ sh:property [ sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_structure/1.1> ] ] ]\n            [ sh:property [ sh:path schema:distribution ; sh:qualifiedMinCount 1 ;\n                sh:qualifiedValueShape [ sh:and ( [ sh:property [ sh:path rdf:type ; sh:hasValue schema:DataDownload ] ] [ sh:property [ sh:path cdif:isStructuredBy ; sh:minCount 1 ] ] ) ] ] ] ) ] ) .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "not-declared",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:subjectOf": {
+          "@type": "schema:Dataset",
+          "schema:additionalType": {
+            "@id": "dcat:CatalogRecord"
+          },
+          "schema:about": {
+            "@id": "https://example.org/ds/1"
+          },
+          "dcterms:conformsTo": {
+            "@id": "https://w3id.org/cdif/core/1.1"
+          }
+        }
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "declared-structured",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:subjectOf": {
+          "@type": "schema:Dataset",
+          "schema:additionalType": {
+            "@id": "dcat:CatalogRecord"
+          },
+          "schema:about": {
+            "@id": "https://example.org/ds/1"
+          },
+          "dcterms:conformsTo": {
+            "@id": "https://w3id.org/cdif/data_structure/1.1"
+          }
+        },
+        "schema:distribution": [
+          {
+            "@type": "schema:DataDownload",
+            "schema:contentUrl": "https://example.org/f.csv",
+            "cdif:isStructuredBy": {
+              "@type": "cdi:WideDataStructure"
+            }
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "declared-unstructured",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:subjectOf": {
+          "@type": "schema:Dataset",
+          "schema:additionalType": {
+            "@id": "dcat:CatalogRecord"
+          },
+          "schema:about": {
+            "@id": "https://example.org/ds/1"
+          },
+          "dcterms:conformsTo": {
+            "@id": "https://w3id.org/cdif/data_structure/1.1"
+          }
+        },
+        "schema:distribution": [
+          {
+            "@type": "schema:DataDownload",
+            "schema:contentUrl": "https://example.org/f.csv"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

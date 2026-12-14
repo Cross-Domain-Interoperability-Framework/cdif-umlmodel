@@ -22,7 +22,7 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 
 | Disposition | Meaning | Lines |
 |---|---|---|
-| KEEP | Keep the toolkit: the review row is DISCUSS or open | 17 |
+| KEEP | Keep the toolkit: the review row is DISCUSS or open | 18 |
 | 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 8 |
 | TOOLKIT-ONLY | No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 schemas are open) | 3 |
 | NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) | 37 |
@@ -30,12 +30,13 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 
 A line is one (kind, class, property); Profiles lists where it occurs. Kinds: schema.missing (the toolkit has it, 2.0 does not), schema.extra (2.0 has it, the toolkit does not), schema.multiplicity, schema.key, schema.class (a selected class with no node of its own in 2.0), shacl.*, and from stage 2 value.reference, value.object, value.literal, value.format, value.enum (see values.py; 2.0 and Toolkit list the value atoms, object @type values in brackets).
 
-## KEEP (17)
+## KEEP (18)
 
 Keep the toolkit: the review row is DISCUSS or open.
 
 | Class | Property | Kind | 2.0 | Toolkit | Profiles | Review | Proposed change / note |
 |---|---|---|---|---|---|---|---|
+| cdi:CategoryStatistics | cdif:statistic | schema.multiplicity | 1..* | 1..1 | DataDescription,DataStructure |  | D84 (1) and D52 (3) (main, 9 Dec): a CategoryStatistics carries one statistic; 2.0 allows an array (1..*) |
 | cdi:DescriptorVariable | cdif:usesConcept | value.literal | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, obj [skos:Concept] | DataStructure | C11 DISCUSS, C6 DISCUSS | DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0 |
 | cdi:InstanceVariable | cdif:usesConcept | value.literal | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, obj [skos:Concept] | DataDescription,DataStructure | C11 DISCUSS, C6 DISCUSS | DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0 |
 | cdi:RepresentedVariable | cdif:usesConcept | value.literal | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, obj [skos:Concept] | DataStructure | C11 DISCUSS, C6 DISCUSS | DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0 |
@@ -95,17 +96,17 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | cdi:DescriptorVariable | schema:unitCode | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:unitText | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:url | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
-| cdi:TabularTextDataSet | cdif:hasPhysicalMapping | shacl.extra | 1..* |  | DataDescription,DataStructure | H3 DONE | Rule R-DD-12: a tabular text distribution has cdif:hasPhysicalMapping (declared on schema:DataDownload) |
+| cdi:TabularTextDataSet | cdif:hasPhysicalMapping | shacl.extra | 1..* |  | DataDescription,DataStructure | H3 DONE | Rule R-DD-13: a tabular text distribution has cdif:hasPhysicalMapping (declared on schema:DataDownload) |
 | cdif:VariableMeasured |  | schema.class | no node | selected | DataDescription | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:AssessAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:ConsumeAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:ControlAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:CreateAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:DataDownload | cdif:hasPhysicalMapping | schema.missing |  | 0..* | Manifest |  | Manifest does not select it in 2.0; it comes from Data Description |
-| schema:DataDownload | cdif:isDelimited | schema.multiplicity | 1..1 | 0..1 | DataDescription,DataStructure | H3 DONE | TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32) — Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf) |
-| schema:DataDownload | cdif:isFixedWidth | schema.multiplicity | 1..1 | 0..1 | DataDescription,DataStructure | H3 DONE | See cdif:isDelimited — Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf) |
+| schema:DataDownload | cdif:isDelimited | schema.multiplicity | 1..1 | 0..1 | DataDescription,DataStructure | H3 DONE | TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32) — Toolkit done (D87 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-14 (2.0: oneOf) |
+| schema:DataDownload | cdif:isFixedWidth | schema.multiplicity | 1..1 | 0..1 | DataDescription,DataStructure | H3 DONE | See cdif:isDelimited — Toolkit done (D87 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-14 (2.0: oneOf) |
 | schema:DataDownload | schema:contentUrl | shacl.multiplicity | 1..* | 0..1 | Core,Discovery,DataDescription,DataStructure,Manifest |  | Rule R-CORE-15: a DataDownload that is not a collection and not the result of an action has schema:contentUrl, as the 2.0 SHACL target has it |
-| schema:Dataset | schema:creator | value.ordered | {object}, @id, $Person, $Organization | ordered (@list) | Core,Discovery,DataDescription,DataStructure,Manifest | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; D82 records that a plain array is also accepted (exception to the D35 @list serialization) |
+| schema:Dataset | schema:creator | value.ordered | {object}, @id, $Person, $Organization | ordered (@list) | Core,Discovery,DataDescription,DataStructure,Manifest | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; D87 records that a plain array is also accepted (exception to the D35 @list serialization) |
 | schema:DeleteAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:FindAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:InteractAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
@@ -121,7 +122,7 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | sf:MultiPolygon |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | sf:Point |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | sf:Polygon |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
-| skos:ConceptScheme | schema:creator | value.ordered | $creatorAgent, {object} | ordered (@list) | Codelist,ConceptScheme | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; D82 records that a plain array is also accepted (exception to the D35 @list serialization) |
+| skos:ConceptScheme | schema:creator | value.ordered | $creatorAgent, {object} | ordered (@list) | Codelist,ConceptScheme | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; D87 records that a plain array is also accepted (exception to the D35 @list serialization) |
 
 ## NO-CHANGE-TOOL (40)
 
@@ -187,23 +188,23 @@ From `other_map.csv` (edited by hand); Toolkit and 2.0 are filled in from `workb
 | R-DS-08 | KEEP | warning, decided: A foreign key has as many members as the primary key it references. |  | R-DS-06 OPEN | OPEN; not in 2.0 |
 | R-DS-10 | KEEP | warning, decided: The value component a descriptor refers to belongs to the same structure. |  | R-DS-06 OPEN | OPEN; the 2.0 Data Structure SHACL now checks it (refersTo a VariableValueComponent in the same structure) |
 | R-DS-09 | KEEP | violation, from IG: A represented variable has a definition or an external definition, not both. |  | S14 OPEN, C8 DISCUSS | DISCUSS / OPEN |
-| R-DD-10 | KEEP | violation, decided: The members of a dataset-level primary key are instance variables (DD IG l.69). |  | R-DD-10 OPEN | OPEN |
+| R-DD-10 | KEEP | violation, decided: The members of a dataset-level primary key are instance variables. |  | R-DD-10 OPEN | OPEN |
 | R-DS-11 | KEEP | violation, decided: The members of a structure's primary and foreign keys are represented variables (DS IG). |  | R-DD-10 OPEN | OPEN |
 | R-CORE-04 | SAME | violation, from IG: An organization needs a name or an identifier. |  | R-CORE-04 ACCEPT | 2.0: Organization needs a non-empty name or an identifier |
-| R-CORE-08 | SAME | violation, from IG: The catalog record declares conformance to CDIF Core. The same rule for the other profiles is generated from the Profiles sheet (conformsTo). |  | R-CORE-08 ACCEPT, C13 ACCEPT | 2.0 SHACL: each profile's catalogue record declares its /2.0 conformance URI |
-| R-CORE-10a | SAME | violation, decided: A URI- or CURIE-like value of schema:propertyID is written as {"@id": ...}, not as a string (Core IG l.73-82). |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | C18: 2.0 has the same test as its own shapes (PropertyIDUriShouldBeIRIShape, AdditionalTypeUriShouldBeIRIShape); 2.0 also accepts a DefinedTerm |
-| R-CORE-10b | SAME | violation, decided: A URI- or CURIE-like value of schema:propertyID is written as {"@id": ...}, not as a string (Core IG l.73-82). |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
-| R-CORE-10c | SAME | violation, decided: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string (Core IG l.73-82). |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
-| R-CORE-10d | SAME | violation, decided: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string (Core IG l.73-82). |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
-| R-CORE-10e | SAME | violation, decided: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string (Core IG l.73-82). |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
+| R-CORE-08 | SAME | violation, from IG: The catalog record declares conformance to CDIF Core. |  | R-CORE-08 ACCEPT, C13 ACCEPT | 2.0 SHACL: each profile's catalogue record declares its /2.0 conformance URI |
+| R-CORE-10a | SAME | violation, decided: A URI- or CURIE-like value of schema:propertyID is written as {"@id": ...}, not as a string. |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | C18: 2.0 has the same test as its own shapes (PropertyIDUriShouldBeIRIShape, AdditionalTypeUriShouldBeIRIShape); 2.0 also accepts a DefinedTerm |
+| R-CORE-10b | SAME | violation, decided: A URI- or CURIE-like value of schema:propertyID is written as {"@id": ...}, not as a string. |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
+| R-CORE-10c | SAME | violation, decided: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string. |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
+| R-CORE-10d | SAME | violation, decided: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string. |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
+| R-CORE-10e | SAME | violation, decided: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string. |  | R-CORE-10a ACCEPT, C18 ACCEPT-PART | See R-CORE-10a |
 | R-CORE-11 | SAME | violation, decided: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI). |  | S36 ACCEPT | 2.0: dcat:CatalogRecord as an IRI reference in schema:additionalType |
 | R-DISC-04 | SAME | violation, decided: An interval has at least one bound. |  | S42 ACCEPT | 2.0: an interval needs at least one bound |
 | R-DISC-05 | SAME | warning, decided: The WKT of a sf:Point starts with the keyword POINT (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). |  | R-DISC-05 ACCEPT | 2.0: one shape checks the WKT keyword against the sf: type |
 | R-DD-01 | SAME | violation, from IG: A record declaring Data Description conformance describes at least one variable. |  | C14 ACCEPT, S22 DONE |  |
 | R-CS-04 | SAME | violation, decided: At most one prefLabel per language (SKOS integrity condition S14). |  | R-CS-04 ACCEPT | 2.0: sh:uniqueLang |
-| R-CS-05 | SAME | violation, decided: At most one prefLabel per language on the concept scheme (Concept Scheme IG l.96). |  | R-CS-04 ACCEPT | 2.0: sh:uniqueLang |
+| R-CS-05 | SAME | violation, decided: At most one prefLabel per language on the concept scheme. |  | R-CS-04 ACCEPT | 2.0: sh:uniqueLang |
 | R-CL-03 | SAME | violation, decided: At most one prefLabel per language on a concept (Codelist IG). |  | R-CS-04 ACCEPT | 2.0: sh:uniqueLang |
-| R-CL-04 | SAME | violation, decided: At most one prefLabel per language on the codelist (Codelist IG l.72). |  | R-CS-04 ACCEPT | 2.0: sh:uniqueLang |
+| R-CL-04 | SAME | violation, decided: At most one prefLabel per language on the codelist. |  | R-CS-04 ACCEPT | 2.0: sh:uniqueLang |
 | D40 | KEEP | not in rules.csv |  | D40 OPEN | OPEN: context classes reached by sh:node |
 
 ## Review rows with no difference

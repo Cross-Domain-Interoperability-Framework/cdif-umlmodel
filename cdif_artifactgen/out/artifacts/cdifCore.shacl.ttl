@@ -1,0 +1,2521 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/cdif/core/1.1/shapes#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/cdif/core/1.1/shapes>
+    a owl:Ontology ;
+    rdfs:label "CDIF Core 1.1 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifCore (https://w3id.org/cdif/core/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/core/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+
+shp:cdif_ActionEntryPoint
+    a sh:NodeShape ;
+    rdfs:label "cdif:ActionEntryPoint" ;
+    sh:description """The target of a schema:Action: the URL template for invoking the action, with HTTP method and content type (D33). Serialized as schema:EntryPoint.
+
+Source definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:EntryPoint
+    ] ,
+        [
+        sh:path schema:urlTemplate ;
+        sh:name "schema:urlTemplate" ;
+        sh:description "Source definition: An url template (RFC6570) that will be used to construct the target of the execution of the action. [schema.org: https://schema.org/urlTemplate]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:httpMethod ;
+        sh:name "schema:httpMethod" ;
+        sh:description "Source definition: An HTTP method that specifies the appropriate HTTP method for a request to an HTTP EntryPoint. Values are capitalized strings as used in HTTP. [schema.org: https://schema.org/httpMethod]" ;
+        sh:in ( "GET" "PUT" "POST" "PATCH" "DELETE" "COPY" "HEAD" "OPTIONS" "PROPFIND" )
+    ] ,
+        [
+        sh:path schema:contentType ;
+        sh:name "schema:contentType" ;
+        sh:description "Source definition: The supported content type(s) for an EntryPoint response. [schema.org: https://schema.org/contentType]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:cdif_CatalogRecord
+    a sh:NodeShape ;
+    rdfs:label "cdif:CatalogRecord" ;
+    sh:description """This is the class used to provide information about the metadata record itself.
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path dcterms:conformsTo ;
+        sh:name "dcterms:conformsTo" ;
+        sh:description """Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.
+
+Source definition: An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]""" ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:maintainer ;
+        sh:name "schema:maintainer" ;
+        sh:description "Source definition: A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on \"upstream\" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:sdDatePublished ;
+        sh:name "schema:sdDatePublished" ;
+        sh:description "Source definition: Indicates the date on which the current structured data was generated / published. Typically used alongside sdPublisher. [schema.org: https://schema.org/sdDatePublished]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:date
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:includedInDataCatalog ;
+        sh:name "schema:includedInDataCatalog" ;
+        sh:description "Source definition: A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataCatalog
+    ] .
+
+shp:cdif_Contributor
+    a sh:NodeShape ;
+    rdfs:label "cdif:Contributor" ;
+    sh:description """For more granularity on how an agent contributed to a resource, use schema:Role. The schema.org documentation does not state that the Role type is an expected data type for the contributor property, but that is addressed in this blog post (http://blog.schema.org/2014/06/introducing-role.html). see also ESIPfed Science on Schema.org roles of people note (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#roles-of-people).
+
+Source definition: Represents additional information about a relationship or property. For example a Role can be used to say that a 'member' role linking some SportsTeam to a player occurred during a particular time period. Or that a Person's 'actor' role in a Movie was for some particular characterName. Such properties can be attached to a Role entity, which is then associated with the main entities using ordinary properties like 'member' or 'actor'. See also blog post. [schema.org: https://schema.org/Role]""" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Role
+    ] ,
+        [
+        sh:path schema:roleName ;
+        sh:name "schema:roleName" ;
+        sh:description "Source definition: A role played, performed or filled by a person or organization. For example, the team of creators for a comic book might fill the roles named 'inker', 'penciller', and 'letterer'; or an athlete in a SportsTeam might play in the position named 'Quarterback'. [schema.org: https://schema.org/roleName]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:contributor ;
+        sh:name "schema:contributor" ;
+        sh:description "Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:cdif_Identifier
+    a sh:NodeShape ;
+    rdfs:label "cdif:Identifier" ;
+    sh:description """Identifier of a component or variable in a global context.
+
+Source definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] ,
+        [
+        sh:path schema:value ;
+        sh:name "schema:value" ;
+        sh:description "Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string
+            ] ) ;
+        sh:pattern "^https?://[^\\s]+$" ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:propertyID ;
+        sh:name "schema:propertyID" ;
+        sh:description "Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:cdif_LabeledLink
+    a sh:NodeShape ;
+    rdfs:label "cdif:LabeledLink" ;
+    sh:description "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string
+            ] ) ;
+        sh:pattern "^https?://[^\\s]+$" ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:cdif_LinkEntryPoint
+    a sh:NodeShape ;
+    rdfs:label "cdif:LinkEntryPoint" ;
+    sh:description """Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
+
+Source definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:EntryPoint
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string
+            ] ) ;
+        sh:pattern "^https?://[^\\s]+$" ;
+        sh:minLength 1
+    ] .
+
+shp:prov_Activity
+    a sh:NodeShape ;
+    rdfs:label "prov:Activity" ;
+    sh:description "Source definition: An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities. [PROV-O 2013: http://www.w3.org/ns/prov#Activity]" ;
+    sh:targetClass prov:Activity ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue prov:Activity
+    ] ,
+        [
+        sh:path prov:used ;
+        sh:name "prov:used" ;
+        sh:description "Source definition: (definition of the qualified class prov:Usage) Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity. [PROV-O 2013: http://www.w3.org/ns/prov#used]" ;
+        sh:or ( [
+                sh:node shp:prov_Entity-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:schema_Action
+    a sh:NodeShape ;
+    rdfs:label "schema:Action" ;
+    sh:description "Source definition: An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce a result. Specific action sub-type documentation specifies the exact expectation of each argument/role. See also blog post and Actions overview document. [schema.org: https://schema.org/Action]" ;
+    sh:targetClass schema:Action ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Action
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_AssessAction
+    a sh:NodeShape ;
+    rdfs:label "schema:AssessAction" ;
+    sh:description "Source definition: The act of forming one's opinion, reaction or sentiment. [schema.org: https://schema.org/AssessAction]" ;
+    sh:targetClass schema:AssessAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:AssessAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_ConsumeAction
+    a sh:NodeShape ;
+    rdfs:label "schema:ConsumeAction" ;
+    sh:description "Source definition: The act of ingesting information/resources/food. [schema.org: https://schema.org/ConsumeAction]" ;
+    sh:targetClass schema:ConsumeAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:ConsumeAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_ContactPoint
+    a sh:NodeShape ;
+    rdfs:label "schema:ContactPoint" ;
+    sh:description """Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.
+
+Source definition: A contact point&#x2014;for example, a Customer Complaints department. [schema.org: https://schema.org/ContactPoint]""" ;
+    sh:targetClass schema:ContactPoint ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:ContactPoint
+    ] ,
+        [
+        sh:path schema:email ;
+        sh:name "schema:email" ;
+        sh:description "Source definition: Email address. [schema.org: https://schema.org/email]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$" ;
+        sh:minLength 1
+    ] .
+
+shp:schema_ControlAction
+    a sh:NodeShape ;
+    rdfs:label "schema:ControlAction" ;
+    sh:description "Source definition: An agent controls a device or application. [schema.org: https://schema.org/ControlAction]" ;
+    sh:targetClass schema:ControlAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:ControlAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_CreateAction
+    a sh:NodeShape ;
+    rdfs:label "schema:CreateAction" ;
+    sh:description "Source definition: The act of deliberately creating/producing/generating/building a result out of the agent. [schema.org: https://schema.org/CreateAction]" ;
+    sh:targetClass schema:CreateAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreateAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_DataCatalog
+    a sh:NodeShape ;
+    rdfs:label "schema:DataCatalog" ;
+    sh:description """An accessible collection of data. The data might be metadata (about other resources) or datasets.
+
+Source definition: A collection of datasets. [schema.org: https://schema.org/DataCatalog]""" ;
+    sh:targetClass schema:DataCatalog ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DataCatalog
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string
+            ] ) ;
+        sh:pattern "^https?://[^\\s]+$" ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "schema:DataDownload" ;
+    sh:description """file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.
+
+Source definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]""" ;
+    sh:targetClass schema:DataDownload ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DataDownload
+    ] ,
+        [
+        sh:path schema:contentUrl ;
+        sh:name "schema:contentUrl" ;
+        sh:description "Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description """Source definition: The name of the item. [schema.org: https://schema.org/name]
+
+Profile note (cdifCore): String to identify this download option in user interface""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description """Source definition: A description of the item. [schema.org: https://schema.org/description]
+
+Profile note (cdifCore): string providing information to document this download option in user interface""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description """Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]
+
+Profile note (cdifCore): Identifier for format from a registry""" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path spdx:checksum ;
+        sh:name "spdx:checksum" ;
+        sh:description """Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.
+
+Source definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]""" ;
+        sh:maxCount 1 ;
+        sh:node shp:spdx_Checksum
+    ] ,
+        [
+        sh:path dcterms:conformsTo ;
+        sh:name "dcterms:conformsTo" ;
+        sh:description """Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.
+
+Source definition: An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]""" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:contentSize ;
+        sh:name "schema:contentSize" ;
+        sh:description "Source definition: File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset" ;
+    sh:description """A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]
+
+Profile notes (cdifCore): This profile applies to description of resources that can be described using the properties defined in the CDIF core information model. For implementation using the schema.org vocabulary, these are typed as schema:Dataset.""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI
+            ] )
+    ] ,
+        [
+        sh:path schema:subjectOf ;
+        sh:name "schema:subjectOf" ;
+        sh:description "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_CatalogRecord
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:sameAs ;
+        sh:name "schema:sameAs" ;
+        sh:description "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]" ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:version ;
+        sh:name "schema:version" ;
+        sh:description "Source definition: The version of the CreativeWork embodied by a specified resource. [schema.org: https://schema.org/version]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:decimal
+                    ] [
+                        sh:datatype xsd:integer
+                    ] [
+                        sh:datatype xsd:double
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:inLanguage ;
+        sh:name "schema:inLanguage" ;
+        sh:description "Source definition: The language of the content or performance or used in an action. Please use one of the language codes from the IETF BCP 47 standard. See also availableLanguage. [schema.org: https://schema.org/inLanguage]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:datePublished ;
+        sh:name "schema:datePublished" ;
+        sh:description "Source definition: Date of first publication or broadcast. For example the date a CreativeWork was broadcast or a Certification was issued. [schema.org: https://schema.org/datePublished]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:relatedLink ;
+        sh:name "schema:relatedLink" ;
+        sh:description "Source definition: A link related to this web page, for example to other related web pages. [schema.org: https://schema.org/relatedLink]" ;
+        sh:node shp:schema_LinkRole
+    ] ,
+        [
+        sh:path schema:publishingPrinciples ;
+        sh:name "schema:publishingPrinciples" ;
+        sh:description "Source definition: The publishingPrinciples property indicates (typically via URL) a document describing the editorial principles of an Organization (or individual, e.g. a Person writing a blog) that relate to their activities as a publisher, e.g. ethics or diversity policies. When applied to a CreativeWork (e.g. NewsArticle) the principles are those of the party primarily responsible for the creation of the CreativeWork. While such policies are most typically expressed in natural language, sometimes related information (e.g. indicating a funder) can be expressed using schema.org terminology. [schema.org: https://schema.org/publishingPrinciples]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:keywords ;
+        sh:name "schema:keywords" ;
+        sh:description "Source definition: Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:creator ;
+        sh:name "schema:creator" ;
+        sh:description "Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ;
+        sh:maxCount 1
+    ] ,
+        [
+        sh:path ( schema:creator [
+                sh:zeroOrMorePath rdf:rest
+            ] rdf:first ) ;
+        sh:name "schema:creator (list members)" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:contributor ;
+        sh:name "schema:contributor" ;
+        sh:description "Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:node shp:cdif_Contributor
+            ] )
+    ] ,
+        [
+        sh:path schema:publisher ;
+        sh:name "schema:publisher" ;
+        sh:description "Source definition: The publisher of the article in question. [schema.org: https://schema.org/publisher]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:funding ;
+        sh:name "schema:funding" ;
+        sh:description "Source definition: A Grant that directly or indirectly provide funding or sponsorship for this item. See also ownershipFundingInfo. [schema.org: https://schema.org/funding]" ;
+        sh:node shp:schema_MonetaryGrant
+    ] ,
+        [
+        sh:path prov:wasGeneratedBy ;
+        sh:name "prov:wasGeneratedBy" ;
+        sh:description """For Discovery profile provide brief information about instruments, software or experimental protocols used, using the value of prov:used either a string or object reference.
+
+Source definition: (definition of the qualified class prov:Generation) Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation. [PROV-O 2013: http://www.w3.org/ns/prov#wasGeneratedBy]""" ;
+        sh:node shp:prov_Activity
+    ] ,
+        [
+        sh:path prov:wasDerivedFrom ;
+        sh:name "prov:wasDerivedFrom" ;
+        sh:description """Brief information about sources of data used in aggregate datasets. String bibliographic citations, URIs as object references, or LabeledLink, implemented as schema:CreativeWork, to provide a title, description and URL.
+
+Source definition: A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. [PROV-O 2013: http://www.w3.org/ns/prov#wasDerivedFrom]""" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:schema_Dataset-target
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset (target, D59 (1))" ;
+    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:node shp:schema_Dataset
+        ] ) .
+
+shp:schema_DefinedTerm
+    a sh:NodeShape ;
+    rdfs:label "schema:DefinedTerm" ;
+    sh:description """A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.
+
+Source definition: A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]""" ;
+    sh:targetClass schema:DefinedTerm ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DefinedTerm
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:termCode ;
+        sh:name "schema:termCode" ;
+        sh:description "Source definition: A code that identifies this DefinedTerm within a DefinedTermSet. [schema.org: https://schema.org/termCode]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:inDefinedTermSet ;
+        sh:name "schema:inDefinedTermSet" ;
+        sh:description "Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:schema_DeleteAction
+    a sh:NodeShape ;
+    rdfs:label "schema:DeleteAction" ;
+    sh:description "Source definition: The act of editing a recipient by removing one of its objects. [schema.org: https://schema.org/DeleteAction]" ;
+    sh:targetClass schema:DeleteAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DeleteAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_FindAction
+    a sh:NodeShape ;
+    rdfs:label "schema:FindAction" ;
+    sh:description "Source definition: The act of finding an object. Related actions: * SearchAction: FindAction is generally lead by a SearchAction, but not necessarily. [schema.org: https://schema.org/FindAction]" ;
+    sh:targetClass schema:FindAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:FindAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_InteractAction
+    a sh:NodeShape ;
+    rdfs:label "schema:InteractAction" ;
+    sh:description "Source definition: The act of interacting with another person or organization. [schema.org: https://schema.org/InteractAction]" ;
+    sh:targetClass schema:InteractAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:InteractAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_LinkRole
+    a sh:NodeShape ;
+    rdfs:label "schema:LinkRole" ;
+    sh:description """This is the type used for links that have an associated semantic conveyed by the linkRelationship.
+
+Source definition: A Role that represents a Web link, e.g. as expressed via the 'url' property. Its linkRelationship property can indicate URL-based and plain textual link types, e.g. those in IANA link registry or others such as 'amphtml'. This structure provides a placeholder where details from HTML's link element can be represented outside of HTML, e.g. in JSON-LD feeds. [schema.org: https://schema.org/LinkRole]""" ;
+    sh:targetClass schema:LinkRole ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:LinkRole
+    ] ,
+        [
+        sh:path schema:linkRelationship ;
+        sh:name "schema:linkRelationship" ;
+        sh:description "Source definition: Indicates the relationship type of a Web link. [schema.org: https://schema.org/linkRelationship]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_LinkEntryPoint
+    ] .
+
+shp:schema_MonetaryGrant
+    a sh:NodeShape ;
+    rdfs:label "schema:MonetaryGrant" ;
+    sh:description "Source definition: A monetary grant. [schema.org: https://schema.org/MonetaryGrant]" ;
+    sh:targetClass schema:MonetaryGrant ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:MonetaryGrant
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:funder ;
+        sh:name "schema:funder" ;
+        sh:description "Source definition: A person or organization that supports (sponsors) something through some kind of financial contribution. [schema.org: https://schema.org/funder]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:schema_MoveAction
+    a sh:NodeShape ;
+    rdfs:label "schema:MoveAction" ;
+    sh:description "Source definition: The act of an agent relocating to a place. Related actions: * TransferAction: Unlike TransferAction, the subject of the move is a living Person or Organization rather than an inanimate object. [schema.org: https://schema.org/MoveAction]" ;
+    sh:targetClass schema:MoveAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:MoveAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_Organization
+    a sh:NodeShape ;
+    rdfs:label "schema:Organization" ;
+    sh:description "Source definition: An organization such as a school, NGO, corporation, club, etc. [schema.org: https://schema.org/Organization]" ;
+    sh:targetClass schema:Organization ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Organization
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:alternateName ;
+        sh:name "schema:alternateName" ;
+        sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:sameAs ;
+        sh:name "schema:sameAs" ;
+        sh:description "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]" ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:schema_Person
+    a sh:NodeShape ;
+    rdfs:label "schema:Person" ;
+    sh:description """Object representing a person.
+
+Source definition: A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Person]""" ;
+    sh:targetClass schema:Person ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Person
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:alternateName ;
+        sh:name "schema:alternateName" ;
+        sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:affiliation ;
+        sh:name "schema:affiliation" ;
+        sh:description "Source definition: An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_Organization
+    ] ,
+        [
+        sh:path schema:contactPoint ;
+        sh:name "schema:contactPoint" ;
+        sh:description "Source definition: A contact point for a person or organization. [schema.org: https://schema.org/contactPoint]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_ContactPoint
+    ] ,
+        [
+        sh:path schema:sameAs ;
+        sh:name "schema:sameAs" ;
+        sh:description "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]" ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:schema_PlayAction
+    a sh:NodeShape ;
+    rdfs:label "schema:PlayAction" ;
+    sh:description "Source definition: The act of playing/exercising/training/performing for enjoyment, leisure, recreation, competition or exercise. Related actions: * ListenAction: Unlike ListenAction (which is under ConsumeAction), PlayAction refers to performing for an audience or at an event, rather than consuming music. * WatchAction: Unlike WatchAction (which is under ConsumeAction), PlayAction refers to showing/displaying for an audience or at an event, rather than consuming visual content. [schema.org: https://schema.org/PlayAction]" ;
+    sh:targetClass schema:PlayAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PlayAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_PropertyValueSpecification
+    a sh:NodeShape ;
+    rdfs:label "schema:PropertyValueSpecification" ;
+    sh:description """Description of the kind of value expected for a parameter value.
+
+Source definition: A Property value specification. [schema.org: https://schema.org/PropertyValueSpecification]""" ;
+    sh:targetClass schema:PropertyValueSpecification ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValueSpecification
+    ] ,
+        [
+        sh:path schema:valueName ;
+        sh:name "schema:valueName" ;
+        sh:description "Source definition: Indicates the name of the PropertyValueSpecification to be used in URL templates and form encoding in a manner analogous to HTML's input@name. [schema.org: https://schema.org/valueName]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:valueRequired ;
+        sh:name "schema:valueRequired" ;
+        sh:description "Source definition: Whether the property must be filled in to complete the action. Default is false. [schema.org: https://schema.org/valueRequired]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path schema:valuePattern ;
+        sh:name "schema:valuePattern" ;
+        sh:description "Source definition: Specifies a regular expression for testing literal values according to the HTML spec. [schema.org: https://schema.org/valuePattern]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:schema_SearchAction
+    a sh:NodeShape ;
+    rdfs:label "schema:SearchAction" ;
+    sh:description "Source definition: The act of searching for an object. Related actions: * FindAction: SearchAction generally leads to a FindAction, but not necessarily. [schema.org: https://schema.org/SearchAction]" ;
+    sh:targetClass schema:SearchAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:SearchAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_TransferAction
+    a sh:NodeShape ;
+    rdfs:label "schema:TransferAction" ;
+    sh:description "Source definition: The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another. [schema.org: https://schema.org/TransferAction]" ;
+    sh:targetClass schema:TransferAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:TransferAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_UpdateAction
+    a sh:NodeShape ;
+    rdfs:label "schema:UpdateAction" ;
+    sh:description "Source definition: The act of managing by changing/editing the state of the object. [schema.org: https://schema.org/UpdateAction]" ;
+    sh:targetClass schema:UpdateAction ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:UpdateAction
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:target ;
+        sh:name "schema:target" ;
+        sh:description "Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_ActionEntryPoint
+    ] ,
+        [
+        sh:path schema:result ;
+        sh:name "schema:result" ;
+        sh:description "Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataDownload
+    ] ,
+        [
+        sh:path schema:object ;
+        sh:name "schema:object" ;
+        sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:query-input ;
+        sh:name "schema:query-input" ;
+        sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ;
+        sh:node shp:schema_PropertyValueSpecification
+    ] .
+
+shp:schema_WebAPI
+    a sh:NodeShape ;
+    rdfs:label "schema:WebAPI" ;
+    sh:description """Provides information to request data through a web accessible service endpoint. This implementation uses the schema.org Action to document url or url template and parameters. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query parameters to filter the source data, request particular output formats or other options offered by the interface.
+
+Source definition: An application programming interface accessible over Web/Internet technologies. [schema.org: https://schema.org/WebAPI]""" ;
+    sh:targetClass schema:WebAPI ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:WebAPI
+    ] ,
+        [
+        sh:path schema:serviceType ;
+        sh:name "schema:serviceType" ;
+        sh:description "Source definition: The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:termsOfService ;
+        sh:name "schema:termsOfService" ;
+        sh:description "Source definition: Human-readable terms of service documentation. [schema.org: https://schema.org/termsOfService]" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:documentation ;
+        sh:name "schema:documentation" ;
+        sh:description "Source definition: Further documentation describing the Web API in more detail. [schema.org: https://schema.org/documentation]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:potentialAction ;
+        sh:name "schema:potentialAction" ;
+        sh:description "Source definition: Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Action
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AssessAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ConsumeAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ControlAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreateAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DeleteAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_FindAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_InteractAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_MoveAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_PlayAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SearchAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_TransferAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_UpdateAction
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:spdx_Checksum
+    a sh:NodeShape ;
+    rdfs:label "spdx:Checksum" ;
+    sh:description "Source definition: A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]" ;
+    sh:targetClass spdx:Checksum ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue spdx:Checksum
+    ] ,
+        [
+        sh:path spdx:algorithm ;
+        sh:name "spdx:algorithm" ;
+        sh:description """Name or identifier for the algorithm used to calculate the checksum.
+
+Source definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path spdx:checksumValue ;
+        sh:name "spdx:checksumValue" ;
+        sh:description """the checksum string.
+
+Source definition: The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^([0-9A-Fa-f]{2})*$" ;
+        sh:minLength 1
+    ] .
+
+shp:rule-R-CORE-01-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-01 on schema:Dataset" ;
+    sh:message "R-CORE-01: A dataset needs a landing page (url) or at least one distribution." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-CORE-02-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-02 on schema:Dataset" ;
+    sh:message "R-CORE-02: A dataset needs a licence or conditions of access." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:license ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:conditionsOfAccess ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-CORE-08-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-08 on schema:Dataset" ;
+    sh:message "R-CORE-08: The catalog record declares conformance to CDIF Core." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                sh:hasValue <https://w3id.org/cdif/core/1.1>
+            ]
+        ] ) .
+
+shp:rule-R-CORE-09-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-09 on schema:Dataset" ;
+    sh:message "R-CORE-09: schema:subjectOf sits only on the documented resource, never on a catalog record." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:subjectOf ;
+                sh:node [
+                    sh:or ( [
+                            sh:not [
+                                sh:property [
+                                    sh:path schema:additionalType ;
+                                    sh:hasValue dcat:CatalogRecord
+                                ]
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:about ;
+                                sh:minCount 1
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-CORE-10c-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-10c on schema:Dataset" ;
+    sh:message "R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:node [
+                    sh:or ( [
+                            sh:not [
+                                sh:nodeKind sh:Literal
+                            ]
+                        ] [
+                            sh:not [
+                                sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-recCOREDatasetDescription-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "recCOREDatasetDescription on schema:Dataset" ;
+    sh:message "schema:description is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:description ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recCOREDatasetKeywords-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "recCOREDatasetKeywords on schema:Dataset" ;
+    sh:message "schema:keywords is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:keywords ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recCOREDatasetCreator-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "recCOREDatasetCreator on schema:Dataset" ;
+    sh:message "schema:creator is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( schema:creator [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-03-schema_Person
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-03 on schema:Person" ;
+    sh:message "R-CORE-03: A person needs a name or an identifier." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Person ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:name ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:identifier ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recCOREPersonContactPoint-schema_Person
+    a sh:NodeShape ;
+    rdfs:label "recCOREPersonContactPoint on schema:Person" ;
+    sh:message "schema:contactPoint is recommended on schema:Person in cdifCore: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass schema:Person ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:contactPoint ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-04-schema_Organization
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-04 on schema:Organization" ;
+    sh:message "R-CORE-04: An organization needs a name or an identifier." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Organization ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:name ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:identifier ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-10d-schema_Organization
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-10d on schema:Organization" ;
+    sh:message "R-CORE-10d: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Organization ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:node [
+                    sh:or ( [
+                            sh:not [
+                                sh:nodeKind sh:Literal
+                            ]
+                        ] [
+                            sh:not [
+                                sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-CORE-05-schema_DefinedTerm
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-05 on schema:DefinedTerm" ;
+    sh:message "R-CORE-05: A defined term needs a name, an identifier or a term code." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:DefinedTerm ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:name ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:identifier ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:termCode ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-06-cdif_Identifier
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-06 on cdif:Identifier" ;
+    sh:message "R-CORE-06: An identifier needs a value or a url." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:identifier ,
+        schema:sameAs ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:value ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-CORE-10a-cdif_Identifier
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-10a on cdif:Identifier" ;
+    sh:message "R-CORE-10a: A URI- or CURIE-like value of schema:propertyID is written as {\"@id\": ...}, not as a string." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:identifier ,
+        schema:sameAs ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:propertyID ;
+                sh:node [
+                    sh:or ( [
+                            sh:not [
+                                sh:nodeKind sh:Literal
+                            ]
+                        ] [
+                            sh:not [
+                                sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$"
+                            ]
+                        ] )
+                ]
+            ]
+        ] ) .
+
+shp:rule-recCOREIdentifierPropertyID-cdif_Identifier
+    a sh:NodeShape ;
+    rdfs:label "recCOREIdentifierPropertyID on cdif:Identifier" ;
+    sh:message "schema:propertyID is recommended on cdif:Identifier in cdifCore: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf schema:identifier ,
+        schema:sameAs ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:propertyID ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-07-schema_MonetaryGrant
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-07 on schema:MonetaryGrant" ;
+    sh:message "R-CORE-07: A grant needs a funder, an identifier or a name." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:MonetaryGrant ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:funder ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:identifier ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:name ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-11-cdif_CatalogRecord
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-11 on cdif:CatalogRecord" ;
+    sh:message "R-CORE-11: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI)." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:subjectOf ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Dataset
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] ) .
+
+shp:rule-recCOREActivityUsed-prov_Activity
+    a sh:NodeShape ;
+    rdfs:label "recCOREActivityUsed on prov:Activity" ;
+    sh:message "prov:used is recommended on prov:Activity in cdifCore: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass prov:Activity ;
+    sh:and ( [
+            sh:property [
+                sh:path prov:used ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:prov_Entity-stub
+    a sh:NodeShape ;
+    rdfs:label "prov:Entity (not selected)" ;
+    sh:description "prov:Entity: not selected by cdifCore. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue prov:Entity
+    ] .

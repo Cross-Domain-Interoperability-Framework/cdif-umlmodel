@@ -1,0 +1,85 @@
+{
+  "id": "R-cs-04",
+  "kind": "invalid",
+  "entryPoints": [
+    "cdifConceptScheme"
+  ],
+  "expect": {
+    "cdifConceptScheme": {
+      "jsonSchema": "pass",
+      "shacl": "Violation",
+      "pydantic": "error"
+    }
+  },
+  "covers": [
+    "ruleCS04"
+  ],
+  "why": "Two English preferred labels; JSON Schema cannot see it.",
+  "document": {
+    "@context": {
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+      "cdif": "https://w3id.org/cdif/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "dqv": "http://www.w3.org/ns/dqv#",
+      "geosparql": "http://www.opengis.net/ont/geosparql#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "http://schema.org/",
+      "sf": "http://www.opengis.net/ont/sf#",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "spdx": "http://spdx.org/rdf/terms#",
+      "time": "http://www.w3.org/2006/time#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
+    },
+    "@id": "https://example.org/vocab/sea",
+    "@type": "skos:ConceptScheme",
+    "skos:prefLabel": {
+      "@value": "Sea areas",
+      "@language": "en"
+    },
+    "skos:hasTopConcept": {
+      "@id": "https://example.org/vocab/sea/baltic",
+      "@type": "skos:Concept",
+      "skos:prefLabel": [
+        {
+          "@value": "Baltic Sea",
+          "@language": "en"
+        },
+        {
+          "@value": "Baltic",
+          "@language": "en"
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://example.org/vocab/sea"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://example.org/vocab/sea"
+      },
+      "skos:definition": {
+        "@value": "The sea between Scandinavia and the Baltic states.",
+        "@language": "en"
+      }
+    },
+    "schema:identifier": "https://example.org/vocab/sea",
+    "schema:dateModified": "2026-11-30",
+    "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+    "schema:subjectOf": {
+      "@id": "https://example.org/vocab/sea/record",
+      "@type": "schema:Dataset",
+      "schema:additionalType": {
+        "@id": "dcat:CatalogRecord"
+      },
+      "schema:about": {
+        "@id": "https://example.org/vocab/sea"
+      },
+      "dcterms:conformsTo": {
+        "@id": "https://w3id.org/cdif/conceptscheme/1.1"
+      }
+    },
+    "skos:definition": {
+      "@value": "Named sea areas.",
+      "@language": "en"
+    }
+  }
+}

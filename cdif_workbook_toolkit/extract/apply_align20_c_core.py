@@ -1,4 +1,4 @@
-"""D82 group C (align-2.0): Core properties and multiplicities, as the 2.0 schemas have them. Run after
+"""D87 group C (align-2.0): Core properties and multiplicities, as the 2.0 schemas have them. Run after
 apply_align20_b_values.py.
 
 Review rows: C16/S32 (LabeledLink url optional), S24 (license an array), S25 (distribution an array), S34 (email pattern),
@@ -35,6 +35,8 @@ b.add_prop('cdif:LabeledLink', 'dcterms:relation', f'dcat:Relationship form of a
            CORE, 'unions:ResourceOrURI')
 for p in ('dcat:hadRole', 'dcterms:relation'):
     b.select(CORE, 'cdif:LabeledLink', p, 'optional (2.0).')
+b.note(next(r for r in b.s['Namespaces'] if r['Prefix'] == 'dcat'),
+       'dcat:Role and dcat:hadRole are used (labelled link, CDIF 2.0); their definitions are in docs/dcat.', col='Notes')
 
 # ---- contact point
 b.set_prop('schema:ContactPoint', 'schema:email', f'S34 (pattern); 0..1 with schema:url as the alternative (R-CORE-13), as in 2.0; {N}.', Min='0')
@@ -79,4 +81,4 @@ b.add_prop('schema:DefinedTerm', 'schema:about', f'a string or a reference, as i
 b.select(CORE, 'schema:DefinedTerm', 'schema:about', 'optional (2.0).')
 
 b.save()
-print('D82 group C applied')
+print('D87 group C applied')

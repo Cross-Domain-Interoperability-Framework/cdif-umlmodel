@@ -87,10 +87,93 @@ class Divergence(unittest.TestCase):
         import rdflib
         for p in self.wb.profiles:
             js = json.load(open(os.path.join(self.tmp, 'entrypoints', f'{p}.entry.schema.json')))
-            self.assertEqual([x['$ref'] for x in js['allOf']], [f'{x}.schema.json' for x in [p] + self.wb.deps(p)])
+            self.assertEqual([x['$ref'] for x in js['allOf'][:-1]], [f'{x}.schema.json' for x in [p] + self.wb.deps(p)])
             g = rdflib.Graph(); g.parse(data=shacl_entry(self.wb, p), format='turtle')
             self.assertEqual(len(list(g.objects(None, rdflib.OWL.imports))), 1 + len(self.wb.deps(p)))
-        self.assertEqual(schema_entry(self.wb, 'cdifCore')['allOf'], [{'$ref': 'cdifCore.schema.json'}])
+        self.assertEqual(schema_entry(self.wb, 'cdifCore')['allOf'][0], {'$ref': 'cdifCore.schema.json'})
+
+
+class ClosedEntryPoints(unittest.TestCase):
+    """D82 (3): open profile schemas, closed entry points."""
+    @classmethod
+    def setUpClass(cls):
+        cls.wb = load(os.path.join(ROOT, 'workbook_src'))
+
+    def validator(self, p):
+        import jsonschema
+        e = schema_entry(self.wb, p)
+        return jsonschema.Draft202012Validator({'$schema': e['$schema'], '$defs': e['$defs'], **e['allOf'][-1]})
+
+    RECORD = {'@context': {}, '@id': 'https://doi.org/x', '@type': 'schema:Dataset', 'schema:name': 'x', 'schema:url': 'https://e.org',
+              'schema:variableMeasured': [{'@type': ['cdi:InstanceVariable', 'cdif:VariableMeasured'], 'schema:name': 'v'}],
+              'schema:distribution': [{'@type': ['schema:DataDownload', 'cdi:StructuredDataSet'], 'schema:contentUrl': 'https://e.org/d.csv'}],
+              'schema:creator': {'@list': [{'@type': 'schema:Person', 'schema:name': 'A'}]},
+              'schema:subjectOf': {'@type': 'schema:Dataset', 'schema:additionalType': [{'@id': 'dcat:CatalogRecord'}],
+                                   'schema:about': {'@id': '#ds'}, 'dcterms:conformsTo': [{'@id': 'https://w3id.org/cdif/core/1.1'}]}}
+
+    def test_combined_record_passes_and_unknown_keys_fail(self):
+        v = self.validator('cdifDataStructure')
+        self.assertTrue(v.is_valid(self.RECORD), [e.message[:120] for e in v.iter_errors(self.RECORD)])
+        self.assertFalse(v.is_valid({**self.RECORD, 'schema:bogus': 1}))
+        nested = json.loads(json.dumps(self.RECORD)); nested['schema:distribution'][0]['schema:bogus'] = 1
+        self.assertFalse(v.is_valid(nested))
+
+    def test_shacl_closed(self):
+        import pyshacl, rdflib
+        sh = rdflib.Graph().parse(data=shacl_entry(self.wb, 'cdifDataStructure'), format='turtle')
+        pre = '@prefix schema: <http://schema.org/> . <https://doi.org/x> a schema:Dataset ; schema:name "x"'
+        conforms, _, _ = pyshacl.validate(rdflib.Graph().parse(data=pre + ' ; schema:bogus 1 .', format='turtle'), shacl_graph=sh)
+        self.assertFalse(conforms)
+        conforms, _, _ = pyshacl.validate(rdflib.Graph().parse(data=pre + ' .', format='turtle'), shacl_graph=sh)
+        self.assertTrue(conforms)
+
+    def shacl_ok(self, data):
+        import pyshacl, rdflib
+        sh = rdflib.Graph().parse(data=shacl_entry(self.wb, 'cdifDataStructure'), format='turtle')
+        pre = ('@prefix schema: <http://schema.org/> . @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> . '
+               '@prefix cdif: <https://w3id.org/cdif/> . ')
+        return pyshacl.validate(rdflib.Graph().parse(data=pre + data, format='turtle'), shacl_graph=sh)[0]
+
+    def test_shacl_shared_type_per_class(self):
+        """Review 2 N1: a schema:Dataset node is closed as a Dataset or as a CatalogRecord, not as their union."""
+        self.assertTrue(self.shacl_ok('<https://a/r> a schema:Dataset ; schema:about <https://a/x> .'))
+        self.assertTrue(self.shacl_ok('<https://a/x> a schema:Dataset ; schema:name "x" .'))
+        # D87: a Dataset may carry schema:about (2.0, H4); schema:sdDatePublished is a catalog record's only
+        self.assertFalse(self.shacl_ok('<https://a/x> a schema:Dataset ; schema:name "x" ; schema:sdDatePublished "2026-12-14" .'))
+
+    def test_shacl_datatype_list_members(self):
+        """Review 2 F53 and N3: a cdi:Statistic list member (a DataType, untyped) is closed."""
+        cs = '<https://a/c> a cdi:Statistics ; cdif:statistic [ cdif:content "1" %s ] .'   # D87: a plain array, as in 2.0
+        self.assertTrue(self.shacl_ok(cs % ''))
+        self.assertFalse(self.shacl_ok(cs % '; schema:bogus 1'))
+        one = '<https://a/c> a cdi:CategoryStatistics ; cdif:statistic [ cdif:content "1" %s ] .'   # D84 (1): [0..1]
+        self.assertTrue(self.shacl_ok(one % ''))
+        self.assertFalse(self.shacl_ok(one % '; schema:bogus 1'))
+
+    def test_combined_profiles_outside_one_chain(self):
+        """D84 (2): a record declaring Discovery and Data Description passes both entry points (union closure)."""
+        rec = {**self.RECORD, 'schema:spatialCoverage': [{'@type': 'schema:Place', 'schema:name': 'Hamburg'}]}
+        for p in ('cdifDataDescription', 'cdifDiscovery'):
+            v = self.validator(p)
+            self.assertTrue(v.is_valid(rec), (p, [e.message[:120] for e in v.iter_errors(rec)][:3]))
+
+
+class SingleRoot(unittest.TestCase):
+    """D83 (8): the SHACL entry point rejects a record with two root nodes."""
+    def test_two_roots_rejected(self):
+        import pyshacl, rdflib
+        wb = load(os.path.join(ROOT, 'workbook_src'))
+        sh = rdflib.Graph().parse(data=shacl_entry(wb, 'cdifCore'), format='turtle')
+        one = '@prefix schema: <http://schema.org/> . <https://a/x> a schema:Dataset ; schema:name "x" .'
+        nested = one.replace('"x" .', '"x" ; schema:subjectOf [ a schema:Dataset ] .')
+        two = one + ' <https://a/y> a schema:Dataset ; schema:name "y" .'
+        ok = lambda d: pyshacl.validate(rdflib.Graph().parse(data=d, format='turtle'), shacl_graph=sh)[0]
+        self.assertTrue(ok(one)); self.assertTrue(ok(nested)); self.assertFalse(ok(two))
+        # D84 (5): roots are objects of schema:about (the catalog record's back-link); two such records still fail
+        rec = lambda x: (f'<https://a/{x}> a schema:Dataset ; schema:name "{x}" ; schema:subjectOf <https://a/{x}r> . '
+                         f'<https://a/{x}r> a schema:Dataset ; schema:about <https://a/{x}> . ')
+        pre = '@prefix schema: <http://schema.org/> . '
+        self.assertTrue(ok(pre + rec('x'))); self.assertFalse(ok(pre + rec('x') + rec('y')))
 
 
 class RoundTripComparer(unittest.TestCase):

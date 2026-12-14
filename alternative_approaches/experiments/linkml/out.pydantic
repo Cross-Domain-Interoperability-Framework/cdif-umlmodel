@@ -1,0 +1,228 @@
+from __future__ import annotations
+
+import re
+import sys
+from datetime import (
+    date,
+    datetime,
+    time
+)
+from decimal import Decimal
+from enum import Enum
+from typing import (
+    Any,
+    ClassVar,
+    Literal,
+    Optional,
+    Union
+)
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    RootModel,
+    SerializationInfo,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer
+)
+
+
+metamodel_version = "1.12.0"
+version = "None"
+
+
+class ConfiguredBaseModel(BaseModel):
+    model_config = ConfigDict(
+        serialize_by_alias = True,
+        validate_by_name = True,
+        validate_assignment = True,
+        validate_default = True,
+        extra = "forbid",
+        arbitrary_types_allowed = True,
+        use_enum_values = True,
+        strict = False,
+    )
+
+
+
+
+
+class LinkMLMeta(RootModel):
+    root: dict[str, Any] = {}
+    model_config = ConfigDict(frozen=True)
+
+    def __getattr__(self, key:str):
+        return getattr(self.root, key)
+
+    def __getitem__(self, key:str):
+        return self.root[key]
+
+    def __setitem__(self, key:str, value):
+        self.root[key] = value
+
+    def __contains__(self, key:str) -> bool:
+        return key in self.root
+
+
+linkml_meta = LinkMLMeta({'default_prefix': 'cdif',
+     'default_range': 'string',
+     'description': "A small slice of the CDIF Core profile, to test LinkML's "
+                    'generators.',
+     'id': 'https://w3id.org/cdif/slice',
+     'imports': ['linkml:types'],
+     'name': 'cdif_slice',
+     'prefixes': {'cdif': {'prefix_prefix': 'cdif',
+                           'prefix_reference': 'https://w3id.org/cdif/'},
+                  'dcat': {'prefix_prefix': 'dcat',
+                           'prefix_reference': 'http://www.w3.org/ns/dcat#'},
+                  'dcterms': {'prefix_prefix': 'dcterms',
+                              'prefix_reference': 'http://purl.org/dc/terms/'},
+                  'linkml': {'prefix_prefix': 'linkml',
+                             'prefix_reference': 'https://w3id.org/linkml/'},
+                  'rdf': {'prefix_prefix': 'rdf',
+                          'prefix_reference': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'},
+                  'schema': {'prefix_prefix': 'schema',
+                             'prefix_reference': 'http://schema.org/'},
+                  'xsd': {'prefix_prefix': 'xsd',
+                          'prefix_reference': 'http://www.w3.org/2001/XMLSchema#'}},
+     'source_file': 'cdif_slice.yaml',
+     'types': {'LangString': {'base': 'str',
+                              'description': 'Attempt at a language-tagged string '
+                                             'type.',
+                              'from_schema': 'https://w3id.org/cdif/slice',
+                              'name': 'LangString',
+                              'uri': 'rdf:langString'}}} )
+
+
+class Dataset(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'schema:Dataset',
+         'from_schema': 'https://w3id.org/cdif/slice',
+         'rules': [{'description': 'A catalog record declares conformance to CDIF Core '
+                                   '(R-CORE-08 analogue).',
+                    'postconditions': {'slot_conditions': {'distribution': {'name': 'distribution',
+                                                                            'required': True}}},
+                    'preconditions': {'slot_conditions': {'subjectOf': {'name': 'subjectOf',
+                                                                        'value_presence': 'PRESENT'}}}}],
+         'slot_usage': {'identifier': {'name': 'identifier', 'required': True},
+                        'name': {'name': 'name', 'required': True}},
+         'tree_root': True})
+
+    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'CatalogRecord', 'Person', 'Organization']} })
+    type: list[Literal["https://w3id.org/cdif/Dataset","http://schema.org/Dataset","cdif:Dataset","schema:Dataset"]] = Field(default=["schema:Dataset"], json_schema_extra = { "linkml_meta": {'designates_type': True,
+         'domain_of': ['Dataset',
+                       'CatalogRecord',
+                       'Person',
+                       'Organization',
+                       'DataDownload'],
+         'slot_uri': 'rdf:type'} })
+    name: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'Person', 'Organization'], 'slot_uri': 'schema:name'} })
+    identifier: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'Person', 'Organization'],
+         'slot_uri': 'schema:identifier'} })
+    keywords: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset'], 'slot_uri': 'schema:keywords'} })
+    creator: Optional[list[Union[Organization, Person]]] = Field(default=None, json_schema_extra = { "linkml_meta": {'any_of': [{'range': 'Person'}, {'range': 'Organization'}],
+         'domain_of': ['Dataset'],
+         'list_elements_ordered': True,
+         'slot_uri': 'schema:creator'} })
+    distribution: Optional[list[DataDownload]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset'], 'slot_uri': 'schema:distribution'} })
+    subjectOf: Optional[CatalogRecord] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset'], 'slot_uri': 'schema:subjectOf'} })
+
+
+class CatalogRecord(ConfiguredBaseModel):
+    """
+    Context class - also typed schema:Dataset (D59), distinguished by additionalType.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'schema:Dataset',
+         'from_schema': 'https://w3id.org/cdif/slice',
+         'slot_usage': {'conformsTo': {'name': 'conformsTo', 'required': True}}})
+
+    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'CatalogRecord', 'Person', 'Organization']} })
+    type: list[Literal["https://w3id.org/cdif/CatalogRecord","http://schema.org/Dataset","cdif:CatalogRecord","schema:Dataset"]] = Field(default=["schema:Dataset"], json_schema_extra = { "linkml_meta": {'designates_type': True,
+         'domain_of': ['Dataset',
+                       'CatalogRecord',
+                       'Person',
+                       'Organization',
+                       'DataDownload'],
+         'slot_uri': 'rdf:type'} })
+    additionalType: Optional[list[str]] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CatalogRecord'], 'slot_uri': 'schema:additionalType'} })
+    about: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['CatalogRecord'], 'slot_uri': 'schema:about'} })
+    conformsTo: list[str] = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['CatalogRecord'], 'slot_uri': 'dcterms:conformsTo'} })
+
+
+class Person(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'schema:Person',
+         'from_schema': 'https://w3id.org/cdif/slice',
+         'rules': [{'description': 'A person needs a name or an identifier '
+                                   '(R-CORE-03).',
+                    'postconditions': {'any_of': [{'slot_conditions': {'name': {'name': 'name',
+                                                                                'required': True}}},
+                                                  {'slot_conditions': {'identifier': {'name': 'identifier',
+                                                                                      'required': True}}}]}}]})
+
+    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'CatalogRecord', 'Person', 'Organization']} })
+    type: list[Literal["https://w3id.org/cdif/Person","http://schema.org/Person","cdif:Person","schema:Person"]] = Field(default=["schema:Person"], json_schema_extra = { "linkml_meta": {'designates_type': True,
+         'domain_of': ['Dataset',
+                       'CatalogRecord',
+                       'Person',
+                       'Organization',
+                       'DataDownload'],
+         'slot_uri': 'rdf:type'} })
+    name: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'Person', 'Organization'], 'slot_uri': 'schema:name'} })
+    identifier: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'Person', 'Organization'],
+         'slot_uri': 'schema:identifier'} })
+
+
+class Organization(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'schema:Organization',
+         'from_schema': 'https://w3id.org/cdif/slice'})
+
+    id: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'CatalogRecord', 'Person', 'Organization']} })
+    type: list[Literal["https://w3id.org/cdif/Organization","http://schema.org/Organization","cdif:Organization","schema:Organization"]] = Field(default=["schema:Organization"], json_schema_extra = { "linkml_meta": {'designates_type': True,
+         'domain_of': ['Dataset',
+                       'CatalogRecord',
+                       'Person',
+                       'Organization',
+                       'DataDownload'],
+         'slot_uri': 'rdf:type'} })
+    name: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'Person', 'Organization'], 'slot_uri': 'schema:name'} })
+    identifier: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['Dataset', 'Person', 'Organization'],
+         'slot_uri': 'schema:identifier'} })
+
+
+class DataDownload(ConfiguredBaseModel):
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'schema:DataDownload',
+         'from_schema': 'https://w3id.org/cdif/slice',
+         'slot_usage': {'contentUrl': {'name': 'contentUrl', 'required': True}}})
+
+    type: list[Literal["https://w3id.org/cdif/DataDownload","http://schema.org/DataDownload","cdif:DataDownload","schema:DataDownload"]] = Field(default=["schema:DataDownload"], json_schema_extra = { "linkml_meta": {'designates_type': True,
+         'domain_of': ['Dataset',
+                       'CatalogRecord',
+                       'Person',
+                       'Organization',
+                       'DataDownload'],
+         'slot_uri': 'rdf:type'} })
+    contentUrl: str = Field(default=..., json_schema_extra = { "linkml_meta": {'domain_of': ['DataDownload'], 'slot_uri': 'schema:contentUrl'} })
+    encodingFormat: Optional[str] = Field(default=None, json_schema_extra = { "linkml_meta": {'domain_of': ['DataDownload'], 'slot_uri': 'schema:encodingFormat'} })
+
+    @field_validator('contentUrl')
+    def pattern_contentUrl(cls, v):
+        pattern=re.compile(r"^https?://")
+        if isinstance(v, list):
+            for element in v:
+                if isinstance(element, str) and not pattern.search(element):
+                    err_msg = f"Invalid contentUrl format: {element}"
+                    raise ValueError(err_msg)
+        elif isinstance(v, str) and not pattern.search(v):
+            err_msg = f"Invalid contentUrl format: {v}"
+            raise ValueError(err_msg)
+        return v
+
+
+# Model rebuild
+# see https://pydantic-docs.helpmanual.io/usage/models/#rebuilding-a-model
+Dataset.model_rebuild()
+CatalogRecord.model_rebuild()
+Person.model_rebuild()
+Organization.model_rebuild()
+DataDownload.model_rebuild()

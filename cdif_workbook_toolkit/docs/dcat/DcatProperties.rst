@@ -15,5 +15,5 @@ The function of an entity or agent with respect to another entity or resource (D
 Explanatory notes
 ^^^^^^^^^^^^^^^^^
 
-In CDIF used on ``cdif:LabeledLink`` in the ``dcat:Relationship`` form, together with ``dcterms:relation`` (CDIF 2.0, D82): the role of the related resource. 0..1; a ``dcat:Role``, a concept, a defined term or a string.
+In CDIF used on ``cdif:LabeledLink`` in the ``dcat:Relationship`` form, together with ``dcterms:relation`` (CDIF 2.0, D87): the role of the related resource. 0..1; a ``dcat:Role``, a concept, a defined term or a string.
 

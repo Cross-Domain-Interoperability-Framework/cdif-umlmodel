@@ -1,0 +1,292 @@
+"""The conformance tests of the artifact specification, section 11, for the prototype generator.
+
+  1 coverage       every selected class and property, every rule, every value of a used enumeration in each target;
+                   every artifact element traces to a workbook row or a decision
+  2 well-formed    JSON Schema meta-schema; SHACL parses and passes the SHACL-SHACL meta shapes; Pydantic imports
+  3 entry points   dependency violated -> rejected; combined record outside one chain -> accepted; unknown property at
+                   the root and nested -> rejected; two roots -> rejected; empty record -> rejected (JSON Schema)
+  4 instances      one valid record per profile passes all targets without warnings; the rule counter-examples give
+                   the expected outcome per target (records.MUTATIONS)
+  5 agreement      JSON Schema and SHACL agree on every test record except the listed exceptions
+  6 divergence     every difference from 1.1 is a line of out/divergence.csv; the artifacts equal the composed workbook
+Plus: deterministic output; the entry points written next to the artifacts equal out/entrypoints/.
+
+Run: python3 -m pytest -q artifactgen/tests
+"""
+from __future__ import annotations
+import copy, filecmp, json, os, shutil, sys, tempfile
+import pytest
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, ROOT)
+
+from artifactgen.resolved import ResolvedModel  # noqa: E402
+from artifactgen.__main__ import generate  # noqa: E402
+from artifactgen.compare import run_compare  # noqa: E402
+from artifactgen.harness import Harness  # noqa: E402
+from artifactgen.tests import records as R  # noqa: E402
+
+PROFILES = ['cdifCore', 'cdifDiscovery', 'cdifDataDescription', 'cdifDataStructure', 'cdifCodelist', 'cdifConceptScheme', 'cdifManifest']
+
+
+@pytest.fixture(scope='session')
+def rm():
+    return ResolvedModel()
+
+
+@pytest.fixture(scope='session')
+def out(rm):
+    d = tempfile.mkdtemp(prefix='cdif_art_')
+    generate(rm, d)
+    yield d
+    shutil.rmtree(d, ignore_errors=True)
+
+
+@pytest.fixture(scope='session')
+def summary(rm, out):
+    return run_compare(rm, out)
+
+
+@pytest.fixture(scope='session')
+def h(rm, out):
+    return Harness(rm, out)
+
+
+def outcome(ok: bool, warns) -> str:
+    return 'reject' if not ok else ('warn' if warns else 'accept')
+
+
+# ---------------------------------------------------------------- 1 coverage
+
+def test_1_coverage(out, summary):
+    cov = json.load(open(os.path.join(out, 'coverage.json')))
+    assert cov['problems'] == {}, cov['problems']
+
+
+def test_1_every_rule_in_every_target(rm, out):
+    import csv
+    rows = list(csv.DictReader(open(os.path.join(out, 'rule_coverage.csv'))))
+    got = {(r['Profile'], r['Rule'], r['Target']) for r in rows}
+    for p in PROFILES:
+        for r in rm.rules_for(p):
+            for t in ('JSON Schema', 'SHACL', 'Pydantic'):
+                assert (p, r.id, t) in got, (p, r.id, t)
+    assert len({r.id for r in rm.rules}) == 90                          # interface specification 7.4: 90 rules
+
+
+# ---------------------------------------------------------------- 2 well-formed
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_2_json_schema_meta(out, p):
+    import jsonschema
+    jsonschema.Draft202012Validator.check_schema(json.load(open(os.path.join(out, f'{p}.schema.json'))))
+
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_2_shacl_meta(out, p):
+    import pyshacl, rdflib
+    g = rdflib.Graph().parse(os.path.join(out, f'{p}.shacl.ttl'), format='turtle')
+    ok, _, txt = pyshacl.validate(rdflib.Graph(), shacl_graph=g, meta_shacl=True, advanced=True)
+    assert ok, txt[:2000]
+    assert (rdflib.URIRef(ResolvedModel().profiles[p].shapes_iri), rdflib.RDF.type, rdflib.OWL.Ontology) in g
+
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_2_pydantic_imports(h, p):
+    m = h.module(p)
+    assert m.PROFILE == p and m._MODELS
+
+
+# ---------------------------------------------------------------- 3 entry points
+
+DEPENDENT = [p for p in PROFILES if p not in ('cdifCore', 'cdifCodelist', 'cdifConceptScheme')]
+
+
+@pytest.mark.parametrize('p', DEPENDENT)
+def test_3_dependency_violation_rejected(h, p):
+    """A record that satisfies the profile but not Core (schema:dateModified, required by Core) is rejected."""
+    doc = R.valid(p)
+    del doc['schema:dateModified']
+    assert not h.json(p, doc)[0]
+    assert not h.shacl(p, doc)[0]
+    assert not h.pydantic(p, doc)[0]
+    assert h.json('cdifCore', doc)[0] is False
+
+
+def combined() -> dict:
+    """Discovery and Data Description together: neither depends on the other (D84 (2))."""
+    r = R.discovery()
+    r['schema:subjectOf'] = R.record_node(R.DS, ['cdifCore', 'cdifDiscovery', 'cdifDataDescription'])
+    r['schema:variableMeasured'] = [R.iv('sst', R.DS + '#sst', True)]
+    return r
+
+
+@pytest.mark.parametrize('p', ['cdifDiscovery', 'cdifDataDescription'])
+def test_3_combined_record_accepted(h, p):
+    res = h.check(p, combined())
+    assert res['json'] and res['shacl'] and res['pydantic'], res
+
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_3_unknown_property_rejected(h, p):
+    doc = R.valid(p)
+    doc['schema:bogus'] = 'x'
+    assert not h.json(p, doc)[0]
+    assert not h.shacl(p, doc)[0]
+    nested = R.valid(p)
+    node = nested['schema:subjectOf']
+    node['schema:bogus'] = 'x'
+    assert not h.json(p, nested)[0]
+    assert not h.shacl(p, nested)[0]
+
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_3_two_roots_rejected(h, p):
+    a = R.valid(p)
+    b = json.loads(json.dumps(a).replace('https://example.org/ds/1', 'https://example.org/ds/2')
+                   .replace('https://example.org/scheme/colours', 'https://example.org/scheme/shapes'))
+    doc = {'@graph': [a, b]}
+    assert not h.json(p, doc)[0]
+    assert not h.shacl(p, doc)[0]
+    assert not h.pydantic(p, doc)[0]
+
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_3_empty_record_rejected(h, p):
+    assert not h.json(p, {})[0]
+    assert not h.pydantic(p, {})[0]
+    assert h.shacl(p, {})[0]          # SHACL cannot reject an empty graph: no node is targeted (finding F2)
+
+
+def test_3_duplicate_id_rejected_by_pydantic(h):
+    doc = R.valid('cdifCore')
+    doc['schema:distribution'][0]['@id'] = R.DS
+    assert not h.pydantic('cdifCore', doc)[0]
+
+
+# ---------------------------------------------------------------- 4 instances
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_4_valid_record(h, p):
+    res = h.check(p, R.valid(p))
+    assert res['json'], res['json_errors']
+    assert res['shacl'], res['shacl_errors']
+    assert res['pydantic'], res['pydantic_errors']
+    assert not res['shacl_warnings'] and not res['pydantic_warnings'], (res['shacl_warnings'], res['pydantic_warnings'])
+
+
+@pytest.mark.parametrize('m', R.MUTATIONS, ids=[f'{m[0]}: {m[1]}' for m in R.MUTATIONS])
+def test_4_counter_examples(h, m):
+    p, name, fn, exp, note = m
+    res = h.check(p, R.mutated(p, fn))
+    got = dict(json=outcome(res['json'], []), shacl=outcome(res['shacl'], res['shacl_warnings']),
+               pydantic=outcome(res['pydantic'], res['pydantic_warnings']))
+    assert got == exp, (got, res['json_errors'][:3], res['shacl_errors'][:3], res['pydantic_errors'][:1])
+
+
+# ---------------------------------------------------------------- 5 agreement
+
+AGREEMENT_EXCEPTIONS = ('warning', 'comparison', 'unique per language', 'disjoint with this', 'uniqueItems', 'empty graph', 'F1')
+
+
+def test_5_agreement(h):
+    """JSON Schema and SHACL accept and reject the same records, except for warnings and the constructs JSON Schema cannot
+    express (section 7) or RDF cannot see (duplicates, the empty graph); every exception is named in the record's note."""
+    bad = []
+    for p in PROFILES:
+        res = h.check(p, R.valid(p))
+        if res['json'] != res['shacl']:
+            bad.append((p, 'valid'))
+    for p, name, fn, exp, note in R.MUTATIONS:
+        res = h.check(p, R.mutated(p, fn))
+        if res['json'] != res['shacl'] and not any(x in note for x in AGREEMENT_EXCEPTIONS):
+            bad.append((p, name))
+    assert not bad, bad
+
+
+# ---------------------------------------------------------------- 6 divergence
+
+def test_6_divergence(out, summary):
+    import csv
+    rows = list(csv.DictReader(open(os.path.join(out, 'artifact_divergence.csv'))))
+    unlisted = [r for r in rows if r['Listed in out/divergence.csv'] != 'yes']
+    assert not unlisted, unlisted[:5]
+    assert 'A. artifacts vs composed workbook: 0 differences' in summary
+    assert '0 listed lines not reproduced' in summary
+
+
+# ---------------------------------------------------------------- determinism, entry points
+
+def test_deterministic(rm, out, summary):
+    d = tempfile.mkdtemp(prefix='cdif_art2_')
+    try:
+        rm2 = ResolvedModel()
+        generate(rm2, d)
+        run_compare(rm2, d)
+        for f in sorted(os.listdir(out)):
+            if os.path.isfile(os.path.join(out, f)) and f.endswith(('.json', '.ttl', '.csv')) and f != 'coverage.json':
+                assert filecmp.cmp(os.path.join(out, f), os.path.join(d, f), shallow=False), f
+        for f in [x for x in os.listdir(os.path.join(out, 'models')) if x.endswith('.py')]:
+            assert filecmp.cmp(os.path.join(out, 'models', f), os.path.join(d, 'models', f), shallow=False), f
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+def test_entrypoints_unchanged(out):
+    ref = os.path.join(ROOT, 'out', 'entrypoints')
+    for f in os.listdir(ref):
+        assert filecmp.cmp(os.path.join(ref, f), os.path.join(out, f), shallow=False), f
+
+
+# ---------------------------------------------------------------- graph-only rules in SHACL (section 7: Core or SPARQL)
+
+PRE = ('@prefix schema: <http://schema.org/> . @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> . '
+       '@prefix cdif: <https://w3id.org/cdif/> . @prefix skos: <http://www.w3.org/2004/02/skos/core#> . '
+       '@prefix ex: <https://example.org/> . ')
+
+GRAPH_RULES = [
+    # (profile, rule shape prefix, bad graph, good graph)
+    ('cdifCodelist', 'rule-R-CL-05-',
+     'ex:c a skos:Concept ; skos:broader ex:c ; skos:narrower ex:c .',
+     'ex:c a skos:Concept ; skos:broader ex:d . ex:d a skos:Concept ; skos:narrower ex:c .'),
+    ('cdifCodelist', 'rule-R-CL-02-',
+     'ex:c a skos:Concept ; skos:broader ex:d . ex:d a skos:Concept .',
+     'ex:c a skos:Concept ; skos:broader ex:d . ex:d a skos:Concept ; skos:narrower ex:c .'),
+    ('cdifDataDescription', 'rule-R-DD-05-',
+     'ex:ds a schema:Dataset ; schema:variableMeasured ex:a . ex:a a cdi:InstanceVariable ; cdif:qualifies ex:zzz .',
+     'ex:ds a schema:Dataset ; schema:variableMeasured ex:a, ex:b . ex:a a cdi:InstanceVariable ; cdif:qualifies ex:b . '
+     'ex:b a cdi:InstanceVariable .'),
+    ('cdifDataStructure', 'rule-R-DS-08-',
+     'ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:v1 ) . ex:fk a cdif:ForeignKey ; cdif:references ex:pk ; '
+     'cdif:isComposedOf ( ex:v2 ex:v3 ) .',
+     'ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:v1 ) . ex:fk a cdif:ForeignKey ; cdif:references ex:pk ; '
+     'cdif:isComposedOf ( ex:v2 ) .'),
+    ('cdifDataStructure', 'rule-R-DS-10-',
+     'ex:s a cdi:LongDataStructure ; cdif:hasDataStructureComponent ex:d . ex:d a cdi:VariableDescriptorComponent ; '
+     'cdif:refersTo ex:elsewhere .',
+     'ex:s a cdi:LongDataStructure ; cdif:hasDataStructureComponent ex:d, ex:v . ex:d a cdi:VariableDescriptorComponent ; '
+     'cdif:refersTo ex:v . ex:v a cdi:VariableValueComponent .'),
+    ('cdifDataStructure', 'rule-R-DS-11-',
+     'ex:s a cdi:WideDataStructure ; cdif:hasPrimaryKey ex:pk . ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:iv ) . '
+     'ex:iv a cdi:InstanceVariable .',
+     'ex:s a cdi:WideDataStructure ; cdif:hasPrimaryKey ex:pk . ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:rv ) . '
+     'ex:rv a cdi:RepresentedVariable .'),
+    ('cdifDiscovery', 'rule-R-DISC-12-',
+     'ex:ds a schema:Dataset ; schema:variableMeasured [ a schema:PropertyValue ; schema:name "v" ; schema:minValue 5 ; schema:maxValue 1 ] .',
+     'ex:ds a schema:Dataset ; schema:variableMeasured [ a schema:PropertyValue ; schema:name "v" ; schema:minValue 1 ; schema:maxValue 5 ] .'),
+]
+
+
+@pytest.mark.parametrize('g', GRAPH_RULES, ids=[g[1] for g in GRAPH_RULES])
+def test_4_shacl_graph_rules(out, g):
+    """Each SPARQL- or path-based rule shape reports the bad graph and not the good one (other shapes may report both)."""
+    import pyshacl, rdflib
+    p, shape, bad, good = g
+    sh = rdflib.Graph().parse(os.path.join(out, f'{p}.shacl.ttl'), format='turtle')
+    SHN = rdflib.Namespace('http://www.w3.org/ns/shacl#')
+
+    def fired(data):
+        _, rg, _ = pyshacl.validate(rdflib.Graph().parse(data=PRE + data, format='turtle'), shacl_graph=sh, advanced=True)
+        return {str(s).split('#')[-1] for s in rg.objects(None, SHN.sourceShape) if '#' in str(s)}
+    assert any(x.startswith(shape) for x in fired(bad)), fired(bad)
+    assert not any(x.startswith(shape) for x in fired(good)), fired(good)

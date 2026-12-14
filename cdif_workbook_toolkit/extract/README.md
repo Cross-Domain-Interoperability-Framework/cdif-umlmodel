@@ -39,7 +39,7 @@ populate.py → schema_compare.py → apply_d46 → apply_cotypes_patterns → a
 
 The decision each `apply_dNN.py` carries out is row DNN of the Decision Sheet (`../decisions/`); the review batches
 carry out findings of `reports/REVIEW_REPORT_2026-12-02.md` and write `reports/review_batch*_changes.md`. The
-`apply_align20_*` scripts (decision D82) align the model with the CDIF 2.0 schemas, one group each, from the
+`apply_align20_*` scripts (decision D87) align the model with the CDIF 2.0 schemas, one group each, from the
 classification in `../align-2.0/`; `align20.py` is their shared helper.
 
 > **Do not run these on the current CSVs.** Each expects the state left by its predecessor; running one again applies

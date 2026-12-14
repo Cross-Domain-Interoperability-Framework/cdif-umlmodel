@@ -1,0 +1,454 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/cdif/codelist/1.1/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/cdif/codelist/1.1/shapes>
+    a owl:Ontology ;
+    rdfs:label "CDIF Codelist 1.1 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifCodelist (https://w3id.org/cdif/codelist/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/codelist/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+
+shp:skos_Concept
+    a sh:NodeShape ;
+    rdfs:label "skos:Concept" ;
+    sh:description """SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.
+
+Source definition: An idea or notion; a unit of thought. [SKOS 2009: http://www.w3.org/2004/02/skos/core#Concept]
+
+Profile notes (cdifCodelist): SKOS Concept with CDIF codelist constraints. Represents a single term or category within a concept scheme.""" ;
+    sh:targetClass skos:Concept ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept
+    ] ,
+        [
+        sh:path skos:inScheme ;
+        sh:name "skos:inScheme" ;
+        sh:description """The concept scheme(s) this concept belongs to. Each must be {"@id": "scheme-uri"}.
+
+Source definition: Relates a resource (for example a concept) to a concept scheme in which it is included. [SKOS 2009: http://www.w3.org/2004/02/skos/core#inScheme]""" ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path skos:definition ;
+        sh:name "skos:definition" ;
+        sh:description """Formal definition of this concept.
+
+Source definition: A statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path skos:broader ;
+        sh:name "skos:broader" ;
+        sh:description """Broader (parent) concepts. Any concept that is the target of skos:narrower on another concept must declare skos:broader pointing back. See Bidirectional hierarchy below. Each item is {"@id": "parent-concept-uri"}.
+
+Source definition: Relates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]""" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path skos:narrower ;
+        sh:name "skos:narrower" ;
+        sh:description """Narrower (child) concepts. If present, each inline child concept must have skos:broader pointing back to this concept. Items can be full inline concept objects (for building the JSON tree) or {"@id": "child-uri"} references.
+
+Source definition: Relates a concept to a concept that is more specific in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrower]""" ;
+        sh:or ( [
+                sh:node shp:skos_Concept
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path skos:altLabel ;
+        sh:name "skos:altLabel" ;
+        sh:description """Alternative labels.
+
+Source definition: An alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path skos:note ;
+        sh:name "skos:note" ;
+        sh:description """General note.
+
+Source definition: A general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path skos:topConceptOf ;
+        sh:name "skos:topConceptOf" ;
+        sh:description """Scheme(s) for which this is a top concept.
+
+Source definition: Relates a concept to the concept scheme that it is a top level concept of. [SKOS 2009: http://www.w3.org/2004/02/skos/core#topConceptOf]""" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path skos:prefLabel ;
+        sh:name "skos:prefLabel" ;
+        sh:description """Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).
+
+Source definition: The preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]""" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path skos:notation ;
+        sh:name "skos:notation" ;
+        sh:description """Classification codes. Should be unique within the scheme.
+
+Source definition: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme. [SKOS 2009: http://www.w3.org/2004/02/skos/core#notation]""" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "skos:ConceptScheme" ;
+    sh:description """The root object representing the concept scheme.
+
+Source definition: A set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]
+
+Profile notes (cdifCodelist): The root object representing the codelist or classification scheme.""" ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:ConceptScheme
+    ] ,
+        [
+        sh:path skos:prefLabel ;
+        sh:name "skos:prefLabel" ;
+        sh:description """Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).
+
+Source definition: The preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]""" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path skos:hasTopConcept ;
+        sh:name "skos:hasTopConcept" ;
+        sh:description """Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.
+
+Source definition: Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]""" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:node shp:skos_Concept
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:creator ;
+        sh:name "schema:creator" ;
+        sh:description "Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ;
+        sh:maxCount 1
+    ] ,
+        [
+        sh:path ( schema:creator [
+                sh:zeroOrMorePath rdf:rest
+            ] rdf:first ) ;
+        sh:name "schema:creator (list members)" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path skos:definition ;
+        sh:name "skos:definition" ;
+        sh:description """Formal definition of this concept.
+
+Source definition: A statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path skos:altLabel ;
+        sh:name "skos:altLabel" ;
+        sh:description """Alternative labels.
+
+Source definition: An alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path skos:note ;
+        sh:name "skos:note" ;
+        sh:description """General note.
+
+Source definition: A general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:subjectOf ;
+        sh:name "schema:subjectOf" ;
+        sh:description "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_CatalogRecord-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:rule-ruleCLConformance-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "ruleCLConformance on skos:ConceptScheme" ;
+    sh:message "A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
+    sh:severity sh:Violation ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:and ( [
+            sh:property [
+                sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                sh:hasValue <https://w3id.org/cdif/codelist/1.1>
+            ]
+        ] ) .
+
+shp:rule-R-CL-01-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "R-CL-01 on skos:ConceptScheme" ;
+    sh:message "R-CL-01: A codelist needs a licence or conditions of access (schema anyOf required license | conditionsOfAccess)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:license ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:conditionsOfAccess ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CL-04-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "R-CL-04 on skos:ConceptScheme" ;
+    sh:message "R-CL-04: At most one prefLabel per language on the codelist." ;
+    sh:severity sh:Violation ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:and ( [
+            sh:property [
+                sh:path skos:prefLabel ;
+                sh:uniqueLang true
+            ]
+        ] ) .
+
+shp:rule-R-CL-02-skos_Concept
+    a sh:NodeShape ;
+    rdfs:label "R-CL-02 on skos:Concept" ;
+    sh:message "R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass skos:Concept ;
+    sh:and ( [
+            sh:property [
+                sh:path [
+                    sh:inversePath skos:broader
+                ] ;
+                sh:equals skos:narrower
+            ]
+        ] ) .
+
+shp:rule-R-CL-03-skos_Concept
+    a sh:NodeShape ;
+    rdfs:label "R-CL-03 on skos:Concept" ;
+    sh:message "R-CL-03: At most one prefLabel per language on a concept (Codelist IG)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass skos:Concept ;
+    sh:and ( [
+            sh:property [
+                sh:path skos:prefLabel ;
+                sh:uniqueLang true
+            ]
+        ] ) .
+
+shp:rule-R-CL-05-skos_Concept
+    a sh:NodeShape ;
+    rdfs:label "R-CL-05 on skos:Concept" ;
+    sh:message "R-CL-05: A concept is not its own broader concept." ;
+    sh:severity sh:Violation ;
+    sh:targetClass skos:Concept ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:select "SELECT $this ?value WHERE { $this <http://www.w3.org/2004/02/skos/core#broader> $this . BIND ($this AS ?value) }"
+    ] .
+
+shp:cdif_CatalogRecord-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:CatalogRecord (not selected)" ;
+    sh:description "cdif:CatalogRecord: not selected by cdifCodelist. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] .
+
+shp:cdif_Identifier-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:Identifier (not selected)" ;
+    sh:description "cdif:Identifier: not selected by cdifCodelist. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNode ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] .
+
+shp:schema_Organization-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:Organization (not selected)" ;
+    sh:description "schema:Organization: not selected by cdifCodelist. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Organization
+    ] .
+
+shp:schema_Person-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:Person (not selected)" ;
+    sh:description "schema:Person: not selected by cdifCodelist. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Person
+    ] .

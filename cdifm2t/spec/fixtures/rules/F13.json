@@ -1,0 +1,131 @@
+{
+  "id": "F13",
+  "covers": [
+    "is at least a"
+  ],
+  "source": "cdif.RuleInformation.rangePhysicalMappingIndex",
+  "rule": "appliesTo=cdif:PhysicalMapping; kind=consistency; severity=violation; then=every value of cdif:index is at least 0",
+  "appliesTo": "cdif.PhysicalMapping",
+  "modelFacts": {
+    "cdif:index": "Integer [0..1]"
+  },
+  "expected": {
+    "jsonSchema": {
+      "properties": {
+        "cdif:index": {
+          "if": {
+            "type": "array"
+          },
+          "then": {
+            "items": {
+              "if": {
+                "type": "object"
+              },
+              "then": {
+                "properties": {
+                  "@value": {
+                    "minimum": 0
+                  }
+                }
+              },
+              "else": {
+                "minimum": 0
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "type": "object"
+            },
+            "then": {
+              "properties": {
+                "@value": {
+                  "minimum": 0
+                }
+              }
+            },
+            "else": {
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#rangePhysicalMappingIndex> a sh:NodeShape ;\n    sh:targetClass cdif:PhysicalMapping ;\n    sh:severity sh:Violation ;\n    sh:message \"Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66).\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66).\" ; sh:path cdif:index ; sh:minInclusive 0 ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "zero",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdif:PhysicalMapping",
+        "cdif:index": 0
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "pass",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "negative",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdif:PhysicalMapping",
+        "cdif:index": -1
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "fail",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Decisions
 
-Every design decision behind the CDIF UML model is recorded as one row of the **CDIF UML Model – Decision Sheet**: D01–D82 at the time of writing (8 Dec 2026), all decided except D81 (UCMIS conformance, open). The xlsx and CSV here are a snapshot of the live sheet up to D81, with D82 (alignment with CDIF 2.0) and its amendments of D02, D32, D51 and D61 added here on 8 Dec; they still need to be copied into the live sheet.
+Every design decision behind the CDIF UML model is recorded as one row of the **CDIF UML Model – Decision Sheet**: D01–D87 at the time of writing (14 Dec 2026; the xlsx and CSV here are a snapshot of the live sheet up to D86, plus D87, the alignment with CDIF 2.0, from the local alignment branch; `live_sheet_update_D87.md` has its text for the live sheet). D85 and D86 are open; D32 (TabularTextDataSet) is settled by D87.
 
 | File | Content |
 |---|---|

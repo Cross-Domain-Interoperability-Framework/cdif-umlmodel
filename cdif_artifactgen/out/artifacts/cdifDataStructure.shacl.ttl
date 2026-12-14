@@ -1,0 +1,2018 @@
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
+@prefix cdif: <https://w3id.org/cdif/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <http://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shp: <https://w3id.org/cdif/data_structure/1.1/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/cdif/data_structure/1.1/shapes>
+    a owl:Ontology ;
+    rdfs:label "CDIF Data Structure 1.1 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifDataStructure (https://w3id.org/cdif/data_structure/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_structure/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+
+shp:cdi_AttributeComponent
+    a sh:NodeShape ;
+    rdfs:label "cdi:AttributeComponent" ;
+    sh:description """Role given to a represented variable in the context of a data structure to qualify observations or provide other supplementary information. Permitted in all three concrete DataStructure subtypes.
+
+Source definition: Role given to a represented variable in the context of a data structure to qualify observations or provide other types of supplementary information. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent]""" ;
+    sh:targetClass cdi:AttributeComponent ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:AttributeComponent
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_RepresentedVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_InstanceVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:qualifies ;
+        sh:name "cdif:qualifies" ;
+        sh:description """Other components that this attribute qualifies.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent_qualifies_DataStructureComponent]""" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_AttributeComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_DimensionComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_IdentifierComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_MeasureComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableDescriptorComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableValueComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:identifier ;
+        sh:name "cdif:identifier" ;
+        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:semantic ;
+        sh:name "cdif:semantic" ;
+        sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
+
+Source definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]""" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:cdi_DescriptorValueDomain
+    a sh:NodeShape ;
+    rdfs:label "cdi:DescriptorValueDomain" ;
+    sh:description """The set of permissible values for a variable playing the role of a variable descriptor component. Each entry pairs a code (cdif:value) with the represented variable that the code identifies (cdif:isDefinedBy).
+
+Source definition: Set of permissible values for a variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain]""" ;
+    sh:targetClass cdi:DescriptorValueDomain ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:DescriptorValueDomain
+    ] ,
+        [
+        sh:path cdif:takesValuesFrom ;
+        sh:name "cdif:takesValuesFrom" ;
+        sh:description "value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is  wrapper for a cdif codelist object." ;
+        sh:maxCount 1 ;
+        sh:minCount 1
+    ] ,
+        [
+        sh:path ( cdif:takesValuesFrom [
+                sh:zeroOrMorePath rdf:rest
+            ] rdf:first ) ;
+        sh:name "cdif:takesValuesFrom (list members)" ;
+        sh:node shp:cdif_DescriptorValueEntry ;
+        sh:minCount 1
+    ] .
+
+shp:cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "cdi:DescriptorVariable" ;
+    sh:description """A presentational variable found only in long-format datasets. Its values reference the variables whose values populate the row: a descriptor variable answers "which represented variable's value is in this row's value column?". Referenced from cdif:isDefinedByDescriptorVariable on a variable descriptor component.
+
+Source definition: Variable that provides codes for variable identification in the context of a data structure. Variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable]""" ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:DescriptorVariable
+    ] ,
+        [
+        sh:path cdif:name ;
+        sh:name "cdif:name" ;
+        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
+
+Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:hasValuesFrom ;
+        sh:name "cdif:hasValuesFrom" ;
+        sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdi_DescriptorValueDomain
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:definition ;
+        sh:name "cdif:definition" ;
+        sh:description """Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.
+
+Source definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:externalDefinition ;
+        sh:name "cdif:externalDefinition" ;
+        sh:description "Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]" ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_LabeledLink-stub
+    ] ,
+        [
+        sh:path cdif:descriptiveText ;
+        sh:name "cdif:descriptiveText" ;
+        sh:description "Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-descriptiveText]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:identifier ;
+        sh:name "cdif:identifier" ;
+        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasIntendedDataType ;
+        sh:name "cdif:hasIntendedDataType" ;
+        sh:description """Intended physical datatype for variable values.
+
+Source definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:describedUnitOfMeasure ;
+        sh:name "cdif:describedUnitOfMeasure" ;
+        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:simpleUnitOfMeasure ;
+        sh:name "cdif:simpleUnitOfMeasure" ;
+        sh:description """Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.
+
+Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:unitOfMeasureKind ;
+        sh:name "cdif:unitOfMeasureKind" ;
+        sh:description """Kind of unit (e.g., "temperature", "salinity"), allowing translation between equivalent units.
+
+Source definition: Kind of unit of measure, so that it may be prone to translation to equivalent UOMs. Example values include "acceleration," "temperature," "salinity", etc. This description exists at the conceptual level, indicating a limitation on the type of representations which may be used for the variable as it is made more concrete. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-unitOfMeasureKind]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:measures ;
+        sh:name "cdif:measures" ;
+        sh:description "Source definition: The measures association is intended to describe specific relationships between the ConceptualVariable and UnitType classes, and similar relationships between their sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable_measures_UnitType]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_UnitType
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSubstantiveValuesFrom ;
+        sh:name "cdif:takesSubstantiveValuesFrom" ;
+        sh:description """The set of valid, meaningful values for this variable.
+
+Source definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_SubstantiveValueDomain-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSentinelValuesFrom ;
+        sh:name "cdif:takesSentinelValuesFrom" ;
+        sh:description """Sentinel (missing / not-applicable) values for this variable.
+
+Source definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]""" ;
+        sh:or ( [
+                sh:node shp:cdi_SentinelValueDomain-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:usesConcept ;
+        sh:name "cdif:usesConcept" ;
+        sh:description "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]" ;
+        sh:or ( [
+                sh:node shp:skos_Concept-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_DimensionComponent
+    a sh:NodeShape ;
+    rdfs:label "cdi:DimensionComponent" ;
+    sh:description """Role given to a represented variable that acts as a coordinate axis in a multidimensional structure. Used only in cdi:DimensionalDataStructure. Dimensions are typically categorical (codelist-valued) or quantized continuous variables (e.g., time bins).  The value domain for the represented variable associated with this component defines the dimension space.
+
+Source definition: Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional "cube". [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent]""" ;
+    sh:targetClass cdi:DimensionComponent ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:DimensionComponent
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_RepresentedVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_InstanceVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:cdi_DimensionGroup
+    a sh:NodeShape ;
+    rdfs:label "cdi:DimensionGroup" ;
+    sh:description """A collection of dimension components that can be reused across multiple dimensional data structures (for example Sex, Province, Marital Status). Definition from DDI-CDI 1.1b (D06); the IG's year/month/day example describes another concept and is not used.
+
+Source definition: Collection of dimensions that can be reused across multiple dimensional structures. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup]""" ;
+    sh:targetClass cdi:DimensionGroup ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:DimensionGroup
+    ] ,
+        [
+        sh:path cdif:hasDimensionComponent ;
+        sh:name "cdif:hasDimensionComponent" ;
+        sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup_has_DimensionComponent]" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_DimensionComponent
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:name ;
+        sh:name "cdif:name" ;
+        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
+
+Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup-name]""" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:cdi_DimensionalDataStructure
+    a sh:NodeShape ;
+    rdfs:label "cdi:DimensionalDataStructure" ;
+    sh:description """Structure of a multidimensional ("cube") dataset, described by dimension, measure and attribute components. Subtype of cdi:DataStructure.
+
+Source definition: Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure]""" ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:DimensionalDataStructure
+    ] ,
+        [
+        sh:path cdif:hasDataStructureComponent ;
+        sh:name "cdif:hasDataStructureComponent" ;
+        sh:description """The components that make up the data structure. The valid component subtypes depend on the concrete DataStructure subtype — see each subtype below.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_DataStructureComponent]""" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_AttributeComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_DimensionComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_IdentifierComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_MeasureComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableDescriptorComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableValueComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:usesDimensionGroup ;
+        sh:name "cdif:usesDimensionGroup" ;
+        sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure_uses_DimensionGroup]" ;
+        sh:or ( [
+                sh:node shp:cdi_DimensionGroup
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasPrimaryKey ;
+        sh:name "cdif:hasPrimaryKey" ;
+        sh:description """Variables in the structure that uniquely identify a record.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_PrimaryKey]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_PrimaryKey
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasForeignKey ;
+        sh:name "cdif:hasForeignKey" ;
+        sh:description """Variables whose values identify records in a different dataset.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_ForeignKey]""" ;
+        sh:or ( [
+                sh:node shp:cdif_ForeignKey
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_IdentifierComponent
+    a sh:NodeShape ;
+    rdfs:label "cdi:IdentifierComponent" ;
+    sh:description """Role given to a represented variable that identifies the unit (individual) that is the subject of properties specified in the record. Used in cdi:WideDataStructure and cdi:LongDataStructure.
+
+Source definition: Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/IdentifierComponent]""" ;
+    sh:targetClass cdi:IdentifierComponent ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:IdentifierComponent
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_RepresentedVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_InstanceVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "cdi:InstanceVariable" ;
+    sh:description "Source definition: Use of a represented variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable]" ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:InstanceVariable
+    ] ,
+        [
+        sh:path cdif:name ;
+        sh:name "cdif:name" ;
+        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
+
+Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:definition ;
+        sh:name "cdif:definition" ;
+        sh:description """Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.
+
+Source definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:externalDefinition ;
+        sh:name "cdif:externalDefinition" ;
+        sh:description "Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]" ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_LabeledLink-stub
+    ] ,
+        [
+        sh:path cdif:descriptiveText ;
+        sh:name "cdif:descriptiveText" ;
+        sh:description "Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-descriptiveText]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:identifier ;
+        sh:name "cdif:identifier" ;
+        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasIntendedDataType ;
+        sh:name "cdif:hasIntendedDataType" ;
+        sh:description """Intended physical datatype for variable values.
+
+Source definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:describedUnitOfMeasure ;
+        sh:name "cdif:describedUnitOfMeasure" ;
+        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:simpleUnitOfMeasure ;
+        sh:name "cdif:simpleUnitOfMeasure" ;
+        sh:description """Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.
+
+Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:unitOfMeasureKind ;
+        sh:name "cdif:unitOfMeasureKind" ;
+        sh:description """Kind of unit (e.g., "temperature", "salinity"), allowing translation between equivalent units.
+
+Source definition: Kind of unit of measure, so that it may be prone to translation to equivalent UOMs. Example values include "acceleration," "temperature," "salinity", etc. This description exists at the conceptual level, indicating a limitation on the type of representations which may be used for the variable as it is made more concrete. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-unitOfMeasureKind]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:measures ;
+        sh:name "cdif:measures" ;
+        sh:description "Source definition: The measures association is intended to describe specific relationships between the ConceptualVariable and UnitType classes, and similar relationships between their sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable_measures_UnitType]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_UnitType
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSubstantiveValuesFrom ;
+        sh:name "cdif:takesSubstantiveValuesFrom" ;
+        sh:description """The set of valid, meaningful values for this variable.
+
+Source definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_SubstantiveValueDomain-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSentinelValuesFrom ;
+        sh:name "cdif:takesSentinelValuesFrom" ;
+        sh:description """Sentinel (missing / not-applicable) values for this variable.
+
+Source definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]""" ;
+        sh:or ( [
+                sh:node shp:cdi_SentinelValueDomain-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:usesConcept ;
+        sh:name "cdif:usesConcept" ;
+        sh:description "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]" ;
+        sh:or ( [
+                sh:node shp:skos_Concept-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_LongDataStructure
+    a sh:NodeShape ;
+    rdfs:label "cdi:LongDataStructure" ;
+    sh:description """Structure of a long ("entity-attribute-value") dataset, described by identifier, measure, attribute, variable-descriptor and variable-value components. Subtype of cdi:DataStructure.
+
+Source definition: Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure]""" ;
+    sh:targetClass cdi:LongDataStructure ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:LongDataStructure
+    ] ,
+        [
+        sh:path cdif:hasDataStructureComponent ;
+        sh:name "cdif:hasDataStructureComponent" ;
+        sh:description """The components that make up the data structure. The valid component subtypes depend on the concrete DataStructure subtype — see each subtype below.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_DataStructureComponent]""" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_AttributeComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_DimensionComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_IdentifierComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_MeasureComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableDescriptorComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableValueComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasPrimaryKey ;
+        sh:name "cdif:hasPrimaryKey" ;
+        sh:description """Variables in the structure that uniquely identify a record.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_PrimaryKey]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_PrimaryKey
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasForeignKey ;
+        sh:name "cdif:hasForeignKey" ;
+        sh:description """Variables whose values identify records in a different dataset.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_ForeignKey]""" ;
+        sh:or ( [
+                sh:node shp:cdif_ForeignKey
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_MeasureComponent
+    a sh:NodeShape ;
+    rdfs:label "cdi:MeasureComponent" ;
+    sh:description """Role given to a represented variable that holds the observed or derived values of the dataset. Permitted in cdi:DimensionalDataStructure and cdi:WideDataStructure. (In cdi:LongDataStructure the measured value is carried by cdi:VariableValueComponent instead.)
+
+Source definition: Role given to a represented variable in the context of a data structure to hold the observed/derived values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent]""" ;
+    sh:targetClass cdi:MeasureComponent ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:MeasureComponent
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_RepresentedVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_InstanceVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:name ;
+        sh:name "cdif:name" ;
+        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
+
+Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]""" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:identifier ;
+        sh:name "cdif:identifier" ;
+        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:semantic ;
+        sh:name "cdif:semantic" ;
+        sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
+
+Source definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]""" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:cdi_RepresentedVariable
+    a sh:NodeShape ;
+    rdfs:label "cdi:RepresentedVariable" ;
+    sh:description """A conceptual variable bound to a substantive value domain — logical in the sense that it is not tied to a particular physical data type or column position. Components in a DataStructure reference RepresentedVariables to indicate which logical variable plays which role. RepresentedVariables are the same thing across wide / long / dimensional structures, which is what lets the same dataset be presented in more than one layout.
+
+Source definition: Conceptual variable with a substantive value domain specified. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable]""" ;
+    sh:targetClass cdi:RepresentedVariable ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:RepresentedVariable
+    ] ,
+        [
+        sh:path cdif:name ;
+        sh:name "cdif:name" ;
+        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
+
+Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:definition ;
+        sh:name "cdif:definition" ;
+        sh:description """Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.
+
+Source definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:externalDefinition ;
+        sh:name "cdif:externalDefinition" ;
+        sh:description "Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]" ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_LabeledLink-stub
+    ] ,
+        [
+        sh:path cdif:descriptiveText ;
+        sh:name "cdif:descriptiveText" ;
+        sh:description "Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-descriptiveText]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:identifier ;
+        sh:name "cdif:identifier" ;
+        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasIntendedDataType ;
+        sh:name "cdif:hasIntendedDataType" ;
+        sh:description """Intended physical datatype for variable values.
+
+Source definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:describedUnitOfMeasure ;
+        sh:name "cdif:describedUnitOfMeasure" ;
+        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:simpleUnitOfMeasure ;
+        sh:name "cdif:simpleUnitOfMeasure" ;
+        sh:description """Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.
+
+Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:unitOfMeasureKind ;
+        sh:name "cdif:unitOfMeasureKind" ;
+        sh:description """Kind of unit (e.g., "temperature", "salinity"), allowing translation between equivalent units.
+
+Source definition: Kind of unit of measure, so that it may be prone to translation to equivalent UOMs. Example values include "acceleration," "temperature," "salinity", etc. This description exists at the conceptual level, indicating a limitation on the type of representations which may be used for the variable as it is made more concrete. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-unitOfMeasureKind]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:measures ;
+        sh:name "cdif:measures" ;
+        sh:description "Source definition: The measures association is intended to describe specific relationships between the ConceptualVariable and UnitType classes, and similar relationships between their sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable_measures_UnitType]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_UnitType
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSubstantiveValuesFrom ;
+        sh:name "cdif:takesSubstantiveValuesFrom" ;
+        sh:description """The set of valid, meaningful values for this variable.
+
+Source definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_SubstantiveValueDomain-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:takesSentinelValuesFrom ;
+        sh:name "cdif:takesSentinelValuesFrom" ;
+        sh:description """Sentinel (missing / not-applicable) values for this variable.
+
+Source definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]""" ;
+        sh:or ( [
+                sh:node shp:cdi_SentinelValueDomain-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:usesConcept ;
+        sh:name "cdif:usesConcept" ;
+        sh:description "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]" ;
+        sh:or ( [
+                sh:node shp:skos_Concept-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdi_UnitType
+    a sh:NodeShape ;
+    rdfs:label "cdi:UnitType" ;
+    sh:description """A type or class of objects of interest (units). Used as the structured value of cdif:measures on a represented variable's unit description.
+
+Source definition: Unit type is a type or class of objects of interest (units). [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType]""" ;
+    sh:targetClass cdi:UnitType ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:UnitType
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:definition ;
+        sh:name "cdif:definition" ;
+        sh:description """Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.
+
+Source definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:externalDefinition ;
+        sh:name "cdif:externalDefinition" ;
+        sh:description "Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]" ;
+        sh:maxCount 1 ;
+        sh:node shp:cdif_LabeledLink-stub
+    ] ,
+        [
+        sh:path cdif:descriptiveText ;
+        sh:name "cdif:descriptiveText" ;
+        sh:description "Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType-descriptiveText]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] .
+
+shp:cdi_VariableDescriptorComponent
+    a sh:NodeShape ;
+    rdfs:label "cdi:VariableDescriptorComponent" ;
+    sh:description """Role given to a represented variable that holds codes identifying which logical variable a given row in a long-format dataset is recording. Used only in cdi:LongDataStructure.
+
+Source definition: Role given to a represented variable in the context of a data structure to provide codes for variable identification. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent]""" ;
+    sh:targetClass cdi:VariableDescriptorComponent ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:VariableDescriptorComponent
+    ] ,
+        [
+        sh:path cdif:isDefinedByDescriptorVariable ;
+        sh:name "cdif:isDefinedByDescriptorVariable" ;
+        sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent_isDefinedBy_DescriptorVariable]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:node shp:cdi_DescriptorVariable
+    ] ,
+        [
+        sh:path cdif:refersTo ;
+        sh:name "cdif:refersTo" ;
+        sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent_refersTo_VariableValueComponent]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:identifier ;
+        sh:name "cdif:identifier" ;
+        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:semantic ;
+        sh:name "cdif:semantic" ;
+        sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
+
+Source definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]""" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:cdi_VariableValueComponent
+    a sh:NodeShape ;
+    rdfs:label "cdi:VariableValueComponent" ;
+    sh:description """Role given to a represented variable that carries the value of whichever logical variable the row's VariableDescriptorComponent identifies. Used only in cdi:LongDataStructure.
+
+Source definition: Role given to a represented variable in the context of a data structure to record values of multiple variables. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent]""" ;
+    sh:targetClass cdi:VariableValueComponent ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:VariableValueComponent
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_RepresentedVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_InstanceVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:semantic ;
+        sh:name "cdif:semantic" ;
+        sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
+
+Source definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]""" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] .
+
+shp:cdi_WideDataStructure
+    a sh:NodeShape ;
+    rdfs:label "cdi:WideDataStructure" ;
+    sh:description """Structure of a wide (one-row-per-unit) dataset, described by identifier, measure and attribute components. Each record represents properties of one unit in the population. Subtype of cdi:DataStructure.
+
+Source definition: Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure]""" ;
+    sh:targetClass cdi:WideDataStructure ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:WideDataStructure
+    ] ,
+        [
+        sh:path cdif:hasDataStructureComponent ;
+        sh:name "cdif:hasDataStructureComponent" ;
+        sh:description """The components that make up the data structure. The valid component subtypes depend on the concrete DataStructure subtype — see each subtype below.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_DataStructureComponent]""" ;
+        sh:minCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_AttributeComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_DimensionComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_IdentifierComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_MeasureComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableDescriptorComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_VariableValueComponent
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasPrimaryKey ;
+        sh:name "cdif:hasPrimaryKey" ;
+        sh:description """Variables in the structure that uniquely identify a record.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_PrimaryKey]""" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_PrimaryKey
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:hasForeignKey ;
+        sh:name "cdif:hasForeignKey" ;
+        sh:description """Variables whose values identify records in a different dataset.
+
+Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure_has_ForeignKey]""" ;
+        sh:or ( [
+                sh:node shp:cdif_ForeignKey
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdif_DescriptorValueEntry
+    a sh:NodeShape ;
+    rdfs:label "cdif:DescriptorValueEntry" ;
+    sh:description "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom." ;
+    sh:nodeKind sh:BlankNode ;
+    sh:property [
+        sh:path cdif:value ;
+        sh:name "cdif:value" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:isDefinedBy ;
+        sh:name "cdif:isDefinedBy" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdi_RepresentedVariable
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] .
+
+shp:cdif_ForeignKey
+    a sh:NodeShape ;
+    rdfs:label "cdif:ForeignKey" ;
+    sh:description "A set of represented variables whose values match a primary key in another dataset, expressing a cross-dataset reference." ;
+    sh:targetClass cdif:ForeignKey ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:ForeignKey
+    ] ,
+        [
+        sh:path cdif:isComposedOf ;
+        sh:name "cdif:isComposedOf" ;
+        sh:maxCount 1 ;
+        sh:minCount 1
+    ] ,
+        [
+        sh:path ( cdif:isComposedOf [
+                sh:zeroOrMorePath rdf:rest
+            ] rdf:first ) ;
+        sh:name "cdif:isComposedOf (list members)" ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1
+    ] ,
+        [
+        sh:path cdif:references ;
+        sh:name "cdif:references" ;
+        sh:description "a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain." ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] .
+
+shp:cdif_Identifier
+    a sh:NodeShape ;
+    rdfs:label "cdif:Identifier" ;
+    sh:description """Identifier of a component or variable in a global context.
+
+Source definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
+    sh:nodeKind sh:BlankNode ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] ,
+        [
+        sh:path schema:propertyID ;
+        sh:name "schema:propertyID" ;
+        sh:description "Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:value ;
+        sh:name "schema:value" ;
+        sh:description "Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string
+            ] ) ;
+        sh:pattern "^https?://[^\\s]+$" ;
+        sh:minLength 1
+    ] .
+
+shp:cdif_PrimaryKey
+    a sh:NodeShape ;
+    rdfs:label "cdif:PrimaryKey" ;
+    sh:description "An ordered set of represented variables whose values uniquely identify a record in the dataset. Array order in cdif:isComposedOf is the key position; no intermediate ComponentPosition wrapper is used." ;
+    sh:targetClass cdif:PrimaryKey ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdif:PrimaryKey
+    ] ,
+        [
+        sh:path cdif:isComposedOf ;
+        sh:name "cdif:isComposedOf" ;
+        sh:maxCount 1 ;
+        sh:minCount 1
+    ] ,
+        [
+        sh:path ( cdif:isComposedOf [
+                sh:zeroOrMorePath rdf:rest
+            ] rdf:first ) ;
+        sh:name "cdif:isComposedOf (list members)" ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1
+    ] .
+
+shp:schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "schema:DataDownload" ;
+    sh:description """file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.
+
+Source definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]""" ;
+    sh:targetClass schema:DataDownload ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DataDownload
+    ] ,
+        [
+        sh:path cdif:isStructuredBy ;
+        sh:name "cdif:isStructuredBy" ;
+        sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataSet_isStructuredBy_DataStructure]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_DimensionalDataStructure
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_LongDataStructure
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_WideDataStructure
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:rule-ruleDSConformance-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "ruleDSConformance on schema:Dataset" ;
+    sh:message "A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                sh:hasValue <https://w3id.org/cdif/data_structure/1.1>
+            ]
+        ] ) .
+
+shp:rule-R-DS-01-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-DS-01 on schema:Dataset" ;
+    sh:message "R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:not [
+                        sh:property [
+                            sh:path ( schema:subjectOf dcterms:conformsTo ) ;
+                            sh:hasValue <https://w3id.org/cdif/data_structure/1.1>
+                        ]
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:qualifiedValueShape [
+                            sh:and ( [
+                                    sh:property [
+                                        sh:path rdf:type ;
+                                        sh:hasValue schema:DataDownload
+                                    ]
+                                ] [
+                                    sh:property [
+                                        sh:path cdif:isStructuredBy ;
+                                        sh:minCount 1
+                                    ]
+                                ] )
+                        ] ;
+                        sh:qualifiedMinCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-DS-02-cdi_DimensionalDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-02 on cdi:DimensionalDataStructure" ;
+    sh:message "R-DS-02: Component kinds of a dimensional structure (DDI-CDI class definition)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:hasDataStructureComponent ;
+                sh:or ( [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:DimensionComponent
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:MeasureComponent
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:AttributeComponent
+                        ]
+                    ] )
+            ]
+        ] ) .
+
+shp:rule-R-DS-06-cdi_DimensionalDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-06 on cdi:DimensionalDataStructure" ;
+    sh:message "R-DS-06: Every dimension of a used DimensionGroup also appears in the structure's components." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:select "SELECT $this ?value WHERE { $this <https://w3id.org/cdif/usesDimensionGroup>/<https://w3id.org/cdif/hasDimensionComponent> ?value . FILTER NOT EXISTS { $this <https://w3id.org/cdif/hasDataStructureComponent> ?value } }"
+    ] .
+
+shp:rule-R-DS-11-cdi_DimensionalDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-11 on cdi:DimensionalDataStructure" ;
+    sh:message "R-DS-11: The members of a structure's primary and foreign keys are represented variables (DS IG)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:node [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:RepresentedVariable
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( cdif:hasForeignKey cdif:isComposedOf [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:node [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:RepresentedVariable
+                    ]
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-DS-03-cdi_LongDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-03 on cdi:LongDataStructure" ;
+    sh:message "R-DS-03: Component kinds of a long structure (DDI-CDI class definition)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:LongDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:hasDataStructureComponent ;
+                sh:or ( [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:IdentifierComponent
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:VariableDescriptorComponent
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:VariableValueComponent
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:AttributeComponent
+                        ]
+                    ] )
+            ]
+        ] ) .
+
+shp:rule-R-DS-07-cdi_LongDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-07 on cdi:LongDataStructure" ;
+    sh:message "R-DS-07: A long structure has exactly one variable descriptor and one variable value component." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:LongDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:hasDataStructureComponent ;
+                sh:qualifiedValueShape [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:VariableDescriptorComponent
+                    ]
+                ] ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedMaxCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:hasDataStructureComponent ;
+                sh:qualifiedValueShape [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:VariableValueComponent
+                    ]
+                ] ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedMaxCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DS-11-cdi_LongDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-11 on cdi:LongDataStructure" ;
+    sh:message "R-DS-11: The members of a structure's primary and foreign keys are represented variables (DS IG)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:LongDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:node [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:RepresentedVariable
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( cdif:hasForeignKey cdif:isComposedOf [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:node [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:RepresentedVariable
+                    ]
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-DS-04-cdi_WideDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-04 on cdi:WideDataStructure" ;
+    sh:message "R-DS-04: Component kinds of a wide structure (DDI-CDI class definition)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:WideDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:hasDataStructureComponent ;
+                sh:or ( [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:IdentifierComponent
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:MeasureComponent
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path rdf:type ;
+                            sh:hasValue cdi:AttributeComponent
+                        ]
+                    ] )
+            ]
+        ] ) .
+
+shp:rule-R-DS-11-cdi_WideDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-11 on cdi:WideDataStructure" ;
+    sh:message "R-DS-11: The members of a structure's primary and foreign keys are represented variables (DS IG)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:WideDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:node [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:RepresentedVariable
+                    ]
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path ( cdif:hasForeignKey cdif:isComposedOf [
+                        sh:zeroOrMorePath rdf:rest
+                    ] rdf:first ) ;
+                sh:node [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:RepresentedVariable
+                    ]
+                ]
+            ]
+        ] ) .
+
+shp:rule-R-DS-08-cdif_ForeignKey
+    a sh:NodeShape ;
+    rdfs:label "R-DS-08 on cdif:ForeignKey" ;
+    sh:message "R-DS-08: A foreign key has as many members as the primary key it references." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdif:ForeignKey ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:select "SELECT $this WHERE { OPTIONAL { SELECT $this (COUNT(?a) AS ?ca) WHERE { $this <https://w3id.org/cdif/isComposedOf>/<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/<http://www.w3.org/1999/02/22-rdf-syntax-ns#first> ?a } GROUP BY $this } OPTIONAL { SELECT $this (COUNT(?b) AS ?cb) WHERE { $this <https://w3id.org/cdif/references>/<https://w3id.org/cdif/isComposedOf>/<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/<http://www.w3.org/1999/02/22-rdf-syntax-ns#first> ?b } GROUP BY $this } FILTER (COALESCE(?ca, 0) != COALESCE(?cb, 0)) }"
+    ] .
+
+shp:rule-R-DS-09-cdi_RepresentedVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DS-09 on cdi:RepresentedVariable" ;
+    sh:message "R-DS-09: A represented variable has a definition or an external definition, not both." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:RepresentedVariable ;
+    sh:not [
+        sh:and ( [
+                sh:property [
+                    sh:path cdif:definition ;
+                    sh:minCount 1
+                ]
+            ] [
+                sh:property [
+                    sh:path cdif:externalDefinition ;
+                    sh:minCount 1
+                ]
+            ] )
+    ] .
+
+shp:rule-recDSRepresentedVariableName-cdi_RepresentedVariable
+    a sh:NodeShape ;
+    rdfs:label "recDSRepresentedVariableName on cdi:RepresentedVariable" ;
+    sh:message "cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:RepresentedVariable ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:name ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DS-09-cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DS-09 on cdi:InstanceVariable" ;
+    sh:message "R-DS-09: A represented variable has a definition or an external definition, not both." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:not [
+        sh:and ( [
+                sh:property [
+                    sh:path cdif:definition ;
+                    sh:minCount 1
+                ]
+            ] [
+                sh:property [
+                    sh:path cdif:externalDefinition ;
+                    sh:minCount 1
+                ]
+            ] )
+    ] .
+
+shp:rule-recDSRepresentedVariableName-cdi_InstanceVariable
+    a sh:NodeShape ;
+    rdfs:label "recDSRepresentedVariableName on cdi:InstanceVariable" ;
+    sh:message "cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:name ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DS-09-cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DS-09 on cdi:DescriptorVariable" ;
+    sh:message "R-DS-09: A represented variable has a definition or an external definition, not both." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:not [
+        sh:and ( [
+                sh:property [
+                    sh:path cdif:definition ;
+                    sh:minCount 1
+                ]
+            ] [
+                sh:property [
+                    sh:path cdif:externalDefinition ;
+                    sh:minCount 1
+                ]
+            ] )
+    ] .
+
+shp:rule-R-DS-12-cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "R-DS-12 on cdi:DescriptorVariable" ;
+    sh:message "R-DS-12: In Data Structure a descriptor variable takes its values through cdif:hasValuesFrom; the inherited cdif:takesSubstantiveValuesFrom is not used." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:takesSubstantiveValuesFrom ;
+                sh:maxCount 0
+            ]
+        ] ) .
+
+shp:rule-recDSRepresentedVariableName-cdi_DescriptorVariable
+    a sh:NodeShape ;
+    rdfs:label "recDSRepresentedVariableName on cdi:DescriptorVariable" ;
+    sh:message "cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:name ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DS-10-cdi_VariableDescriptorComponent
+    a sh:NodeShape ;
+    rdfs:label "R-DS-10 on cdi:VariableDescriptorComponent" ;
+    sh:message "R-DS-10: The value component a descriptor refers to belongs to the same structure." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:VariableDescriptorComponent ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:select "SELECT $this ?value WHERE { $this <https://w3id.org/cdif/refersTo> ?value . FILTER NOT EXISTS { $this ^(<https://w3id.org/cdif/hasDataStructureComponent>)/<https://w3id.org/cdif/hasDataStructureComponent> ?value } }"
+    ] .
+
+shp:rule-recDSIdentifierPropertyID-cdif_Identifier
+    a sh:NodeShape ;
+    rdfs:label "recDSIdentifierPropertyID on cdif:Identifier" ;
+    sh:message "schema:propertyID is recommended on cdif:Identifier in cdifDataStructure: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf cdif:identifier ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:propertyID ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:cdi_SentinelValueDomain-stub
+    a sh:NodeShape ;
+    rdfs:label "cdi:SentinelValueDomain (not selected)" ;
+    sh:description "cdi:SentinelValueDomain: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:SentinelValueDomain
+    ] .
+
+shp:cdi_SubstantiveValueDomain-stub
+    a sh:NodeShape ;
+    rdfs:label "cdi:SubstantiveValueDomain (not selected)" ;
+    sh:description "cdi:SubstantiveValueDomain: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:SubstantiveValueDomain
+    ] .
+
+shp:cdif_LabeledLink-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:LabeledLink (not selected)" ;
+    sh:description "cdif:LabeledLink: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork
+    ] .
+
+shp:schema_Dataset-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset (not selected)" ;
+    sh:description "schema:Dataset: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] .
+
+shp:schema_DefinedTerm-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:DefinedTerm (not selected)" ;
+    sh:description "schema:DefinedTerm: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DefinedTerm
+    ] .
+
+shp:skos_Concept-stub
+    a sh:NodeShape ;
+    rdfs:label "skos:Concept (not selected)" ;
+    sh:description "skos:Concept: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept
+    ] .

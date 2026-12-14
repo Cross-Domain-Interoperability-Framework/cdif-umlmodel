@@ -1,4 +1,4 @@
-"""D82 group H (align-2.0, second pass, 14 Dec 2026): 2.0 changes after 8 Dec that reverse or settle earlier choices.
+"""D87 group H (align-2.0, second pass, 14 Dec 2026): 2.0 changes after 8 Dec that reverse or settle earlier choices.
 Run after apply_align20_g_profiles.py.
 
 - mBB #198 rolls back cdif:isDefinedByVariable: a component's link to its variable is cdif:isDefinedByRepresentedVariable
@@ -52,4 +52,4 @@ b.add_rule('R-CORE-15', 'a DataDownload that is not a collection and not the res
            Severity='violation', Description='A download that is not a collection, and not the result of an action, gives its schema:contentUrl.')
 
 b.save()
-print('D82 group H applied')
+print('D87 group H applied')

@@ -49,7 +49,7 @@
                     "const": "http://www.opengis.net/ont/sf#"
                 },
                 "cdi": {
-                    "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+                    "const": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
                 },
                 "cdif": {
                     "const": "https://w3id.org/cdif/"
@@ -1774,9 +1774,9 @@
                 },
                 "schema:additionalType": {
                     "type": "array",
-                    "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added.",
+                    "description": "Additional type assertions for the catalog record node. Must include the IRI reference {\"@id\": \"dcat:CatalogRecord\"}. The string \"dcat:CatalogRecord\" does not count: in JSON-LD a string is a literal, not the dcat:CatalogRecord class, so it would not mark the node as a catalog record. Other types may be added, also as IRI references.",
                     "items": {
-                        "$ref": "#/$defs/additionalTypeValue"
+                        "$ref": "#/$defs/ObjectReference"
                     },
                     "contains": {
                         "type": "object",
@@ -1886,6 +1886,10 @@
                         },
                         {
                             "$ref": "#/$defs/Organization"
+                        },
+                        {
+                            "$ref": "#/$defs/ObjectReference",
+                            "description": "An object reference (an @id only) to a Person or Organization described elsewhere in the document."
                         }
                     ]
                 },
@@ -1924,7 +1928,14 @@
                             "description": "locator to access a landing page for the collection or catalog"
                         },
                         "schema:identifier": {
-                            "$ref": "#/$defs/Identifier",
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "$ref": "#/$defs/Identifier"
+                                }
+                            ],
                             "description": "identifier for the collection or catalog; use identifier_type to provide information on identifier scheme and context for identifier"
                         }
                     }
@@ -2013,7 +2024,7 @@
                                     },
                                     "cdif:isDefinedByRepresentedVariable": {
                                         "$ref": "#/$defs/ObjectReference",
-                                        "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
+                                        "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
                                     },
                                     "cdif:function": {
                                         "type": "array",
@@ -2379,13 +2390,10 @@
                         ]
                     },
                     "dqv:value": {
-                        "description": "The reported result of the quality measure: a string, a number, or a schema:DefinedTerm for a result taken from a vocabulary. The measure itself is identified in dqv:isMeasurementOf.",
+                        "description": "The reported result of the quality measure: a string, or a schema:DefinedTerm for a result taken from a vocabulary. Not a number (review S49). The measure itself is identified in dqv:isMeasurementOf.",
                         "anyOf": [
                             {
                                 "type": "string"
-                            },
-                            {
-                                "type": "number"
                             },
                             {
                                 "$ref": "#/$defs/DefinedTerm"
@@ -2719,27 +2727,6 @@
                                                 }
                                             ]
                                         },
-                                        "contains": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "object",
-                                                    "required": [
-                                                        "@type"
-                                                    ],
-                                                    "properties": {
-                                                        "@type": {
-                                                            "type": "array",
-                                                            "contains": {
-                                                                "const": "cdi:DimensionComponent"
-                                                            }
-                                                        }
-                                                    }
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
                                         "minItems": 1
                                     },
                                     "cdif:usesDimensionGroup": {
@@ -2766,7 +2753,14 @@
                                                             "description": "Identifier for this DimensionGroup node"
                                                         },
                                                         "schema:identifier": {
-                                                            "$ref": "#/$defs/Identifier"
+                                                            "anyOf": [
+                                                                {
+                                                                    "type": "string"
+                                                                },
+                                                                {
+                                                                    "$ref": "#/$defs/Identifier"
+                                                                }
+                                                            ]
                                                         },
                                                         "cdif:name": {
                                                             "anyOf": [
@@ -2868,7 +2862,7 @@
                                     },
                                     "cdif:hasDataStructureComponent": {
                                         "type": "array",
-                                        "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
+                                        "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning, review C17, R-DS-07), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
                                         "items": {
                                             "anyOf": [
                                                 {
@@ -2888,30 +2882,7 @@
                                                 }
                                             ]
                                         },
-                                        "allOf": [
-                                            {
-                                                "contains": {
-                                                    "$ref": "#/$defs/IdentifierComponent"
-                                                },
-                                                "minContains": 1,
-                                                "maxContains": 1
-                                            },
-                                            {
-                                                "contains": {
-                                                    "$ref": "#/$defs/VariableDescriptorComponent"
-                                                },
-                                                "minContains": 1,
-                                                "maxContains": 1
-                                            },
-                                            {
-                                                "contains": {
-                                                    "$ref": "#/$defs/VariableValueComponent"
-                                                },
-                                                "minContains": 1,
-                                                "maxContains": 1
-                                            }
-                                        ],
-                                        "minItems": 3
+                                        "minItems": 1
                                     },
                                     "cdif:hasPrimaryKey": {
                                         "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
@@ -3250,7 +3221,7 @@
                             "const": "http://www.w3.org/ns/dqv#"
                         },
                         "cdi": {
-                            "const": "http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/"
+                            "const": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/"
                         }
                     }
                 },
@@ -3542,10 +3513,17 @@
                 },
                 "skos:inScheme": {
                     "description": "The concept scheme this concept belongs to. Required for CDIF codelist concepts.",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/$defs/ObjectReference"
-                    }
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ObjectReference"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/ObjectReference"
+                            }
+                        }
+                    ]
                 },
                 "skos:prefLabel": {
                     "description": "Preferred lexical label for this concept. A single string,\na single language-tagged value, or an array of language-tagged values.\nEach language should appear at most once.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept has exactly one preferred label per language.\n",
@@ -3569,39 +3547,59 @@
                     "description": "Classification code for this concept within a scheme.",
                     "type": "string"
                 },
+                "skos:altLabel": {
+                    "$ref": "#/$defs/LangStringOrString",
+                    "description": "Alternative lexical labels (acronyms, abbreviations, spelling variants)."
+                },
                 "skos:definition": {
-                    "description": "Formal definition of this concept. Optional for CDIF codelist concepts. A plain string.",
-                    "type": "string"
+                    "$ref": "#/$defs/LangStringOrString",
+                    "description": "Formal definition of this concept. Optional for CDIF codelist concepts."
+                },
+                "skos:note": {
+                    "$ref": "#/$defs/LangStringOrString",
+                    "description": "General note about this concept."
+                },
+                "skos:topConceptOf": {
+                    "description": "Concept scheme(s) for which this is a top concept, by @id.",
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ObjectReference"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/ObjectReference"
+                            }
+                        }
+                    ]
                 },
                 "skos:narrower": {
                     "description": "Narrower (child) concepts. If present, each inline concept must also declare skos:broader pointing back to the parent concept. Both skos:narrower and skos:broader must be explicit in CDIF codelists.",
-                    "type": "array",
-                    "items": {
-                        "anyOf": [
-                            {
-                                "$ref": "#/$defs/ObjectReference"
-                            },
-                            {
-                                "allOf": [
-                                    {
-                                        "$ref": "#/$defs/CdifCodelistConcept"
-                                    },
-                                    {
-                                        "required": [
-                                            "skos:broader"
-                                        ]
-                                    }
-                                ]
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/CdifNarrowerConcept"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/CdifNarrowerConcept"
                             }
-                        ]
-                    }
+                        }
+                    ]
                 },
                 "skos:broader": {
                     "description": "Broader (parent) concepts. Required on any concept that appears as a skos:narrower value of another concept. CDIF requires both directions to be explicit for hierarchy traversal.",
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/$defs/ObjectReference"
-                    }
+                    "anyOf": [
+                        {
+                            "$ref": "#/$defs/ObjectReference"
+                        },
+                        {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/$defs/ObjectReference"
+                            }
+                        }
+                    ]
                 }
             },
             "required": [
@@ -3631,6 +3629,20 @@
                 "@language"
             ],
             "additionalProperties": false
+        },
+        "CdifCodelist_creatorAgent": {
+            "description": "One creator, a Person, an Organization or an @id reference.",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/ObjectReference"
+                },
+                {
+                    "$ref": "#/$defs/Person"
+                },
+                {
+                    "$ref": "#/$defs/Organization"
+                }
+            ]
         },
         "CdifKey": {
             "title": "CDIF Key",
@@ -3725,6 +3737,26 @@
                     },
                     "required": [
                         "cdif:locator"
+                    ]
+                }
+            ]
+        },
+        "CdifNarrowerConcept": {
+            "description": "A skos:narrower value, a reference or an inline concept that declares skos:broader.",
+            "anyOf": [
+                {
+                    "$ref": "#/$defs/ObjectReference"
+                },
+                {
+                    "allOf": [
+                        {
+                            "$ref": "#/$defs/CdifCodelistConcept"
+                        },
+                        {
+                            "required": [
+                                "skos:broader"
+                            ]
+                        }
                     ]
                 }
             ]
@@ -4355,7 +4387,14 @@
                     "description": "Identifier for this DataStructureComponent node"
                 },
                 "schema:identifier": {
-                    "$ref": "#/$defs/Identifier",
+                    "anyOf": [
+                        {
+                            "type": "string"
+                        },
+                        {
+                            "$ref": "#/$defs/Identifier"
+                        }
+                    ],
                     "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                 },
                 "cdif:isDefinedByRepresentedVariable": {
@@ -4463,7 +4502,14 @@
                                                     "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                                 },
                                                 "schema:identifier": {
-                                                    "$ref": "#/$defs/Identifier",
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "$ref": "#/$defs/Identifier"
+                                                        }
+                                                    ],
                                                     "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                                 },
                                                 "cdif:name": {
@@ -4533,7 +4579,14 @@
                                     "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                 },
                                 "schema:identifier": {
-                                    "$ref": "#/$defs/Identifier",
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "$ref": "#/$defs/Identifier"
+                                        }
+                                    ],
                                     "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                 },
                                 "cdif:name": {
@@ -4620,7 +4673,7 @@
                                 },
                                 "cdif:isDefinedByRepresentedVariable": {
                                     "$ref": "#/$defs/ObjectReference",
-                                    "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- a different name because it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
+                                    "description": "The RepresentedVariable this InstanceVariable instantiates. A reference only (@id, nothing else): the point of the link is that the represented-variable-level properties are defined once on the RepresentedVariable and NOT duplicated here, so an inline copy would defeat it. The equivalent link within a data structure is cdif:isDefinedByRepresentedVariable on cdifDataStructureComponent -- it means something wider: it accepts an InstanceVariable as well (in DDI-CDI an InstanceVariable IS a RepresentedVariable), and accepts one inline, because a structure may define a variable that exists nowhere else. This property stays narrow: the RepresentedVariable an InstanceVariable instantiates, by reference."
                                 },
                                 "cdif:function": {
                                     "type": "array",
@@ -5752,710 +5805,315 @@
             ]
         },
         "IsStructuredByProperty": {
+            "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
             "anyOf": [
                 {
-                    "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
-                    "anyOf": [
-                        {
-                            "type": "object",
-                            "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
-                            "properties": {
-                                "@type": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
+                    "type": "object",
+                    "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
+                    "properties": {
+                        "@type": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "contains": {
+                                "const": "cdi:DimensionalDataStructure"
+                            },
+                            "not": {
+                                "contains": {
+                                    "const": "cdi:DataStructure"
+                                }
+                            },
+                            "minItems": 1
+                        },
+                        "@id": {
+                            "type": "string",
+                            "description": "Identifier for this DimensionalDataStructure node"
+                        },
+                        "cdif:hasDataStructureComponent": {
+                            "type": "array",
+                            "items": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/MeasureComponent"
                                     },
-                                    "contains": {
-                                        "const": "cdi:DimensionalDataStructure"
+                                    {
+                                        "$ref": "#/$defs/AttributeComponent"
                                     },
-                                    "not": {
-                                        "contains": {
-                                            "const": "cdi:DataStructure"
-                                        }
+                                    {
+                                        "$ref": "#/$defs/DimensionComponent"
                                     },
-                                    "minItems": 1
-                                },
-                                "@id": {
-                                    "type": "string",
-                                    "description": "Identifier for this DimensionalDataStructure node"
-                                },
-                                "cdif:hasDataStructureComponent": {
-                                    "type": "array",
-                                    "items": {
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/MeasureComponent"
+                                    {
+                                        "$ref": "#/$defs/ObjectReference"
+                                    }
+                                ]
+                            },
+                            "minItems": 1
+                        },
+                        "cdif:usesDimensionGroup": {
+                            "type": "array",
+                            "description": "Groups of dimensions this structure uses, inline or by @id.",
+                            "items": {
+                                "anyOf": [
+                                    {
+                                        "type": "object",
+                                        "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
+                                        "properties": {
+                                            "@type": {
+                                                "type": "array",
+                                                "items": {
+                                                    "type": "string"
+                                                },
+                                                "contains": {
+                                                    "const": "cdi:DimensionGroup"
+                                                },
+                                                "minItems": 1
                                             },
-                                            {
-                                                "$ref": "#/$defs/AttributeComponent"
+                                            "@id": {
+                                                "type": "string",
+                                                "description": "Identifier for this DimensionGroup node"
                                             },
-                                            {
-                                                "$ref": "#/$defs/DimensionComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "contains": {
-                                        "anyOf": [
-                                            {
-                                                "type": "object",
-                                                "required": [
-                                                    "@type"
-                                                ],
-                                                "properties": {
-                                                    "@type": {
-                                                        "type": "array",
-                                                        "contains": {
-                                                            "const": "cdi:DimensionComponent"
-                                                        }
+                                            "schema:identifier": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string"
+                                                    },
+                                                    {
+                                                        "$ref": "#/$defs/Identifier"
                                                     }
-                                                }
+                                                ]
                                             },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "minItems": 1
-                                },
-                                "cdif:usesDimensionGroup": {
-                                    "type": "array",
-                                    "description": "Groups of dimensions this structure uses, inline or by @id.",
-                                    "items": {
-                                        "anyOf": [
-                                            {
-                                                "type": "object",
-                                                "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
-                                                "properties": {
-                                                    "@type": {
+                                            "cdif:name": {
+                                                "anyOf": [
+                                                    {
+                                                        "type": "string"
+                                                    },
+                                                    {
                                                         "type": "array",
                                                         "items": {
                                                             "type": "string"
                                                         },
-                                                        "contains": {
-                                                            "const": "cdi:DimensionGroup"
-                                                        },
-                                                        "minItems": 1
-                                                    },
-                                                    "@id": {
-                                                        "type": "string",
-                                                        "description": "Identifier for this DimensionGroup node"
-                                                    },
-                                                    "schema:identifier": {
-                                                        "$ref": "#/$defs/Identifier"
-                                                    },
-                                                    "cdif:name": {
-                                                        "anyOf": [
-                                                            {
-                                                                "type": "string"
-                                                            },
-                                                            {
-                                                                "type": "array",
-                                                                "items": {
-                                                                    "type": "string"
-                                                                },
-                                                                "minItems": 1
-                                                            }
-                                                        ],
-                                                        "description": "Human-understandable name of the group."
-                                                    },
-                                                    "cdif:hasDimensionComponent": {
-                                                        "type": "array",
-                                                        "description": "The dimension components in this group, inline or by @id.",
-                                                        "items": {
-                                                            "anyOf": [
-                                                                {
-                                                                    "$ref": "#/$defs/DimensionComponent"
-                                                                },
-                                                                {
-                                                                    "$ref": "#/$defs/ObjectReference"
-                                                                }
-                                                            ]
-                                                        },
                                                         "minItems": 1
                                                     }
+                                                ],
+                                                "description": "Human-understandable name of the group."
+                                            },
+                                            "cdif:hasDimensionComponent": {
+                                                "type": "array",
+                                                "description": "The dimension components in this group, inline or by @id.",
+                                                "items": {
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#/$defs/DimensionComponent"
+                                                        },
+                                                        {
+                                                            "$ref": "#/$defs/ObjectReference"
+                                                        }
+                                                    ]
                                                 },
-                                                "required": [
-                                                    "@type",
-                                                    "cdif:hasDimensionComponent"
-                                                ]
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
+                                                "minItems": 1
                                             }
-                                        ]
-                                    },
-                                    "minItems": 1
-                                },
-                                "cdif:hasPrimaryKey": {
-                                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/CdifKey"
                                         },
-                                        {
-                                            "$ref": "#/$defs/ObjectReference"
-                                        }
-                                    ]
-                                },
-                                "cdif:hasForeignKey": {
-                                    "description": "Variables whose values identify records in a different dataset.",
-                                    "type": "array",
-                                    "items": {
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/ForeignKey"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
+                                        "required": [
+                                            "@type",
+                                            "cdif:hasDimensionComponent"
                                         ]
                                     },
-                                    "minItems": 1
-                                }
+                                    {
+                                        "$ref": "#/$defs/ObjectReference"
+                                    }
+                                ]
                             },
-                            "required": [
-                                "@type",
-                                "cdif:hasDataStructureComponent"
+                            "minItems": 1
+                        },
+                        "cdif:hasPrimaryKey": {
+                            "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/CdifKey"
+                                },
+                                {
+                                    "$ref": "#/$defs/ObjectReference"
+                                }
                             ]
                         },
-                        {
-                            "type": "object",
-                            "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
-                            "properties": {
-                                "@type": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
+                        "cdif:hasForeignKey": {
+                            "description": "Variables whose values identify records in a different dataset.",
+                            "type": "array",
+                            "items": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/ForeignKey"
                                     },
-                                    "contains": {
-                                        "const": "cdi:LongDataStructure"
-                                    },
-                                    "not": {
-                                        "contains": {
-                                            "const": "cdi:DataStructure"
-                                        }
-                                    },
-                                    "minItems": 1
-                                },
-                                "@id": {
-                                    "type": "string",
-                                    "description": "Identifier for this LongDataStructure node"
-                                },
-                                "cdif:hasDataStructureComponent": {
-                                    "type": "array",
-                                    "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
-                                    "items": {
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/IdentifierComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/VariableDescriptorComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/VariableValueComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/AttributeComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "allOf": [
-                                        {
-                                            "contains": {
-                                                "$ref": "#/$defs/IdentifierComponent"
-                                            },
-                                            "minContains": 1,
-                                            "maxContains": 1
-                                        },
-                                        {
-                                            "contains": {
-                                                "$ref": "#/$defs/VariableDescriptorComponent"
-                                            },
-                                            "minContains": 1,
-                                            "maxContains": 1
-                                        },
-                                        {
-                                            "contains": {
-                                                "$ref": "#/$defs/VariableValueComponent"
-                                            },
-                                            "minContains": 1,
-                                            "maxContains": 1
-                                        }
-                                    ],
-                                    "minItems": 3
-                                },
-                                "cdif:hasPrimaryKey": {
-                                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/CdifKey"
-                                        },
-                                        {
-                                            "$ref": "#/$defs/ObjectReference"
-                                        }
-                                    ]
-                                },
-                                "cdif:hasForeignKey": {
-                                    "description": "Variables whose values identify records in a different dataset.",
-                                    "type": "array",
-                                    "items": {
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/ForeignKey"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "minItems": 1
-                                }
+                                    {
+                                        "$ref": "#/$defs/ObjectReference"
+                                    }
+                                ]
                             },
-                            "required": [
-                                "@type",
-                                "cdif:hasDataStructureComponent"
-                            ]
-                        },
-                        {
-                            "type": "object",
-                            "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
-                            "properties": {
-                                "@type": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
-                                    },
-                                    "contains": {
-                                        "const": "cdi:WideDataStructure"
-                                    },
-                                    "not": {
-                                        "contains": {
-                                            "const": "cdi:DataStructure"
-                                        }
-                                    },
-                                    "minItems": 1
-                                },
-                                "@id": {
-                                    "type": "string",
-                                    "description": "Identifier for this WideDataStructure node"
-                                },
-                                "cdif:hasDataStructureComponent": {
-                                    "type": "array",
-                                    "items": {
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/IdentifierComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/MeasureComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/AttributeComponent"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "minItems": 1
-                                },
-                                "cdif:hasPrimaryKey": {
-                                    "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-                                    "anyOf": [
-                                        {
-                                            "$ref": "#/$defs/CdifKey"
-                                        },
-                                        {
-                                            "$ref": "#/$defs/ObjectReference"
-                                        }
-                                    ]
-                                },
-                                "cdif:hasForeignKey": {
-                                    "description": "Variables whose values identify records in a different dataset.",
-                                    "type": "array",
-                                    "items": {
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/ForeignKey"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "minItems": 1
-                                }
-                            },
-                            "required": [
-                                "@type",
-                                "cdif:hasDataStructureComponent"
-                            ]
-                        },
-                        {
-                            "$ref": "#/$defs/ObjectReference"
+                            "minItems": 1
                         }
+                    },
+                    "required": [
+                        "@type",
+                        "cdif:hasDataStructureComponent"
                     ]
                 },
                 {
-                    "type": "array",
-                    "minItems": 1,
-                    "items": {
-                        "description": "Reusable data-structure description for this distribution. One of the three layouts (Dimensional, Long, Wide) as an inline definition, or an @id reference to one declared elsewhere in the document or published at a resolvable URI. (A profile may further require the inline form via SHACL.)",
-                        "anyOf": [
-                            {
-                                "type": "object",
-                                "description": "Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components.",
-                                "properties": {
-                                    "@type": {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string"
-                                        },
-                                        "contains": {
-                                            "const": "cdi:DimensionalDataStructure"
-                                        },
-                                        "not": {
-                                            "contains": {
-                                                "const": "cdi:DataStructure"
-                                            }
-                                        },
-                                        "minItems": 1
+                    "type": "object",
+                    "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
+                    "properties": {
+                        "@type": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "contains": {
+                                "const": "cdi:LongDataStructure"
+                            },
+                            "not": {
+                                "contains": {
+                                    "const": "cdi:DataStructure"
+                                }
+                            },
+                            "minItems": 1
+                        },
+                        "@id": {
+                            "type": "string",
+                            "description": "Identifier for this LongDataStructure node"
+                        },
+                        "cdif:hasDataStructureComponent": {
+                            "type": "array",
+                            "description": "A LongDataStructure is expected to include exactly one IdentifierComponent, exactly one VariableDescriptorComponent and exactly one VariableValueComponent, plus zero or more AttributeComponents. That count is advisory (a SHACL Warning, review C17, R-DS-07), not a schema requirement. Measure and Dimension components are not allowed. Any component may be given inline or as an @id reference.",
+                            "items": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/IdentifierComponent"
                                     },
-                                    "@id": {
-                                        "type": "string",
-                                        "description": "Identifier for this DimensionalDataStructure node"
+                                    {
+                                        "$ref": "#/$defs/VariableDescriptorComponent"
                                     },
-                                    "cdif:hasDataStructureComponent": {
-                                        "type": "array",
-                                        "items": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/MeasureComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/AttributeComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/DimensionComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "contains": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "object",
-                                                    "required": [
-                                                        "@type"
-                                                    ],
-                                                    "properties": {
-                                                        "@type": {
-                                                            "type": "array",
-                                                            "contains": {
-                                                                "const": "cdi:DimensionComponent"
-                                                            }
-                                                        }
-                                                    }
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "minItems": 1
+                                    {
+                                        "$ref": "#/$defs/VariableValueComponent"
                                     },
-                                    "cdif:usesDimensionGroup": {
-                                        "type": "array",
-                                        "description": "Groups of dimensions this structure uses, inline or by @id.",
-                                        "items": {
-                                            "anyOf": [
-                                                {
-                                                    "type": "object",
-                                                    "description": "A named set of dimensions that can be reused across dimensional structures. Its dimension components are also components of each structure that uses it.",
-                                                    "properties": {
-                                                        "@type": {
-                                                            "type": "array",
-                                                            "items": {
-                                                                "type": "string"
-                                                            },
-                                                            "contains": {
-                                                                "const": "cdi:DimensionGroup"
-                                                            },
-                                                            "minItems": 1
-                                                        },
-                                                        "@id": {
-                                                            "type": "string",
-                                                            "description": "Identifier for this DimensionGroup node"
-                                                        },
-                                                        "schema:identifier": {
-                                                            "$ref": "#/$defs/Identifier"
-                                                        },
-                                                        "cdif:name": {
-                                                            "anyOf": [
-                                                                {
-                                                                    "type": "string"
-                                                                },
-                                                                {
-                                                                    "type": "array",
-                                                                    "items": {
-                                                                        "type": "string"
-                                                                    },
-                                                                    "minItems": 1
-                                                                }
-                                                            ],
-                                                            "description": "Human-understandable name of the group."
-                                                        },
-                                                        "cdif:hasDimensionComponent": {
-                                                            "type": "array",
-                                                            "description": "The dimension components in this group, inline or by @id.",
-                                                            "items": {
-                                                                "anyOf": [
-                                                                    {
-                                                                        "$ref": "#/$defs/DimensionComponent"
-                                                                    },
-                                                                    {
-                                                                        "$ref": "#/$defs/ObjectReference"
-                                                                    }
-                                                                ]
-                                                            },
-                                                            "minItems": 1
-                                                        }
-                                                    },
-                                                    "required": [
-                                                        "@type",
-                                                        "cdif:hasDimensionComponent"
-                                                    ]
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "minItems": 1
+                                    {
+                                        "$ref": "#/$defs/AttributeComponent"
                                     },
-                                    "cdif:hasPrimaryKey": {
-                                        "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/CdifKey"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "cdif:hasForeignKey": {
-                                        "description": "Variables whose values identify records in a different dataset.",
-                                        "type": "array",
-                                        "items": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/ForeignKey"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "minItems": 1
+                                    {
+                                        "$ref": "#/$defs/ObjectReference"
                                     }
-                                },
-                                "required": [
-                                    "@type",
-                                    "cdif:hasDataStructureComponent"
                                 ]
                             },
-                            {
-                                "type": "object",
-                                "description": "Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components.",
-                                "properties": {
-                                    "@type": {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string"
-                                        },
-                                        "contains": {
-                                            "const": "cdi:LongDataStructure"
-                                        },
-                                        "not": {
-                                            "contains": {
-                                                "const": "cdi:DataStructure"
-                                            }
-                                        },
-                                        "minItems": 1
-                                    },
-                                    "@id": {
-                                        "type": "string",
-                                        "description": "Identifier for this LongDataStructure node"
-                                    },
-                                    "cdif:hasDataStructureComponent": {
-                                        "type": "array",
-                                        "description": "A LongDataStructure must include exactly one IdentifierComponent, exactly one VariableDescriptorComponent, exactly one VariableValueComponent, plus zero or more AttributeComponents. Those three required components must be given inline: the schema recognises a component by its @type, which an @id reference does not carry, so a reference cannot count as one of them. AttributeComponents may be given inline or as @id references.",
-                                        "items": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/IdentifierComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/VariableDescriptorComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/VariableValueComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/AttributeComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "allOf": [
-                                            {
-                                                "contains": {
-                                                    "$ref": "#/$defs/IdentifierComponent"
-                                                },
-                                                "minContains": 1,
-                                                "maxContains": 1
-                                            },
-                                            {
-                                                "contains": {
-                                                    "$ref": "#/$defs/VariableDescriptorComponent"
-                                                },
-                                                "minContains": 1,
-                                                "maxContains": 1
-                                            },
-                                            {
-                                                "contains": {
-                                                    "$ref": "#/$defs/VariableValueComponent"
-                                                },
-                                                "minContains": 1,
-                                                "maxContains": 1
-                                            }
-                                        ],
-                                        "minItems": 3
-                                    },
-                                    "cdif:hasPrimaryKey": {
-                                        "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/CdifKey"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "cdif:hasForeignKey": {
-                                        "description": "Variables whose values identify records in a different dataset.",
-                                        "type": "array",
-                                        "items": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/ForeignKey"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "minItems": 1
-                                    }
+                            "minItems": 1
+                        },
+                        "cdif:hasPrimaryKey": {
+                            "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/CdifKey"
                                 },
-                                "required": [
-                                    "@type",
-                                    "cdif:hasDataStructureComponent"
+                                {
+                                    "$ref": "#/$defs/ObjectReference"
+                                }
+                            ]
+                        },
+                        "cdif:hasForeignKey": {
+                            "description": "Variables whose values identify records in a different dataset.",
+                            "type": "array",
+                            "items": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/ForeignKey"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/ObjectReference"
+                                    }
                                 ]
                             },
-                            {
-                                "type": "object",
-                                "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
-                                "properties": {
-                                    "@type": {
-                                        "type": "array",
-                                        "items": {
-                                            "type": "string"
-                                        },
-                                        "contains": {
-                                            "const": "cdi:WideDataStructure"
-                                        },
-                                        "not": {
-                                            "contains": {
-                                                "const": "cdi:DataStructure"
-                                            }
-                                        },
-                                        "minItems": 1
+                            "minItems": 1
+                        }
+                    },
+                    "required": [
+                        "@type",
+                        "cdif:hasDataStructureComponent"
+                    ]
+                },
+                {
+                    "type": "object",
+                    "description": "Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components.",
+                    "properties": {
+                        "@type": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "contains": {
+                                "const": "cdi:WideDataStructure"
+                            },
+                            "not": {
+                                "contains": {
+                                    "const": "cdi:DataStructure"
+                                }
+                            },
+                            "minItems": 1
+                        },
+                        "@id": {
+                            "type": "string",
+                            "description": "Identifier for this WideDataStructure node"
+                        },
+                        "cdif:hasDataStructureComponent": {
+                            "type": "array",
+                            "items": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/IdentifierComponent"
                                     },
-                                    "@id": {
-                                        "type": "string",
-                                        "description": "Identifier for this WideDataStructure node"
+                                    {
+                                        "$ref": "#/$defs/MeasureComponent"
                                     },
-                                    "cdif:hasDataStructureComponent": {
-                                        "type": "array",
-                                        "items": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/IdentifierComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/MeasureComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/AttributeComponent"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "minItems": 1
+                                    {
+                                        "$ref": "#/$defs/AttributeComponent"
                                     },
-                                    "cdif:hasPrimaryKey": {
-                                        "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
-                                        "anyOf": [
-                                            {
-                                                "$ref": "#/$defs/CdifKey"
-                                            },
-                                            {
-                                                "$ref": "#/$defs/ObjectReference"
-                                            }
-                                        ]
-                                    },
-                                    "cdif:hasForeignKey": {
-                                        "description": "Variables whose values identify records in a different dataset.",
-                                        "type": "array",
-                                        "items": {
-                                            "anyOf": [
-                                                {
-                                                    "$ref": "#/$defs/ForeignKey"
-                                                },
-                                                {
-                                                    "$ref": "#/$defs/ObjectReference"
-                                                }
-                                            ]
-                                        },
-                                        "minItems": 1
+                                    {
+                                        "$ref": "#/$defs/ObjectReference"
                                     }
-                                },
-                                "required": [
-                                    "@type",
-                                    "cdif:hasDataStructureComponent"
                                 ]
                             },
-                            {
-                                "$ref": "#/$defs/ObjectReference"
-                            }
-                        ]
-                    }
+                            "minItems": 1
+                        },
+                        "cdif:hasPrimaryKey": {
+                            "description": "Variables in the structure that uniquely identify a record: an inline cdif:PrimaryKey or an @id reference to one, so a dataset-level and a structure-level key can be one node (review IG-1.5-pkRef).",
+                            "anyOf": [
+                                {
+                                    "$ref": "#/$defs/CdifKey"
+                                },
+                                {
+                                    "$ref": "#/$defs/ObjectReference"
+                                }
+                            ]
+                        },
+                        "cdif:hasForeignKey": {
+                            "description": "Variables whose values identify records in a different dataset.",
+                            "type": "array",
+                            "items": {
+                                "anyOf": [
+                                    {
+                                        "$ref": "#/$defs/ForeignKey"
+                                    },
+                                    {
+                                        "$ref": "#/$defs/ObjectReference"
+                                    }
+                                ]
+                            },
+                            "minItems": 1
+                        }
+                    },
+                    "required": [
+                        "@type",
+                        "cdif:hasDataStructureComponent"
+                    ]
+                },
+                {
+                    "$ref": "#/$defs/ObjectReference"
                 }
             ]
         },
@@ -6529,6 +6187,30 @@
             },
             "required": [
                 "schema:additionalType"
+            ]
+        },
+        "LangStringOrString": {
+            "description": "Text, plain or language-tagged. One value, or an array of values (for example one per language).",
+            "anyOf": [
+                {
+                    "type": "string"
+                },
+                {
+                    "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
+                },
+                {
+                    "type": "array",
+                    "items": {
+                        "anyOf": [
+                            {
+                                "type": "string"
+                            },
+                            {
+                                "$ref": "#/$defs/CdifCodelist_LanguageTaggedValue"
+                            }
+                        ]
+                    }
+                }
             ]
         },
         "LanguageTaggedValue": {
@@ -7008,7 +6690,14 @@
                                     "description": "Identifier for this EnumerationDomain node"
                                 },
                                 "schema:identifier": {
-                                    "$ref": "#/$defs/Identifier",
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "$ref": "#/$defs/Identifier"
+                                        }
+                                    ],
                                     "description": "Identifier for this enumerated (categorical) domain."
                                 },
                                 "schema:name": {
@@ -7067,7 +6756,8 @@
                                                                     "type": "string"
                                                                 },
                                                                 "schema:url": {
-                                                                    "type": "string"
+                                                                    "type": "string",
+                                                                    "format": "uri"
                                                                 }
                                                             }
                                                         }
@@ -7084,26 +6774,74 @@
                                                     "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
                                                     "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                                                 },
-                                                "schema:license": {
-                                                    "description": "License for the codelist.",
-                                                    "type": "array",
-                                                    "items": {
-                                                        "anyOf": [
-                                                            {
-                                                                "type": "string"
-                                                            },
-                                                            {
-                                                                "$ref": "#/$defs/ObjectReference"
+                                                "schema:creator": {
+                                                    "description": "Author or originator of the vocabulary. One agent or an array of agents; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF).",
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#/$defs/CdifCodelist_creatorAgent"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "minItems": 1,
+                                                            "items": {
+                                                                "$ref": "#/$defs/CdifCodelist_creatorAgent"
                                                             }
-                                                        ]
-                                                    }
+                                                        },
+                                                        {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "@list": {
+                                                                    "type": "array",
+                                                                    "minItems": 1,
+                                                                    "items": {
+                                                                        "$ref": "#/$defs/CdifCodelist_creatorAgent"
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "@list"
+                                                            ],
+                                                            "additionalProperties": false
+                                                        }
+                                                    ]
+                                                },
+                                                "schema:license": {
+                                                    "description": "License for the codelist. One value or an array.",
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "$ref": "#/$defs/ObjectReference"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string"
+                                                                    },
+                                                                    {
+                                                                        "$ref": "#/$defs/ObjectReference"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
                                                 },
                                                 "schema:conditionsOfAccess": {
-                                                    "description": "Text statement of access conditions for the codelist.",
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string"
-                                                    }
+                                                    "description": "Text statement of access conditions for the codelist. One value or an array.",
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    ]
                                                 },
                                                 "skos:prefLabel": {
                                                     "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values — one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
@@ -7123,21 +6861,32 @@
                                                         }
                                                     ]
                                                 },
+                                                "skos:altLabel": {
+                                                    "$ref": "#/$defs/LangStringOrString",
+                                                    "description": "Alternative lexical labels (acronyms, abbreviations, spelling variants)."
+                                                },
                                                 "skos:definition": {
-                                                    "description": "Formal explanation of the meaning or purpose of this concept scheme.",
-                                                    "type": "string"
+                                                    "$ref": "#/$defs/LangStringOrString",
+                                                    "description": "Formal explanation of the meaning or purpose of this concept scheme."
                                                 },
                                                 "skos:note": {
-                                                    "description": "General note about the concept scheme.",
-                                                    "type": "string"
+                                                    "$ref": "#/$defs/LangStringOrString",
+                                                    "description": "General note about the concept scheme."
                                                 },
                                                 "skos:hasTopConcept": {
-                                                    "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists.",
-                                                    "type": "array",
-                                                    "minItems": 1,
-                                                    "items": {
-                                                        "$ref": "#/$defs/CdifCodelistConcept"
-                                                    }
+                                                    "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists. One concept or an array.",
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#/$defs/CdifCodelistConcept"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "minItems": 1,
+                                                            "items": {
+                                                                "$ref": "#/$defs/CdifCodelistConcept"
+                                                            }
+                                                        }
+                                                    ]
                                                 },
                                                 "schema:subjectOf": {
                                                     "description": "Catalog record describing this codelist as CDIF-conformant metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
@@ -7164,7 +6913,7 @@
                                                         "schema:additionalType": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/$defs/additionalTypeValue"
+                                                                "$ref": "#/$defs/ObjectReference"
                                                             },
                                                             "contains": {
                                                                 "type": "object",
@@ -7621,7 +7370,14 @@
                                     "description": "Identifier for this EnumerationDomain node"
                                 },
                                 "schema:identifier": {
-                                    "$ref": "#/$defs/Identifier",
+                                    "anyOf": [
+                                        {
+                                            "type": "string"
+                                        },
+                                        {
+                                            "$ref": "#/$defs/Identifier"
+                                        }
+                                    ],
                                     "description": "Identifier for this enumerated (categorical) domain."
                                 },
                                 "schema:name": {
@@ -7680,7 +7436,8 @@
                                                                     "type": "string"
                                                                 },
                                                                 "schema:url": {
-                                                                    "type": "string"
+                                                                    "type": "string",
+                                                                    "format": "uri"
                                                                 }
                                                             }
                                                         }
@@ -7697,26 +7454,74 @@
                                                     "description": "Web location of a page describing the codelist. Where there is none, use the OGC nil URI http://www.opengis.net/def/nil/OGC/0/missing, the default.",
                                                     "default": "http://www.opengis.net/def/nil/OGC/0/missing"
                                                 },
-                                                "schema:license": {
-                                                    "description": "License for the codelist.",
-                                                    "type": "array",
-                                                    "items": {
-                                                        "anyOf": [
-                                                            {
-                                                                "type": "string"
-                                                            },
-                                                            {
-                                                                "$ref": "#/$defs/ObjectReference"
+                                                "schema:creator": {
+                                                    "description": "Author or originator of the vocabulary. One agent or an array of agents; where the order of authors matters, a JSON-LD @list object holding the agents (a plain array is unordered in RDF).",
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#/$defs/CdifCodelist_creatorAgent"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "minItems": 1,
+                                                            "items": {
+                                                                "$ref": "#/$defs/CdifCodelist_creatorAgent"
                                                             }
-                                                        ]
-                                                    }
+                                                        },
+                                                        {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "@list": {
+                                                                    "type": "array",
+                                                                    "minItems": 1,
+                                                                    "items": {
+                                                                        "$ref": "#/$defs/CdifCodelist_creatorAgent"
+                                                                    }
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "@list"
+                                                            ],
+                                                            "additionalProperties": false
+                                                        }
+                                                    ]
+                                                },
+                                                "schema:license": {
+                                                    "description": "License for the codelist. One value or an array.",
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "$ref": "#/$defs/ObjectReference"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "anyOf": [
+                                                                    {
+                                                                        "type": "string"
+                                                                    },
+                                                                    {
+                                                                        "$ref": "#/$defs/ObjectReference"
+                                                                    }
+                                                                ]
+                                                            }
+                                                        }
+                                                    ]
                                                 },
                                                 "schema:conditionsOfAccess": {
-                                                    "description": "Text statement of access conditions for the codelist.",
-                                                    "type": "array",
-                                                    "items": {
-                                                        "type": "string"
-                                                    }
+                                                    "description": "Text statement of access conditions for the codelist. One value or an array.",
+                                                    "anyOf": [
+                                                        {
+                                                            "type": "string"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "items": {
+                                                                "type": "string"
+                                                            }
+                                                        }
+                                                    ]
                                                 },
                                                 "skos:prefLabel": {
                                                     "description": "Preferred lexical label for the concept scheme. Required. A single\nstring, a single language-tagged value, or an array of language-tagged\nvalues.\n\n**Uniqueness rule.** Each language should appear at most once in the\nset of prefLabel values. Two prefLabel values with duplicate `@language`\ntags are non-conformant. Consumers may reject or arbitrarily pick one.\n\n**Multilinguality.** For codelists intended for multilingual use,\nsupply an array of language-tagged values — one per supported locale.\nWhen a bare string is supplied (no `@language` tag), consumers treat\nit as untagged and MAY infer the language from the enclosing document's\n`@context` or from `schema:inLanguage` on the codelist itself.\n\n**Relationship to skos:altLabel.** Alternate labels (acronyms,\nspelling variants, obsolete names) go on `skos:altLabel`, NOT on\n`prefLabel`. A concept scheme has exactly one preferred label per\nlanguage.\n",
@@ -7736,21 +7541,32 @@
                                                         }
                                                     ]
                                                 },
+                                                "skos:altLabel": {
+                                                    "$ref": "#/$defs/LangStringOrString",
+                                                    "description": "Alternative lexical labels (acronyms, abbreviations, spelling variants)."
+                                                },
                                                 "skos:definition": {
-                                                    "description": "Formal explanation of the meaning or purpose of this concept scheme.",
-                                                    "type": "string"
+                                                    "$ref": "#/$defs/LangStringOrString",
+                                                    "description": "Formal explanation of the meaning or purpose of this concept scheme."
                                                 },
                                                 "skos:note": {
-                                                    "description": "General note about the concept scheme.",
-                                                    "type": "string"
+                                                    "$ref": "#/$defs/LangStringOrString",
+                                                    "description": "General note about the concept scheme."
                                                 },
                                                 "skos:hasTopConcept": {
-                                                    "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists.",
-                                                    "type": "array",
-                                                    "minItems": 1,
-                                                    "items": {
-                                                        "$ref": "#/$defs/CdifCodelistConcept"
-                                                    }
+                                                    "description": "Top-level concepts that have no skos:broader in this scheme. Required for hierarchical codelists. One concept or an array.",
+                                                    "anyOf": [
+                                                        {
+                                                            "$ref": "#/$defs/CdifCodelistConcept"
+                                                        },
+                                                        {
+                                                            "type": "array",
+                                                            "minItems": 1,
+                                                            "items": {
+                                                                "$ref": "#/$defs/CdifCodelistConcept"
+                                                            }
+                                                        }
+                                                    ]
                                                 },
                                                 "schema:subjectOf": {
                                                     "description": "Catalog record describing this codelist as CDIF-conformant metadata. Must declare conformance to the cdifCodelist profile via dcterms:conformsTo and be typed as schema:Dataset with schema:additionalType including dcat:CatalogRecord.",
@@ -7777,7 +7593,7 @@
                                                         "schema:additionalType": {
                                                             "type": "array",
                                                             "items": {
-                                                                "$ref": "#/$defs/additionalTypeValue"
+                                                                "$ref": "#/$defs/ObjectReference"
                                                             },
                                                             "contains": {
                                                                 "type": "object",
@@ -8272,7 +8088,14 @@
                                                                                         "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                                                                     },
                                                                                     "schema:identifier": {
-                                                                                        "$ref": "#/$defs/Identifier",
+                                                                                        "anyOf": [
+                                                                                            {
+                                                                                                "type": "string"
+                                                                                            },
+                                                                                            {
+                                                                                                "$ref": "#/$defs/Identifier"
+                                                                                            }
+                                                                                        ],
                                                                                         "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                                                                     },
                                                                                     "cdif:name": {
@@ -8342,7 +8165,14 @@
                                                                         "description": "A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used."
                                                                     },
                                                                     "schema:identifier": {
-                                                                        "$ref": "#/$defs/Identifier",
+                                                                        "anyOf": [
+                                                                            {
+                                                                                "type": "string"
+                                                                            },
+                                                                            {
+                                                                                "$ref": "#/$defs/Identifier"
+                                                                            }
+                                                                        ],
                                                                         "description": "Identifier for objects requiring short- or long-lasting referencing and management."
                                                                     },
                                                                     "cdif:name": {
@@ -9304,10 +9134,12 @@
                     }
                 },
                 "schema:url": {
-                    "type": "string"
+                    "type": "string",
+                    "format": "uri"
                 },
                 "schema:contentUrl": {
                     "type": "string",
+                    "format": "uri",
                     "description": "Download address, on a part that is itself a schema:DataDownload."
                 },
                 "schema:identifier": {
@@ -9391,7 +9223,6 @@
                 "schema:distribution": {
                     "type": "array",
                     "description": "How to retrieve this part -- a download or a web API, as on the Dataset.",
-                    "minItems": 1,
                     "items": {
                         "anyOf": [
                             {
@@ -9875,10 +9706,7 @@
                             "@type": {
                                 "type": "array",
                                 "contains": {
-                                    "enum": [
-                                        "schema:Dataset",
-                                        "http://schema.org/Dataset"
-                                    ]
+                                    "const": "schema:Dataset"
                                 }
                             }
                         }
@@ -9917,6 +9745,42 @@
                                         ]
                                     }
                                 ]
+                            },
+                            {
+                                "if": {
+                                    "required": [
+                                        "schema:distribution"
+                                    ],
+                                    "properties": {
+                                        "schema:distribution": {
+                                            "type": "array",
+                                            "contains": {
+                                                "type": "object",
+                                                "required": [
+                                                    "@type"
+                                                ],
+                                                "properties": {
+                                                    "@type": {
+                                                        "type": "array",
+                                                        "contains": {
+                                                            "const": "schema:Collection"
+                                                        }
+                                                    }
+                                                },
+                                                "not": {
+                                                    "required": [
+                                                        "schema:contentUrl"
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "then": {
+                                    "required": [
+                                        "schema:url"
+                                    ]
+                                }
                             }
                         ]
                     },

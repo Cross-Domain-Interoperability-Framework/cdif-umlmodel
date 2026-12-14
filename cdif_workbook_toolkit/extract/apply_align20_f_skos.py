@@ -1,4 +1,4 @@
-"""D82 group F (align-2.0): SKOS concepts in Codelist and Concept Scheme, as the 2.0 schemas have them. Run after
+"""D87 group F (align-2.0): SKOS concepts in Codelist and Concept Scheme, as the 2.0 schemas have them. Run after
 apply_align20_e_manifest.py.
 
 Review rows: S55 (skos:definition recommended on a Codelist concept), S56 (the SKOS properties of the guide: notes, labels, mapping
@@ -23,4 +23,4 @@ b.select(CL, 'skos:Concept', 'skos:definition', 'S55: recommended on a concept i
          req='recommended', lo='0', hi='*')
 
 b.save()
-print('D82 group F applied')
+print('D87 group F applied')

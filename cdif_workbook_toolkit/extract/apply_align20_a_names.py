@@ -1,4 +1,4 @@
-"""D82 group A (align-2.0): property names and where a property is declared. Run after apply_d75.py, before
+"""D87 group A (align-2.0): property names and where a property is declared. Run after apply_d75.py, before
 apply_align20_b_values.py.
 
 - cdif:identifier becomes schema:identifier, declared once on the abstract component and on the classes 2.0 gives it
@@ -57,4 +57,4 @@ b.drop_prop('cdi:InstanceVariable', 'cdif:uses', 'C4, S5, S18 (review): cdif:use
 b.select(DD, 'cdi:InstanceVariable', 'cdif:usesConcept', 'C4, S5, S18: inherited from RepresentedVariable, 0..* (2.0).', hi='*')
 
 b.save()
-print('D82 group A applied')
+print('D87 group A applied')

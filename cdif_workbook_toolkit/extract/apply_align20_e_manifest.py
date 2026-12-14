@@ -1,4 +1,4 @@
-"""D82 group E (align-2.0): Manifest, as the 2.0 schema has it. Run after apply_align20_d_ddds.py.
+"""D87 group E (align-2.0): Manifest, as the 2.0 schema has it. Run after apply_align20_d_ddds.py.
 
 Review rows: S52, S53, H4 (archive parts, a Dataset part, a distribution's name), S51 (width / height); see
 align-2.0/report.md.
@@ -19,4 +19,4 @@ for p, hi in (('schema:additionalType', '*'), ('schema:contentSize', '1'), ('sch
     b.select(MF, 'schema:MediaObject', p, 'S51, S52 (review): on an archive part, as in 2.0.', hi=hi)
 
 b.save()
-print('D82 group E applied')
+print('D87 group E applied')

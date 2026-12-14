@@ -1,0 +1,109 @@
+{
+  "id": "S01",
+  "covers": [
+    "P less than Q"
+  ],
+  "source": "synthetic|appliesTo=cdif:VariableMeasured; kind=consistency; severity=violation; then=schema:minValue less than schema:maxValue",
+  "rule": "appliesTo=cdif:VariableMeasured; kind=consistency; severity=violation; then=schema:minValue less than schema:maxValue",
+  "appliesTo": "cdif.VariableMeasured",
+  "modelFacts": {
+    "schema:minValue": "xsd.decimal [0..1]"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "S01 (comparison, not expressible in JSON Schema): minValue below maxValue"
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#S01> a sh:NodeShape ;\n    sh:targetNode <https://example.org/vm> ;\n    sh:severity sh:Violation ;\n    sh:message \"minValue below maxValue\" ;\n    sh:property [ sh:severity sh:Violation ; sh:message \"minValue below maxValue\" ; sh:path schema:minValue ; sh:lessThan schema:maxValue ] .\n",
+    "pydantic": "evaluated"
+  },
+  "instances": [
+    {
+      "name": "below",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@id": "https://example.org/vm",
+            "@type": "schema:PropertyValue",
+            "schema:minValue": 1,
+            "schema:maxValue": 2
+          }
+        ]
+      },
+      "focus": "/schema:variableMeasured/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": ""
+    },
+    {
+      "name": "equal",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "schema:Dataset",
+        "@id": "https://example.org/ds/1",
+        "schema:variableMeasured": [
+          {
+            "@id": "https://example.org/vm",
+            "@type": "schema:PropertyValue",
+            "schema:minValue": 2,
+            "schema:maxValue": 2
+          }
+        ]
+      },
+      "focus": "/schema:variableMeasured/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Violation",
+        "pydantic": "error"
+      },
+      "why": ""
+    }
+  ],
+  "notes": "The instances embed the PropertyValue under schema:variableMeasured, where the SPARQL target of RT-08 reaches it; the hand-written shape uses sh:targetNode on the same node to stay small.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

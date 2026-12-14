@@ -104,6 +104,10 @@ class Negative(unittest.TestCase):
         self.fx.edit('Classes', {'Class': 'schema:Action'}, Specializes='schema:UpdateAction')
         self.expect('C05', 'cycle')
 
+    def test_c05_value_class_typed_by_own_name(self):                      # D82 (2)
+        self.fx.edit('Classes', {'Class': 'cdif:DescriptorValueEntry'}, Type_values='["cdif:DescriptorValueEntry"]')
+        self.expect('C05', 'D82 (2)')
+
     def test_c06_alternative_name(self):
         self.fx.edit('Unions', {'Union': 'unions:ConceptOrTerm', 'Alternative': 'concept'}, Alternative='definedTerm')
         self.expect('C06', 'definedTerm')
@@ -204,6 +208,12 @@ class Negative(unittest.TestCase):
         self.fx.edit('Profiles', {'ID': 'cdifCore'}, Depends_on='cdifDiscovery')
         self.expect('C11', 'cycle')
 
+
+    def test_c20_required_not_selected(self):
+        rows = [r for r in self.fx.rows('Profile selection')
+                if not (r['Profile'] == 'cdifDataStructure' and r['Class'] == 'cdif:DescriptorValueEntry' and r['Property'] == 'cdif:value')]
+        self.fx.write('Profile selection', rows)
+        self.expect('C20', 'cdif:value')
 
 if __name__ == '__main__':
     unittest.main()

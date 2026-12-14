@@ -13,13 +13,14 @@ Derived facts (each cites the decision it implements):
   profile composition           intersection of the depended-on profiles (D57), parent rows to subclasses (D72 GQ-29)
 """
 from __future__ import annotations
+import re
 import csv, json, os, sys
 from dataclasses import dataclass, field
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-from wb_schema import SHEETS, PRIMITIVES  # noqa: E402
+from wb_schema import SHEETS, PRIMITIVES, LEXICAL_PATTERNS  # noqa: E402
 
 DROPPED = 'dropped'
 LEXICAL = {'xsd:anyURI', 'xsd:date', 'xsd:dateTime', 'xsd:gYear', 'xsd:gYearMonth', 'xsd:language'}   # D46, D63: narrow String
@@ -338,6 +339,18 @@ class Workbook:
                 if x != c and x not in out:
                     out.append(x); todo.append(x)
         return out
+
+    def referenced_prefixes(self) -> set[str]:
+        """D84 (4), amending D72 GQ-03: prefixes a rule (If, Then, Properties) or a Type value uses. A vocabulary package
+        is written when it owns an element or when one of these uses its prefix (dcat:CatalogRecord in ruleCORE09/11)."""
+        out = set()
+        rules = self.rules.values() if isinstance(self.rules, dict) else self.rules
+        for r in rules:
+            for t in (r.if_, r.then, r.group):
+                out |= set(re.findall(r'(?<![\w/#<"])([a-z][A-Za-z0-9]*):[A-Za-z_]', t or ''))
+        for c in self.classes.values():
+            out |= {v.split(':', 1)[0] for v in (c.type_values or []) + (c.co_types or []) if ':' in v}
+        return out & set(self.namespaces)
 
     def universe_prop(self, cls: str, prop: str) -> Property | None:
         """The Universe row that defines prop for cls: its own row or the nearest ancestor's (D17 inheritance)."""

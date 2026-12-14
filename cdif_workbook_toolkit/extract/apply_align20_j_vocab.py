@@ -1,4 +1,4 @@
-"""D82 group J (align-2.0, second pass, 14 Dec 2026): vocabulary values and arrays, as mBB #201 and #202 have them.
+"""D87 group J (align-2.0, second pass, 14 Dec 2026): vocabulary values and arrays, as mBB #201 and #202 have them.
 Run after apply_align20_i_names.py.
 
 - unions:ConceptOrTermOrString (a string, an @id reference, a schema:DefinedTerm or a skos:Concept) for
@@ -43,4 +43,4 @@ for p in ('schema:license', 'schema:conditionsOfAccess'):
                **{'Value type': 'unions:LabeledLinkOrString'})
 
 b.save()
-print('D82 group J applied')
+print('D87 group J applied')
