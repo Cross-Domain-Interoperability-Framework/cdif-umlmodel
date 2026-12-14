@@ -2421,8 +2421,8 @@ The name of the item. [schema.org: https://schema.org/name]</body>
             </upperValue>
             <name>name</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="schema.Place_name_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <association xmi:idref="schema.Place_name_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.Place.identifier" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.identifier" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.Place.identifier.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.identifier.ownedComment" xmi:type="uml:Comment">
@@ -2454,9 +2454,7 @@ An alias for the item. [schema.org: https://schema.org/alternateName]</body>
               <value>*</value>
             </upperValue>
             <name>alternateName</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="schema.Place_alternateName_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.Place.additionalType" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.additionalType" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.Place.additionalType.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.additionalType.ownedComment" xmi:type="uml:Comment">
@@ -2508,6 +2506,23 @@ A spatial representation for a given Feature. [GeoSPARQL 1.1: http://www.opengis
             <aggregation>composite</aggregation>
             <association xmi:idref="schema.Place_hasGeometry_SimpleFeatureGeometry"/>
             <type xmi:idref="unions.SimpleFeatureGeometry"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="schema.Place.sameAs" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.sameAs" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.Place.sameAs.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.sameAs.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.Place.sameAs"/>
+              <body>Source definition
+=================
+
+URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.Place.sameAs.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.sameAs.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.Place.sameAs.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place.sameAs.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>sameAs</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.Place_sameAs_ResourceOrString"/>
+            <type xmi:idref="unions.ResourceOrString"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.PlayAction" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.PlayAction" xmi:type="uml:Class">
@@ -2888,8 +2903,8 @@ Range outside the source vocabulary: D24 (drafted 5 Dec, to confirm): A licence 
             </upperValue>
             <name>license</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="schema.SchemaProperties_license_LabeledLinkOrResourceOrString"/>
-            <type xmi:idref="unions.LabeledLinkOrResourceOrString"/>
+            <association xmi:idref="schema.SchemaProperties_license_LabeledLinkOrString"/>
+            <type xmi:idref="unions.LabeledLinkOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.SchemaProperties.conditionsOfAccess" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.conditionsOfAccess" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.SchemaProperties.conditionsOfAccess.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.conditionsOfAccess.ownedComment" xmi:type="uml:Comment">
@@ -2949,8 +2964,8 @@ The name of the item. [schema.org: https://schema.org/name]</body>
             </upperValue>
             <name>name</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="schema.SchemaProperties_name_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <association xmi:idref="schema.SchemaProperties_name_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.SchemaProperties.distribution" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.distribution" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.SchemaProperties.distribution.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.distribution.ownedComment" xmi:type="uml:Comment">
@@ -2987,7 +3002,7 @@ A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjec
               <value>1</value>
             </upperValue>
             <name>subjectOf</name>
-            <aggregation>shared</aggregation>
+            <aggregation>composite</aggregation>
             <association xmi:idref="schema.SchemaProperties_subjectOf_CatalogRecord"/>
             <type xmi:idref="cdif.CatalogRecord"/>
           </ownedAttribute>
@@ -3381,9 +3396,7 @@ Range outside the source vocabulary: D24 (drafted 5 Dec, to confirm): Discovery 
               <value>*</value>
             </upperValue>
             <name>alternateName</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="schema.SchemaProperties_alternateName_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.SchemaProperties.affiliation" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.affiliation" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.SchemaProperties.affiliation.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.affiliation.ownedComment" xmi:type="uml:Comment">
@@ -3479,12 +3492,12 @@ Range outside the source vocabulary: DefinedTerm gives a vocabulary-backed servi
             </ownedComment>
             <lowerValue xmi:id="schema.SchemaProperties.serviceType.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.serviceType.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="schema.SchemaProperties.serviceType.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.serviceType.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
+              <value>*</value>
             </upperValue>
             <name>serviceType</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="schema.SchemaProperties_serviceType_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <association xmi:idref="schema.SchemaProperties_serviceType_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.SchemaProperties.termsOfService" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.termsOfService" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.SchemaProperties.termsOfService.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.termsOfService.ownedComment" xmi:type="uml:Comment">
@@ -3987,8 +4000,8 @@ Range outside the source vocabulary: D24 (drafted 5 Dec, to confirm): Controlled
             </upperValue>
             <name>unitCode</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="schema.SchemaProperties_unitCode_ConceptOrTermOrString"/>
-            <type xmi:idref="unions.ConceptOrTermOrString"/>
+            <association xmi:idref="schema.SchemaProperties_unitCode_DefinedTermOrString"/>
+            <type xmi:idref="unions.DefinedTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.SchemaProperties.minValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.minValue" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.SchemaProperties.minValue.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.minValue.ownedComment" xmi:type="uml:Comment">
@@ -4214,12 +4227,12 @@ Specify the kind of service. Ideally this should be a resolvable identifier. Cur
               <value>1</value>
             </lowerValue>
             <upperValue xmi:id="schema.WebAPI.serviceType.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI.serviceType.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
+              <value>*</value>
             </upperValue>
             <name>serviceType</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="schema.WebAPI_serviceType_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <association xmi:idref="schema.WebAPI_serviceType_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.WebAPI.termsOfService" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI.termsOfService" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.WebAPI.termsOfService.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI.termsOfService.ownedComment" xmi:type="uml:Comment">
@@ -5391,19 +5404,6 @@ Numeric bounds of the property (D66).</body>
             <type xmi:idref="schema.Place"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.Place_alternateName_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_alternateName_DefinedTermOrString" xmi:type="uml:Association">
-          <name>Place_alternateName_DefinedTermOrString</name>
-          <memberEnd xmi:idref="schema.Place.alternateName"/>
-          <memberEnd xmi:idref="schema.Place_alternateName_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.Place_alternateName_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_alternateName_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.Place_alternateName_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_alternateName_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.Place_alternateName_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_alternateName_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <association xmi:idref="schema.Place_alternateName_DefinedTermOrString"/>
-            <type xmi:idref="schema.Place"/>
-          </ownedEnd>
-        </packagedElement>
         <packagedElement xmi:id="schema.Place_geo_GeoCoordinatesOrGeoShape" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_geo_GeoCoordinatesOrGeoShape" xmi:type="uml:Association">
           <name>Place_geo_GeoCoordinatesOrGeoShape</name>
           <memberEnd xmi:idref="schema.Place.geo"/>
@@ -5443,16 +5443,29 @@ Numeric bounds of the property (D66).</body>
             <type xmi:idref="schema.Place"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.Place_name_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_DefinedTermOrString" xmi:type="uml:Association">
-          <name>Place_name_DefinedTermOrString</name>
+        <packagedElement xmi:id="schema.Place_name_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>Place_name_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="schema.Place.name"/>
-          <memberEnd xmi:idref="schema.Place_name_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.Place_name_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.Place_name_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.Place_name_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="schema.Place_name_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="schema.Place_name_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.Place_name_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.Place_name_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_name_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="schema.Place_name_DefinedTermOrString"/>
+            <association xmi:idref="schema.Place_name_ConceptOrTermOrString"/>
+            <type xmi:idref="schema.Place"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="schema.Place_sameAs_ResourceOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_sameAs_ResourceOrString" xmi:type="uml:Association">
+          <name>Place_sameAs_ResourceOrString</name>
+          <memberEnd xmi:idref="schema.Place.sameAs"/>
+          <memberEnd xmi:idref="schema.Place_sameAs_ResourceOrString.ownedEnd"/>
+          <ownedEnd xmi:id="schema.Place_sameAs_ResourceOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_sameAs_ResourceOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.Place_sameAs_ResourceOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_sameAs_ResourceOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.Place_sameAs_ResourceOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Place_sameAs_ResourceOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.Place_sameAs_ResourceOrString"/>
             <type xmi:idref="schema.Place"/>
           </ownedEnd>
         </packagedElement>
@@ -5505,19 +5518,6 @@ Numeric bounds of the property (D66).</body>
               <value>1</value>
             </upperValue>
             <association xmi:idref="schema.SchemaProperties_agent_Agent"/>
-            <type xmi:idref="schema.SchemaProperties"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="schema.SchemaProperties_alternateName_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_alternateName_DefinedTermOrString" xmi:type="uml:Association">
-          <name>SchemaProperties_alternateName_DefinedTermOrString</name>
-          <memberEnd xmi:idref="schema.SchemaProperties.alternateName"/>
-          <memberEnd xmi:idref="schema.SchemaProperties_alternateName_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.SchemaProperties_alternateName_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_alternateName_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.SchemaProperties_alternateName_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_alternateName_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.SchemaProperties_alternateName_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_alternateName_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <association xmi:idref="schema.SchemaProperties_alternateName_DefinedTermOrString"/>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -5742,16 +5742,16 @@ Numeric bounds of the property (D66).</body>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.SchemaProperties_license_LabeledLinkOrResourceOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrResourceOrString" xmi:type="uml:Association">
-          <name>SchemaProperties_license_LabeledLinkOrResourceOrString</name>
+        <packagedElement xmi:id="schema.SchemaProperties_license_LabeledLinkOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrString" xmi:type="uml:Association">
+          <name>SchemaProperties_license_LabeledLinkOrString</name>
           <memberEnd xmi:idref="schema.SchemaProperties.license"/>
-          <memberEnd xmi:idref="schema.SchemaProperties_license_LabeledLinkOrResourceOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.SchemaProperties_license_LabeledLinkOrResourceOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrResourceOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.SchemaProperties_license_LabeledLinkOrResourceOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrResourceOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.SchemaProperties_license_LabeledLinkOrResourceOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrResourceOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="schema.SchemaProperties_license_LabeledLinkOrString.ownedEnd"/>
+          <ownedEnd xmi:id="schema.SchemaProperties_license_LabeledLinkOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.SchemaProperties_license_LabeledLinkOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SchemaProperties_license_LabeledLinkOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_license_LabeledLinkOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="schema.SchemaProperties_license_LabeledLinkOrResourceOrString"/>
+            <association xmi:idref="schema.SchemaProperties_license_LabeledLinkOrString"/>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -5794,16 +5794,16 @@ Numeric bounds of the property (D66).</body>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.SchemaProperties_name_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_DefinedTermOrString" xmi:type="uml:Association">
-          <name>SchemaProperties_name_DefinedTermOrString</name>
+        <packagedElement xmi:id="schema.SchemaProperties_name_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>SchemaProperties_name_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="schema.SchemaProperties.name"/>
-          <memberEnd xmi:idref="schema.SchemaProperties_name_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.SchemaProperties_name_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.SchemaProperties_name_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.SchemaProperties_name_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="schema.SchemaProperties_name_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="schema.SchemaProperties_name_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.SchemaProperties_name_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SchemaProperties_name_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_name_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="schema.SchemaProperties_name_DefinedTermOrString"/>
+            <association xmi:idref="schema.SchemaProperties_name_ConceptOrTermOrString"/>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -5963,16 +5963,16 @@ Numeric bounds of the property (D66).</body>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.SchemaProperties_serviceType_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_DefinedTermOrString" xmi:type="uml:Association">
-          <name>SchemaProperties_serviceType_DefinedTermOrString</name>
+        <packagedElement xmi:id="schema.SchemaProperties_serviceType_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>SchemaProperties_serviceType_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="schema.SchemaProperties.serviceType"/>
-          <memberEnd xmi:idref="schema.SchemaProperties_serviceType_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.SchemaProperties_serviceType_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.SchemaProperties_serviceType_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.SchemaProperties_serviceType_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="schema.SchemaProperties_serviceType_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="schema.SchemaProperties_serviceType_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.SchemaProperties_serviceType_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SchemaProperties_serviceType_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_serviceType_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="schema.SchemaProperties_serviceType_DefinedTermOrString"/>
+            <association xmi:idref="schema.SchemaProperties_serviceType_ConceptOrTermOrString"/>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -6009,7 +6009,7 @@ Numeric bounds of the property (D66).</body>
           <ownedEnd xmi:id="schema.SchemaProperties_subjectOf_CatalogRecord.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_subjectOf_CatalogRecord.ownedEnd" xmi:type="uml:Property">
             <lowerValue xmi:id="schema.SchemaProperties_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="schema.SchemaProperties_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
+              <value>1</value>
             </upperValue>
             <association xmi:idref="schema.SchemaProperties_subjectOf_CatalogRecord"/>
             <type xmi:idref="schema.SchemaProperties"/>
@@ -6054,16 +6054,16 @@ Numeric bounds of the property (D66).</body>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.SchemaProperties_unitCode_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_ConceptOrTermOrString" xmi:type="uml:Association">
-          <name>SchemaProperties_unitCode_ConceptOrTermOrString</name>
+        <packagedElement xmi:id="schema.SchemaProperties_unitCode_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_DefinedTermOrString" xmi:type="uml:Association">
+          <name>SchemaProperties_unitCode_DefinedTermOrString</name>
           <memberEnd xmi:idref="schema.SchemaProperties.unitCode"/>
-          <memberEnd xmi:idref="schema.SchemaProperties_unitCode_ConceptOrTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.SchemaProperties_unitCode_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.SchemaProperties_unitCode_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.SchemaProperties_unitCode_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="schema.SchemaProperties_unitCode_DefinedTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="schema.SchemaProperties_unitCode_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.SchemaProperties_unitCode_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SchemaProperties_unitCode_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_unitCode_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="schema.SchemaProperties_unitCode_ConceptOrTermOrString"/>
+            <association xmi:idref="schema.SchemaProperties_unitCode_DefinedTermOrString"/>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -6158,16 +6158,16 @@ Numeric bounds of the property (D66).</body>
             <type xmi:idref="schema.WebAPI"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.WebAPI_serviceType_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_DefinedTermOrString" xmi:type="uml:Association">
-          <name>WebAPI_serviceType_DefinedTermOrString</name>
+        <packagedElement xmi:id="schema.WebAPI_serviceType_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>WebAPI_serviceType_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="schema.WebAPI.serviceType"/>
-          <memberEnd xmi:idref="schema.WebAPI_serviceType_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="schema.WebAPI_serviceType_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.WebAPI_serviceType_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.WebAPI_serviceType_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="schema.WebAPI_serviceType_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="schema.WebAPI_serviceType_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.WebAPI_serviceType_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.WebAPI_serviceType_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_serviceType_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="schema.WebAPI_serviceType_DefinedTermOrString"/>
+            <association xmi:idref="schema.WebAPI_serviceType_ConceptOrTermOrString"/>
             <type xmi:idref="schema.WebAPI"/>
           </ownedEnd>
         </packagedElement>
@@ -6931,7 +6931,9 @@ Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 
               <value>1</value>
             </upperValue>
             <name>algorithm</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="spdx.Checksum_algorithm_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="spdx.Checksum.checksumValue" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.Checksum.checksumValue" xmi:type="uml:Property">
             <ownedComment xmi:id="spdx.Checksum.checksumValue.ownedComment" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.Checksum.checksumValue.ownedComment" xmi:type="uml:Comment">
@@ -7016,7 +7018,9 @@ Range outside the source vocabulary: D71: 1.1 instances name the algorithm by a 
               <value>1</value>
             </upperValue>
             <name>algorithm</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="spdx.SpdxProperties_algorithm_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="spdx.SpdxProperties.checksumValue" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.SpdxProperties.checksumValue" xmi:type="uml:Property">
             <ownedComment xmi:id="spdx.SpdxProperties.checksumValue.ownedComment" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.SpdxProperties.checksumValue.ownedComment" xmi:type="uml:Comment">
@@ -7279,6 +7283,32 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             </defaultValue>
             <type xmi:idref="xsd.anyURI"/>
           </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:id="spdx.Checksum_algorithm_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.Checksum_algorithm_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>Checksum_algorithm_ConceptOrTermOrString</name>
+          <memberEnd xmi:idref="spdx.Checksum.algorithm"/>
+          <memberEnd xmi:idref="spdx.Checksum_algorithm_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="spdx.Checksum_algorithm_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.Checksum_algorithm_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="spdx.Checksum_algorithm_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.Checksum_algorithm_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="spdx.Checksum_algorithm_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.Checksum_algorithm_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="spdx.Checksum_algorithm_ConceptOrTermOrString"/>
+            <type xmi:idref="spdx.Checksum"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="spdx.SpdxProperties_algorithm_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.SpdxProperties_algorithm_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>SpdxProperties_algorithm_ConceptOrTermOrString</name>
+          <memberEnd xmi:idref="spdx.SpdxProperties.algorithm"/>
+          <memberEnd xmi:idref="spdx.SpdxProperties_algorithm_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="spdx.SpdxProperties_algorithm_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.SpdxProperties_algorithm_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="spdx.SpdxProperties_algorithm_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.SpdxProperties_algorithm_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="spdx.SpdxProperties_algorithm_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.SpdxProperties_algorithm_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="spdx.SpdxProperties_algorithm_ConceptOrTermOrString"/>
+            <type xmi:idref="spdx.SpdxProperties"/>
+          </ownedEnd>
         </packagedElement>
         <packagedElement xmi:id="spdx.SpdxProperties_checksum_Checksum" xmi:uuid="https://w3id.org/cdif/spdx/xmi/#spdx.SpdxProperties_checksum_Checksum" xmi:type="uml:Association">
           <name>SpdxProperties_checksum_Checksum</name>
@@ -8573,7 +8603,7 @@ Relates, by convention, a concept scheme to a concept which is topmost in the br
               <value>*</value>
             </upperValue>
             <name>hasTopConcept</name>
-            <aggregation>shared</aggregation>
+            <aggregation>composite</aggregation>
             <association xmi:idref="skos.ConceptScheme_hasTopConcept_Concept"/>
             <type xmi:idref="skos.Concept"/>
           </ownedAttribute>
@@ -8644,8 +8674,8 @@ License for the codelist. Takes precedence over ``dcterms:license``.</body>
             </upperValue>
             <name>license</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="skos.ConceptScheme_license_ResourceOrString"/>
-            <type xmi:idref="unions.ResourceOrString"/>
+            <association xmi:idref="skos.ConceptScheme_license_LabeledLinkOrString"/>
+            <type xmi:idref="unions.LabeledLinkOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="skos.ConceptScheme.conditionsOfAccess" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme.conditionsOfAccess" xmi:type="uml:Property">
             <ownedComment xmi:id="skos.ConceptScheme.conditionsOfAccess.ownedComment" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme.conditionsOfAccess.ownedComment" xmi:type="uml:Comment">
@@ -8665,7 +8695,9 @@ Text statement of access conditions.</body>
               <value>*</value>
             </upperValue>
             <name>conditionsOfAccess</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString"/>
+            <type xmi:idref="unions.LabeledLinkOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="skos.ConceptScheme.url" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme.url" xmi:type="uml:Property">
             <ownedComment xmi:id="skos.ConceptScheme.url.ownedComment" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme.url.ownedComment" xmi:type="uml:Comment">
@@ -8804,7 +8836,7 @@ A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjec
               <value>1</value>
             </upperValue>
             <name>subjectOf</name>
-            <aggregation>shared</aggregation>
+            <aggregation>composite</aggregation>
             <association xmi:idref="skos.ConceptScheme_subjectOf_CatalogRecord"/>
             <type xmi:idref="cdif.CatalogRecord"/>
           </ownedAttribute>
@@ -8896,7 +8928,7 @@ Relates, by convention, a concept scheme to a concept which is topmost in the br
               <value>*</value>
             </upperValue>
             <name>hasTopConcept</name>
-            <aggregation>shared</aggregation>
+            <aggregation>composite</aggregation>
             <association xmi:idref="skos.SkosProperties_hasTopConcept_Concept"/>
             <type xmi:idref="skos.Concept"/>
           </ownedAttribute>
@@ -9521,6 +9553,19 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             <type xmi:idref="skos.ConceptScheme"/>
           </ownedEnd>
         </packagedElement>
+        <packagedElement xmi:id="skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString" xmi:type="uml:Association">
+          <name>ConceptScheme_conditionsOfAccess_LabeledLinkOrString</name>
+          <memberEnd xmi:idref="skos.ConceptScheme.conditionsOfAccess"/>
+          <memberEnd xmi:idref="skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString.ownedEnd"/>
+          <ownedEnd xmi:id="skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="skos.ConceptScheme_conditionsOfAccess_LabeledLinkOrString"/>
+            <type xmi:idref="skos.ConceptScheme"/>
+          </ownedEnd>
+        </packagedElement>
         <packagedElement xmi:id="skos.ConceptScheme_creator_Agent" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_creator_Agent" xmi:type="uml:Association">
           <name>ConceptScheme_creator_Agent</name>
           <memberEnd xmi:idref="skos.ConceptScheme.creator"/>
@@ -9567,7 +9612,7 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
           <ownedEnd xmi:id="skos.ConceptScheme_hasTopConcept_Concept.ownedEnd" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_hasTopConcept_Concept.ownedEnd" xmi:type="uml:Property">
             <lowerValue xmi:id="skos.ConceptScheme_hasTopConcept_Concept.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_hasTopConcept_Concept.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="skos.ConceptScheme_hasTopConcept_Concept.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_hasTopConcept_Concept.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
+              <value>1</value>
             </upperValue>
             <association xmi:idref="skos.ConceptScheme_hasTopConcept_Concept"/>
             <type xmi:idref="skos.ConceptScheme"/>
@@ -9586,16 +9631,16 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             <type xmi:idref="skos.ConceptScheme"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="skos.ConceptScheme_license_ResourceOrString" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_ResourceOrString" xmi:type="uml:Association">
-          <name>ConceptScheme_license_ResourceOrString</name>
+        <packagedElement xmi:id="skos.ConceptScheme_license_LabeledLinkOrString" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_LabeledLinkOrString" xmi:type="uml:Association">
+          <name>ConceptScheme_license_LabeledLinkOrString</name>
           <memberEnd xmi:idref="skos.ConceptScheme.license"/>
-          <memberEnd xmi:idref="skos.ConceptScheme_license_ResourceOrString.ownedEnd"/>
-          <ownedEnd xmi:id="skos.ConceptScheme_license_ResourceOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_ResourceOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="skos.ConceptScheme_license_ResourceOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_ResourceOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="skos.ConceptScheme_license_ResourceOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_ResourceOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="skos.ConceptScheme_license_LabeledLinkOrString.ownedEnd"/>
+          <ownedEnd xmi:id="skos.ConceptScheme_license_LabeledLinkOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_LabeledLinkOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="skos.ConceptScheme_license_LabeledLinkOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_LabeledLinkOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="skos.ConceptScheme_license_LabeledLinkOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_license_LabeledLinkOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="skos.ConceptScheme_license_ResourceOrString"/>
+            <association xmi:idref="skos.ConceptScheme_license_LabeledLinkOrString"/>
             <type xmi:idref="skos.ConceptScheme"/>
           </ownedEnd>
         </packagedElement>
@@ -9632,7 +9677,7 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
           <ownedEnd xmi:id="skos.ConceptScheme_subjectOf_CatalogRecord.ownedEnd" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_subjectOf_CatalogRecord.ownedEnd" xmi:type="uml:Property">
             <lowerValue xmi:id="skos.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="skos.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
+              <value>1</value>
             </upperValue>
             <association xmi:idref="skos.ConceptScheme_subjectOf_CatalogRecord"/>
             <type xmi:idref="skos.ConceptScheme"/>
@@ -10035,7 +10080,7 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
           <ownedEnd xmi:id="skos.SkosProperties_hasTopConcept_Concept.ownedEnd" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.SkosProperties_hasTopConcept_Concept.ownedEnd" xmi:type="uml:Property">
             <lowerValue xmi:id="skos.SkosProperties_hasTopConcept_Concept.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.SkosProperties_hasTopConcept_Concept.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="skos.SkosProperties_hasTopConcept_Concept.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/skos/xmi/#skos.SkosProperties_hasTopConcept_Concept.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
+              <value>1</value>
             </upperValue>
             <association xmi:idref="skos.SkosProperties_hasTopConcept_Concept"/>
             <type xmi:idref="skos.SkosProperties"/>
@@ -11041,12 +11086,12 @@ Range outside the source vocabulary: D71: The metric may be named by a DefinedTe
             </ownedComment>
             <lowerValue xmi:id="dqv.DqvProperties.isMeasurementOf.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties.isMeasurementOf.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="dqv.DqvProperties.isMeasurementOf.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties.isMeasurementOf.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
+              <value>*</value>
             </upperValue>
             <name>isMeasurementOf</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString"/>
-            <type xmi:idref="unions.DefinedTermOrResourceOrString"/>
+            <association xmi:idref="dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="dqv.DqvProperties.value" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties.value" xmi:type="uml:Property">
             <ownedComment xmi:id="dqv.DqvProperties.value.ownedComment" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties.value.ownedComment" xmi:type="uml:Comment">
@@ -11067,8 +11112,8 @@ Range outside the source vocabulary: D71: Categorical quality results as Defined
             </upperValue>
             <name>value</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="dqv.DqvProperties_value_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <association xmi:idref="dqv.DqvProperties_value_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="dqv.DqvProperties.hasQualityMeasurement" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties.hasQualityMeasurement" xmi:type="uml:Property">
             <ownedComment xmi:id="dqv.DqvProperties.hasQualityMeasurement.ownedComment" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties.hasQualityMeasurement.ownedComment" xmi:type="uml:Comment">
@@ -11124,12 +11169,12 @@ Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasu
               <value>1</value>
             </lowerValue>
             <upperValue xmi:id="dqv.QualityMeasurement.isMeasurementOf.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement.isMeasurementOf.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
+              <value>*</value>
             </upperValue>
             <name>isMeasurementOf</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString"/>
-            <type xmi:idref="unions.DefinedTermOrResourceOrString"/>
+            <association xmi:idref="dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="dqv.QualityMeasurement.value" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement.value" xmi:type="uml:Property">
             <ownedComment xmi:id="dqv.QualityMeasurement.value.ownedComment" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement.value.ownedComment" xmi:type="uml:Comment">
@@ -11147,8 +11192,8 @@ Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]<
             </upperValue>
             <name>value</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="dqv.QualityMeasurement_value_DefinedTermOrString"/>
-            <type xmi:idref="unions.DefinedTermOrString"/>
+            <association xmi:idref="dqv.QualityMeasurement_value_ConceptOrTermOrString"/>
+            <type xmi:idref="unions.ConceptOrTermOrString"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="dqv.PackageInformation" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.PackageInformation" xmi:type="uml:DataType">
@@ -11400,55 +11445,55 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             <type xmi:idref="dqv.DqvProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString" xmi:type="uml:Association">
-          <name>DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString</name>
+        <packagedElement xmi:id="dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>DqvProperties_isMeasurementOf_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="dqv.DqvProperties.isMeasurementOf"/>
-          <memberEnd xmi:idref="dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd"/>
-          <ownedEnd xmi:id="dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="dqv.DqvProperties_isMeasurementOf_DefinedTermOrResourceOrString"/>
+            <association xmi:idref="dqv.DqvProperties_isMeasurementOf_ConceptOrTermOrString"/>
             <type xmi:idref="dqv.DqvProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="dqv.DqvProperties_value_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_DefinedTermOrString" xmi:type="uml:Association">
-          <name>DqvProperties_value_DefinedTermOrString</name>
+        <packagedElement xmi:id="dqv.DqvProperties_value_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>DqvProperties_value_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="dqv.DqvProperties.value"/>
-          <memberEnd xmi:idref="dqv.DqvProperties_value_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="dqv.DqvProperties_value_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="dqv.DqvProperties_value_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="dqv.DqvProperties_value_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="dqv.DqvProperties_value_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="dqv.DqvProperties_value_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="dqv.DqvProperties_value_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="dqv.DqvProperties_value_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.DqvProperties_value_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="dqv.DqvProperties_value_DefinedTermOrString"/>
+            <association xmi:idref="dqv.DqvProperties_value_ConceptOrTermOrString"/>
             <type xmi:idref="dqv.DqvProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString" xmi:type="uml:Association">
-          <name>QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString</name>
+        <packagedElement xmi:id="dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>QualityMeasurement_isMeasurementOf_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="dqv.QualityMeasurement.isMeasurementOf"/>
-          <memberEnd xmi:idref="dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd"/>
-          <ownedEnd xmi:id="dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="dqv.QualityMeasurement_isMeasurementOf_DefinedTermOrResourceOrString"/>
+            <association xmi:idref="dqv.QualityMeasurement_isMeasurementOf_ConceptOrTermOrString"/>
             <type xmi:idref="dqv.QualityMeasurement"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="dqv.QualityMeasurement_value_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_DefinedTermOrString" xmi:type="uml:Association">
-          <name>QualityMeasurement_value_DefinedTermOrString</name>
+        <packagedElement xmi:id="dqv.QualityMeasurement_value_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_ConceptOrTermOrString" xmi:type="uml:Association">
+          <name>QualityMeasurement_value_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="dqv.QualityMeasurement.value"/>
-          <memberEnd xmi:idref="dqv.QualityMeasurement_value_DefinedTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="dqv.QualityMeasurement_value_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="dqv.QualityMeasurement_value_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="dqv.QualityMeasurement_value_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="dqv.QualityMeasurement_value_ConceptOrTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="dqv.QualityMeasurement_value_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="dqv.QualityMeasurement_value_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="dqv.QualityMeasurement_value_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/dqv/xmi/#dqv.QualityMeasurement_value_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="dqv.QualityMeasurement_value_DefinedTermOrString"/>
+            <association xmi:idref="dqv.QualityMeasurement_value_ConceptOrTermOrString"/>
             <type xmi:idref="dqv.QualityMeasurement"/>
           </ownedEnd>
         </packagedElement>
@@ -12522,21 +12567,21 @@ The identifier property represents any kind of identifier for any kind of Thing,
             <association xmi:idref="cdi.DataStructureComponent_identifier_IdentifierOrString"/>
             <type xmi:idref="unions.IdentifierOrString"/>
           </ownedAttribute>
-          <ownedAttribute xmi:id="cdi.DataStructureComponent.isDefinedByVariable" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByVariable" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdi.DataStructureComponent.isDefinedByVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByVariable.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdi.DataStructureComponent.isDefinedByVariable"/>
+          <ownedAttribute xmi:id="cdi.DataStructureComponent.isDefinedByRepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByRepresentedVariable" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdi.DataStructureComponent.isDefinedByRepresentedVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByRepresentedVariable.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdi.DataStructureComponent.isDefinedByRepresentedVariable"/>
               <body>Source definition
 =================
 
 Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]</body>
             </ownedComment>
-            <lowerValue xmi:id="cdi.DataStructureComponent.isDefinedByVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByVariable.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdi.DataStructureComponent.isDefinedByVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+            <lowerValue xmi:id="cdi.DataStructureComponent.isDefinedByRepresentedVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByRepresentedVariable.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdi.DataStructureComponent.isDefinedByRepresentedVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent.isDefinedByRepresentedVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <name>isDefinedByVariable</name>
+            <name>isDefinedByRepresentedVariable</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable"/>
+            <association xmi:idref="cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
             <type xmi:idref="unions.RepresentedOrInstanceVariable"/>
           </ownedAttribute>
         </packagedElement>
@@ -12605,29 +12650,6 @@ Variable that provides codes for variable identification in the context of a dat
           <generalization xmi:id="cdi.DescriptorVariable.generalization" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DescriptorVariable.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="cdi.InstanceVariable"/>
           </generalization>
-          <ownedAttribute xmi:id="cdi.DescriptorVariable.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DescriptorVariable.name" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdi.DescriptorVariable.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DescriptorVariable.name.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdi.DescriptorVariable.name"/>
-              <body>Definition
-==========
-
-Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition
-=================
-
-Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdi.DescriptorVariable.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DescriptorVariable.name.lowerValue" xmi:type="uml:LiteralInteger">
-              <value>1</value>
-            </lowerValue>
-            <upperValue xmi:id="cdi.DescriptorVariable.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DescriptorVariable.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <name>name</name>
-            <redefinedProperty xmi:idref="cdi.RepresentedVariable.name"/>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="cdi.DescriptorVariable.hasValuesFrom" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DescriptorVariable.hasValuesFrom" xmi:type="uml:Property">
             <ownedComment xmi:id="cdi.DescriptorVariable.hasValuesFrom.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DescriptorVariable.hasValuesFrom.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdi.DescriptorVariable.hasValuesFrom"/>
@@ -12734,26 +12756,6 @@ The node identifier, written as @id (D38, GQ-16); required.</body>
             <association xmi:idref="cdi.DimensionGroup_hasDimensionComponent_DimensionComponent"/>
             <type xmi:idref="cdi.DimensionComponent"/>
           </ownedAttribute>
-          <ownedAttribute xmi:id="cdi.DimensionGroup.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdi.DimensionGroup.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdi.DimensionGroup.name"/>
-              <body>Definition
-==========
-
-Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition
-=================
-
-Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup-name]</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdi.DimensionGroup.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdi.DimensionGroup.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <name>name</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="cdi.DimensionGroup.identifier" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.identifier" xmi:type="uml:Property">
             <ownedComment xmi:id="cdi.DimensionGroup.identifier.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.identifier.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdi.DimensionGroup.identifier"/>
@@ -12770,6 +12772,21 @@ The identifier property represents any kind of identifier for any kind of Thing,
             <aggregation>composite</aggregation>
             <association xmi:idref="cdi.DimensionGroup_identifier_IdentifierOrString"/>
             <type xmi:idref="unions.IdentifierOrString"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdi.DimensionGroup.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdi.DimensionGroup.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdi.DimensionGroup.name"/>
+              <body>Source definition
+=================
+
+Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup-name]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdi.DimensionGroup.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdi.DimensionGroup.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionGroup.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>name</name>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdi.DimensionalDataStructure" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DimensionalDataStructure" xmi:type="uml:Class">
@@ -13033,26 +13050,6 @@ Role given to a represented variable in the context of a data structure to hold 
           <generalization xmi:id="cdi.MeasureComponent.generalization" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="cdi.DataStructureComponent"/>
           </generalization>
-          <ownedAttribute xmi:id="cdi.MeasureComponent.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdi.MeasureComponent.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdi.MeasureComponent.name"/>
-              <body>Definition
-==========
-
-Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition
-=================
-
-Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdi.MeasureComponent.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdi.MeasureComponent.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <name>name</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="cdi.MeasureComponent.semantic" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.semantic" xmi:type="uml:Property">
             <ownedComment xmi:id="cdi.MeasureComponent.semantic.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.semantic.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdi.MeasureComponent.semantic"/>
@@ -13074,6 +13071,21 @@ Qualifies the purpose or use expressed as a paired external controlled vocabular
             <aggregation>composite</aggregation>
             <association xmi:idref="cdi.MeasureComponent_semantic_ConceptOrTermOrString"/>
             <type xmi:idref="unions.ConceptOrTermOrString"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdi.MeasureComponent.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdi.MeasureComponent.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdi.MeasureComponent.name"/>
+              <body>Source definition
+=================
+
+Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdi.MeasureComponent.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdi.MeasureComponent.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>name</name>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdi.RepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable" xmi:type="uml:Class">
@@ -13104,26 +13116,6 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             </upperValue>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
-          </ownedAttribute>
-          <ownedAttribute xmi:id="cdi.RepresentedVariable.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdi.RepresentedVariable.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdi.RepresentedVariable.name"/>
-              <body>Definition
-==========
-
-Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition
-=================
-
-Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdi.RepresentedVariable.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdi.RepresentedVariable.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <name>name</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdi.RepresentedVariable.displayLabel" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.displayLabel" xmi:type="uml:Property">
             <ownedComment xmi:id="cdi.RepresentedVariable.displayLabel.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.displayLabel.ownedComment" xmi:type="uml:Comment">
@@ -13374,6 +13366,21 @@ The identifier property represents any kind of identifier for any kind of Thing,
             <aggregation>composite</aggregation>
             <association xmi:idref="cdi.RepresentedVariable_identifier_IdentifierOrString"/>
             <type xmi:idref="unions.IdentifierOrString"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdi.RepresentedVariable.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdi.RepresentedVariable.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdi.RepresentedVariable.name"/>
+              <body>Source definition
+=================
+
+Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdi.RepresentedVariable.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdi.RepresentedVariable.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>name</name>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdi.SentinelValueDomain" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.SentinelValueDomain" xmi:type="uml:Class">
@@ -14145,21 +14152,6 @@ The identifier property represents any kind of identifier for any kind of Thing,
             <association xmi:idref="cdi.UnitType_identifier_IdentifierOrString"/>
             <type xmi:idref="unions.IdentifierOrString"/>
           </ownedAttribute>
-          <ownedAttribute xmi:id="cdi.UnitType.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdi.UnitType.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdi.UnitType.name"/>
-              <body>Definition
-==========
-
-Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdi.UnitType.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdi.UnitType.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <name>name</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="cdi.UnitType.usesConcept" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.usesConcept" xmi:type="uml:Property">
             <ownedComment xmi:id="cdi.UnitType.usesConcept.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.usesConcept.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdi.UnitType.usesConcept"/>
@@ -14176,6 +14168,21 @@ The uses association is intended to describe specific relationships between Conc
             <aggregation>shared</aggregation>
             <association xmi:idref="cdi.UnitType_usesConcept_Concept"/>
             <type xmi:idref="skos.Concept"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdi.UnitType.name" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdi.UnitType.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdi.UnitType.name"/>
+              <body>Source definition
+=================
+
+The name of the item. [schema.org: https://schema.org/name]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdi.UnitType.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdi.UnitType.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.UnitType.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>name</name>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdi.ValueAndConceptDescription" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.ValueAndConceptDescription" xmi:type="uml:Class">
@@ -15179,16 +15186,16 @@ Defines the cases included in determining the statistic. [DDI-CDI 1.1b, provisio
             <type xmi:idref="cdi.DataStructureComponent"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
-          <name>DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable</name>
-          <memberEnd xmi:idref="cdi.DataStructureComponent.isDefinedByVariable"/>
-          <memberEnd xmi:idref="cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd"/>
-          <ownedEnd xmi:id="cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+        <packagedElement xmi:id="cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
+          <name>DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable</name>
+          <memberEnd xmi:idref="cdi.DataStructureComponent.isDefinedByRepresentedVariable"/>
+          <memberEnd xmi:idref="cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd"/>
+          <ownedEnd xmi:id="cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="cdi.DataStructureComponent_isDefinedByVariable_RepresentedOrInstanceVariable"/>
+            <association xmi:idref="cdi.DataStructureComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
             <type xmi:idref="cdi.DataStructureComponent"/>
           </ownedEnd>
         </packagedElement>
@@ -15813,6 +15820,11 @@ Defines the cases included in determining the statistic. [DDI-CDI 1.1b, provisio
           <client xmi:idref="cdi.MeasureComponent"/>
           <supplier xmi:idref="cdif.CdifProperties"/>
         </packagedElement>
+        <packagedElement xmi:id="cdi.MeasureComponent_uses_SchemaProperties" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.MeasureComponent_uses_SchemaProperties" xmi:type="uml:Dependency">
+          <name>MeasureComponent_uses_SchemaProperties</name>
+          <client xmi:idref="cdi.MeasureComponent"/>
+          <supplier xmi:idref="schema.SchemaProperties"/>
+        </packagedElement>
         <packagedElement xmi:id="cdi.RepresentedVariable_uses_CdifProperties" xmi:uuid="https://w3id.org/cdif/cdi/xmi/#cdi.RepresentedVariable_uses_CdifProperties" xmi:type="uml:Dependency">
           <name>RepresentedVariable_uses_CdifProperties</name>
           <client xmi:idref="cdi.RepresentedVariable"/>
@@ -16389,13 +16401,21 @@ Source definition
             <type xmi:idref="cdi.DescriptorVariable"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdif.CdifProperties.isDefinedByRepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByRepresentedVariable" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.CdifProperties.isDefinedByRepresentedVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByRepresentedVariable.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.CdifProperties.isDefinedByRepresentedVariable"/>
+              <body>Source definition
+=================
+
+Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]</body>
+            </ownedComment>
             <lowerValue xmi:id="cdif.CdifProperties.isDefinedByRepresentedVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByRepresentedVariable.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="cdif.CdifProperties.isDefinedByRepresentedVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByRepresentedVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
             <name>isDefinedByRepresentedVariable</name>
-            <association xmi:idref="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable"/>
-            <type xmi:idref="cdi.RepresentedVariable"/>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
+            <type xmi:idref="unions.RepresentedOrInstanceVariable"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdif.CdifProperties.isStructuredBy" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isStructuredBy" xmi:type="uml:Property">
             <ownedComment xmi:id="cdif.CdifProperties.isStructuredBy.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isStructuredBy.ownedComment" xmi:type="uml:Comment">
@@ -16430,26 +16450,6 @@ The measures association is intended to describe specific relationships between 
             <aggregation>shared</aggregation>
             <association xmi:idref="cdif.CdifProperties_measures_UnitType"/>
             <type xmi:idref="cdi.UnitType"/>
-          </ownedAttribute>
-          <ownedAttribute xmi:id="cdif.CdifProperties.name" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.name" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdif.CdifProperties.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.name.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdif.CdifProperties.name"/>
-              <body>Definition
-==========
-
-Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition
-=================
-
-Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdif.CdifProperties.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.name.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdif.CdifProperties.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <name>name</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdif.CdifProperties.qualifies" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.qualifies" xmi:type="uml:Property">
             <ownedComment xmi:id="cdif.CdifProperties.qualifies.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.qualifies.ownedComment" xmi:type="uml:Comment">
@@ -17657,23 +17657,6 @@ Default character set used in the physical data set. [DDI-CDI 1.1b, provisional;
             <name>characterSet</name>
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
-          <ownedAttribute xmi:id="cdif.CdifProperties.isDefinedByVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByVariable" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdif.CdifProperties.isDefinedByVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByVariable.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdif.CdifProperties.isDefinedByVariable"/>
-              <body>Source definition
-=================
-
-Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdif.CdifProperties.isDefinedByVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByVariable.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdif.CdifProperties.isDefinedByVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.isDefinedByVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>isDefinedByVariable</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable"/>
-            <type xmi:idref="unions.RepresentedOrInstanceVariable"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="cdif.CdifProperties.categoricalAdditivity" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.categoricalAdditivity" xmi:type="uml:Property">
             <ownedComment xmi:id="cdif.CdifProperties.categoricalAdditivity.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.categoricalAdditivity.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdif.CdifProperties.categoricalAdditivity"/>
@@ -18444,7 +18427,7 @@ MIME type / media type identifier for the representation returned from the URL.<
             </ownedComment>
             <lowerValue xmi:id="cdif.LinkEntryPoint.encodingFormat.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.LinkEntryPoint.encodingFormat.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="cdif.LinkEntryPoint.encodingFormat.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.LinkEntryPoint.encodingFormat.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
+              <value>*</value>
             </upperValue>
             <name>encodingFormat</name>
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
@@ -19069,8 +19052,8 @@ The unit of measurement given using the UN/CEFACT Common Code (3 characters) or 
             </upperValue>
             <name>unitCode</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="cdif.VariableMeasured_unitCode_ConceptOrTermOrString"/>
-            <type xmi:idref="unions.ConceptOrTermOrString"/>
+            <association xmi:idref="cdif.VariableMeasured_unitCode_DefinedTermOrString"/>
+            <type xmi:idref="unions.DefinedTermOrString"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdif.VariableMeasured.minValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured.minValue" xmi:type="uml:Property">
             <ownedComment xmi:id="cdif.VariableMeasured.minValue.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured.minValue.ownedComment" xmi:type="uml:Comment">
@@ -20182,29 +20165,16 @@ The XML Schema datatype names a value domain may recommend for its values (``cdi
             <type xmi:idref="cdif.CdifProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable" xmi:type="uml:Association">
-          <name>CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable</name>
+        <packagedElement xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
+          <name>CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable</name>
           <memberEnd xmi:idref="cdif.CdifProperties.isDefinedByRepresentedVariable"/>
-          <memberEnd xmi:idref="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable.ownedEnd"/>
-          <ownedEnd xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <association xmi:idref="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedVariable"/>
-            <type xmi:idref="cdif.CdifProperties"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
-          <name>CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable</name>
-          <memberEnd xmi:idref="cdif.CdifProperties.isDefinedByVariable"/>
-          <memberEnd xmi:idref="cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd"/>
-          <ownedEnd xmi:id="cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="cdif.CdifProperties_isDefinedByVariable_RepresentedOrInstanceVariable"/>
+            <association xmi:idref="cdif.CdifProperties_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
             <type xmi:idref="cdif.CdifProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -20702,16 +20672,16 @@ The XML Schema datatype names a value domain may recommend for its values (``cdi
             <type xmi:idref="cdif.VariableMeasured"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdif.VariableMeasured_unitCode_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_ConceptOrTermOrString" xmi:type="uml:Association">
-          <name>VariableMeasured_unitCode_ConceptOrTermOrString</name>
+        <packagedElement xmi:id="cdif.VariableMeasured_unitCode_DefinedTermOrString" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_DefinedTermOrString" xmi:type="uml:Association">
+          <name>VariableMeasured_unitCode_DefinedTermOrString</name>
           <memberEnd xmi:idref="cdif.VariableMeasured.unitCode"/>
-          <memberEnd xmi:idref="cdif.VariableMeasured_unitCode_ConceptOrTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="cdif.VariableMeasured_unitCode_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdif.VariableMeasured_unitCode_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdif.VariableMeasured_unitCode_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="cdif.VariableMeasured_unitCode_DefinedTermOrString.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.VariableMeasured_unitCode_DefinedTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_DefinedTermOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.VariableMeasured_unitCode_DefinedTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_DefinedTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.VariableMeasured_unitCode_DefinedTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.VariableMeasured_unitCode_DefinedTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="cdif.VariableMeasured_unitCode_ConceptOrTermOrString"/>
+            <association xmi:idref="cdif.VariableMeasured_unitCode_DefinedTermOrString"/>
             <type xmi:idref="cdif.VariableMeasured"/>
           </ownedEnd>
         </packagedElement>
@@ -22045,64 +22015,6 @@ Alternative: a value of type String.</body>
             </upperValue>
             <name>string</name>
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:id="unions.LabeledLinkOrResourceOrString" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString" xmi:type="uml:Class">
-          <ownedComment xmi:id="unions.LabeledLinkOrResourceOrString.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.ownedComment" xmi:type="uml:Comment">
-            <annotatedElement xmi:idref="unions.LabeledLinkOrResourceOrString"/>
-            <body>Definition
-==========
-
-Union (U1-U3, D73): a value is exactly one of string (String), labeledLink (cdif:LabeledLink), resource (common:Resource). The union is transparent in instances: no wrapper object, no @type.</body>
-          </ownedComment>
-          <name>LabeledLinkOrResourceOrString</name>
-          <ownedAttribute xmi:id="unions.LabeledLinkOrResourceOrString.string" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.string" xmi:type="uml:Property">
-            <ownedComment xmi:id="unions.LabeledLinkOrResourceOrString.string.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.string.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="unions.LabeledLinkOrResourceOrString.string"/>
-              <body>Definition
-==========
-
-Alternative: a value of type String.</body>
-            </ownedComment>
-            <lowerValue xmi:id="unions.LabeledLinkOrResourceOrString.string.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.string.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.LabeledLinkOrResourceOrString.string.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.string.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>string</name>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
-          <ownedAttribute xmi:id="unions.LabeledLinkOrResourceOrString.labeledLink" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.labeledLink" xmi:type="uml:Property">
-            <ownedComment xmi:id="unions.LabeledLinkOrResourceOrString.labeledLink.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.labeledLink.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="unions.LabeledLinkOrResourceOrString.labeledLink"/>
-              <body>Definition
-==========
-
-Alternative: a value of type cdif:LabeledLink, either.</body>
-            </ownedComment>
-            <lowerValue xmi:id="unions.LabeledLinkOrResourceOrString.labeledLink.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.labeledLink.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.LabeledLinkOrResourceOrString.labeledLink.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.labeledLink.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>labeledLink</name>
-            <aggregation>shared</aggregation>
-            <association xmi:idref="unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink"/>
-            <type xmi:idref="cdif.LabeledLink"/>
-          </ownedAttribute>
-          <ownedAttribute xmi:id="unions.LabeledLinkOrResourceOrString.resource" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.resource" xmi:type="uml:Property">
-            <ownedComment xmi:id="unions.LabeledLinkOrResourceOrString.resource.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.resource.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="unions.LabeledLinkOrResourceOrString.resource"/>
-              <body>Definition
-==========
-
-Alternative: a value of type common:Resource, reference.</body>
-            </ownedComment>
-            <lowerValue xmi:id="unions.LabeledLinkOrResourceOrString.resource.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.resource.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.LabeledLinkOrResourceOrString.resource.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString.resource.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>resource</name>
-            <association xmi:idref="unions.LabeledLinkOrResourceOrString_resource_Resource"/>
-            <type xmi:idref="common.Resource"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="unions.LabeledLinkOrString" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrString" xmi:type="uml:Class">
@@ -23769,32 +23681,6 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             </upperValue>
             <association xmi:idref="unions.IdentifierOrResourceOrString_resource_Resource"/>
             <type xmi:idref="unions.IdentifierOrResourceOrString"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink" xmi:type="uml:Association">
-          <name>LabeledLinkOrResourceOrString_labeledLink_LabeledLink</name>
-          <memberEnd xmi:idref="unions.LabeledLinkOrResourceOrString.labeledLink"/>
-          <memberEnd xmi:idref="unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink.ownedEnd"/>
-          <ownedEnd xmi:id="unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <association xmi:idref="unions.LabeledLinkOrResourceOrString_labeledLink_LabeledLink"/>
-            <type xmi:idref="unions.LabeledLinkOrResourceOrString"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="unions.LabeledLinkOrResourceOrString_resource_Resource" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_resource_Resource" xmi:type="uml:Association">
-          <name>LabeledLinkOrResourceOrString_resource_Resource</name>
-          <memberEnd xmi:idref="unions.LabeledLinkOrResourceOrString.resource"/>
-          <memberEnd xmi:idref="unions.LabeledLinkOrResourceOrString_resource_Resource.ownedEnd"/>
-          <ownedEnd xmi:id="unions.LabeledLinkOrResourceOrString_resource_Resource.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_resource_Resource.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="unions.LabeledLinkOrResourceOrString_resource_Resource.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_resource_Resource.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.LabeledLinkOrResourceOrString_resource_Resource.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrResourceOrString_resource_Resource.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <association xmi:idref="unions.LabeledLinkOrResourceOrString_resource_Resource"/>
-            <type xmi:idref="unions.LabeledLinkOrResourceOrString"/>
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:id="unions.LabeledLinkOrString_labeledLink_LabeledLink" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.LabeledLinkOrString_labeledLink_LabeledLink" xmi:type="uml:Association">
@@ -25929,6 +25815,27 @@ R-CORE-14: A bundle distribution without schema:contentUrl needs a dataset landi
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifCore.RuleInformation.ruleCORE15" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore.RuleInformation.ruleCORE15" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifCore.RuleInformation.ruleCORE15.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore.RuleInformation.ruleCORE15.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifCore.RuleInformation.ruleCORE15"/>
+              <body>Definition
+==========
+
+R-CORE-15: A download that is not a collection, and not the result of an action, gives its schema:contentUrl.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifCore.RuleInformation.ruleCORE15.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore.RuleInformation.ruleCORE15.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifCore.RuleInformation.ruleCORE15.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore.RuleInformation.ruleCORE15.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleCORE15</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifCore.RuleInformation.ruleCORE15.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore.RuleInformation.ruleCORE15.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifCore; appliesTo=schema:DataDownload; kind=conditional; severity=violation; if=not (@type contains schema:Collection) and (inverse of schema:result) absent; then=schema:contentUrl present</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifCore.RuleInformation.recCOREDatasetDescription" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore.RuleInformation.recCOREDatasetDescription" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifCore.RuleInformation.recCOREDatasetDescription.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore.RuleInformation.recCOREDatasetDescription.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifCore.RuleInformation.recCOREDatasetDescription"/>
@@ -27594,7 +27501,7 @@ Place: the properties cdifDiscovery selects (D75 (2)).</body>
             <name>schemaPlace</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDiscovery.SelectionInformation.schemaPlace.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDiscovery/xmi/#cdifDiscovery.SelectionInformation.schemaPlace.defaultValue" xmi:type="uml:LiteralString">
-              <value>schema:name schema:identifier schema:alternateName schema:additionalType schema:geo geosparql:hasGeometry</value>
+              <value>schema:name schema:identifier schema:alternateName schema:additionalType schema:geo geosparql:hasGeometry schema:sameAs</value>
             </defaultValue>
             <type xmi:idref="schema.Place"/>
           </ownedAttribute>
@@ -27943,35 +27850,6 @@ Validation
 Validation is **open-world**: properties beyond the profile are permitted.</body>
         </ownedComment>
         <name>cdifDataDescription</name>
-        <packagedElement xmi:id="cdifDataDescription.ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ConceptOrTermOrString" xmi:type="uml:Class">
-          <ownedComment xmi:id="cdifDataDescription.ConceptOrTermOrString.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ConceptOrTermOrString.ownedComment" xmi:type="uml:Comment">
-            <annotatedElement xmi:idref="cdifDataDescription.ConceptOrTermOrString"/>
-            <body>Definition
-==========
-
-ConceptOrTermOrString as narrowed in cdifDataDescription (D12 (5), D78): the alternatives string are excluded [0..0].</body>
-          </ownedComment>
-          <name>ConceptOrTermOrString</name>
-          <generalization xmi:id="cdifDataDescription.ConceptOrTermOrString.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ConceptOrTermOrString.generalization" xmi:type="uml:Generalization">
-            <general xmi:idref="unions.ConceptOrTermOrString"/>
-          </generalization>
-          <ownedAttribute xmi:id="cdifDataDescription.ConceptOrTermOrString.string" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ConceptOrTermOrString.string" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataDescription.ConceptOrTermOrString.string.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ConceptOrTermOrString.string.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataDescription.ConceptOrTermOrString.string"/>
-              <body>Definition
-==========
-
-Excluded in cdifDataDescription [0..0] (D78).</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdifDataDescription.ConceptOrTermOrString.string.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ConceptOrTermOrString.string.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataDescription.ConceptOrTermOrString.string.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ConceptOrTermOrString.string.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>0</value>
-            </upperValue>
-            <name>string</name>
-            <redefinedProperty xmi:idref="unions.ConceptOrTermOrString.string"/>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
-        </packagedElement>
         <packagedElement xmi:id="cdifDataDescription.Dataset" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.Dataset" xmi:type="uml:Class">
           <ownedComment xmi:id="cdifDataDescription.Dataset.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.Dataset.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="cdifDataDescription.Dataset"/>
@@ -28003,68 +27881,6 @@ Narrowed in cdifDataDescription: [1..*] VariableMeasuredOrInstanceVariable (Univ
             <association xmi:idref="cdifDataDescription.Dataset_variableMeasured_VariableMeasuredOrInstanceVariable"/>
             <redefinedProperty xmi:idref="schema.Dataset.variableMeasured"/>
             <type xmi:idref="cdifDataDescription.VariableMeasuredOrInstanceVariable"/>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataDescription.DescriptorVariable" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable" xmi:type="uml:Class">
-          <ownedComment xmi:id="cdifDataDescription.DescriptorVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable.ownedComment" xmi:type="uml:Comment">
-            <annotatedElement xmi:idref="cdifDataDescription.DescriptorVariable"/>
-            <body>Definition
-==========
-
-DescriptorVariable as narrowed in cdifDataDescription (D75 (3)): describedUnitOfMeasure.</body>
-          </ownedComment>
-          <name>DescriptorVariable</name>
-          <generalization xmi:id="cdifDataDescription.DescriptorVariable.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable.generalization" xmi:type="uml:Generalization">
-            <general xmi:idref="cdi.DescriptorVariable"/>
-          </generalization>
-          <ownedAttribute xmi:id="cdifDataDescription.DescriptorVariable.describedUnitOfMeasure" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable.describedUnitOfMeasure" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataDescription.DescriptorVariable.describedUnitOfMeasure.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable.describedUnitOfMeasure.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataDescription.DescriptorVariable.describedUnitOfMeasure"/>
-              <body>Definition
-==========
-
-Narrowed in cdifDataDescription: [0..1] ConceptOrTermOrString (Universe: [0..1] ConceptOrTermOrString).</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdifDataDescription.DescriptorVariable.describedUnitOfMeasure.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable.describedUnitOfMeasure.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataDescription.DescriptorVariable.describedUnitOfMeasure.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable.describedUnitOfMeasure.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>describedUnitOfMeasure</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <redefinedProperty xmi:idref="cdi.RepresentedVariable.describedUnitOfMeasure"/>
-            <type xmi:idref="cdifDataDescription.ConceptOrTermOrString"/>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataDescription.InstanceVariable" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable" xmi:type="uml:Class">
-          <ownedComment xmi:id="cdifDataDescription.InstanceVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable.ownedComment" xmi:type="uml:Comment">
-            <annotatedElement xmi:idref="cdifDataDescription.InstanceVariable"/>
-            <body>Definition
-==========
-
-InstanceVariable as narrowed in cdifDataDescription (D75 (3)): describedUnitOfMeasure.</body>
-          </ownedComment>
-          <name>InstanceVariable</name>
-          <generalization xmi:id="cdifDataDescription.InstanceVariable.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable.generalization" xmi:type="uml:Generalization">
-            <general xmi:idref="cdi.InstanceVariable"/>
-          </generalization>
-          <ownedAttribute xmi:id="cdifDataDescription.InstanceVariable.describedUnitOfMeasure" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable.describedUnitOfMeasure" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataDescription.InstanceVariable.describedUnitOfMeasure.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable.describedUnitOfMeasure.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataDescription.InstanceVariable.describedUnitOfMeasure"/>
-              <body>Explanatory notes
-=================
-
-The unit in which the data values are measured, expressed as a controlled-vocabulary entry. For a plain-string unit, use cdif:simpleUnitOfMeasure instead. type: cdifConceptOrTerm</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdifDataDescription.InstanceVariable.describedUnitOfMeasure.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable.describedUnitOfMeasure.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataDescription.InstanceVariable.describedUnitOfMeasure.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable.describedUnitOfMeasure.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>describedUnitOfMeasure</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <redefinedProperty xmi:idref="cdi.RepresentedVariable.describedUnitOfMeasure"/>
-            <type xmi:idref="cdifDataDescription.ConceptOrTermOrString"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdifDataDescription.TextMapping" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.TextMapping" xmi:type="uml:Class">
@@ -28897,7 +28713,7 @@ DescriptorVariable: the properties cdifDataDescription selects (D75 (2)).</body>
             <name>cdiDescriptorVariable</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataDescription.SelectionInformation.cdiDescriptorVariable.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.SelectionInformation.cdiDescriptorVariable.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:physicalDataType cdif:role cdif:simpleUnitOfMeasure cdif:function cdif:platformType cdif:source cdif:isDescribedByStatisticsCollection cdif:describedUnitOfMeasure cdif:qualifies cdif:takesSentinelValuesFrom cdif:takesSubstantiveValuesFrom cdif:isDefinedByRepresentedVariable cdif:usesConcept</value>
+              <value>cdif:physicalDataType cdif:role cdif:simpleUnitOfMeasure cdif:function cdif:platformType cdif:source cdif:isDescribedByStatisticsCollection cdif:describedUnitOfMeasure cdif:qualifies cdif:takesSentinelValuesFrom cdif:takesSubstantiveValuesFrom cdif:isDefinedByRepresentedVariable cdif:usesConcept cdif:displayLabel</value>
             </defaultValue>
             <type xmi:idref="cdi.DescriptorVariable"/>
           </ownedAttribute>
@@ -28906,6 +28722,9 @@ DescriptorVariable: the properties cdifDataDescription selects (D75 (2)).</body>
               <annotatedElement xmi:idref="cdifDataDescription.SelectionInformation.cdiInstanceVariable"/>
               <body>Property notes
 ==============
+
+describedUnitOfMeasure
+   The unit in which the data values are measured, expressed as a controlled-vocabulary entry. For a plain-string unit, use cdif:simpleUnitOfMeasure instead. type: cdifConceptOrTerm
 
 simpleUnitOfMeasure
    The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system)or needed (as in the case of broad agreement within the community of use [i.e., ISOcountry codes, currencies, etc. in SDMX]). Use cdif:describedUnitOfMeasure if there is a unit of measure definition from a published vocabulary that can be cited.  type: string
@@ -28925,7 +28744,7 @@ takesSubstantiveValuesFrom
             <name>cdiInstanceVariable</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataDescription.SelectionInformation.cdiInstanceVariable.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.SelectionInformation.cdiInstanceVariable.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:physicalDataType cdif:role cdif:simpleUnitOfMeasure cdif:function cdif:platformType cdif:source cdif:isDescribedByStatisticsCollection cdif:describedUnitOfMeasure cdif:qualifies cdif:takesSentinelValuesFrom cdif:takesSubstantiveValuesFrom cdif:isDefinedByRepresentedVariable cdif:usesConcept</value>
+              <value>cdif:physicalDataType cdif:role cdif:simpleUnitOfMeasure cdif:function cdif:platformType cdif:source cdif:isDescribedByStatisticsCollection cdif:describedUnitOfMeasure cdif:qualifies cdif:takesSentinelValuesFrom cdif:takesSubstantiveValuesFrom cdif:isDefinedByRepresentedVariable cdif:usesConcept cdif:displayLabel</value>
             </defaultValue>
             <type xmi:idref="cdi.InstanceVariable"/>
           </ownedAttribute>
@@ -29258,32 +29077,6 @@ A Data Description record adds the following properties on the root schema:Datas
             <type xmi:idref="cdifDataDescription.Dataset"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:type="uml:Association">
-          <name>DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString</name>
-          <memberEnd xmi:idref="cdifDataDescription.DescriptorVariable.describedUnitOfMeasure"/>
-          <memberEnd xmi:idref="cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <association xmi:idref="cdifDataDescription.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <type xmi:idref="cdifDataDescription.DescriptorVariable"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:type="uml:Association">
-          <name>InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString</name>
-          <memberEnd xmi:idref="cdifDataDescription.InstanceVariable.describedUnitOfMeasure"/>
-          <memberEnd xmi:idref="cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <association xmi:idref="cdifDataDescription.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <type xmi:idref="cdifDataDescription.InstanceVariable"/>
-          </ownedEnd>
-        </packagedElement>
         <packagedElement xmi:id="cdifDataDescription.VariableMeasuredOrInstanceVariable_variableMeasured_VariableMeasured" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.VariableMeasuredOrInstanceVariable_variableMeasured_VariableMeasured" xmi:type="uml:Association">
           <name>VariableMeasuredOrInstanceVariable_variableMeasured_VariableMeasured</name>
           <memberEnd xmi:idref="cdifDataDescription.VariableMeasuredOrInstanceVariable.variableMeasured"/>
@@ -29360,64 +29153,35 @@ Two validators ship with this repository:
 Validation is **open-world**: properties not described by the profile are allowed.</body>
         </ownedComment>
         <name>cdifDataStructure</name>
-        <packagedElement xmi:id="cdifDataStructure.ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ConceptOrTermOrString" xmi:type="uml:Class">
-          <ownedComment xmi:id="cdifDataStructure.ConceptOrTermOrString.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ConceptOrTermOrString.ownedComment" xmi:type="uml:Comment">
-            <annotatedElement xmi:idref="cdifDataStructure.ConceptOrTermOrString"/>
-            <body>Definition
-==========
-
-ConceptOrTermOrString as narrowed in cdifDataStructure (D12 (5), D78): the alternatives string are excluded [0..0].</body>
-          </ownedComment>
-          <name>ConceptOrTermOrString</name>
-          <generalization xmi:id="cdifDataStructure.ConceptOrTermOrString.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ConceptOrTermOrString.generalization" xmi:type="uml:Generalization">
-            <general xmi:idref="unions.ConceptOrTermOrString"/>
-          </generalization>
-          <ownedAttribute xmi:id="cdifDataStructure.ConceptOrTermOrString.string" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ConceptOrTermOrString.string" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataStructure.ConceptOrTermOrString.string.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ConceptOrTermOrString.string.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataStructure.ConceptOrTermOrString.string"/>
-              <body>Definition
-==========
-
-Excluded in cdifDataStructure [0..0] (D78).</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdifDataStructure.ConceptOrTermOrString.string.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ConceptOrTermOrString.string.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataStructure.ConceptOrTermOrString.string.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ConceptOrTermOrString.string.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>0</value>
-            </upperValue>
-            <name>string</name>
-            <redefinedProperty xmi:idref="unions.ConceptOrTermOrString.string"/>
-            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
-          </ownedAttribute>
-        </packagedElement>
         <packagedElement xmi:id="cdifDataStructure.DescriptorVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable" xmi:type="uml:Class">
           <ownedComment xmi:id="cdifDataStructure.DescriptorVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="cdifDataStructure.DescriptorVariable"/>
             <body>Definition
 ==========
 
-DescriptorVariable as narrowed in cdifDataStructure (D75 (3)): describedUnitOfMeasure.</body>
+DescriptorVariable as narrowed in cdifDataStructure (D75 (3)): name.</body>
           </ownedComment>
           <name>DescriptorVariable</name>
           <generalization xmi:id="cdifDataStructure.DescriptorVariable.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="cdi.DescriptorVariable"/>
           </generalization>
-          <ownedAttribute xmi:id="cdifDataStructure.DescriptorVariable.describedUnitOfMeasure" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.describedUnitOfMeasure" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataStructure.DescriptorVariable.describedUnitOfMeasure.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.describedUnitOfMeasure.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataStructure.DescriptorVariable.describedUnitOfMeasure"/>
+          <ownedAttribute xmi:id="cdifDataStructure.DescriptorVariable.name" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.name" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.DescriptorVariable.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.name.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.DescriptorVariable.name"/>
               <body>Definition
 ==========
 
-Narrowed in cdifDataStructure: [0..1] ConceptOrTermOrString (Universe: [0..1] ConceptOrTermOrString).</body>
+Narrowed in cdifDataStructure: [1..1] String (Universe: [0..1] String).</body>
             </ownedComment>
-            <lowerValue xmi:id="cdifDataStructure.DescriptorVariable.describedUnitOfMeasure.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.describedUnitOfMeasure.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataStructure.DescriptorVariable.describedUnitOfMeasure.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.describedUnitOfMeasure.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+            <lowerValue xmi:id="cdifDataStructure.DescriptorVariable.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.name.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifDataStructure.DescriptorVariable.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <name>describedUnitOfMeasure</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <redefinedProperty xmi:idref="cdi.RepresentedVariable.describedUnitOfMeasure"/>
-            <type xmi:idref="cdifDataStructure.ConceptOrTermOrString"/>
+            <name>name</name>
+            <redefinedProperty xmi:idref="cdi.RepresentedVariable.name"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdifDataStructure.DimensionComponent" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent" xmi:type="uml:Class">
@@ -29426,30 +29190,30 @@ Narrowed in cdifDataStructure: [0..1] ConceptOrTermOrString (Universe: [0..1] Co
             <body>Definition
 ==========
 
-DimensionComponent as narrowed in cdifDataStructure (D75 (3)): isDefinedByVariable.</body>
+DimensionComponent as narrowed in cdifDataStructure (D75 (3)): isDefinedByRepresentedVariable.</body>
           </ownedComment>
           <name>DimensionComponent</name>
           <generalization xmi:id="cdifDataStructure.DimensionComponent.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="cdi.DimensionComponent"/>
           </generalization>
-          <ownedAttribute xmi:id="cdifDataStructure.DimensionComponent.isDefinedByVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByVariable" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataStructure.DimensionComponent.isDefinedByVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByVariable.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataStructure.DimensionComponent.isDefinedByVariable"/>
+          <ownedAttribute xmi:id="cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable"/>
               <body>Definition
 ==========
 
 Narrowed in cdifDataStructure: [1..1] RepresentedOrInstanceVariable (Universe: [0..1] RepresentedOrInstanceVariable).</body>
             </ownedComment>
-            <lowerValue xmi:id="cdifDataStructure.DimensionComponent.isDefinedByVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByVariable.lowerValue" xmi:type="uml:LiteralInteger">
+            <lowerValue xmi:id="cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable.lowerValue" xmi:type="uml:LiteralInteger">
               <value>1</value>
             </lowerValue>
-            <upperValue xmi:id="cdifDataStructure.DimensionComponent.isDefinedByVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+            <upperValue xmi:id="cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <name>isDefinedByVariable</name>
+            <name>isDefinedByRepresentedVariable</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable"/>
-            <redefinedProperty xmi:idref="cdi.DataStructureComponent.isDefinedByVariable"/>
+            <association xmi:idref="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
+            <redefinedProperty xmi:idref="cdi.DataStructureComponent.isDefinedByRepresentedVariable"/>
             <type xmi:idref="unions.RepresentedOrInstanceVariable"/>
           </ownedAttribute>
         </packagedElement>
@@ -29459,30 +29223,30 @@ Narrowed in cdifDataStructure: [1..1] RepresentedOrInstanceVariable (Universe: [
             <body>Definition
 ==========
 
-IdentifierComponent as narrowed in cdifDataStructure (D75 (3)): isDefinedByVariable.</body>
+IdentifierComponent as narrowed in cdifDataStructure (D75 (3)): isDefinedByRepresentedVariable.</body>
           </ownedComment>
           <name>IdentifierComponent</name>
           <generalization xmi:id="cdifDataStructure.IdentifierComponent.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="cdi.IdentifierComponent"/>
           </generalization>
-          <ownedAttribute xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByVariable" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByVariable.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataStructure.IdentifierComponent.isDefinedByVariable"/>
+          <ownedAttribute xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable"/>
               <body>Definition
 ==========
 
 Narrowed in cdifDataStructure: [1..1] RepresentedOrInstanceVariable (Universe: [0..1] RepresentedOrInstanceVariable).</body>
             </ownedComment>
-            <lowerValue xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByVariable.lowerValue" xmi:type="uml:LiteralInteger">
+            <lowerValue xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable.lowerValue" xmi:type="uml:LiteralInteger">
               <value>1</value>
             </lowerValue>
-            <upperValue xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+            <upperValue xmi:id="cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <name>isDefinedByVariable</name>
+            <name>isDefinedByRepresentedVariable</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable"/>
-            <redefinedProperty xmi:idref="cdi.DataStructureComponent.isDefinedByVariable"/>
+            <association xmi:idref="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
+            <redefinedProperty xmi:idref="cdi.DataStructureComponent.isDefinedByRepresentedVariable"/>
             <type xmi:idref="unions.RepresentedOrInstanceVariable"/>
           </ownedAttribute>
         </packagedElement>
@@ -29492,29 +29256,29 @@ Narrowed in cdifDataStructure: [1..1] RepresentedOrInstanceVariable (Universe: [
             <body>Definition
 ==========
 
-InstanceVariable as narrowed in cdifDataStructure (D75 (3)): describedUnitOfMeasure.</body>
+InstanceVariable as narrowed in cdifDataStructure (D75 (3)): name.</body>
           </ownedComment>
           <name>InstanceVariable</name>
           <generalization xmi:id="cdifDataStructure.InstanceVariable.generalization" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="cdi.InstanceVariable"/>
           </generalization>
-          <ownedAttribute xmi:id="cdifDataStructure.InstanceVariable.describedUnitOfMeasure" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.describedUnitOfMeasure" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataStructure.InstanceVariable.describedUnitOfMeasure.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.describedUnitOfMeasure.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataStructure.InstanceVariable.describedUnitOfMeasure"/>
+          <ownedAttribute xmi:id="cdifDataStructure.InstanceVariable.name" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.name" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.InstanceVariable.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.name.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.InstanceVariable.name"/>
               <body>Definition
 ==========
 
-Narrowed in cdifDataStructure: [0..1] ConceptOrTermOrString (Universe: [0..1] ConceptOrTermOrString).</body>
+Narrowed in cdifDataStructure: [1..1] String (Universe: [0..1] String).</body>
             </ownedComment>
-            <lowerValue xmi:id="cdifDataStructure.InstanceVariable.describedUnitOfMeasure.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.describedUnitOfMeasure.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataStructure.InstanceVariable.describedUnitOfMeasure.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.describedUnitOfMeasure.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+            <lowerValue xmi:id="cdifDataStructure.InstanceVariable.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.name.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifDataStructure.InstanceVariable.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <name>describedUnitOfMeasure</name>
-            <aggregation>composite</aggregation>
-            <association xmi:idref="cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <redefinedProperty xmi:idref="cdi.RepresentedVariable.describedUnitOfMeasure"/>
-            <type xmi:idref="cdifDataStructure.ConceptOrTermOrString"/>
+            <name>name</name>
+            <redefinedProperty xmi:idref="cdi.RepresentedVariable.name"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdifDataStructure.PackageInformation" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.PackageInformation" xmi:type="uml:DataType">
@@ -29941,7 +29705,7 @@ R-DS-07: A long structure has exactly one identifier, one variable descriptor an
             <name>ruleDS07</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.RuleInformation.ruleDS07.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS07.defaultValue" xmi:type="uml:LiteralString">
-              <value>profile=cdifDataStructure; appliesTo=cdi:LongDataStructure; kind=consistency; severity=violation; then=cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:IdentifierComponent) and cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableDescriptorComponent) and cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableValueComponent)</value>
+              <value>profile=cdifDataStructure; appliesTo=cdi:LongDataStructure; kind=consistency; severity=warning; then=cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:IdentifierComponent) and cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableDescriptorComponent) and cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableValueComponent)</value>
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
@@ -30050,27 +29814,6 @@ R-DS-12: In Data Structure a descriptor variable takes its values through cdif:h
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
-          <ownedAttribute xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName" xmi:type="uml:Property">
-            <ownedComment xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="cdifDataStructure.RuleInformation.recDSRepresentedVariableName"/>
-              <body>Definition
-==========
-
-Recommended property: missing values give a warning (D56).</body>
-            </ownedComment>
-            <lowerValue xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.lowerValue" xmi:type="uml:LiteralInteger">
-              <value>1</value>
-            </lowerValue>
-            <upperValue xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>recDSRepresentedVariableName</name>
-            <isReadOnly>true</isReadOnly>
-            <defaultValue xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.defaultValue" xmi:type="uml:LiteralString">
-              <value>profile=cdifDataStructure; appliesTo=cdi:RepresentedVariable; kind=consistency; severity=warning; then=cdif:name present</value>
-            </defaultValue>
-            <type xmi:idref="common.RuleText"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="cdifDataStructure.RuleInformation.recDSIdentifierPropertyID" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSIdentifierPropertyID" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifDataStructure.RuleInformation.recDSIdentifierPropertyID.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSIdentifierPropertyID.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifDataStructure.RuleInformation.recDSIdentifierPropertyID"/>
@@ -30089,6 +29832,27 @@ Recommended property: missing values give a warning (D56).</body>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.RuleInformation.recDSIdentifierPropertyID.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSIdentifierPropertyID.defaultValue" xmi:type="uml:LiteralString">
               <value>profile=cdifDataStructure; appliesTo=cdif:Identifier; kind=consistency; severity=warning; then=schema:propertyID present</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.RuleInformation.recDSRepresentedVariableName"/>
+              <body>Definition
+==========
+
+Recommended property: missing values give a warning (D56).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>recDSRepresentedVariableName</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifDataStructure.RuleInformation.recDSRepresentedVariableName.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSRepresentedVariableName.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifDataStructure; appliesTo=cdi:RepresentedVariable; kind=consistency; severity=warning; then=schema:name present</value>
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
@@ -30119,7 +29883,7 @@ AttributeComponent: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiAttributeComponent</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiAttributeComponent.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiAttributeComponent.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:qualifies cdif:semantic schema:identifier cdif:isDefinedByVariable</value>
+              <value>cdif:qualifies cdif:semantic schema:identifier cdif:isDefinedByRepresentedVariable</value>
             </defaultValue>
             <type xmi:idref="cdi.AttributeComponent"/>
           </ownedAttribute>
@@ -30182,7 +29946,7 @@ DataStructureComponent: the properties cdifDataStructure selects (D75 (2)).</bod
             <name>cdiDataStructureComponent</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiDataStructureComponent.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiDataStructureComponent.defaultValue" xmi:type="uml:LiteralString">
-              <value>schema:identifier cdif:isDefinedByVariable</value>
+              <value>schema:identifier cdif:isDefinedByRepresentedVariable</value>
             </defaultValue>
             <type xmi:idref="cdi.DataStructureComponent"/>
           </ownedAttribute>
@@ -30224,7 +29988,7 @@ DescriptorVariable: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiDescriptorVariable</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiDescriptorVariable.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiDescriptorVariable.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:name cdif:hasValuesFrom cdif:describedUnitOfMeasure cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText cdif:hasIntendedDataType cdif:simpleUnitOfMeasure cdif:unitOfMeasureKind cdif:measures cdif:takesSubstantiveValuesFrom cdif:takesSentinelValuesFrom cdif:usesConcept schema:identifier</value>
+              <value>cdif:hasValuesFrom cdif:describedUnitOfMeasure schema:name cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText cdif:hasIntendedDataType cdif:simpleUnitOfMeasure cdif:unitOfMeasureKind cdif:measures cdif:takesSubstantiveValuesFrom cdif:takesSentinelValuesFrom cdif:usesConcept schema:identifier</value>
             </defaultValue>
             <type xmi:idref="cdi.DescriptorVariable"/>
           </ownedAttribute>
@@ -30245,7 +30009,7 @@ DimensionComponent: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiDimensionComponent</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiDimensionComponent.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiDimensionComponent.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:isDefinedByVariable cdif:categoricalAdditivity schema:identifier</value>
+              <value>cdif:categoricalAdditivity cdif:isDefinedByRepresentedVariable schema:identifier</value>
             </defaultValue>
             <type xmi:idref="cdi.DimensionComponent"/>
           </ownedAttribute>
@@ -30266,7 +30030,7 @@ DimensionGroup: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiDimensionGroup</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiDimensionGroup.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiDimensionGroup.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:hasDimensionComponent cdif:name schema:identifier</value>
+              <value>cdif:hasDimensionComponent schema:identifier schema:name</value>
             </defaultValue>
             <type xmi:idref="cdi.DimensionGroup"/>
           </ownedAttribute>
@@ -30308,7 +30072,7 @@ IdentifierComponent: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiIdentifierComponent</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiIdentifierComponent.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiIdentifierComponent.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:isDefinedByVariable schema:identifier</value>
+              <value>cdif:isDefinedByRepresentedVariable schema:identifier</value>
             </defaultValue>
             <type xmi:idref="cdi.IdentifierComponent"/>
           </ownedAttribute>
@@ -30329,7 +30093,7 @@ InstanceVariable: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiInstanceVariable</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiInstanceVariable.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiInstanceVariable.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:describedUnitOfMeasure cdif:name cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText cdif:hasIntendedDataType cdif:simpleUnitOfMeasure cdif:unitOfMeasureKind cdif:measures cdif:takesSubstantiveValuesFrom cdif:takesSentinelValuesFrom cdif:usesConcept schema:identifier</value>
+              <value>cdif:describedUnitOfMeasure schema:name cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText cdif:hasIntendedDataType cdif:simpleUnitOfMeasure cdif:unitOfMeasureKind cdif:measures cdif:takesSubstantiveValuesFrom cdif:takesSentinelValuesFrom cdif:usesConcept schema:identifier</value>
             </defaultValue>
             <type xmi:idref="cdi.InstanceVariable"/>
           </ownedAttribute>
@@ -30371,7 +30135,7 @@ MeasureComponent: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiMeasureComponent</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiMeasureComponent.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiMeasureComponent.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:name cdif:semantic schema:identifier cdif:isDefinedByVariable</value>
+              <value>cdif:semantic schema:name schema:identifier cdif:isDefinedByRepresentedVariable</value>
             </defaultValue>
             <type xmi:idref="cdi.MeasureComponent"/>
           </ownedAttribute>
@@ -30392,7 +30156,7 @@ RepresentedVariable: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiRepresentedVariable</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiRepresentedVariable.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiRepresentedVariable.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:name cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText cdif:hasIntendedDataType cdif:describedUnitOfMeasure cdif:simpleUnitOfMeasure cdif:unitOfMeasureKind cdif:measures cdif:takesSubstantiveValuesFrom cdif:takesSentinelValuesFrom cdif:usesConcept schema:identifier</value>
+              <value>cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText cdif:hasIntendedDataType cdif:describedUnitOfMeasure cdif:simpleUnitOfMeasure cdif:unitOfMeasureKind cdif:measures cdif:takesSubstantiveValuesFrom cdif:takesSentinelValuesFrom cdif:usesConcept schema:identifier schema:name</value>
             </defaultValue>
             <type xmi:idref="cdi.RepresentedVariable"/>
           </ownedAttribute>
@@ -30413,7 +30177,7 @@ UnitType: the properties cdifDataStructure selects (D75 (2)).</body>
             <name>cdiUnitType</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiUnitType.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiUnitType.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText schema:identifier cdif:name cdif:usesConcept</value>
+              <value>cdif:displayLabel cdif:definition cdif:externalDefinition cdif:descriptiveText schema:identifier cdif:usesConcept schema:name</value>
             </defaultValue>
             <type xmi:idref="cdi.UnitType"/>
           </ownedAttribute>
@@ -30434,7 +30198,7 @@ VariableDescriptorComponent: the properties cdifDataStructure selects (D75 (2)).
             <name>cdiVariableDescriptorComponent</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiVariableDescriptorComponent.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiVariableDescriptorComponent.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:isDefinedByDescriptorVariable cdif:refersTo cdif:semantic schema:identifier cdif:isDefinedByVariable</value>
+              <value>cdif:isDefinedByDescriptorVariable cdif:refersTo cdif:semantic schema:identifier cdif:isDefinedByRepresentedVariable</value>
             </defaultValue>
             <type xmi:idref="cdi.VariableDescriptorComponent"/>
           </ownedAttribute>
@@ -30455,7 +30219,7 @@ VariableValueComponent: the properties cdifDataStructure selects (D75 (2)).</bod
             <name>cdiVariableValueComponent</name>
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.SelectionInformation.cdiVariableValueComponent.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.cdiVariableValueComponent.defaultValue" xmi:type="uml:LiteralString">
-              <value>cdif:semantic schema:identifier cdif:isDefinedByVariable</value>
+              <value>cdif:semantic schema:identifier cdif:isDefinedByRepresentedVariable</value>
             </defaultValue>
             <type xmi:idref="cdi.VariableValueComponent"/>
           </ownedAttribute>
@@ -30583,56 +30347,30 @@ DataDownload: the properties cdifDataStructure selects (D75 (2)).</body>
             <type xmi:idref="schema.DataDownload"/>
           </ownedAttribute>
         </packagedElement>
-        <packagedElement xmi:id="cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:type="uml:Association">
-          <name>DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString</name>
-          <memberEnd xmi:idref="cdifDataStructure.DescriptorVariable.describedUnitOfMeasure"/>
-          <memberEnd xmi:idref="cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+        <packagedElement xmi:id="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
+          <name>DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable</name>
+          <memberEnd xmi:idref="cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable"/>
+          <memberEnd xmi:idref="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd"/>
+          <ownedEnd xmi:id="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="cdifDataStructure.DescriptorVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <type xmi:idref="cdifDataStructure.DescriptorVariable"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
-          <name>DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable</name>
-          <memberEnd xmi:idref="cdifDataStructure.DimensionComponent.isDefinedByVariable"/>
-          <memberEnd xmi:idref="cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd"/>
-          <ownedEnd xmi:id="cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <association xmi:idref="cdifDataStructure.DimensionComponent_isDefinedByVariable_RepresentedOrInstanceVariable"/>
+            <association xmi:idref="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
             <type xmi:idref="cdifDataStructure.DimensionComponent"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
-          <name>IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable</name>
-          <memberEnd xmi:idref="cdifDataStructure.IdentifierComponent.isDefinedByVariable"/>
-          <memberEnd xmi:idref="cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd"/>
-          <ownedEnd xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+        <packagedElement xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
+          <name>IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable</name>
+          <memberEnd xmi:idref="cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable"/>
+          <memberEnd xmi:idref="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd"/>
+          <ownedEnd xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="cdifDataStructure.IdentifierComponent_isDefinedByVariable_RepresentedOrInstanceVariable"/>
+            <association xmi:idref="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
             <type xmi:idref="cdifDataStructure.IdentifierComponent"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString" xmi:type="uml:Association">
-          <name>InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString</name>
-          <memberEnd xmi:idref="cdifDataStructure.InstanceVariable.describedUnitOfMeasure"/>
-          <memberEnd xmi:idref="cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd"/>
-          <ownedEnd xmi:id="cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <association xmi:idref="cdifDataStructure.InstanceVariable_describedUnitOfMeasure_ConceptOrTermOrString"/>
-            <type xmi:idref="cdifDataStructure.InstanceVariable"/>
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:id="cdifDataStructure.cdifDataStructure_dependsOn_cdifCore" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.cdifDataStructure_dependsOn_cdifCore" xmi:type="uml:Dependency">
@@ -30772,6 +30510,39 @@ Narrowed in cdifCodelist: [1..1] String (Universe: [0..*] String).</body>
             <name>notation</name>
             <redefinedProperty xmi:idref="skos.Concept.notation"/>
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:id="cdifCodelist.ConceptScheme" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme" xmi:type="uml:Class">
+          <ownedComment xmi:id="cdifCodelist.ConceptScheme.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="cdifCodelist.ConceptScheme"/>
+            <body>Explanatory notes
+=================
+
+The root object representing the codelist or classification scheme.</body>
+          </ownedComment>
+          <name>ConceptScheme</name>
+          <generalization xmi:id="cdifCodelist.ConceptScheme.generalization" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme.generalization" xmi:type="uml:Generalization">
+            <general xmi:idref="skos.ConceptScheme"/>
+          </generalization>
+          <ownedAttribute xmi:id="cdifCodelist.ConceptScheme.subjectOf" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme.subjectOf" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifCodelist.ConceptScheme.subjectOf.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme.subjectOf.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifCodelist.ConceptScheme.subjectOf"/>
+              <body>Definition
+==========
+
+Narrowed in cdifCodelist: [1..1] CatalogRecord (Universe: [0..1] CatalogRecord).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifCodelist.ConceptScheme.subjectOf.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme.subjectOf.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifCodelist.ConceptScheme.subjectOf.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme.subjectOf.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>subjectOf</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdifCodelist.ConceptScheme_subjectOf_CatalogRecord"/>
+            <redefinedProperty xmi:idref="skos.ConceptScheme.subjectOf"/>
+            <type xmi:idref="cdif.CatalogRecord"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdifCodelist.PackageInformation" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.PackageInformation" xmi:type="uml:DataType">
@@ -31255,6 +31026,19 @@ The root object representing the codelist or classification scheme.</body>
             <type xmi:idref="skos.ConceptScheme"/>
           </ownedAttribute>
         </packagedElement>
+        <packagedElement xmi:id="cdifCodelist.ConceptScheme_subjectOf_CatalogRecord" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme_subjectOf_CatalogRecord" xmi:type="uml:Association">
+          <name>ConceptScheme_subjectOf_CatalogRecord</name>
+          <memberEnd xmi:idref="cdifCodelist.ConceptScheme.subjectOf"/>
+          <memberEnd xmi:idref="cdifCodelist.ConceptScheme_subjectOf_CatalogRecord.ownedEnd"/>
+          <ownedEnd xmi:id="cdifCodelist.ConceptScheme_subjectOf_CatalogRecord.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme_subjectOf_CatalogRecord.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdifCodelist.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdifCodelist.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdifCodelist.ConceptScheme_subjectOf_CatalogRecord"/>
+            <type xmi:idref="cdifCodelist.ConceptScheme"/>
+          </ownedEnd>
+        </packagedElement>
       </packagedElement>
       <packagedElement xmi:id="cdifConceptScheme" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme" xmi:type="uml:Package">
         <ownedComment xmi:id="cdifConceptScheme.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ownedComment" xmi:type="uml:Comment">
@@ -31422,7 +31206,7 @@ Narrowed in cdifConceptScheme: [1..*] LangStringOrString (Universe: [0..*] LangS
             <body>Definition
 ==========
 
-ConceptScheme as narrowed in cdifConceptScheme (D75 (3)): definition.</body>
+ConceptScheme as narrowed in cdifConceptScheme (D75 (3)): definition, subjectOf.</body>
           </ownedComment>
           <name>ConceptScheme</name>
           <generalization xmi:id="cdifConceptScheme.ConceptScheme.generalization" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme.generalization" xmi:type="uml:Generalization">
@@ -31447,6 +31231,26 @@ Narrowed in cdifConceptScheme: [1..*] LangStringOrString (Universe: [0..*] LangS
             <association xmi:idref="cdifConceptScheme.ConceptScheme_definition_LangStringOrString"/>
             <redefinedProperty xmi:idref="skos.ConceptScheme.definition"/>
             <type xmi:idref="unions.LangStringOrString"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifConceptScheme.ConceptScheme.subjectOf" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme.subjectOf" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifConceptScheme.ConceptScheme.subjectOf.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme.subjectOf.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifConceptScheme.ConceptScheme.subjectOf"/>
+              <body>Definition
+==========
+
+Narrowed in cdifConceptScheme: [1..1] CatalogRecord (Universe: [0..1] CatalogRecord).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifConceptScheme.ConceptScheme.subjectOf.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme.subjectOf.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifConceptScheme.ConceptScheme.subjectOf.upperValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme.subjectOf.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>subjectOf</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord"/>
+            <redefinedProperty xmi:idref="skos.ConceptScheme.subjectOf"/>
+            <type xmi:idref="cdif.CatalogRecord"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdifConceptScheme.PackageInformation" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.PackageInformation" xmi:type="uml:DataType">
@@ -31929,6 +31733,19 @@ url
               <value>1</value>
             </upperValue>
             <association xmi:idref="cdifConceptScheme.ConceptScheme_definition_LangStringOrString"/>
+            <type xmi:idref="cdifConceptScheme.ConceptScheme"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord" xmi:type="uml:Association">
+          <name>ConceptScheme_subjectOf_CatalogRecord</name>
+          <memberEnd xmi:idref="cdifConceptScheme.ConceptScheme.subjectOf"/>
+          <memberEnd xmi:idref="cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord.ownedEnd"/>
+          <ownedEnd xmi:id="cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdifConceptScheme.ConceptScheme_subjectOf_CatalogRecord"/>
             <type xmi:idref="cdifConceptScheme.ConceptScheme"/>
           </ownedEnd>
         </packagedElement>

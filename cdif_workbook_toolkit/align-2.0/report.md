@@ -8,13 +8,13 @@ Copied by `align-2.0/fetch_inputs.py` from the release repositories.
 
 | Profile | Repository | Branch | Commit |
 |---|---|---|---|
-| cdifCore | profile-core | updates | af1bf7c 2026-12-08 Conformance URI: https://w3id.org/cdif/provenance/1.0 |
-| cdifDiscovery | profile-discovery | updates | 18c8f84 2026-12-08 Sync FrameAndValidate.py with validation 8968e56 |
-| cdifDataDescription | profile-datadescription | updates | 1127f4c 2026-12-08 Sync with metadataBuildingBlocks 2b8ba251fd |
-| cdifDataStructure | profile-datastructure | updates | 785d2d6 2026-12-08 Sync with metadataBuildingBlocks 2b8ba251fd |
-| cdifCodelist | profile-codelist | updates | d4d1c52 2026-12-08 Sync with metadataBuildingBlocks 2b8ba251fd |
-| cdifConceptScheme | profile-conceptscheme | updates | 6a7e57b 2026-12-08 Sync FrameAndValidate.py with validation 8968e56 |
-| cdifManifest | profile-manifest | updates | 4467d4f 2026-12-08 Conformance URI: https://w3id.org/cdif/provenance/1.0 |
+| cdifCore | profile-core | updates | 72b911e 2026-12-14 Sync with metadataBuildingBlocks db784220a0: names, labels and vocabulary values |
+| cdifDiscovery | profile-discovery | updates | 8bcb752 2026-12-14 Sync with metadataBuildingBlocks db784220a0: names, labels and vocabulary values |
+| cdifDataDescription | profile-datadescription | updates | c4aa48b 2026-12-14 Sync with metadataBuildingBlocks db784220a0: names, labels and vocabulary values |
+| cdifDataStructure | profile-datastructure | updates | 60fcea7 2026-12-14 Sync with metadataBuildingBlocks db784220a0: names, labels and vocabulary values |
+| cdifCodelist | profile-codelist | updates | 31d5f45 2026-12-14 Sync with metadataBuildingBlocks db784220a0: names, labels and vocabulary values |
+| cdifConceptScheme | profile-conceptscheme | updates | e16467a 2026-12-14 Sync with metadataBuildingBlocks db784220a0: names, labels and vocabulary values |
+| cdifManifest | profile-manifest | updates | 65efc59 2026-12-14 Sync with metadataBuildingBlocks db784220a0: names, labels and vocabulary values |
 
 Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-12-07SMRreview.xlsx` (`extract_review.py`).
 
@@ -22,30 +22,30 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 
 | Disposition | Meaning | Lines |
 |---|---|---|
-| KEEP | Keep the toolkit: the review row is DISCUSS or open | 16 |
-| 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 7 |
-| 2.0-FIX | No toolkit change: the review accepted the toolkit, or 2.0 is inconsistent; to report to mBB | 23 |
+| KEEP | Keep the toolkit: the review row is DISCUSS or open | 17 |
+| 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 8 |
 | TOOLKIT-ONLY | No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 schemas are open) | 3 |
 | NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) | 37 |
-| NO-CHANGE-TOOL | No toolkit change: a reading the comparison gets wrong | 37 |
+| NO-CHANGE-TOOL | No toolkit change: a reading the comparison gets wrong | 40 |
 
 A line is one (kind, class, property); Profiles lists where it occurs. Kinds: schema.missing (the toolkit has it, 2.0 does not), schema.extra (2.0 has it, the toolkit does not), schema.multiplicity, schema.key, schema.class (a selected class with no node of its own in 2.0), shacl.*, and from stage 2 value.reference, value.object, value.literal, value.format, value.enum (see values.py; 2.0 and Toolkit list the value atoms, object @type values in brackets).
 
-## KEEP (16)
+## KEEP (17)
 
 Keep the toolkit: the review row is DISCUSS or open.
 
 | Class | Property | Kind | 2.0 | Toolkit | Profiles | Review | Proposed change / note |
 |---|---|---|---|---|---|---|---|
-| cdi:DescriptorVariable | cdif:displayLabel | value.format | string | langstring, string | DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
 | cdi:DescriptorVariable | cdif:usesConcept | value.literal | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, obj [skos:Concept] | DataStructure | C11 DISCUSS, C6 DISCUSS | DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0 |
-| cdi:InstanceVariable | cdif:displayLabel | value.format | string | langstring, string | DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
 | cdi:InstanceVariable | cdif:usesConcept | value.literal | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, obj [skos:Concept] | DataDescription,DataStructure | C11 DISCUSS, C6 DISCUSS | DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0 |
-| cdi:RepresentedVariable | cdif:displayLabel | value.format | string | langstring, string | DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
+| cdi:RepresentedVariable | cdif:usesConcept | value.literal | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, obj [skos:Concept] | DataStructure | C11 DISCUSS, C6 DISCUSS | DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0 |
 | cdi:SentinelValueDomain | cdif:displayLabel | schema.multiplicity | 0..* | 0..1 | DataDescription,DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern |
+| cdi:SentinelValueDomain | cdif:displayLabel | value.object | obj, string | string | DataDescription,DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
 | cdi:SubstantiveValueDomain | cdif:displayLabel | schema.multiplicity | 0..* | 0..1 | DataDescription,DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern |
-| cdi:UnitType | cdif:displayLabel | value.format | string | langstring, string | DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
+| cdi:SubstantiveValueDomain | cdif:displayLabel | value.object | obj, string | string | DataDescription,DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
+| cdi:UnitType | cdif:usesConcept | value.literal | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, obj [skos:Concept] | DataStructure | C11 DISCUSS, C6 DISCUSS | DISCUSS (narrower value types); the response leans to unions:ConceptOrTermOrString as in 2.0 |
 | cdif:TextMapping | cdif:displayLabel | schema.multiplicity | 0..* | 0..1 | DataDescription,DataStructure | C10 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern |
+| cdif:TextMapping | cdif:displayLabel | value.object | obj, string | string | DataDescription,DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
 | schema:Dataset | schema:temporalCoverage | value.format | obj, string [time:ProperInterval] | date, obj, string~interval [time:Instant\|time:ProperInterval] | Discovery,DataStructure | C21 REJECT, S43 DISCUSS | DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string |
 | skos:ConceptScheme | schema:dateModified | schema.missing |  | 1..1 | ConceptScheme | S54 DISCUSS | DISCUSS |
 | skos:ConceptScheme | schema:dateModified | shacl.missing |  | 1..1 | ConceptScheme | S54 DISCUSS | DISCUSS |
@@ -54,49 +54,20 @@ Keep the toolkit: the review row is DISCUSS or open.
 | time:Instant | time:inTimePosition | shacl.multiplicity | 0..* | 1..1 | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |
 | time:Instant | time:inXSDDate | schema.extra | 1..1 |  | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |
 
-## 2.0-GAP (7)
+## 2.0-GAP (8)
 
 No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it.
 
 | Class | Property | Kind | 2.0 | Toolkit | Profiles | Review | Proposed change / note |
 |---|---|---|---|---|---|---|---|
-| cdi:DescriptorVariable | cdif:name | shacl.missing |  | 1..* | DataStructure |  | Required in both JSON Schemas; 2.0 SHACL does not check it |
+| cdi:DescriptorVariable | schema:name | shacl.missing |  | 1..1 | DataStructure |  | Required in both JSON Schemas (mBB #201); 2.0 SHACL does not check it |
 | cdi:InstanceVariable | schema:name | shacl.missing |  | 1..1 | DataDescription,DataStructure |  | Required in both JSON Schemas; 2.0 SHACL does not check it |
 | schema:Dataset | schema:subjectOf | shacl.multiplicity | 0..* | 1..1 | Core,Discovery,DataDescription,DataStructure,Manifest | C13 ACCEPT, R-CORE-08 ACCEPT | Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count |
 | schema:Dataset | schema:variableMeasured | shacl.missing |  | 1..* | DataDescription,DataStructure | C14 ACCEPT, S22 DONE | Required in both JSON Schemas; 2.0 SHACL checks it only where Data Description is declared |
 | skos:Concept | skos:inScheme | shacl.missing |  | 1..* | Codelist | S55 ACCEPT | Required in the JSON Schema; Codelist SHACL does not check it |
 | skos:Concept | skos:notation | shacl.missing |  | 1..1 | Codelist |  | Required in the JSON Schema; Codelist SHACL does not check it |
+| skos:ConceptScheme | schema:subjectOf | shacl.missing |  | 1..1 | Codelist,ConceptScheme |  | Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count (as for a Dataset) |
 | skos:ConceptScheme | skos:prefLabel | shacl.multiplicity | 0..* | 1..* | Codelist | R-CS-04 ACCEPT | Required in the JSON Schema; SHACL checks one per language |
-
-## 2.0-FIX (23)
-
-No toolkit change: the review accepted the toolkit, or 2.0 is inconsistent; to report to mBB.
-
-| Class | Property | Kind | 2.0 | Toolkit | Profiles | Review | Proposed change / note |
-|---|---|---|---|---|---|---|---|
-| cdi:AttributeComponent | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:DataStructureComponent | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:DescriptorVariable | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:DimensionComponent | cdif:isDefinedByVariable | schema.multiplicity | 0..1 | 1..1 | DataStructure | C3 REJECT, S3 REJECT | Required on Dimension and Identifier components in the toolkit and the 2.0 SHACL; the 2.0 JSON Schema has it optional |
-| cdi:DimensionComponent | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:DimensionGroup | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:IdentifierComponent | cdif:isDefinedByVariable | schema.multiplicity | 0..1 | 1..1 | DataStructure | C3 REJECT, S3 REJECT | Required on Dimension and Identifier components in the toolkit and the 2.0 SHACL; the 2.0 JSON Schema has it optional |
-| cdi:IdentifierComponent | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:InstanceVariable | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:MeasureComponent | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:RepresentedVariable | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:UnitType | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:VariableDescriptorComponent | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdi:VariableValueComponent | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| cdif:CatalogRecord | schema:maintainer | value.reference | obj [schema:Organization\|schema:Person] | @id, obj [schema:Organization\|schema:Person] | Core,Discovery,DataDescription,DataStructure,Manifest |  | Maintainer, 8 Dec: keep the toolkit (an embedded agent or an @id reference); 2.0 should allow the @id reference |
-| cdif:EnumerationDomain | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | DataDescription,DataStructure |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| dqv:QualityMeasurement | dqv:value | value.literal | number, obj, string [schema:DefinedTerm] | obj, string [schema:DefinedTerm] | Discovery,DataStructure | S49 ACCEPT | S49 ACCEPT (DefinedTerm or string, no number): 2.0 still allows a number |
-| schema:DataCatalog | schema:identifier | value.literal | obj [schema:PropertyValue] | obj, string [schema:PropertyValue] | Core,Discovery,DataDescription,DataStructure,Manifest |  | Maintainer, 8 Dec: schema:identifier is always an Identifier or any string (toolkit done, D82 group A); 2.0 allows a PropertyValue only on DataCatalog and the DDI-CDI classes |
-| schema:DataDownload | cdif:isStructuredBy | schema.multiplicity | 0..* | 0..1 | DataStructure |  | Maintainer, 8 Dec: keep the toolkit (0..1); 2.0 to fix |
-| schema:DataDownload | schema:contentUrl | shacl.multiplicity | 1..* | 0..1 | Core,Discovery,DataDescription,DataStructure,Manifest |  | The 2.0 JSON Schema lets a bundle omit schema:contentUrl (mBB #19); the 2.0 Core SHACL still requires it |
-| skos:ConceptScheme | schema:subjectOf | schema.multiplicity | 1..1 | 0..1 | ConceptScheme |  | Maintainer, 8 Dec: keep the toolkit; 2.0 to fix |
-| skos:ConceptScheme | schema:subjectOf | value.reference | obj [schema:Dataset] | @id, obj [schema:Dataset] | Codelist,ConceptScheme |  | Maintainer, 8 Dec: keep the toolkit; 2.0 to fix |
-| skos:ConceptScheme | skos:hasTopConcept | value.reference | obj [skos:Concept] | @id, obj [skos:Concept] | Codelist |  | 2.0 differs between profiles: Codelist embedded only, Concept Scheme embedded or @id; the toolkit has one row and keeps either (8 Dec approval assumed the Codelist form only) |
 
 ## TOOLKIT-ONLY (3)
 
@@ -120,7 +91,6 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | cdi:DescriptorVariable | schema:maxValue | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:measurementTechnique | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:minValue | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
-| cdi:DescriptorVariable | schema:name | schema.extra | 1..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:propertyID | schema.extra | 0..* |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:unitCode | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:unitText | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
@@ -134,6 +104,7 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | schema:DataDownload | cdif:hasPhysicalMapping | schema.missing |  | 0..* | Manifest |  | Manifest does not select it in 2.0; it comes from Data Description |
 | schema:DataDownload | cdif:isDelimited | schema.multiplicity | 1..1 | 0..1 | DataDescription,DataStructure | H3 DONE | TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32) — Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf) |
 | schema:DataDownload | cdif:isFixedWidth | schema.multiplicity | 1..1 | 0..1 | DataDescription,DataStructure | H3 DONE | See cdif:isDelimited — Toolkit done (D82 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-13 (2.0: oneOf) |
+| schema:DataDownload | schema:contentUrl | shacl.multiplicity | 1..* | 0..1 | Core,Discovery,DataDescription,DataStructure,Manifest |  | Rule R-CORE-15: a DataDownload that is not a collection and not the result of an action has schema:contentUrl, as the 2.0 SHACL target has it |
 | schema:Dataset | schema:creator | value.ordered | {object}, @id, $Person, $Organization | ordered (@list) | Core,Discovery,DataDescription,DataStructure,Manifest | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; D82 records that a plain array is also accepted (exception to the D35 @list serialization) |
 | schema:DeleteAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:FindAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
@@ -152,18 +123,20 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | sf:Polygon |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | skos:ConceptScheme | schema:creator | value.ordered | $creatorAgent, {object} | ordered (@list) | Codelist,ConceptScheme | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; D82 records that a plain array is also accepted (exception to the D35 @list serialization) |
 
-## NO-CHANGE-TOOL (37)
+## NO-CHANGE-TOOL (40)
 
 No toolkit change: a reading the comparison gets wrong.
 
 | Class | Property | Kind | 2.0 | Toolkit | Profiles | Review | Proposed change / note |
 |---|---|---|---|---|---|---|---|
 | cdi:DataStructureComponent | cdif:semantic | schema.extra | 0..* |  | DataStructure |  | The toolkit declares cdif:semantic on each concrete component; 2.0 on the abstract $def |
+| cdi:DimensionComponent | cdif:isDefinedByRepresentedVariable | schema.multiplicity | 0..1 | 1..1 | DataStructure | C3 REJECT, S3 REJECT | Required on Dimension and Identifier components in the toolkit, the 2.0 SHACL and the 2.0 JSON Schema (in the allOf, which compare.py does not read) |
 | cdi:DimensionComponent | cdif:semantic | schema.extra | 0..* |  | DataStructure |  | 2.0 declares cdif:semantic on $defs/DataStructureComponent; same property |
+| cdi:IdentifierComponent | cdif:isDefinedByRepresentedVariable | schema.multiplicity | 0..1 | 1..1 | DataStructure | C3 REJECT, S3 REJECT | Required on Dimension and Identifier components in the toolkit, the 2.0 SHACL and the 2.0 JSON Schema (in the allOf, which compare.py does not read) |
 | cdi:IdentifierComponent | cdif:semantic | schema.extra | 0..* |  | DataStructure |  | 2.0 declares cdif:semantic on $defs/DataStructureComponent; same property |
 | cdif:CatalogRecord | dcterms:conformsTo | schema.multiplicity | 1..1 | 1..* | Discovery,DataStructure |  | The 2.0 conformance pin node (contains, no type) reads as single |
 | cdif:Identifier | schema:name | schema.extra | 1..1 |  | Manifest |  | Manifest: an additionalProperty schema:PropertyValue node read as Identifier |
-| cdif:Identifier | schema:propertyID | value.object | @id, obj, string [schema:DefinedTerm] | @id, string | Manifest |  | Manifest: an additionalProperty schema:PropertyValue node read as Identifier |
+| cdif:Identifier | schema:propertyID | value.object | @id, obj, string [schema:DefinedTerm\|skos:Concept] | @id, string | Manifest |  | Manifest: an additionalProperty schema:PropertyValue node read as Identifier |
 | cdif:Identifier | schema:unitCode | schema.extra | 0..1 |  | Manifest |  | Manifest: an additionalProperty schema:PropertyValue node read as Identifier |
 | cdif:Identifier | schema:unitText | schema.extra | 0..1 |  | Manifest |  | Manifest: an additionalProperty schema:PropertyValue node read as Identifier |
 | cdif:Identifier | schema:value | schema.multiplicity | 1..1 | 0..1 | Manifest |  | Manifest: an additionalProperty schema:PropertyValue node read as Identifier |
@@ -195,6 +168,7 @@ No toolkit change: a reading the comparison gets wrong.
 | schema:GeoShape | schema:line | schema.multiplicity | 1..1 | 0..1 | Discovery,DataStructure |  | Alternatives of schema:geo |
 | schema:WebAPI | schema:potentialAction | schema.multiplicity | 1..1 | 1..* | DataDescription,DataStructure |  | 2.0 writes it as an array with items; the reading of contains as single is a limit of the comparison |
 | skos:Concept | skos:definition | schema.multiplicity | 1..* | 0..* | Codelist | S55 ACCEPT | A codelist item (CdifCodelistConcept) has skos:definition optional in 2.0, as in the toolkit (recommended: a warning, maintainer 8 Dec 2026). The 1..* read is the generic skosConcept $defs/Concept, reached only as a creator schema:additionalType value |
+| skos:ConceptScheme | schema:subjectOf | schema.multiplicity | 0..1 | 1..1 | Codelist |  | Required in both JSON Schemas (root required list; the properties are in the allOf, which compare.py does not read) and in the toolkit (maintainer, 14 Dec 2026: follow 2.0, mBB #197) |
 
 ## Conformance URIs, namespaces and rules
 
@@ -203,10 +177,10 @@ From `other_map.csv` (edited by hand); Toolkit and 2.0 are filled in from `workb
 | Item | Disposition | Toolkit | 2.0 | Review | Proposed change / note |
 |---|---|---|---|---|---|
 | conformsTo | SAME | 2.0 | 2.0 | S8 REJECT | Profiles: Version 2.0, conformsTo https://w3id.org/cdif/<profile>/2.0 |
-| cdi namespace | 2.0-FIX | http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ | http://ddialliance.org/Specification/DDI-CDI/1.0/RDF/ | S7 ACCEPT, H2 ACCEPT | The review accepted DDI-CDI/1.1/RDF/; the 2.0 schemas and SHACL still bind cdi: to DDI-CDI/1.0/RDF/ |
-| R-DS-07 | SAME | violation, decided: A long structure has exactly one identifier, one variable descriptor and one variable value component. |  | R-DS-07 REJECT, C17 REJECT | Severity violation; also exactly one cdi:IdentifierComponent in a long structure — 2.0: violations (exactly one identifier, descriptor and value component) |
+| cdi namespace | SAME | http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ | http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ | S7 ACCEPT, H2 ACCEPT | The review accepted DDI-CDI/1.1/RDF/; 2.0 binds cdi: to it since metadataBuildingBlocks #196 |
+| R-DS-07 | SAME | warning, decided: A long structure has exactly one identifier, one variable descriptor and one variable value component. |  | R-DS-07 REJECT, C17 REJECT | Severity warning; exactly one identifier, descriptor and value component in a long structure — 2.0: warnings since metadataBuildingBlocks #198 (C17 reversed), and the JSON Schema no longer requires the counts |
 | R-DISC-03 | SAME | violation, dropped: An interval is bounded either by eras or by numeric positions, not both. |  | S41 REJECT, C20 REJECT | Drop the rule: an interval may mix an era bound and a numeric bound |
-| R-DS-02 | KEEP | violation, from IG: Component kinds of a dimensional structure (DDI-CDI class definition). |  | R-DS-02 OPEN, C17 REJECT | OPEN (???); 2.0 has the same component kinds and also requires a dimension in a dimensional structure (C17 REJECT points to adding that) |
+| R-DS-02 | KEEP | violation, from IG: Component kinds of a dimensional structure (DDI-CDI class definition). |  | R-DS-02 OPEN, C17 REJECT | OPEN (???); 2.0 has the same component kinds; a dimensional structure without a dimension component is a 2.0 SHACL warning since metadataBuildingBlocks #198 |
 | R-DS-03 | KEEP | violation, from IG: Component kinds of a long structure (DDI-CDI class definition). |  | R-DS-02 OPEN | OPEN; see R-DS-02 |
 | R-DS-04 | KEEP | violation, from IG: Component kinds of a wide structure (DDI-CDI class definition). |  | R-DS-02 OPEN | OPEN; see R-DS-02 |
 | R-DS-06 | KEEP | warning, decided: Every dimension of a used DimensionGroup also appears in the structure's components. |  | R-DS-06 OPEN | OPEN; not in 2.0 |
@@ -283,6 +257,7 @@ No difference and no item in other_map.csv cites these rows: the toolkit and 2.0
 | S46 | ACCEPT | geosparql:asWKT repeatable, written as an array (D50) |
 | S47 | ACCEPT | geosparql:crs no longer modelled (D50) |
 | S48 | REJECT | Place schema:name: string only; DefinedTerm alternative dropped |
+| S49 | ACCEPT | dqv:value: DefinedTerm or string. The workbook notes that 1.1 also allows a number but records no resolution |
 | S50 | ACCEPT | schema:subjectOf (catalogue record) required |
 | S51 | ACCEPT | QuantitativeValue schema:value required |
 | S53 | ACCEPT | schema:encodingFormat on a part no longer required |
@@ -293,12 +268,12 @@ No difference and no item in other_map.csv cites these rows: the toolkit and 2.0
 - JSON Schema cdifCodelist (3): `properties/schema:creator/anyOf/2`, `$defs/LanguageTaggedValue`, `$defs/SkosConcept_LanguageTaggedValue`
 - JSON Schema cdifConceptScheme (3): `properties/schema:creator/anyOf/2`, `$defs/LanguageTaggedValue`, `$defs/SkosConcept_LanguageTaggedValue`
 - JSON Schema cdifCore (2): `properties/schema:creator/anyOf/0`, `$defs/LanguageTaggedValue`
-- JSON Schema cdifDataDescription (7): `properties/schema:creator/anyOf/2`, `properties/schema:creator/anyOf/2`, `then/properties/schema:potentialAction/items`, `schema:potentialAction/items/properties/schema:result`, `$defs/Statistic`, `$defs/LanguageTaggedValue`, `$defs/CdifCodelist_LanguageTaggedValue`
-- JSON Schema cdifDataStructure (12): `1/properties/schema:potentialAction/contains`, `items/properties/schema:hasPart/items`, `items/properties/schema:potentialAction/items`, `schema:potentialAction/items/properties/schema:result`, `cdif:hasValuesFrom/properties/cdif:takesValuesFrom/items`, `properties/schema:creator/anyOf/2`, `0/properties/cdif:statistic/items`, `items/properties/cdif:statistic/items`, `anyOf/1/allOf/1`, `1/allOf/3/then`, `$defs/LanguageTaggedValue`, `$defs/CdifCodelist_LanguageTaggedValue`
+- JSON Schema cdifDataDescription (7): `properties/schema:creator/anyOf/2`, `properties/schema:creator/anyOf/2`, `then/properties/schema:potentialAction/items`, `schema:potentialAction/items/properties/schema:result`, `$defs/LanguageTaggedValue`, `$defs/Statistic`, `$defs/CdifCodelist_LanguageTaggedValue`
+- JSON Schema cdifDataStructure (12): `1/properties/schema:potentialAction/contains`, `items/properties/schema:hasPart/items`, `items/properties/schema:potentialAction/items`, `schema:potentialAction/items/properties/schema:result`, `cdif:hasValuesFrom/properties/cdif:takesValuesFrom/items`, `$defs/LanguageTaggedValue`, `properties/schema:creator/anyOf/2`, `0/properties/cdif:statistic/items`, `items/properties/cdif:statistic/items`, `anyOf/1/allOf/1`, `1/allOf/3/then`, `$defs/CdifCodelist_LanguageTaggedValue`
 - JSON Schema cdifDiscovery (3): `geosparql:hasGeometry/properties/geosparql:asWKT/items`, `properties/schema:temporalCoverage/items`, `$defs/LanguageTaggedValue`
 - JSON Schema cdifManifest (5): `cdif:hasPhysicalMapping/items/allOf/1`, `2/then/allOf/0`, `allOf/0/oneOf/0`, `allOf/0/oneOf/1`, `$defs/LanguageTaggedValue`
-- SHACL cdifCodelist (11): `https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptDefinitionShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptPrefLabelShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConformsToShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistNarrowerBroaderShape`, `https://cdif.org/validation/0.1/shacl#CDIFIdentifierTypeTermShape`, `https://cdif.org/validation/0.1/shacl#PropertyIDUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#catalogRecordAdditionalTypeIRIShape`, `http://www.w3.org/ns/dcat#CatalogRecord`, `https://cdif.org/validation/0.1/shacl#maintainerOrProviderContactPointShape`
-- SHACL cdifConceptScheme (7): `https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#CDIFConceptSchemeConformsToShape`, `https://cdif.org/validation/0.1/shacl#CDIFIdentifierTypeTermShape`, `https://cdif.org/validation/0.1/shacl#PropertyIDUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#catalogRecordAdditionalTypeIRIShape`, `http://www.w3.org/ns/dcat#CatalogRecord`, `https://cdif.org/validation/0.1/shacl#maintainerOrProviderContactPointShape`
+- SHACL cdifCodelist (12): `https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptDefinitionShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptPrefLabelShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConformsToShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistNarrowerBroaderShape`, `https://cdif.org/validation/0.1/shacl#CDIFIdentifierTypeTermShape`, `http://www.w3.org/ns/dcat#Relationship`, `https://cdif.org/validation/0.1/shacl#PropertyIDUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#catalogRecordAdditionalTypeIRIShape`, `http://www.w3.org/ns/dcat#CatalogRecord`, `https://cdif.org/validation/0.1/shacl#maintainerOrProviderContactPointShape`
+- SHACL cdifConceptScheme (8): `https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#CDIFConceptSchemeConformsToShape`, `https://cdif.org/validation/0.1/shacl#CDIFIdentifierTypeTermShape`, `http://www.w3.org/ns/dcat#Relationship`, `https://cdif.org/validation/0.1/shacl#PropertyIDUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#catalogRecordAdditionalTypeIRIShape`, `http://www.w3.org/ns/dcat#CatalogRecord`, `https://cdif.org/validation/0.1/shacl#maintainerOrProviderContactPointShape`
 - SHACL cdifCore (19): `https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#CDIFActionTargetShape`, `https://cdif.org/validation/0.1/shacl#CDIFCollectionDownloadHasPartShape`, `https://cdif.org/validation/0.1/shacl#CDIFCollectionMemberShape`, `https://cdif.org/validation/0.1/shacl#CDIFDataDownloadContentUrlValueShape`, `https://cdif.org/validation/0.1/shacl#CDIFIdentifierTypeTermShape`, `https://cdif.org/validation/0.1/shacl#CDIFRecordSubjectTypeShape`, `http://www.w3.org/ns/dcat#Relationship`, `https://cdif.org/validation/0.1/shacl#CDIFSubjectOfPlacementShape`, `https://cdif.org/validation/0.1/shacl#CDIFWebServiceActionShape`, `https://cdif.org/validation/0.1/shacl#PropertyIDUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#catalogRecordAdditionalTypeIRIShape`, `http://www.w3.org/ns/dcat#CatalogRecord`, `https://cdif.org/validation/0.1/shacl#checksumNode`, `https://cdif.org/validation/0.1/shacl#derivedFromProperty`, `https://cdif.org/validation/0.1/shacl#generatedByNode`, `https://cdif.org/validation/0.1/shacl#linkRoleTargetUrlShape`, `https://cdif.org/validation/0.1/shacl#maintainerOrProviderContactPointShape`, `https://cdif.org/validation/0.1/shacl#pixelSizeValueShape`
 - SHACL cdifDataDescription (21): `https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptDefinitionShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptPrefLabelShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistNarrowerBroaderShape`, `https://cdif.org/validation/0.1/shacl#CDIFDataDescriptionConformsToShape`, `https://cdif.org/validation/0.1/shacl#CDIFIdentifierTypeTermShape`, `http://www.w3.org/ns/dcat#Relationship`, `https://cdif.org/validation/0.1/shacl#InstanceVariableRepresentedVariableExclusivityShape`, `https://cdif.org/validation/0.1/shacl#PropertyIDUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#QualifiesCoherenceShape`, `https://cdif.org/validation/0.1/shacl#QualifiesNotAllowedWithoutAttributeShape`, `https://cdif.org/validation/0.1/shacl#QualifiesRequiredForAttributeShape`, `https://cdif.org/validation/0.1/shacl#catalogRecordAdditionalTypeIRIShape`, `http://www.w3.org/ns/dcat#CatalogRecord`, `https://cdif.org/validation/0.1/shacl#componentPositionShape`, `https://cdif.org/validation/0.1/shacl#dataDescriptionDatasetShape`, `https://cdif.org/validation/0.1/shacl#datasetScopeStatisticsShape`, `https://cdif.org/validation/0.1/shacl#declaredDataDescriptionHasVariableShape`, `https://cdif.org/validation/0.1/shacl#maintainerOrProviderContactPointShape`, `https://cdif.org/validation/0.1/shacl#physicalMappingShape`
 - SHACL cdifDataStructure (20): `https://cdif.org/validation/0.1/shacl#AdditionalTypeUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptDefinitionShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptPrefLabelShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistConceptShape`, `https://cdif.org/validation/0.1/shacl#CDIFCodelistNarrowerBroaderShape`, `https://cdif.org/validation/0.1/shacl#CDIFDataStructureConformsToShape`, `https://cdif.org/validation/0.1/shacl#CDIFIdentifierTypeTermShape`, `http://www.w3.org/ns/dcat#Relationship`, `https://cdif.org/validation/0.1/shacl#InstanceVariableRepresentedVariableExclusivityShape`, `https://cdif.org/validation/0.1/shacl#PropertyIDUriShouldBeIRIShape`, `https://cdif.org/validation/0.1/shacl#QualifiesCoherenceShape`, `https://cdif.org/validation/0.1/shacl#QualifiesNotAllowedWithoutAttributeShape`, `https://cdif.org/validation/0.1/shacl#QualifiesRequiredForAttributeShape`, `https://cdif.org/validation/0.1/shacl#catalogRecordAdditionalTypeIRIShape`, `http://www.w3.org/ns/dcat#CatalogRecord`, `https://cdif.org/validation/0.1/shacl#cdifDataStructure_abstractStructureShape`, `https://cdif.org/validation/0.1/shacl#cdifQualifiesTargetShape`, `https://cdif.org/validation/0.1/shacl#componentPositionShape`, `https://cdif.org/validation/0.1/shacl#dimensionGroupShape`, `https://cdif.org/validation/0.1/shacl#maintainerOrProviderContactPointShape`

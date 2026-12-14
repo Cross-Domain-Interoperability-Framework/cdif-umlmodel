@@ -31,7 +31,7 @@ cdifDataStructure,cdi:AttributeComponent,cdif:semantic,yes,optional,0,*,,,decide
 cdifDataStructure,cdi:DimensionComponent,cdif:isDefinedByRepresentedVariable,yes,required,1,1,,,dropped,"D82: replaced by cdif:isDefinedByVariable on cdi:DataStructureComponent (C3, S3)."
 cdifDataStructure,cdi:IdentifierComponent,cdif:isDefinedByRepresentedVariable,yes,required,1,1,,,dropped,"D82: replaced by cdif:isDefinedByVariable on cdi:DataStructureComponent (C3, S3)."
 cdifDataStructure,cdi:MeasureComponent,cdif:isDefinedByRepresentedVariable,yes,optional,0,1,,,dropped,"D82: replaced by cdif:isDefinedByVariable on cdi:DataStructureComponent (C3, S3)."
-cdifDataStructure,cdi:MeasureComponent,cdif:name,yes,optional,0,*,,,from IG,
+cdifDataStructure,cdi:MeasureComponent,cdif:name,yes,optional,0,*,,,dropped,"D82: replaced by schema:name, one plain string (mBB #201)."
 cdifDataStructure,cdi:MeasureComponent,cdif:identifier,yes,optional,0,1,,,dropped,"D82: replaced by schema:identifier (declared on cdi:DataStructureComponent), as 2.0 names it."
 cdifDataStructure,cdi:MeasureComponent,cdif:semantic,yes,optional,0,*,,,decided,D67.
 cdifDataStructure,cdi:VariableDescriptorComponent,cdif:isDefinedByDescriptorVariable,yes,required,1,1,,,from IG,
@@ -41,13 +41,13 @@ cdifDataStructure,cdi:VariableDescriptorComponent,cdif:semantic,yes,optional,0,*
 cdifDataStructure,cdi:VariableValueComponent,cdif:isDefinedByRepresentedVariable,yes,optional,0,1,,,dropped,"D82: replaced by cdif:isDefinedByVariable on cdi:DataStructureComponent (C3, S3)."
 cdifDataStructure,cdi:VariableValueComponent,cdif:semantic,yes,optional,0,*,,,decided,D67.
 cdifDataStructure,cdi:DimensionGroup,cdif:hasDimensionComponent,yes,required,1,*,,,decided,
-cdifDataStructure,cdi:DimensionGroup,cdif:name,yes,optional,0,*,,,decided,
+cdifDataStructure,cdi:DimensionGroup,cdif:name,yes,optional,0,*,,,dropped,"D82: replaced by schema:name, one plain string (mBB #201)."
 cdifDataStructure,cdif:PrimaryKey,cdif:isComposedOf,yes,required,1,*,,,decided,
 cdifDataStructure,cdif:ForeignKey,cdif:isComposedOf,yes,required,1,*,,,decided,
 cdifDataStructure,cdif:ForeignKey,cdif:references,yes,required,1,1,,,decided,
 cdifDataStructure,cdi:ComponentPosition,cdif:indexes,no,required,1,1,,,dropped,
 cdifDataStructure,cdi:ComponentPosition,cdif:value,no,required,1,1,,,dropped,
-cdifDataStructure,cdi:RepresentedVariable,cdif:name,yes,recommended,0,*,,,from IG,"D39/D56: recommended (1.1 SHACL warning, RepresentedVariable shape)."
+cdifDataStructure,cdi:RepresentedVariable,cdif:name,yes,recommended,0,*,,,dropped,"D39/D56: recommended (1.1 SHACL warning, RepresentedVariable shape). D82: replaced by schema:name, one plain string (mBB #201)."
 cdifDataStructure,cdi:RepresentedVariable,cdif:displayLabel,yes,optional,0,*,,,decided,
 cdifDataStructure,cdi:RepresentedVariable,cdif:definition,yes,optional,0,1,,,from IG,
 cdifDataStructure,cdi:RepresentedVariable,cdif:externalDefinition,yes,optional,0,1,,,from IG,
@@ -178,7 +178,7 @@ cdifCore,schema:PropertyValueSpecification,schema:description,yes,required,1,1,,
 cdifCore,schema:PropertyValueSpecification,schema:valueRequired,yes,optional,0,1,,,from IG,
 cdifCore,schema:PropertyValueSpecification,schema:valuePattern,yes,optional,0,1,,,from IG,
 cdifCore,schema:WebAPI,,yes,,,,,,from IG,
-cdifCore,schema:WebAPI,schema:serviceType,yes,required,1,1,,,from IG,
+cdifCore,schema:WebAPI,schema:serviceType,yes,required,1,*,,,decided,"D82: mBB #202: an array of cdifConceptOrTermOrString, at least one item."
 cdifCore,schema:WebAPI,schema:termsOfService,yes,required,1,*,,,from IG,
 cdifCore,schema:WebAPI,schema:documentation,yes,optional,0,1,,,from IG,
 cdifCore,schema:WebAPI,schema:potentialAction,yes,required,1,*,,,from IG,
@@ -201,7 +201,7 @@ cdifCore,schema:DefinedTerm,schema:identifier,yes,optional,0,1,,,from IG,
 cdifCore,schema:DefinedTerm,schema:termCode,yes,optional,0,1,,,from IG,
 cdifCore,schema:DefinedTerm,schema:inDefinedTermSet,yes,optional,0,1,,,from IG,
 cdifCore,cdif:LinkEntryPoint,,yes,,,,,,from IG,
-cdifCore,cdif:LinkEntryPoint,schema:encodingFormat,yes,optional,0,1,,,from IG,
+cdifCore,cdif:LinkEntryPoint,schema:encodingFormat,yes,optional,0,*,,,decided,D82: mBB #202: an array of plain strings.
 cdifCore,cdif:LinkEntryPoint,schema:name,yes,optional,0,1,,,from IG,
 cdifCore,cdif:LinkEntryPoint,schema:url,yes,required,1,1,,,from IG,
 cdifCore,cdif:LabeledLink,,yes,,,,,,from IG,
@@ -233,7 +233,7 @@ cdifDataDescription,cdi:InstanceVariable,cdif:function,yes,optional,0,*,,,from I
 cdifDataDescription,cdi:InstanceVariable,cdif:platformType,yes,optional,0,1,,,from IG,
 cdifDataDescription,cdi:InstanceVariable,cdif:source,yes,optional,0,1,,,from IG,
 cdifDataDescription,cdi:InstanceVariable,cdif:isDescribedByStatisticsCollection,yes,optional,0,1,,,from IG,
-cdifDataDescription,cdi:InstanceVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,unions:ConceptOrTerm,,decided,"D52: narrowed (IG). D82: narrowed on InstanceVariable (and DescriptorVariable) to a concept or a term, inline or @id, no free string, as in 2.0 (RepresentedVariable keeps the string); ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+cdifDataDescription,cdi:InstanceVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,,,decided,"D52: narrowed (IG). D82: narrowed on InstanceVariable (and DescriptorVariable) to a concept or a term, inline or @id, no free string, as in 2.0 (RepresentedVariable keeps the string); ALIGN-NEW confirmed by the maintainer, 8 Dec 2026. D82: mBB #202: cdifConceptOrTermOrString, as on a RepresentedVariable (the selection no longer narrows it)."
 cdifDataDescription,cdi:InstanceVariable,cdif:qualifies,yes,optional,0,1,,,from IG,
 cdifDataDescription,cdi:InstanceVariable,cdif:takesSentinelValuesFrom,yes,optional,0,*,,,from IG,
 cdifDataDescription,cdi:InstanceVariable,cdif:takesSubstantiveValuesFrom,yes,optional,0,1,,,from IG,D52: 0..1 (DDI-CDI); IG correction.
@@ -298,7 +298,7 @@ cdifDataDescription,cdif:TextMapping,cdif:displayLabel,yes,optional,0,1,,,from I
 cdifDataDescription,cdif:LocatorMapping,,yes,,,,,,from IG,
 cdifDataDescription,cdif:LocatorMapping,cdif:locator,yes,required,1,1,,,from IG,
 cdifDiscovery,dqv:QualityMeasurement,,yes,,,,,,from IG,
-cdifDiscovery,dqv:QualityMeasurement,dqv:isMeasurementOf,yes,required,1,1,,,from IG,
+cdifDiscovery,dqv:QualityMeasurement,dqv:isMeasurementOf,yes,required,1,*,,,decided,"D82: mBB #202: an array of cdifConceptOrTermOrString, at least one item."
 cdifDiscovery,dqv:QualityMeasurement,dqv:value,yes,required,1,1,,,from IG,
 cdifDiscovery,schema:GeoCoordinates,,yes,,,,,,from IG,
 cdifDiscovery,schema:GeoCoordinates,schema:latitude,yes,required,1,1,,,from IG,
@@ -394,7 +394,7 @@ cdifDataStructure,cdi:UnitType,cdif:displayLabel,yes,optional,0,*,,,from IG,
 cdifDataStructure,cdi:UnitType,cdif:definition,yes,optional,0,1,,,from IG,
 cdifDataStructure,cdi:UnitType,cdif:externalDefinition,yes,optional,0,1,,,from IG,
 cdifDataStructure,cdi:UnitType,cdif:descriptiveText,yes,optional,0,1,,,from IG,
-cdifDataStructure,cdi:DescriptorVariable,cdif:name,yes,required,1,*,,,from IG,
+cdifDataStructure,cdi:DescriptorVariable,cdif:name,yes,required,1,*,,,dropped,"D82: replaced by schema:name, one plain string (mBB #201)."
 cdifDataStructure,cdi:DescriptorVariable,cdif:hasValuesFrom,yes,required,1,1,,,from IG,
 cdifDataStructure,cdi:DescriptorValueDomain,cdif:takesValuesFrom,yes,required,1,*,,,from IG,
 cdifDataStructure,cdi:DescriptorVariable,,yes,,,,,,from IG,
@@ -482,8 +482,8 @@ cdifCore,schema:UpdateAction,schema:queryInput,yes,optional,0,*,,,decided,D64: a
 cdifDataStructure,cdi:DescriptorVariable,cdif:takesSubstantiveValuesFrom,no,,,,,,dropped,"D75 (4): exclusion is rule R-DS-12, not a [0..0] redefinition (D69 (5) amended)."
 cdifCore,schema:DataDownload,schema:contentSize,yes,optional,0,1,,,dropped,D70. D82: moved to schema:MediaObject (S52); inherited.
 cdifDataDescription,schema:DataDownload,cdif:characterSet,yes,optional,0,1,,,decided,D70.
-cdifConceptScheme,skos:ConceptScheme,schema:subjectOf,yes,optional,0,1,,,decided,D70.
-cdifCodelist,skos:ConceptScheme,schema:subjectOf,yes,optional,0,1,,,decided,D70.
+cdifConceptScheme,skos:ConceptScheme,schema:subjectOf,yes,required,1,1,,,decided,"D70. D82: required: the catalog record, embedded (2.0, mBB #197)."
+cdifCodelist,skos:ConceptScheme,schema:subjectOf,yes,required,1,1,,,decided,"D70. D82: required: the catalog record, embedded (2.0, mBB #197)."
 cdifConceptScheme,skos:ConceptScheme,schema:version,yes,optional,0,1,,,decided,D70.
 cdifConceptScheme,skos:ConceptScheme,skos:notation,yes,optional,0,*,,,decided,D70.
 cdifDataStructure,cdi:DataStructureComponent,schema:identifier,yes,optional,0,1,,,decided,D82: schema:identifier 0..1 as in 2.0.
@@ -491,12 +491,12 @@ cdifDataStructure,cdi:RepresentedVariable,schema:identifier,yes,optional,0,1,,,d
 cdifDataStructure,cdi:UnitType,schema:identifier,yes,optional,0,1,,,decided,D82: schema:identifier 0..1 as in 2.0.
 cdifDataStructure,cdi:DimensionGroup,schema:identifier,yes,optional,0,1,,,decided,D82: schema:identifier 0..1 as in 2.0.
 cdifDataDescription,cdif:EnumerationDomain,schema:identifier,yes,optional,0,1,,,decided,D82: schema:identifier 0..1 as in 2.0.
-cdifDataStructure,cdi:DataStructureComponent,cdif:isDefinedByVariable,yes,optional,0,1,,,decided,D82: optional on every component (2.0).
-cdifDataStructure,cdi:DimensionComponent,cdif:isDefinedByVariable,yes,required,1,1,,,decided,"D82: required on this component, as before and as the 2.0 SHACL has it."
-cdifDataStructure,cdi:IdentifierComponent,cdif:isDefinedByVariable,yes,required,1,1,,,decided,"D82: required on this component, as before and as the 2.0 SHACL has it."
+cdifDataStructure,cdi:DataStructureComponent,cdif:isDefinedByVariable,yes,optional,0,1,,,dropped,D82: optional on every component (2.0). D82: renamed back to cdif:isDefinedByRepresentedVariable (mBB #198).
+cdifDataStructure,cdi:DimensionComponent,cdif:isDefinedByVariable,yes,required,1,1,,,dropped,"D82: required on this component, as before and as the 2.0 SHACL has it. D82: renamed back to cdif:isDefinedByRepresentedVariable (mBB #198)."
+cdifDataStructure,cdi:IdentifierComponent,cdif:isDefinedByVariable,yes,required,1,1,,,dropped,"D82: required on this component, as before and as the 2.0 SHACL has it. D82: renamed back to cdif:isDefinedByRepresentedVariable (mBB #198)."
 cdifDataDescription,cdi:InstanceVariable,cdif:usesConcept,yes,optional,0,*,,,decided,"D82: C4, S5, S18: inherited from RepresentedVariable, 0..* (2.0)."
 cdifDataStructure,cdi:InstanceVariable,,yes,,,,,,decided,"D82: narrowed on InstanceVariable (and DescriptorVariable) to a concept or a term, inline or @id, no free string, as in 2.0 (RepresentedVariable keeps the string); ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
-cdifDataStructure,cdi:InstanceVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,unions:ConceptOrTerm,,decided,"D82: narrowed on InstanceVariable (and DescriptorVariable) to a concept or a term, inline or @id, no free string, as in 2.0 (RepresentedVariable keeps the string); ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+cdifDataStructure,cdi:InstanceVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,,,decided,"D82: narrowed on InstanceVariable (and DescriptorVariable) to a concept or a term, inline or @id, no free string, as in 2.0 (RepresentedVariable keeps the string); ALIGN-NEW confirmed by the maintainer, 8 Dec 2026. D82: mBB #202: cdifConceptOrTermOrString, as on a RepresentedVariable (the selection no longer narrows it)."
 cdifCore,cdif:Contributor,schema:agent,yes,optional,0,1,,,decided,D82: optional; see R-CORE-12.
 cdifCore,cdif:Contributor,schema:participant,yes,optional,0,1,,,decided,D82: optional; see R-CORE-12.
 cdifCore,cdif:LabeledLink,dcat:hadRole,yes,optional,0,1,,,decided,D82: optional (2.0).
@@ -518,10 +518,10 @@ cdifDataDescription,cdif:VariableMeasured,schema:unitCode,yes,optional,0,1,,,dec
 cdifDataDescription,cdif:VariableMeasured,schema:minValue,yes,optional,0,1,,,decided,"D82: Data Description selects the PropertyValue properties of a variable itself, as the 2.0 schema does; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
 cdifDataDescription,cdif:VariableMeasured,schema:maxValue,yes,optional,0,1,,,decided,"D82: Data Description selects the PropertyValue properties of a variable itself, as the 2.0 schema does; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
 cdifDataDescription,cdif:VariableMeasured,schema:url,yes,optional,0,1,,,decided,"D82: Data Description selects the PropertyValue properties of a variable itself, as the 2.0 schema does; ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
-cdifDataStructure,cdi:DescriptorVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,unions:ConceptOrTerm,,decided,"D82: a concept or a term, no free string, as on InstanceVariable (2.0); ALIGN-NEW confirmed by the maintainer, 8 Dec 2026."
+cdifDataStructure,cdi:DescriptorVariable,cdif:describedUnitOfMeasure,yes,optional,0,1,,,decided,"D82: a concept or a term, no free string, as on InstanceVariable (2.0); ALIGN-NEW confirmed by the maintainer, 8 Dec 2026. D82: mBB #202: cdifConceptOrTermOrString, as on a RepresentedVariable (the selection no longer narrows it)."
 cdifDataDescription,cdif:EnumerationDomain,schema:description,yes,optional,0,1,,,decided,D82: optional; see R-DD-11.
 cdifDataStructure,cdi:DimensionComponent,cdif:categoricalAdditivity,yes,optional,0,1,,,decided,D82: optional (2.0).
-cdifDataStructure,cdi:UnitType,cdif:name,yes,optional,0,*,,,decided,D82: optional (2.0).
+cdifDataStructure,cdi:UnitType,cdif:name,yes,optional,0,*,,,dropped,"D82: optional (2.0). D82: replaced by schema:name, one plain string (mBB #201)."
 cdifDataStructure,cdi:UnitType,cdif:usesConcept,yes,optional,0,*,,,decided,D82: optional (2.0).
 cdifDataDescription,cdi:ComponentPosition,,yes,,,,,,decided,"D82: C2, S9: required (2.0)."
 cdifDataDescription,cdi:ComponentPosition,cdif:indexes,yes,required,1,1,,,decided,"D82: C2, S9: required (2.0)."
@@ -582,3 +582,14 @@ cdifCodelist,skos:Concept,skos:example,yes,optional,0,*,,,decided,"D82: S56: opt
 cdifConceptScheme,skos:Concept,skos:example,yes,optional,0,*,,,decided,"D82: S56: optional, 0..* (2.0)."
 cdifCodelist,skos:Concept,skos:hiddenLabel,yes,optional,0,*,,,decided,"D82: S56: optional, 0..* (2.0)."
 cdifConceptScheme,skos:Concept,skos:hiddenLabel,yes,optional,0,*,,,decided,"D82: S56: optional, 0..* (2.0)."
+cdifDataStructure,cdi:DataStructureComponent,cdif:isDefinedByRepresentedVariable,yes,optional,0,1,,,decided,"D82: optional on every component (2.0, mBB #198)."
+cdifDataStructure,cdi:DimensionComponent,cdif:isDefinedByRepresentedVariable,yes,required,1,1,,,decided,"D82: required on this component, as the 2.0 SHACL has it."
+cdifDataStructure,cdi:IdentifierComponent,cdif:isDefinedByRepresentedVariable,yes,required,1,1,,,decided,"D82: required on this component, as the 2.0 SHACL has it."
+cdifDataStructure,cdi:RepresentedVariable,schema:name,yes,recommended,0,1,,,decided,"D82: recommended, one plain string (mBB #201)."
+cdifDataStructure,cdi:UnitType,schema:name,yes,optional,0,1,,,decided,"D82: optional, one plain string (mBB #201)."
+cdifDataStructure,cdi:MeasureComponent,schema:name,yes,optional,0,1,,,decided,"D82: optional, one plain string (mBB #201)."
+cdifDataStructure,cdi:DimensionGroup,schema:name,yes,optional,0,1,,,decided,"D82: optional, one plain string (mBB #201)."
+cdifDataStructure,cdi:DescriptorVariable,schema:name,yes,required,1,1,,,decided,"D82: required, one plain string (mBB #201)."
+cdifDataStructure,cdi:InstanceVariable,schema:name,yes,required,1,1,,,decided,"D82: required, as its cdif:VariableMeasured co-type has it (2.0); the new schema:name 0..1 on cdi:RepresentedVariable would otherwise make it optional."
+cdifDataDescription,cdi:InstanceVariable,cdif:displayLabel,yes,optional,0,*,,,decided,"D82: declared on an InstanceVariable in 2.0 (mBB #201), an array of plain or language-tagged strings; inherited from cdi:RepresentedVariable."
+cdifDiscovery,schema:Place,schema:sameAs,yes,optional,0,*,,,decided,"D82: mBB #202: alternate identifiers, 0..*."

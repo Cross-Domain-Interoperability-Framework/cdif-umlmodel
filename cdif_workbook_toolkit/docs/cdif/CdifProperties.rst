@@ -54,16 +54,6 @@ Definition
 
 Variables in the structure that uniquely identify a record.
 
-name
-~~~~
-
-Definition
-^^^^^^^^^^
-
-.. bootstrap: from the IG (cdi:MeasureComponent); review
-
-Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
 qualifies
 ~~~~~~~~~
 

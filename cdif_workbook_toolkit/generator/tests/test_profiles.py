@@ -62,9 +62,7 @@ class Profiles(unittest.TestCase):
 
     def test_profile_unions_d78(self):
         expected = {('cdifDiscovery', 'unions:VariableMeasuredOrInstanceVariable'): ['instanceVariable'],
-                    ('cdifDataDescription', 'unions:VariableMeasuredOrInstanceVariable'): ['variableMeasured'],
-                    ('cdifDataDescription', 'unions:ConceptOrTermOrString'): ['string'],
-                    ('cdifDataStructure', 'unions:ConceptOrTermOrString'): ['string']}
+                    ('cdifDataDescription', 'unions:VariableMeasuredOrInstanceVariable'): ['variableMeasured']}
         got = {}
         for p in self.wb.profiles:
             for un, (kept, dropped) in profile_unions(self.wb, p).items():
