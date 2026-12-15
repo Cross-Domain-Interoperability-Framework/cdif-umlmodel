@@ -18,8 +18,9 @@ regenerate them (see below).
 | Generator | 59 files written; no errors; 6 warnings (rules the Pydantic models leave to SHACL) |
 | Differences from the previous output (CDIF 1.1, 13 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md` |
 | Comparison with CDIF 1.1 | 823 rows, all matched in the toolkit's `divergence.csv`. Schema 593/593, shacl 36/36, profile 194/194. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
-| Test suite (with the toolkit) | 415 passed, 2 failed (mypy and ruff not installed), 0 skipped |
-| ruff, mypy; generated package install check | not run (tools not installed); see `test-results/README.md` |
+| Test suite (with the toolkit) | 417 passed, 0 failed, 0 skipped |
+| ruff, mypy on the tool | clean |
+| Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 30 of 30 record checks as expected |
 
 ## Files per profile
 
