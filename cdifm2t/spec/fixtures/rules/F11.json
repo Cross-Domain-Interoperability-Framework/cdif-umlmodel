@@ -5,21 +5,104 @@
     "severity warning"
   ],
   "source": "cdifDataStructure.RuleInformation.ruleDS07",
-  "rule": "profile=cdifDataStructure; appliesTo=cdi:LongDataStructure; kind=consistency; severity=warning; then=cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableDescriptorComponent) and cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableValueComponent)",
+  "rule": "profile=cdifDataStructure; appliesTo=cdi:LongDataStructure; kind=consistency; severity=warning; then=cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:IdentifierComponent) and cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableDescriptorComponent) and cdif:hasDataStructureComponent has exactly 1 item where (@type contains cdi:VariableValueComponent)",
   "appliesTo": "cdi.LongDataStructure",
   "modelFacts": {
     "cdif:hasDataStructureComponent": "unions.ConcreteDataStructureComponent [1..*] composite"
   },
   "expected": {
     "jsonSchema": {
-      "note": "Warning ruleDS07: R-DS-07: A long structure has exactly one variable descriptor and one variable value component."
+      "note": "Warning ruleDS07: R-DS-07: A long structure has exactly one identifier, one variable descriptor and one variable value component."
     },
-    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDS07> a sh:NodeShape ;\n    sh:targetClass cdi:LongDataStructure ;\n    sh:severity sh:Warning ;\n    sh:message \"R-DS-07: A long structure has exactly one variable descriptor and one variable value component.\" ;\n    sh:property [ sh:severity sh:Warning ; sh:message \"R-DS-07: A long structure has exactly one variable descriptor and one variable value component.\" ; sh:path cdif:hasDataStructureComponent ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;\n        sh:qualifiedValueShape [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableDescriptorComponent ] ] ] ,\n      [ sh:severity sh:Warning ; sh:message \"R-DS-07: A long structure has exactly one variable descriptor and one variable value component.\" ; sh:path cdif:hasDataStructureComponent ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;\n        sh:qualifiedValueShape [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableValueComponent ] ] ] .\n",
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDS07> a sh:NodeShape ;\n    sh:targetClass cdi:LongDataStructure ;\n    sh:severity sh:Warning ;\n    sh:message \"R-DS-07: A long structure has exactly one identifier, one variable descriptor and one variable value component.\" ;\n    sh:property [ sh:severity sh:Warning ; sh:message \"R-DS-07: A long structure has exactly one identifier, one variable descriptor and one variable value component.\" ; sh:path cdif:hasDataStructureComponent ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;\n        sh:qualifiedValueShape [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:IdentifierComponent ] ] ] ,\n      [ sh:severity sh:Warning ; sh:message \"R-DS-07: A long structure has exactly one identifier, one variable descriptor and one variable value component.\" ; sh:path cdif:hasDataStructureComponent ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;\n        sh:qualifiedValueShape [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableDescriptorComponent ] ] ] ,\n      [ sh:severity sh:Warning ; sh:message \"R-DS-07: A long structure has exactly one identifier, one variable descriptor and one variable value component.\" ; sh:path cdif:hasDataStructureComponent ; sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1 ;\n        sh:qualifiedValueShape [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableValueComponent ] ] ] .\n",
     "pydantic": "warning"
   },
   "instances": [
     {
       "name": "one-each",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:LongDataStructure",
+        "cdif:hasDataStructureComponent": [
+          {
+            "@type": "cdi:IdentifierComponent"
+          },
+          {
+            "@type": "cdi:VariableDescriptorComponent"
+          },
+          {
+            "@type": "cdi:VariableValueComponent"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "ok"
+      },
+      "why": "CDIF 2.0 (D87): R-DS-07 also asks for exactly one identifier component"
+    },
+    {
+      "name": "two-descriptors",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@type": "cdi:LongDataStructure",
+        "cdif:hasDataStructureComponent": [
+          {
+            "@type": "cdi:IdentifierComponent"
+          },
+          {
+            "@type": "cdi:VariableDescriptorComponent",
+            "schema:name": "a"
+          },
+          {
+            "@type": "cdi:VariableDescriptorComponent",
+            "schema:name": "b"
+          },
+          {
+            "@type": "cdi:VariableValueComponent"
+          }
+        ]
+      },
+      "focus": "",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Warning",
+        "pydantic": "warning"
+      },
+      "why": "CDIF 2.0 (D87): with the identifier component, so only the second descriptor breaks the rule"
+    },
+    {
+      "name": "no-identifier",
       "document": {
         "@context": {
           "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
@@ -49,54 +132,13 @@
       "focus": "",
       "expect": {
         "jsonSchema": "n/a",
-        "shacl": "conforms",
-        "pydantic": "ok"
-      },
-      "why": ""
-    },
-    {
-      "name": "two-descriptors",
-      "document": {
-        "@context": {
-          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
-          "cdif": "https://w3id.org/cdif/",
-          "dcat": "http://www.w3.org/ns/dcat#",
-          "dcterms": "http://purl.org/dc/terms/",
-          "dqv": "http://www.w3.org/ns/dqv#",
-          "geosparql": "http://www.opengis.net/ont/geosparql#",
-          "prov": "http://www.w3.org/ns/prov#",
-          "schema": "http://schema.org/",
-          "sf": "http://www.opengis.net/ont/sf#",
-          "skos": "http://www.w3.org/2004/02/skos/core#",
-          "spdx": "http://spdx.org/rdf/terms#",
-          "time": "http://www.w3.org/2006/time#",
-          "xsd": "http://www.w3.org/2001/XMLSchema#"
-        },
-        "@type": "cdi:LongDataStructure",
-        "cdif:hasDataStructureComponent": [
-          {
-            "@type": "cdi:VariableDescriptorComponent",
-            "cdif:name": "a"
-          },
-          {
-            "@type": "cdi:VariableDescriptorComponent",
-            "cdif:name": "b"
-          },
-          {
-            "@type": "cdi:VariableValueComponent"
-          }
-        ]
-      },
-      "focus": "",
-      "expect": {
-        "jsonSchema": "n/a",
         "shacl": "Warning",
         "pydantic": "warning"
       },
-      "why": ""
+      "why": "CDIF 2.0 (D87): the 1.1 valid instance: no identifier component"
     }
   ],
-  "notes": "JSON Schema form if it were a violation: \"contains\" C with \"minContains\" = \"maxContains\" = 1, per path.",
+  "notes": "JSON Schema form if it were a violation: \"contains\" C with \"minContains\" = \"maxContains\" = 1, per path. 2.0 (D87): three counted components (identifier added).",
   "helpers": {
     "$defs": {
       "reference": {

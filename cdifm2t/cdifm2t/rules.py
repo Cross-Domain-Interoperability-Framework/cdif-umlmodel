@@ -150,6 +150,8 @@ class JsonRules:
         if kind == 'number':
             n = float(v)
             c: Any = int(n) if n.is_integer() else n
+        elif kind == 'boolean':                                          # RT-05: a JSON boolean, not a string (D87)
+            c = v == 'true'
         else:
             c = v[1:-1].replace('\\"', '"') if kind == 'string' else v
         return {'anyOf': [{'const': c}, {'type': 'object', 'required': ['@value'], 'properties': {'@value': {'const': c}}}]}
@@ -346,7 +348,7 @@ class ShaclRules:
             return v if not literal else t.lit(v)
         if kind == 'string':
             return t.lit(v[1:-1].replace('\\"', '"'))
-        return v
+        return v                                                         # number, or boolean true / false: Turtle literals (RT-05)
 
     def node(self, pairs: list[tuple[str, str]]) -> str:
         return t.bnode(pairs)

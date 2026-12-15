@@ -40,6 +40,8 @@ class Compiler:
             return ('lit', _num(float(x)))
         if kind == 'string':
             return ('lit', x[1:-1].replace('\\"', '"'))
+        if kind == 'boolean':                                            # RT-05: a JSON boolean, not a string (D87)
+            return ('lit', x == 'true')
         return ('lit', x)
 
     def cond(self, ast: Any, cls: list[str]) -> tuple[Any, ...]:

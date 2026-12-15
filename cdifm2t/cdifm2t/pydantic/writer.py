@@ -282,7 +282,7 @@ class ProfileModule:
         out: dict[str, str] = {}
         sel = selected(m, self.pr, cid) if c.kind != 'abstract' else self.selected_abstract(cid)
         for up in sel:
-            p = effective(m, self.pr, up.id)
+            p = effective(m, self.pr, up.id, cid)
             if p.upper == 0:
                 name = self.field_names.get(up.key) or snake(up.name)
                 out[up.key] = f'    {name}: rt.Forbidden = Field(default=None, alias={up.key!r})\n'

@@ -13,6 +13,7 @@ Effects (Then), joined by `and`:
 Value predicates: is a value of PATH · matches pattern "R" · not ( P ) · is in scheme <IRI> (D72 GQ-36)
     · is between a and b · is at least a · is at most b (D66) · is an IRI in namespace <IRI> (D83 (5): the value is
       an IRI that starts with the namespace IRI)
+Values: "string" · CURIE · number · <IRI> · true | false (D87).
 Paths: STEP ( / STEP )* with STEP = CURIE | this | ( inverse of PATH ).
 
 Semantics (D84 (3)):
@@ -115,6 +116,8 @@ class Parser:
         t = self.peek()
         if t[0] in ('string', 'curie', 'number', 'iri'):
             self.take(); return (t[0], t[1])
+        if t[0] == 'word' and t[1] in ('true', 'false'):                 # D87: boolean literals (TabularTextDataSet, R-DD-14)
+            self.take(); return ('boolean', t[1])
         raise GrammarError(f'expected a value at {t[2]}, found {t[1] or "end of text"!r}')
 
     def number(self):

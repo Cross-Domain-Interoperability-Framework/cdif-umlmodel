@@ -77,11 +77,29 @@ def reach(m: Model, profile: Profile) -> list[str]:
     return sorted(seen)
 
 
+def narrowing(m: Model, pr: Profile, pid: str, cid: str) -> str | None:
+    """The profile property that narrows property `pid` on class `cid` (IS 7.2): declared for the class, or for the
+    nearest ancestor it inherits the selection from. Two profile classes may narrow one inherited property differently
+    (CDIF 2.0: the variable link of cdi:DataStructureComponent on DimensionComponent and IdentifierComponent), so the
+    class decides, not the property; a class that selects the property itself is not narrowed by an ancestor (CDIF 2.0:
+    schema:name required on an archive part, schema:MediaObject, optional on its subclass schema:DataDownload)."""
+    name = m.properties[pid].name
+    c: Classifier | None = m.classifiers.get(cid)
+    while c is not None:
+        n = pr.narrowed.get(f'{c.id}.{name}')
+        if n:
+            return n
+        if pid in pr.selection.get(c.id, []):
+            return None
+        c = m.classifiers.get(c.general or '')
+    return None
+
+
 def manifest(m: Model, pr: Profile) -> dict[str, Any]:
     """RM-10: the resolved scope of one profile."""
     def prop_entry(cls: Classifier, pid: str) -> dict[str, Any]:
         p = m.properties[pid]
-        n = pr.narrowed.get(pid)
+        n = narrowing(m, pr, pid, cls.id)
         q = m.properties[n] if n else p
         e: dict[str, Any] = {'key': p.key, 'property': p.id, 'min': q.lower, 'max': q.upper if q.upper is not None else '*',
                              'type': q.type}

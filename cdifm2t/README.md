@@ -16,9 +16,9 @@ Every requirement has an ID (for example `JS-07`). Each ID is cited in the code 
 [`spec/traceability.csv`](spec/traceability.csv) is generated and shows the state of each requirement. Changes start in the
 specification, not in the code (section *After a specification change* below).
 
-- Specification version: **0.12** (11 Dec 2026)
+- Specification version: **0.13** (15 Dec 2026)
 - Tool version: **0.1.0**
-- Model release covered: **CDIF 1.1**
+- Model release covered: **CDIF 2.0** (toolkit branch `toolkit-align-2.0`, D87)
 
 ---
 
@@ -242,7 +242,7 @@ python tools/traceability.py                  # regenerates spec/traceability.cs
 | --- | --- |
 | Input check, resolved model, profile reach equal to the reference | `tests/test_reader.py`, `test_resolve.py`, `test_profiles.py` |
 | Entry points equal / isomorphic to the reference set | `tests/test_entry_points.py` |
-| Rule translation per construct; the 29 fixtures in all three targets | `tests/test_rules.py`, `test_rule_fixtures.py` |
+| Rule translation per construct; the 30 fixtures in all three targets | `tests/test_rules.py`, `test_rule_fixtures.py` |
 | Generated files: meta-schema, SHACL-for-SHACL, the 29 records in JSON Schema and SHACL, determinism | `tests/test_artifacts.py`, `test_determinism.py` |
 | Pydantic: mypy --strict, ruff, records, round trip, runtime behaviour | `tests/test_pydantic.py` |
 | Reports: run, unmapped, trace complete, previous-run diff, run time | `tests/test_reports.py` |
@@ -351,7 +351,7 @@ The change process is section 11 of the specification (CHG-01 to CHG-05). There 
   and enumeration value appears in the output) is not yet a test.
 - **TST-06:** the model's `Examples` sections become JSON Schema `examples`, but are not validated. Most are fragments,
   so complete examples have to be identified first.
-- **TST-08:** the 29 rule fixtures exist. The per-requirement fixture pairs `spec/examples/<ID>` for the other
+- **TST-08:** the 30 rule fixtures exist. The per-requirement fixture pairs `spec/examples/<ID>` for the other
   requirements do not. JS-02 to JS-08, SH-02 to SH-08 and CTX-02/03 are covered only indirectly through the
   records and entry-point tests.
 - **CTX-05:** the SHACL tests expand the records with their inline prefix context, not with the generated

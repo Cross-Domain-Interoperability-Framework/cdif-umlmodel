@@ -7,8 +7,8 @@ from cdifm2t.resolve import parse_fields
 
 
 def test_all_rules_parsed(model):
-    assert len(model.rules) == 90
-    assert collections.Counter(r.severity for r in model.rules.values()) == {'violation': 61, 'warning': 29}
+    assert len(model.rules) == 104                                    # CDIF 2.0 (D87)
+    assert collections.Counter(r.severity for r in model.rules.values()) == {'violation': 72, 'warning': 32}
     assert all(r.message for r in model.rules.values())               # D83 (7)
 
 
@@ -24,12 +24,13 @@ def test_composed(model):                                           # RT-04
 
 
 def test_groups(model):
-    r = model.rules['cdifDiscovery.RuleInformation.ruleDISC03']
-    assert r.groups == [['time:intervalStartedBy', 'time:intervalFinishedBy'], ['time:hasBeginning', 'time:hasEnd']]
+    # ruleDISC03, the model's only or-group, is dropped in CDIF 2.0 (D87); fixture F22 keeps that construct
+    r = model.rules['cdifDiscovery.RuleInformation.ruleDISC04']
+    assert r.groups == [['time:intervalStartedBy'], ['time:intervalFinishedBy'], ['time:hasBeginning'], ['time:hasEnd']]
 
 
 def test_profile_rules(model):
-    assert len(model.profiles['cdifCore'].rules) == 19
+    assert len(model.profiles['cdifCore'].rules) == 23
 
 
 @pytest.mark.parametrize('line,key,value', [

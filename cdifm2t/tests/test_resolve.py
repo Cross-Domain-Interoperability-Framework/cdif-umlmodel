@@ -5,7 +5,7 @@ import pytest
 
 
 def test_release(model):                                           # GEN-07
-    assert model.release == ('1', '1')
+    assert model.release == ('2', '0')
 
 
 def test_prefixes_from_package_information(model):                  # CTX-01 input
@@ -16,9 +16,9 @@ def test_prefixes_from_package_information(model):                  # CTX-01 inp
 
 def test_kinds(model):                                              # RM-02
     k = collections.Counter(c.kind for c in model.classifiers.values())
-    assert k['union'] == 36 and k['profile-union'] == 3 and k['profile-class'] == 12
-    assert k['value'] == 2 and k['reference'] == 1 and k['langstring'] == 1 and k['enumeration'] == 5
-    assert k['catalogue'] + k['abstract'] == 14
+    assert k['union'] == 35 and k['profile-union'] == 2 and k['profile-class'] == 15                 # CDIF 2.0 (D87)
+    assert k['value'] == 2 and k['reference'] == 1 and k['langstring'] == 1 and k['enumeration'] == 8
+    assert k['catalogue'] + k['abstract'] == 15
     assert k['info'] > 0
 
 
@@ -59,7 +59,7 @@ def test_property_facts(model):                                     # RM-05
     sub = ds.prop('schema:subjectOf')
     assert (sub.lower, sub.upper, sub.embedding, sub.type) == (1, 1, 'composite', 'cdif.CatalogRecord')
     assert ds.prop('schema:creator').ordered
-    assert [a.type for a in ds.prop('schema:identifier').alternatives] == ['cdif.Identifier', 'xsd.anyURI']
+    assert [a.type for a in ds.prop('schema:identifier').alternatives] == ['cdif.Identifier', 'prim:String']   # 2.0 (D87)
     assert model.classifiers['cdif.CatalogRecord'].prop('dcterms:conformsTo').embedding == 'none'
     assert model.classifiers['time.TimePosition'].prop('time:hasTRS').default == \
         'http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime'
@@ -74,7 +74,7 @@ def test_inheritance_flattened(model):                              # RM-03, IS 
 def test_enumeration_values(model):                                 # IS 4.5
     e = model.classifiers['cdif.XsdDataType']
     assert ('anyURI', 'xsd:anyURI') in e.literals
-    assert sum(len(c.literals) for c in model.classifiers.values()) == 58
+    assert sum(len(c.literals) for c in model.classifiers.values()) == 69                 # CDIF 2.0 (D87)
 
 
 def test_pattern_and_xsd_types(model):                              # IS 4.6

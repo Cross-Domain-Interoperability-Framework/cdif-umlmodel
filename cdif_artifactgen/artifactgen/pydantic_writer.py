@@ -351,6 +351,8 @@ class PyRules:
             return (val, self.rm.expand(val))
         if kind == 'string':
             return (unquote(val),)
+        if kind == 'boolean':                                            # D87 (R-DD-14)
+            return (val == 'true',)
         return (float(val) if '.' in val else int(val),)
 
     def vpred(self, p, v) -> str:

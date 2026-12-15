@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 VENDORED = Path(__file__).parent.parent / 'cdifm2t' / '_vendor' / 'rule_grammar.py'
-SHA256 = 'c800a11c1ded6ae848c074ade8aad81a4873b6adc529accdbae20ead2a8515aa'
+SHA256 = 'e41aeb667b180c4f9cca3aaa99601ba4fa27b7df54757decd8e80bc95225115b'
 
 
 def test_vendored_copy_unchanged():

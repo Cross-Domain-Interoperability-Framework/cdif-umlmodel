@@ -7,7 +7,7 @@
     "P present"
   ],
   "source": "cdifDataStructure.RuleInformation.ruleDS01",
-  "rule": "profile=cdifDataStructure; appliesTo=schema:Dataset; kind=conditional; severity=violation; if=schema:subjectOf/dcterms:conformsTo has value <https://w3id.org/cdif/data_structure/1.1>; then=some item of schema:distribution where (@type contains schema:DataDownload and cdif:isStructuredBy present)",
+  "rule": "profile=cdifDataStructure; appliesTo=schema:Dataset; kind=conditional; severity=violation; if=schema:subjectOf/dcterms:conformsTo has value <https://w3id.org/cdif/data_structure/2.0>; then=some item of schema:distribution where (@type contains schema:DataDownload and cdif:isStructuredBy present)",
   "appliesTo": "schema.Dataset",
   "modelFacts": {
     "schema:distribution": "unions.Distribution [0..*] composite"
@@ -47,7 +47,7 @@
                             "properties": {
                               "@id": {
                                 "enum": [
-                                  "https://w3id.org/cdif/data_structure/1.1",
+                                  "https://w3id.org/cdif/data_structure/2.0",
                                   "cdif:data_structure/1.1"
                                 ]
                               }
@@ -62,7 +62,7 @@
                           "properties": {
                             "@id": {
                               "enum": [
-                                "https://w3id.org/cdif/data_structure/1.1",
+                                "https://w3id.org/cdif/data_structure/2.0",
                                 "cdif:data_structure/1.1"
                               ]
                             }
@@ -97,7 +97,7 @@
                           "properties": {
                             "@id": {
                               "enum": [
-                                "https://w3id.org/cdif/data_structure/1.1",
+                                "https://w3id.org/cdif/data_structure/2.0",
                                 "cdif:data_structure/1.1"
                               ]
                             }
@@ -112,7 +112,7 @@
                         "properties": {
                           "@id": {
                             "enum": [
-                              "https://w3id.org/cdif/data_structure/1.1",
+                              "https://w3id.org/cdif/data_structure/2.0",
                               "cdif:data_structure/1.1"
                             ]
                           }
@@ -245,7 +245,7 @@
         }
       }
     },
-    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDS01> a sh:NodeShape ;\n    sh:targetClass schema:Dataset ;\n    sh:severity sh:Violation ;\n    sh:message \"R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure.\" ;\n    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ]\n        [ sh:or ( [ sh:not [ sh:property [ sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_structure/1.1> ] ] ]\n            [ sh:property [ sh:path schema:distribution ; sh:qualifiedMinCount 1 ;\n                sh:qualifiedValueShape [ sh:and ( [ sh:property [ sh:path rdf:type ; sh:hasValue schema:DataDownload ] ] [ sh:property [ sh:path cdif:isStructuredBy ; sh:minCount 1 ] ] ) ] ] ] ) ] ) .\n",
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#ruleDS01> a sh:NodeShape ;\n    sh:targetClass schema:Dataset ;\n    sh:severity sh:Violation ;\n    sh:message \"R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure.\" ;\n    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ]\n        [ sh:or ( [ sh:not [ sh:property [ sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_structure/2.0> ] ] ]\n            [ sh:property [ sh:path schema:distribution ; sh:qualifiedMinCount 1 ;\n                sh:qualifiedValueShape [ sh:and ( [ sh:property [ sh:path rdf:type ; sh:hasValue schema:DataDownload ] ] [ sh:property [ sh:path cdif:isStructuredBy ; sh:minCount 1 ] ] ) ] ] ] ) ] ) .\n",
     "pydantic": "evaluated"
   },
   "instances": [
@@ -278,7 +278,7 @@
             "@id": "https://example.org/ds/1"
           },
           "dcterms:conformsTo": {
-            "@id": "https://w3id.org/cdif/core/1.1"
+            "@id": "https://w3id.org/cdif/core/2.0"
           }
         }
       },
@@ -288,7 +288,7 @@
         "shacl": "conforms",
         "pydantic": "ok"
       },
-      "why": ""
+      "why": "(conformance IRIs of CDIF 2.0, D87)"
     },
     {
       "name": "declared-structured",
@@ -319,7 +319,7 @@
             "@id": "https://example.org/ds/1"
           },
           "dcterms:conformsTo": {
-            "@id": "https://w3id.org/cdif/data_structure/1.1"
+            "@id": "https://w3id.org/cdif/data_structure/2.0"
           }
         },
         "schema:distribution": [
@@ -338,7 +338,7 @@
         "shacl": "conforms",
         "pydantic": "ok"
       },
-      "why": ""
+      "why": "(conformance IRIs of CDIF 2.0, D87)"
     },
     {
       "name": "declared-unstructured",
@@ -369,7 +369,7 @@
             "@id": "https://example.org/ds/1"
           },
           "dcterms:conformsTo": {
-            "@id": "https://w3id.org/cdif/data_structure/1.1"
+            "@id": "https://w3id.org/cdif/data_structure/2.0"
           }
         },
         "schema:distribution": [
@@ -385,7 +385,7 @@
         "shacl": "Violation",
         "pydantic": "error"
       },
-      "why": ""
+      "why": "(conformance IRIs of CDIF 2.0, D87)"
     }
   ],
   "notes": "",

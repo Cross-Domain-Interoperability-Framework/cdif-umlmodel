@@ -339,6 +339,8 @@ class ShaclWriter:
             return self.c(val)
         if kind == 'string':
             return L(unquote(val))
+        if kind == 'boolean':                                            # D87 (R-DD-14)
+            return L(val == 'true')
         return L(float(val) if '.' in val else int(val))
 
 

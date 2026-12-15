@@ -1,4 +1,4 @@
-"""Shared fixtures. The model under test is tests/data/cdif-model.xmi (model release CDIF 1.1), or $CDIF_MODEL."""
+"""Shared fixtures. The model under test is tests/data/cdif-model.xmi (model release CDIF 2.0), or $CDIF_MODEL."""
 import os
 from pathlib import Path
 

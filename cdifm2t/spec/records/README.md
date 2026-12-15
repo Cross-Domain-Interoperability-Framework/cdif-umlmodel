@@ -1,6 +1,6 @@
 # Test instance set (Q-15, TST-05 to TST-07)
 
-Draft for review with the CDIF authors, 10 Dec 2026. Model release CDIF 1.1.
+Draft for review with the CDIF authors, 10 Dec 2026. Model release CDIF 1.1; moved to CDIF 2.0 (D87) on 15 Dec 2026 (spec 0.13): conformance IRIs `/2.0`, `schema:license` as an array, `schema:name` in place of `cdif:name` on variables. Each changed record says so at the end of its `why`. The design-time reports below are of the 1.1 release.
 
 The model has no complete example records: its 18 code blocks are fragments or templates, and the 1.1 Implementation Guides hold fragments only. The records here are therefore written from the model: required properties of each profile's composition, profile narrowings and every violation rule of the profile.
 

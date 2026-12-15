@@ -7,10 +7,10 @@ from __future__ import annotations
 import copy
 
 DS = 'https://example.org/ds/1'
-CONF = {'cdifCore': 'https://w3id.org/cdif/core/1.1', 'cdifDiscovery': 'https://w3id.org/cdif/discovery/1.1',
-        'cdifDataDescription': 'https://w3id.org/cdif/data_description/1.1', 'cdifDataStructure': 'https://w3id.org/cdif/data_structure/1.1',
-        'cdifCodelist': 'https://w3id.org/cdif/codelist/1.1', 'cdifConceptScheme': 'https://w3id.org/cdif/conceptscheme/1.1',
-        'cdifManifest': 'https://w3id.org/cdif/manifest/1.1'}
+CONF = {'cdifCore': 'https://w3id.org/cdif/core/2.0', 'cdifDiscovery': 'https://w3id.org/cdif/discovery/2.0',
+        'cdifDataDescription': 'https://w3id.org/cdif/data_description/2.0', 'cdifDataStructure': 'https://w3id.org/cdif/data_structure/2.0',
+        'cdifCodelist': 'https://w3id.org/cdif/codelist/2.0', 'cdifConceptScheme': 'https://w3id.org/cdif/conceptscheme/2.0',
+        'cdifManifest': 'https://w3id.org/cdif/manifest/2.0'}                 # CDIF 2.0 (D87)
 
 
 def record_node(about: str, profiles: list[str]) -> dict:
@@ -29,7 +29,7 @@ def core(profiles=('cdifCore',)) -> dict:
         'schema:dateModified': '2026-11-30',
         'schema:description': 'Daily gridded sea surface temperature.',
         'schema:url': 'https://example.org/ds/1.html',
-        'schema:license': 'https://creativecommons.org/licenses/by/4.0/',
+        'schema:license': ['https://creativecommons.org/licenses/by/4.0/'],          # an array in 2.0 (D87)
         'schema:keywords': ['ocean', {'@type': ['schema:DefinedTerm'], 'schema:name': 'sea surface temperature'}],
         'schema:creator': {'@list': [{'@id': 'https://orcid.org/0000-0002-1825-0097', '@type': ['schema:Person'],
                                       'schema:name': 'Ada Example',
@@ -53,9 +53,9 @@ def discovery() -> dict:
 
 def iv(name: str, vid: str, co: bool) -> dict:
     v = {'@id': vid, '@type': ['cdi:InstanceVariable'] + (['schema:PropertyValue'] if co else []),
-         'cdif:name': [name], 'cdif:physicalDataType': 'xsd:decimal', 'cdif:role': 'Measure'}
+         'schema:name': name, 'cdif:physicalDataType': 'xsd:decimal', 'cdif:role': 'Measure'}   # schema:name, not cdif:name (D87)
     if co:
-        v.update({'schema:name': name, 'schema:propertyID': ['sea_surface_temperature']})
+        v.update({'schema:propertyID': ['sea_surface_temperature']})
     return v
 
 
@@ -79,7 +79,8 @@ def data_structure() -> dict:
 def scheme(profile: str) -> dict:
     s = 'https://example.org/scheme/colours'
     c = {'@id': s + '/red', '@type': ['skos:Concept'], 'skos:prefLabel': [{'@value': 'red', '@language': 'en'}],
-         'skos:inScheme': [{'@id': s}], 'skos:topConceptOf': [{'@id': s}], 'skos:notation': 'R'}
+         'skos:inScheme': [{'@id': s}], 'skos:topConceptOf': [{'@id': s}], 'skos:notation': 'R',
+         'skos:definition': ['The colour red.']}                                 # recommended in cdifCodelist too (2.0)
     r = {'@id': s, '@type': ['skos:ConceptScheme'],
          'skos:prefLabel': [{'@value': 'Colours', '@language': 'en'}],
          'skos:hasTopConcept': [c],
@@ -89,7 +90,6 @@ def scheme(profile: str) -> dict:
          'schema:subjectOf': record_node(s, [profile])}
     if profile == 'cdifConceptScheme':
         r['skos:definition'] = ['A small colour scheme.']
-        c['skos:definition'] = ['The colour red.']
         del c['skos:notation']
     return r
 
@@ -130,6 +130,15 @@ def _set(path, value):
 
 
 DELETE = object()
+
+def _tabular(r, delimited: bool, fixed: bool):
+    """The distribution as a cdi:TabularTextDataSet (co-type, D87): R-DD-13 asks for a physical mapping, R-DD-14 for
+    exactly one of isDelimited and isFixedWidth to be true."""
+    d = r['schema:distribution'][0]
+    d['@type'] = ['schema:DataDownload', 'cdi:TabularTextDataSet']
+    d['cdif:hasPhysicalMapping'] = [{'@type': ['cdif:PhysicalMapping'], 'cdif:index': 0, 'cdif:formatsInstanceVariable': {'@id': DS + '#sst'}}]
+    d['cdif:isDelimited'], d['cdif:isFixedWidth'] = delimited, fixed
+    return r
 
 MUTATIONS = [
     # (profile, name, mutate, {'json':..., 'shacl':..., 'pydantic':...}, note)
@@ -203,6 +212,12 @@ MUTATIONS = [
     ('cdifDataDescription', 'R-DD-02 forbidden properties next to isDefinedByRepresentedVariable',
      lambda r: (r['schema:variableMeasured'][0].update({'cdif:isDefinedByRepresentedVariable': {'@id': DS + '#rv'}, 'cdif:definition': 'x'}), r)[-1],
      dict(json='reject', shacl='reject', pydantic='reject'), 'conditional requirement forbidden'),
+    ('cdifDataDescription', 'R-DD-14 tabular text, delimited', lambda r: _tabular(r, True, False),
+     dict(json='accept', shacl='accept', pydantic='accept'), 'boolean literal in a rule (D87)'),
+    ('cdifDataDescription', 'R-DD-14 tabular text, delimited and fixed width', lambda r: _tabular(r, True, True),
+     dict(json='reject', shacl='reject', pydantic='reject'), 'boolean literal in a rule (D87)'),
+    ('cdifDataDescription', 'R-DD-14 tabular text, neither', lambda r: _tabular(r, False, False),
+     dict(json='reject', shacl='reject', pydantic='reject'), 'boolean literal in a rule (D87)'),
     ('cdifDataStructure', 'R-DS-04 dimension component in a wide structure',
      lambda r: (r['schema:distribution'][0]['cdif:isStructuredBy']['cdif:hasDataStructureComponent'].append(
          {'@type': ['cdi:DimensionComponent'], 'cdif:isDefinedByRepresentedVariable': {'@id': DS + '#station'}}), r)[-1],

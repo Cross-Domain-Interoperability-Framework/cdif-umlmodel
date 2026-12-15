@@ -34,7 +34,7 @@ def test_run_time(run):                                               # NF-04, N
 
 def test_run_report(run):                                             # REP-01
     text = (run[0] / 'reports' / 'run.md').read_text()
-    assert 'model release: 1.1' in text and 'specification version' in text and '## Errors\n\nnone' in text
+    assert 'model release: 2.0' in text and 'specification version' in text and '## Errors\n\nnone' in text
     assert '- cdifCodelist::Concept::ruleCL02: graph-only' in text      # REP-07: profile::Class::item
 
 

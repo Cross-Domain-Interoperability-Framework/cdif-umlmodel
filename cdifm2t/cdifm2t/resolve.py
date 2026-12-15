@@ -376,8 +376,8 @@ class Resolver:
                     continue
                 (punions if c.kind == 'profile-union' else pclasses)[c.universe or ''] = c.id
                 for q in c.own:
-                    if q.redefines:
-                        narrowed[q.redefines] = q.id
+                    if q.redefines:             # keyed by the class it narrows for, which may inherit the property (IS 7.2)
+                        narrowed[f'{c.universe}.{q.redefines.rsplit(".", 1)[1]}'] = q.id
             conf = None
             own = sorted((r for r in self.rules.values() if r.profile == pkg.id), key=lambda r: (not r.name.endswith('Conformance'), r.id))
             for r in own:                     # IS 7.3: rule<CODE>Conformance, or a rule of the profile's own that states it

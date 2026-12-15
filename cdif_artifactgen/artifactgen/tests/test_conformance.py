@@ -71,7 +71,7 @@ def test_1_every_rule_in_every_target(rm, out):
         for r in rm.rules_for(p):
             for t in ('JSON Schema', 'SHACL', 'Pydantic'):
                 assert (p, r.id, t) in got, (p, r.id, t)
-    assert len({r.id for r in rm.rules}) == 90                          # interface specification 7.4: 90 rules
+    assert len({r.id for r in rm.rules}) == 104                         # interface specification 7.4: 90 rules in 1.1, 104 in 2.0 (D87)
 
 
 # ---------------------------------------------------------------- 2 well-formed
@@ -256,21 +256,22 @@ GRAPH_RULES = [
      'ex:ds a schema:Dataset ; schema:variableMeasured ex:a . ex:a a cdi:InstanceVariable ; cdif:qualifies ex:zzz .',
      'ex:ds a schema:Dataset ; schema:variableMeasured ex:a, ex:b . ex:a a cdi:InstanceVariable ; cdif:qualifies ex:b . '
      'ex:b a cdi:InstanceVariable .'),
+    # 2.0 (D87): a key is composed of cdi:ComponentPosition nodes, each cdif:indexes a variable
     ('cdifDataStructure', 'rule-R-DS-08-',
-     'ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:v1 ) . ex:fk a cdif:ForeignKey ; cdif:references ex:pk ; '
-     'cdif:isComposedOf ( ex:v2 ex:v3 ) .',
-     'ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:v1 ) . ex:fk a cdif:ForeignKey ; cdif:references ex:pk ; '
-     'cdif:isComposedOf ( ex:v2 ) .'),
+     'ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ex:p1 . ex:fk a cdif:ForeignKey ; cdif:references ex:pk ; '
+     'cdif:isComposedOf ex:p2, ex:p3 . ex:p1 a cdi:ComponentPosition . ex:p2 a cdi:ComponentPosition . ex:p3 a cdi:ComponentPosition .',
+     'ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ex:p1 . ex:fk a cdif:ForeignKey ; cdif:references ex:pk ; '
+     'cdif:isComposedOf ex:p2 . ex:p1 a cdi:ComponentPosition . ex:p2 a cdi:ComponentPosition .'),
     ('cdifDataStructure', 'rule-R-DS-10-',
      'ex:s a cdi:LongDataStructure ; cdif:hasDataStructureComponent ex:d . ex:d a cdi:VariableDescriptorComponent ; '
      'cdif:refersTo ex:elsewhere .',
      'ex:s a cdi:LongDataStructure ; cdif:hasDataStructureComponent ex:d, ex:v . ex:d a cdi:VariableDescriptorComponent ; '
      'cdif:refersTo ex:v . ex:v a cdi:VariableValueComponent .'),
     ('cdifDataStructure', 'rule-R-DS-11-',
-     'ex:s a cdi:WideDataStructure ; cdif:hasPrimaryKey ex:pk . ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:iv ) . '
-     'ex:iv a cdi:InstanceVariable .',
-     'ex:s a cdi:WideDataStructure ; cdif:hasPrimaryKey ex:pk . ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ( ex:rv ) . '
-     'ex:rv a cdi:RepresentedVariable .'),
+     'ex:s a cdi:WideDataStructure ; cdif:hasPrimaryKey ex:pk . ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ex:p1 . '
+     'ex:p1 a cdi:ComponentPosition ; cdif:indexes ex:iv . ex:iv a cdi:InstanceVariable .',
+     'ex:s a cdi:WideDataStructure ; cdif:hasPrimaryKey ex:pk . ex:pk a cdif:PrimaryKey ; cdif:isComposedOf ex:p1 . '
+     'ex:p1 a cdi:ComponentPosition ; cdif:indexes ex:rv . ex:rv a cdi:RepresentedVariable .'),
     ('cdifDiscovery', 'rule-R-DISC-12-',
      'ex:ds a schema:Dataset ; schema:variableMeasured [ a schema:PropertyValue ; schema:name "v" ; schema:minValue 5 ; schema:maxValue 1 ] .',
      'ex:ds a schema:Dataset ; schema:variableMeasured [ a schema:PropertyValue ; schema:name "v" ; schema:minValue 1 ; schema:maxValue 5 ] .'),

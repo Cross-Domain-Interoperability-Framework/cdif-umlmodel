@@ -15,7 +15,7 @@
     "ruleDD09",
     "RT-04"
   ],
-  "why": "Discovery and Data Description composed, variable not co-typed PropertyValue.",
+  "why": "Discovery and Data Description composed, variable not co-typed PropertyValue. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
@@ -38,7 +38,9 @@
     "schema:identifier": "https://doi.org/10.5555/example.42",
     "schema:dateModified": "2026-11-30",
     "schema:url": "https://example.org/dataset/42.html",
-    "schema:license": "https://creativecommons.org/licenses/by/4.0/",
+    "schema:license": [
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
     "schema:subjectOf": {
       "@id": "https://example.org/dataset/42/record",
       "@type": "schema:Dataset",
@@ -52,16 +54,16 @@
       },
       "dcterms:conformsTo": [
         {
-          "@id": "https://w3id.org/cdif/core/1.1"
+          "@id": "https://w3id.org/cdif/core/2.0"
         },
         {
-          "@id": "https://w3id.org/cdif/discovery/1.1"
+          "@id": "https://w3id.org/cdif/discovery/2.0"
         },
         {
-          "@id": "https://w3id.org/cdif/data_description/1.1"
+          "@id": "https://w3id.org/cdif/data_description/2.0"
         },
         {
-          "@id": "https://w3id.org/cdif/data_structure/1.1"
+          "@id": "https://w3id.org/cdif/data_structure/2.0"
         }
       ]
     },
@@ -69,9 +71,6 @@
       {
         "@id": "https://example.org/dataset/42/var/sst",
         "@type": "cdi:InstanceVariable",
-        "cdif:name": [
-          "sst"
-        ],
         "schema:name": "sst"
       }
     ],
@@ -87,9 +86,7 @@
               "@type": "cdi:IdentifierComponent",
               "cdif:isDefinedByRepresentedVariable": {
                 "@type": "cdi:RepresentedVariable",
-                "cdif:name": [
-                  "station"
-                ]
+                "schema:name": "station"
               }
             },
             {

@@ -31,7 +31,7 @@ for line in md.splitlines():
 files = {}
 for kind in ('fixtures/rules', 'records'):
     for p in sorted(glob.glob(os.path.join(spec_dir, kind, '*.json'))):
-        files[os.path.relpath(p, spec_dir)] = pathlib.Path(p).read_text(encoding='utf-8')
+        files[pathlib.Path(os.path.relpath(p, spec_dir)).as_posix()] = pathlib.Path(p).read_text(encoding='utf-8')
 def cites(folder):
     out = {}
     for p in sorted(glob.glob(os.path.join(root, folder, '**', '*.py'), recursive=True)):
@@ -39,7 +39,7 @@ def cites(folder):
             continue
         for i, line in enumerate(pathlib.Path(p).read_text(encoding='utf-8').splitlines(), 1):
             for rid in set(re.findall(r'\b(?:GEN|OUT|RM|JS|SH|PY|RT|CTX|TXT|CMP|DOC|REP|NF|TST|CHG)-\d+\b', line)):
-                out.setdefault(rid, []).append(f'{os.path.relpath(p, root)}:{i}')
+                out.setdefault(rid, []).append(f'{pathlib.Path(os.path.relpath(p, root)).as_posix()}:{i}')
     return out
 code_cites, test_cites = cites('cdifm2t'), cites('tests')
 for rid, locs in cites('tools').items():

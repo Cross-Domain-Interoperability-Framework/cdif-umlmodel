@@ -124,7 +124,8 @@ class Profile:
     depends_on: list[str]                  # direct dependsOn suppliers, model order
     closure: list[str]                     # the profile, then the transitive dependsOn closure
     selection: dict[str, list[str]]        # Universe class xmi:id -> selected Universe property xmi:ids
-    narrowed: dict[str, str]               # Universe property xmi:id -> profile property xmi:id
+    narrowed: dict[str, str]               # '<Universe class xmi:id>.<property name>' -> profile property xmi:id; equals the
+                                           # Universe property xmi:id when the class owns it (see scope.narrowing)
     profile_classes: dict[str, str]        # Universe class xmi:id -> profile class xmi:id
     profile_unions: dict[str, str]         # Universe union xmi:id -> profile union xmi:id
     rules: list[str] = field(default_factory=list)

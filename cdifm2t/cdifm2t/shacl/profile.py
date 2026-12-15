@@ -159,7 +159,7 @@ class ProfileShapes:
                 body.append(('sh:property', t.bnode([('sh:path', 'rdf:type'), ('sh:hasValue', tv)])))
         sel = selected(m, self.pr, cid)
         for up in sel:
-            body += self.property_shapes(up, effective(m, self.pr, up.id))
+            body += self.property_shapes(up, effective(m, self.pr, up.id, cid))
         keys = {p.key for p in sel}
         for p in c.properties:
             if p.key not in keys and not p.key.startswith('@'):

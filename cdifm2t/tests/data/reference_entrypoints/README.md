@@ -1,6 +1,6 @@
 # `tests/data/reference_entrypoints/` – reference entry points
 
-The toolkit's reference entry points for model release CDIF 1.1 (`out/entrypoints/` of the toolkit), written by the
+The toolkit's reference entry points for model release CDIF 2.0 (`out/entrypoints/` of the toolkit, branch `toolkit-align-2.0`, D87), written by the
 model generator independently of cdifm2t. `tests/test_entry_points.py` compares the entry points cdifm2t generates
 with these files:
 - **JSON Schema:** JSON equality, apart from description texts and composed-rule members.

@@ -1,8 +1,8 @@
 # Rule construct fixtures (spec section 6A, RT-11, TST-08)
 
-Draft for review, 10 Dec 2026. Model release CDIF 1.1 (`cdif-model.xmi` after D84).
+Draft for review, 10 Dec 2026. Model release CDIF 1.1 (`cdif-model.xmi` after D84); moved to CDIF 2.0 (D87) on 15 Dec 2026 (spec 0.13): F01, F07, F11, F14 and F15 follow the 2.0 rules, F22 runs as a synthetic rule, S08 added.
 
-One fixture per row of the rule construct table. 22 use a real rule from the model (`F01`–`F22`); 7 are synthetic, for constructs no rule uses yet (`S01`–`S07`). Together they cover every row of the table, the three group kinds, conditional rules, warnings, the `profiles composed` placement, the D59 exclusion, the SPARQL target for context classes, copy-down from an abstract class and steps through ordered properties.
+One fixture per row of the rule construct table. 21 use a real rule from the model (`F01`–`F21`); 9 are synthetic, for constructs no rule uses yet (`S01`–`S08`, and `F22`, whose rule CDIF 2.0 dropped). Together they cover every row of the table, the three group kinds, conditional rules, warnings, the `profiles composed` placement, the D59 exclusion, the SPARQL target for context classes, copy-down from an abstract class and steps through ordered properties.
 
 ## Format (`rules/<id>.json`)
 
@@ -22,7 +22,7 @@ Instances contain only what the rule needs; they are not complete records and ar
 
 ## Check
 
-`check_report.md` lists every instance: the JSON Schema subschema (with the `reference` helper) is applied to the node at `focus` with jsonschema (2020-12, meta-schema checked); the SHACL shape is run with pyshacl on the instance parsed as JSON-LD. Result: 68 instances in 29 fixtures, 0 mismatches. This was the design-time check of the hand-written expectations. Since the writers exist, `tests/test_rule_fixtures.py` runs every instance through the rule forms cdifm2t generates, in all three targets (JSON Schema, SHACL and, through the runtime interpreter, Pydantic), on every test run.
+`check_report.md` lists every instance: the JSON Schema subschema (with the `reference` helper) is applied to the node at `focus` with jsonschema (2020-12, meta-schema checked); the SHACL shape is run with pyshacl on the instance parsed as JSON-LD. Result: 68 instances in 29 fixtures, 0 mismatches (model release 1.1; not redone for 2.0). This was the design-time check of the hand-written expectations. Since the writers exist, `tests/test_rule_fixtures.py` runs every instance through the rule forms cdifm2t generates, in all three targets (JSON Schema, SHACL and, through the runtime interpreter, Pydantic), on every test run.
 
 ## Findings from building the fixtures
 
@@ -39,6 +39,6 @@ Instances contain only what the rule needs; they are not complete records and ar
 | --- | --- |
 | `README.md` | this description: format, check, findings |
 | `check_report.md` | design-time cross-check of every instance (JSON Schema and SHACL expectations) |
-| [`rules/`](rules/) | the 29 fixtures, one JSON file each, listed in its README |
+| [`rules/`](rules/) | the 30 fixtures, one JSON file each, listed in its README |
 
 Planned (TST-08): `spec/examples/<ID>` fixture pairs for requirements other than the rule constructs.

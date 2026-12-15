@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from cdifm2t.scope import manifest, reach
+from cdifm2t.scope import manifest, narrowing, reach
 
 from .conftest import REFERENCE
 
@@ -20,8 +20,8 @@ def test_composition(model):                                        # IS 7.3
 
 
 def test_conformance_iris(model):                                   # IS 7.3, OUT-02
-    assert model.profiles['cdifCore'].conforms_to == 'https://w3id.org/cdif/core/1.1'      # from ruleCORE08 (D78 (5))
-    assert model.profiles['cdifDataStructure'].conforms_to == 'https://w3id.org/cdif/data_structure/1.1'
+    assert model.profiles['cdifCore'].conforms_to == 'https://w3id.org/cdif/core/2.0'      # from ruleCORE08 (D78 (5))
+    assert model.profiles['cdifDataStructure'].conforms_to == 'https://w3id.org/cdif/data_structure/2.0'
 
 
 def test_roots_and_form(model):
@@ -31,8 +31,20 @@ def test_roots_and_form(model):
 
 
 def test_narrowing(model):                                          # IS 7.2
-    assert model.profiles['cdifCodelist'].narrowed == {'skos.Concept.notation': 'cdifCodelist.Concept.notation'}
+    assert model.profiles['cdifCodelist'].narrowed == {'skos.Concept.notation': 'cdifCodelist.Concept.notation',
+                                                       'skos.ConceptScheme.subjectOf': 'cdifCodelist.ConceptScheme.subjectOf'}   # 2.0 (D87)
     assert model.properties['cdifCodelist.Concept.notation'].lower == 1
+
+
+def test_narrowing_per_class(model):                                # IS 7.2: two profile classes narrow one inherited property
+    p, link = model.profiles['cdifDataStructure'], 'cdi.DataStructureComponent.isDefinedByRepresentedVariable'
+    assert narrowing(model, p, link, 'cdi.IdentifierComponent') == 'cdifDataStructure.IdentifierComponent.isDefinedByRepresentedVariable'
+    assert narrowing(model, p, link, 'cdi.DimensionComponent') == 'cdifDataStructure.DimensionComponent.isDefinedByRepresentedVariable'
+    assert narrowing(model, p, link, 'cdi.MeasureComponent') is None                   # optional there (CDIF 2.0, D87)
+    assert narrowing(model, p, 'cdi.RepresentedVariable.name', 'cdi.RepresentedVariable') is None
+    mf = model.profiles['cdifManifest']                               # the subclass selects schema:name itself (D87)
+    assert narrowing(model, mf, 'schema.MediaObject.name', 'schema.MediaObject') == 'cdifManifest.MediaObject.name'
+    assert narrowing(model, mf, 'schema.MediaObject.name', 'schema.DataDownload') is None
 
 
 def test_selection_resolved(model):                                 # IS 7.1

@@ -36,8 +36,8 @@ def test_package_layout(pkg, cm):                                     # PY-02, P
     files = sorted(p.name for p in (pkg / 'cdif_models').iterdir() if p.suffix in ('.py', '.typed'))
     assert files == ['__init__.py', '_runtime.py', 'cdifCodelist.py', 'cdifConceptScheme.py', 'cdifCore.py',
                      'cdifDataDescription.py', 'cdifDataStructure.py', 'cdifDiscovery.py', 'cdifManifest.py', 'py.typed']
-    assert cm.__version__ == '1.1.0'
-    assert 'version = "1.1.0"' in (pkg / 'pyproject.toml').read_text()
+    assert cm.__version__ == '2.0.0'
+    assert 'version = "2.0.0"' in (pkg / 'pyproject.toml').read_text()
 
 
 def test_generated_modules_import_only_runtime_and_pydantic(pkg):    # PY-02, PY-11

@@ -432,6 +432,9 @@ class RuleTranslator:
         if kind == 'string':
             s = unquote(val)
             return {'anyOf': [{'const': s}, {'type': 'object', 'required': ['@value'], 'properties': {'@value': {'const': s}}}]}
+        if kind == 'boolean':                                            # D87 (R-DD-14)
+            b = val == 'true'
+            return {'anyOf': [{'const': b}, {'type': 'object', 'required': ['@value'], 'properties': {'@value': {'const': b}}}]}
         return {'const': float(val) if '.' in val else int(val)}
 
     def iri_forms(self, iri: str) -> list[str]:

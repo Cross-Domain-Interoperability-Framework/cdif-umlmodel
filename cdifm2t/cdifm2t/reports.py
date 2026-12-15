@@ -116,13 +116,13 @@ class Tracer:
         self.rule_names = {r.name: r.id for r in m.rules.values()}
 
     def row(self, f: Path, element: str, source: str, note: str = '') -> None:
-        self.rows.append([str(f.relative_to(self.out)), element, source, note])
+        self.rows.append([f.relative_to(self.out).as_posix(), element, source, note])     # '/' on every platform (NF-03)
 
     def prop(self, pr: Profile, cid: str, key: str) -> tuple[str, str]:
         c = self.m.classifiers[cid]
         sel = {p.key: p for p in selected(self.m, pr, cid)} if c.kind != 'abstract' else {}
         if key in sel:
-            p = effective(self.m, pr, sel[key].id)
+            p = effective(self.m, pr, sel[key].id, cid)
             return p.id, ('narrows ' + sel[key].id if p.id != sel[key].id else '')
         own = next((p for p in c.properties if p.key == key), None)
         if own is not None:
@@ -343,8 +343,8 @@ def _family(rel: str) -> tuple[str, str]:
 
 
 def _files(d: Path) -> dict[str, Path]:
-    return {str(p.relative_to(d)): p for p in d.rglob('*')
-            if p.is_file() and not str(p.relative_to(d)).startswith('reports/') and '__pycache__' not in p.parts}
+    return {p.relative_to(d).as_posix(): p for p in d.rglob('*')
+            if p.is_file() and not p.relative_to(d).as_posix().startswith('reports/') and '__pycache__' not in p.parts}
 
 
 def _json_paths(a: Any, b: Any, ptr: str = '') -> list[str]:

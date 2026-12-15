@@ -6,7 +6,7 @@ from typing import Any
 
 from ..model import Classifier, Model, Profile, Property, Rule
 from ..rules import JsonRules, Untranslatable
-from ..scope import reach
+from ..scope import narrowing, reach
 from .common import DIALECT, ID_REF, TYPED_LITERAL, ref
 
 NODE = ('ordinary', 'value')
@@ -23,9 +23,9 @@ def entry_classes(m: Model, pr: Profile) -> list[str]:
     return sorted(c for c in ids if m.classifiers[c].kind in NODE + ('datatype',))
 
 
-def effective(m: Model, pr: Profile, pid: str) -> Property:
-    """The property as the profile sees it: the narrowed profile property where there is one (IS 7.2, JS-06)."""
-    n = pr.narrowed.get(pid)
+def effective(m: Model, pr: Profile, pid: str, cid: str) -> Property:
+    """The property as the profile sees it on class `cid`: the narrowed profile property where there is one (IS 7.2, JS-06)."""
+    n = narrowing(m, pr, pid, cid)
     return m.properties[n] if n else m.properties[pid]
 
 
@@ -172,7 +172,7 @@ class ProfileSchema:
             props['@context'] = {}
         sel = selected(m, self.pr, cid)
         for up in sel:
-            p = effective(m, self.pr, up.id)
+            p = effective(m, self.pr, up.id, cid)
             if p.upper == 0:
                 props[up.key] = False
                 continue
