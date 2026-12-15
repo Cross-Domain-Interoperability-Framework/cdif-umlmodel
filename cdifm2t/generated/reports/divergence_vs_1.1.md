@@ -4,11 +4,11 @@ Generated side: this output (scope manifests, profile JSON Schemas, profile shap
 
 | Area | Rows | Matched |
 | --- | --- | --- |
-| schema | 416 | 416 |
-| shacl | 37 | 37 |
-| profile | 189 | 189 |
+| schema | 593 | 593 |
+| shacl | 36 | 36 |
+| profile | 194 | 194 |
 
-Rows of divergence.csv (these areas): 647; generated: 642; not matched: 0 generated, 0 in divergence.csv; 5 rows of divergence.csv explained as toolkit findings.
+Rows of divergence.csv (these areas): 828; generated: 823; not matched: 0 generated, 0 in divergence.csv; 5 rows of divergence.csv explained as toolkit findings.
 
 ## Rows of divergence.csv explained as toolkit findings
 
@@ -26,9 +26,9 @@ Value types, rules, targets and SHACL terms are not compared row by row. The rul
 
 - JSON Schema cdifCodelist: 1 ($defs/CdifCodelistConcept)
 - JSON Schema cdifConceptScheme: 1 ($defs/LanguageTaggedValue)
-- JSON Schema cdifCore: 3 ($defs/LanguageTaggedValue, properties/schema:creator, schema:potentialAction/items/properties/schema:object)
-- JSON Schema cdifDataDescription: 10 ($defs/CdifCodelistConcept, $defs/LanguageTaggedValue, $defs/SkosConcept_LanguageTaggedValue, 0/properties/cdif:isComposedOf/items, 0/then/properties/cdi:fingerprint, CategoryStatistics/properties/cdi:statistic/items, Statistics/properties/cdi:statistic/items, properties/cdif:hasPrimaryKey/anyOf/0, ...)
-- JSON Schema cdifDataStructure: 8 ($defs/CdifCodelistConcept, $defs/LanguageTaggedValue, $defs/SkosConcept_LanguageTaggedValue, CategoryStatistics/properties/cdi:statistic/items, ForeignKey/properties/cdif:isComposedOf/items, PrimaryKey/properties/cdif:isComposedOf/items, Statistics/properties/cdi:statistic/items, cdif:hasValuesFrom/properties/cdif:takesValuesFrom/items)
+- JSON Schema cdifCore: 3 ($defs/LanguageTaggedValue, properties/schema:creator, prov:used/items/anyOf/2)
+- JSON Schema cdifDataDescription: 9 ($defs/CdifCodelistConcept, $defs/LanguageTaggedValue, $defs/SkosConcept_LanguageTaggedValue, 0/then/properties/cdi:fingerprint, CategoryStatistics/properties/cdi:statistic/items, Statistics/properties/cdi:statistic/items, properties/cdif:hasPrimaryKey/anyOf/0, schema:potentialAction/items/properties/schema:result, ...)
+- JSON Schema cdifDataStructure: 6 ($defs/CdifCodelistConcept, $defs/LanguageTaggedValue, $defs/SkosConcept_LanguageTaggedValue, CategoryStatistics/properties/cdi:statistic/items, Statistics/properties/cdi:statistic/items, cdif:hasValuesFrom/properties/cdif:takesValuesFrom/items)
 - JSON Schema cdifDiscovery: 2 ($defs/LanguageTaggedValue, properties/geosparql:hasGeometry/properties/geosparql:asWKT)
 - JSON Schema cdifManifest: 5 ($defs/LanguageTaggedValue, anyOf/1/oneOf/0, anyOf/1/oneOf/1, cdif:hasPhysicalMapping/items/allOf/1, properties/schema:hasPart/items)
 - SHACL cdifCodelist: 1 (https://cdif.org/validation/0.1/shacl#CDIFCodelistConformsToShape)

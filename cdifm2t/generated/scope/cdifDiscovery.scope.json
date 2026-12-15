@@ -1,8 +1,8 @@
 {
   "profile": "cdifDiscovery",
   "title": "CDIF Discovery",
-  "conformsTo": "https://w3id.org/cdif/discovery/1.1",
-  "modelRelease": "1.1",
+  "conformsTo": "https://w3id.org/cdif/discovery/2.0",
+  "modelRelease": "2.0",
   "roots": [
     "schema.Dataset"
   ],
@@ -70,7 +70,7 @@
           "property": "cdif.VariableMeasured.unitCode",
           "min": 0,
           "max": 1,
-          "type": "unions.ConceptOrTermOrString"
+          "type": "unions.DefinedTermOrString"
         },
         {
           "key": "schema:minValue",
@@ -107,15 +107,15 @@
           "key": "dqv:isMeasurementOf",
           "property": "dqv.QualityMeasurement.isMeasurementOf",
           "min": 1,
-          "max": 1,
-          "type": "unions.DefinedTermOrResourceOrString"
+          "max": "*",
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "dqv:value",
           "property": "dqv.QualityMeasurement.value",
           "min": 1,
           "max": 1,
-          "type": "unions.DefinedTermOrString"
+          "type": "unions.ConceptOrTermOrString"
         }
       ]
     },
@@ -185,7 +185,7 @@
           "property": "schema.DefinedTerm.identifier",
           "min": 0,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:termCode",
@@ -200,7 +200,7 @@
           "property": "schema.DefinedTerm.inDefinedTermSet",
           "min": 0,
           "max": 1,
-          "type": "prim:String"
+          "type": "unions.ResourceOrString"
         }
       ]
     },
@@ -265,21 +265,21 @@
           "property": "schema.Place.name",
           "min": 0,
           "max": 1,
-          "type": "prim:String"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "schema:identifier",
           "property": "schema.Place.identifier",
           "min": 0,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:alternateName",
           "property": "schema.Place.alternateName",
           "min": 0,
           "max": "*",
-          "type": "unions.DefinedTermOrString"
+          "type": "prim:String"
         },
         {
           "key": "schema:additionalType",
@@ -301,6 +301,13 @@
           "min": 0,
           "max": 1,
           "type": "unions.SimpleFeatureGeometry"
+        },
+        {
+          "key": "schema:sameAs",
+          "property": "schema.Place.sameAs",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ResourceOrString"
         }
       ]
     },
@@ -551,7 +558,7 @@
           "property": "time.TimePosition.hasTRS",
           "min": 1,
           "max": 1,
-          "type": "common.Resource"
+          "type": "unions.ResourceOrURI"
         },
         {
           "key": "time:numericPosition",
@@ -575,7 +582,6 @@
     "ruleCORE10e",
     "ruleDISC01",
     "ruleDISC02",
-    "ruleDISC03",
     "ruleDISC04",
     "ruleDISC05",
     "ruleDISC06",
@@ -590,6 +596,7 @@
   "entryReach": [
     "cdi.AttributeComponent",
     "cdi.CategoryStatistics",
+    "cdi.ComponentPosition",
     "cdi.DescriptorValueDomain",
     "cdi.DescriptorVariable",
     "cdi.DimensionComponent",
@@ -625,9 +632,9 @@
     "cdif.TextMapping",
     "cdif.VariableMeasured",
     "common.LanguageTaggedValue",
+    "dcat.Role",
     "dqv.QualityMeasurement",
     "prov.Activity",
-    "prov.Entity",
     "schema.Action",
     "schema.AssessAction",
     "schema.ConsumeAction",
@@ -655,6 +662,7 @@
     "schema.PropertyValueSpecification",
     "schema.QuantitativeValue",
     "schema.SearchAction",
+    "schema.Thing",
     "schema.TransferAction",
     "schema.UpdateAction",
     "schema.WebAPI",

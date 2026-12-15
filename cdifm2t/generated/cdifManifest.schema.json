@@ -36,87 +36,6 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
-        "cdif:identifier": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdif.Identifier"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdif.Identifier"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdif.Identifier"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:isDefinedByRepresentedVariable": {
           "anyOf": [
             {
@@ -356,6 +275,87 @@
               "type": "object"
             }
           ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -453,10 +453,24 @@
             {
               "anyOf": [
                 {
+                  "$ref": "#/$defs/schema.DefinedTerm"
+                },
+                {
                   "$ref": "#/$defs/skos.Concept"
                 },
                 {
                   "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
                 }
               ]
             },
@@ -464,10 +478,24 @@
               "items": {
                 "anyOf": [
                   {
+                    "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
                     "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
                   }
                 ]
               },
@@ -479,10 +507,24 @@
                   "items": {
                     "anyOf": [
                       {
+                        "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
                         "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -645,7 +687,184 @@
             {
               "anyOf": [
                 {
+                  "$ref": "#/$defs/schema.DefinedTerm"
+                },
+                {
                   "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "CategoryStatistics",
+      "type": "object"
+    },
+    "cdi.ComponentPosition": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "cdi:ComponentPosition",
+                  "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "cdi:ComponentPosition",
+                    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "properties": {
+            "cdif:value": {
+              "else": {
+                "else": {
+                  "minimum": 1
+                },
+                "if": {
+                  "type": "object"
+                },
+                "then": {
+                  "properties": {
+                    "@value": {
+                      "minimum": 1
+                    }
+                  }
+                }
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "else": {
+                    "minimum": 1
+                  },
+                  "if": {
+                    "type": "object"
+                  },
+                  "then": {
+                    "properties": {
+                      "@value": {
+                        "minimum": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "Indexes the components in a data structure using integers with a position indicated by incrementing upward from 0 or 1. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "cdif:indexes": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdi.RepresentedVariable"
+                },
+                {
+                  "$ref": "#/$defs/cdi.InstanceVariable"
                 },
                 {
                   "$ref": "#/$defs/idRef"
@@ -656,7 +875,10 @@
               "items": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/skos.Concept"
+                    "$ref": "#/$defs/cdi.RepresentedVariable"
+                  },
+                  {
+                    "$ref": "#/$defs/cdi.InstanceVariable"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -671,7 +893,10 @@
                   "items": {
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/skos.Concept"
+                        "$ref": "#/$defs/cdi.RepresentedVariable"
+                      },
+                      {
+                        "$ref": "#/$defs/cdi.InstanceVariable"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -692,7 +917,7 @@
       "required": [
         "@type"
       ],
-      "title": "CategoryStatistics",
+      "title": "ComponentPosition",
       "type": "object"
     },
     "cdi.DescriptorValueDomain": {
@@ -1188,87 +1413,6 @@
             }
           ]
         },
-        "cdif:identifier": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdif.Identifier"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdif.Identifier"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdif.Identifier"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:isDefinedByRepresentedVariable": {
           "anyOf": [
             {
@@ -1827,96 +1971,6 @@
             }
           ]
         },
-        "cdif:uses": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/schema.DefinedTerm"
-                },
-                {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/schema.DefinedTerm"
-                  },
-                  {
-                    "$ref": "#/$defs/skos.Concept"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/schema.DefinedTerm"
-                      },
-                      {
-                        "$ref": "#/$defs/skos.Concept"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:usesConcept": {
           "anyOf": [
             {
@@ -1952,6 +2006,87 @@
                       },
                       {
                         "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -2064,6 +2199,87 @@
               "type": "object"
             }
           ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -2143,6 +2359,87 @@
                       },
                       {
                         "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -2524,6 +2821,87 @@
                       },
                       {
                         "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -2929,87 +3307,6 @@
             }
           ]
         },
-        "cdif:identifier": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdif.Identifier"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdif.Identifier"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdif.Identifier"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:isDefinedByRepresentedVariable": {
           "anyOf": [
             {
@@ -3568,96 +3865,6 @@
             }
           ]
         },
-        "cdif:uses": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/schema.DefinedTerm"
-                },
-                {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/schema.DefinedTerm"
-                  },
-                  {
-                    "$ref": "#/$defs/skos.Concept"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/schema.DefinedTerm"
-                      },
-                      {
-                        "$ref": "#/$defs/skos.Concept"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:usesConcept": {
           "anyOf": [
             {
@@ -3693,6 +3900,87 @@
                       },
                       {
                         "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -3981,87 +4269,6 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
-        "cdif:identifier": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdif.Identifier"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdif.Identifier"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdif.Identifier"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:isDefinedByRepresentedVariable": {
           "anyOf": [
             {
@@ -4182,6 +4389,87 @@
                       },
                       {
                         "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -4480,87 +4768,6 @@
             }
           ]
         },
-        "cdif:identifier": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdif.Identifier"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdif.Identifier"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdif.Identifier"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:measures": {
           "anyOf": [
             {
@@ -4830,6 +5037,87 @@
                       },
                       {
                         "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -5228,10 +5516,24 @@
             {
               "anyOf": [
                 {
+                  "$ref": "#/$defs/schema.DefinedTerm"
+                },
+                {
                   "$ref": "#/$defs/skos.Concept"
                 },
                 {
                   "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
                 }
               ]
             },
@@ -5239,10 +5541,24 @@
               "items": {
                 "anyOf": [
                   {
+                    "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
                     "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
                   }
                 ]
               },
@@ -5254,10 +5570,24 @@
                   "items": {
                     "anyOf": [
                       {
+                        "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
                         "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
                       }
                     ]
                   },
@@ -5687,6 +6017,135 @@
               "type": "object"
             }
           ]
+        },
+        "cdif:usesConcept": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -5774,87 +6233,6 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
-        "cdif:identifier": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdif.Identifier"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdif.Identifier"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdif.Identifier"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:isDefinedByDescriptorVariable": {
           "anyOf": [
             {
@@ -5887,6 +6265,63 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/cdi.DescriptorVariable"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "cdif:isDefinedByRepresentedVariable": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdi.RepresentedVariable"
+                },
+                {
+                  "$ref": "#/$defs/cdi.InstanceVariable"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdi.RepresentedVariable"
+                  },
+                  {
+                    "$ref": "#/$defs/cdi.InstanceVariable"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdi.RepresentedVariable"
+                      },
+                      {
+                        "$ref": "#/$defs/cdi.InstanceVariable"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -6014,6 +6449,87 @@
                       },
                       {
                         "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -6204,6 +6720,87 @@
                       },
                       {
                         "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -6698,7 +7295,121 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
+        "schema:agent": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Person"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Organization"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "schema:contributor": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Person"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Organization"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:participant": {
           "anyOf": [
             {
               "anyOf": [
@@ -6763,6 +7474,9 @@
                   "$ref": "#/$defs/schema.DefinedTerm"
                 },
                 {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 },
                 {
@@ -6783,6 +7497,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -6809,6 +7526,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -6936,7 +7656,55 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
-        "cdif:identifier": {
+        "cdif:references": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.ConceptScheme"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.ConceptScheme"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/skos.ConceptScheme"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
           "anyOf": [
             {
               "anyOf": [
@@ -7016,54 +7784,6 @@
               "type": "object"
             }
           ]
-        },
-        "cdif:references": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/skos.ConceptScheme"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/skos.ConceptScheme"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/skos.ConceptScheme"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
         }
       },
       "required": [
@@ -7113,10 +7833,7 @@
             {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/cdi.RepresentedVariable"
-                },
-                {
-                  "$ref": "#/$defs/cdi.InstanceVariable"
+                  "$ref": "#/$defs/cdi.ComponentPosition"
                 },
                 {
                   "$ref": "#/$defs/idRef"
@@ -7127,10 +7844,7 @@
               "items": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/cdi.RepresentedVariable"
-                  },
-                  {
-                    "$ref": "#/$defs/cdi.InstanceVariable"
+                    "$ref": "#/$defs/cdi.ComponentPosition"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -7145,10 +7859,7 @@
                   "items": {
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/cdi.RepresentedVariable"
-                      },
-                      {
-                        "$ref": "#/$defs/cdi.InstanceVariable"
+                        "$ref": "#/$defs/cdi.ComponentPosition"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -7295,6 +8006,105 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "dcat:hadRole": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/dcat.Role"
+                },
+                {
+                  "$ref": "#/$defs/schema.DefinedTerm"
+                },
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/dcat.Role"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/dcat.Role"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -8077,10 +8887,7 @@
             {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/cdi.RepresentedVariable"
-                },
-                {
-                  "$ref": "#/$defs/cdi.InstanceVariable"
+                  "$ref": "#/$defs/cdi.ComponentPosition"
                 },
                 {
                   "$ref": "#/$defs/idRef"
@@ -8091,10 +8898,7 @@
               "items": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/cdi.RepresentedVariable"
-                  },
-                  {
-                    "$ref": "#/$defs/cdi.InstanceVariable"
+                    "$ref": "#/$defs/cdi.ComponentPosition"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -8109,10 +8913,7 @@
                   "items": {
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/cdi.RepresentedVariable"
-                      },
-                      {
-                        "$ref": "#/$defs/cdi.InstanceVariable"
+                        "$ref": "#/$defs/cdi.ComponentPosition"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -8746,9 +9547,6 @@
                   "$ref": "#/$defs/schema.DefinedTerm"
                 },
                 {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
                   "$ref": "#/$defs/idRef"
                 },
                 {
@@ -8769,9 +9567,6 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/schema.DefinedTerm"
-                  },
-                  {
-                    "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -8798,9 +9593,6 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/schema.DefinedTerm"
-                      },
-                      {
-                        "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -9028,6 +9820,49 @@
         }
       ]
     },
+    "dcat.Role": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "dcat:Role",
+                  "http://www.w3.org/ns/dcat#Role"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "dcat:Role",
+                    "http://www.w3.org/ns/dcat#Role"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Class:Role).",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Role",
+      "type": "object"
+    },
     "dqv.QualityMeasurement": {
       "allOf": [
         {
@@ -9072,6 +9907,9 @@
                   "$ref": "#/$defs/schema.DefinedTerm"
                 },
                 {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 },
                 {
@@ -9092,6 +9930,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -9118,6 +9959,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -9153,6 +9997,9 @@
                   "$ref": "#/$defs/schema.DefinedTerm"
                 },
                 {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 },
                 {
@@ -9173,6 +10020,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -9199,6 +10049,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -9280,136 +10133,12 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
-        },
-        "prov:used": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/prov.Entity"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/prov.Entity"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/prov.Entity"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
         }
       },
       "required": [
         "@type"
       ],
       "title": "Activity",
-      "type": "object"
-    },
-    "prov.Entity": {
-      "allOf": [
-        {
-          "properties": {
-            "@type": {
-              "else": {
-                "enum": [
-                  "prov:Entity",
-                  "http://www.w3.org/ns/prov#Entity"
-                ]
-              },
-              "if": {
-                "type": "array"
-              },
-              "then": {
-                "contains": {
-                  "enum": [
-                    "prov:Entity",
-                    "http://www.w3.org/ns/prov#Entity"
-                  ]
-                }
-              }
-            }
-          },
-          "required": [
-            "@type"
-          ]
-        }
-      ],
-      "description": "An entity is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary. [PROV-O 2013: http://www.w3.org/ns/prov#Entity]",
-      "properties": {
-        "@context": {},
-        "@id": {
-          "pattern": "^(?!_:)",
-          "type": "string"
-        }
-      },
-      "required": [
-        "@type"
-      ],
-      "title": "Entity",
       "type": "object"
     },
     "schema.Action": {
@@ -9447,6 +10176,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -9635,6 +10412,54 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "schema:query-input": {
           "anyOf": [
             {
@@ -9821,6 +10646,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -10052,6 +10925,54 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "schema:query-input": {
           "anyOf": [
             {
@@ -10238,6 +11159,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -10856,6 +11825,30 @@
           "type": "array",
           "uniqueItems": true
         },
+        "schema:additionalType": {
+          "description": "An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DefinedTerm"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:contentSize": {
+          "description": "File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]",
+          "minLength": 1,
+          "type": "string"
+        },
         "schema:description": {
           "description": "A description of the item. [schema.org: https://schema.org/description]",
           "minLength": 1,
@@ -10878,8 +11871,16 @@
           "type": "array",
           "uniqueItems": true
         },
+        "schema:height": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/schema.QuantitativeValue"
+            }
+          ],
+          "description": "The height of the item. [schema.org: https://schema.org/height]"
+        },
         "schema:name": {
-          "description": "Narrowed in cdifManifest: [1..1] String (Universe: [0..1] String).",
+          "description": "The name of the item. [schema.org: https://schema.org/name]",
           "minLength": 1,
           "type": "string"
         },
@@ -10948,6 +11949,14 @@
           ],
           "description": "A standardized size of a product or creative work, specified either through a simple textual string (for example 'XL', '32Wx34L'), a QuantitativeValue with a unitCode, or a comprehensive and structured SizeSpecification; in other cases, the width, height, depth and weight properties may be more applicable. [schema.org: https://schema.org/size]"
         },
+        "schema:width": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/schema.QuantitativeValue"
+            }
+          ],
+          "description": "The width of the item. [schema.org: https://schema.org/width]"
+        },
         "spdx:checksum": {
           "allOf": [
             {
@@ -10958,8 +11967,7 @@
         }
       },
       "required": [
-        "@type",
-        "schema:name"
+        "@type"
       ],
       "title": "DataDownload",
       "type": "object"
@@ -11002,8 +12010,8 @@
                       "properties": {
                         "@id": {
                           "enum": [
-                            "https://w3id.org/cdif/manifest/1.1",
-                            "cdif:manifest/1.1"
+                            "https://w3id.org/cdif/manifest/2.0",
+                            "cdif:manifest/2.0"
                           ]
                         }
                       },
@@ -11020,8 +12028,8 @@
                         "properties": {
                           "@id": {
                             "enum": [
-                              "https://w3id.org/cdif/manifest/1.1",
-                              "cdif:manifest/1.1"
+                              "https://w3id.org/cdif/manifest/2.0",
+                              "cdif:manifest/2.0"
                             ]
                           }
                         },
@@ -11048,8 +12056,8 @@
                         "properties": {
                           "@id": {
                             "enum": [
-                              "https://w3id.org/cdif/manifest/1.1",
-                              "cdif:manifest/1.1"
+                              "https://w3id.org/cdif/manifest/2.0",
+                              "cdif:manifest/2.0"
                             ]
                           }
                         },
@@ -11066,8 +12074,8 @@
                           "properties": {
                             "@id": {
                               "enum": [
-                                "https://w3id.org/cdif/manifest/1.1",
-                                "cdif:manifest/1.1"
+                                "https://w3id.org/cdif/manifest/2.0",
+                                "cdif:manifest/2.0"
                               ]
                             }
                           },
@@ -11389,6 +12397,14 @@
             }
           ]
         },
+        "schema:about": {
+          "description": "The subject matter of an object. [schema.org: https://schema.org/about]",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
         "schema:additionalType": {
           "anyOf": [
             {
@@ -11551,6 +12567,12 @@
             }
           ]
         },
+        "schema:contentUrl": {
+          "description": "Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]",
+          "minLength": 1,
+          "pattern": "^\\S*$",
+          "type": "string"
+        },
         "schema:contributor": {
           "anyOf": [
             {
@@ -11685,6 +12707,15 @@
                 "$ref": "#/$defs/schema.WebAPI"
               }
             ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "items": {
+            "minLength": 1,
+            "type": "string"
           },
           "type": "array",
           "uniqueItems": true
@@ -11875,6 +12906,9 @@
                   "$ref": "#/$defs/schema.DefinedTerm"
                 },
                 {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 },
                 {
@@ -11895,6 +12929,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -11921,6 +12958,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -12815,6 +13855,54 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "schema:query-input": {
           "anyOf": [
             {
@@ -13001,6 +14089,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -13365,6 +14501,54 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "schema:query-input": {
           "anyOf": [
             {
@@ -13560,6 +14744,9 @@
                   "$ref": "#/$defs/schema.DefinedTerm"
                 },
                 {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 },
                 {
@@ -13580,6 +14767,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -13606,6 +14796,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -13732,6 +14925,30 @@
           "type": "array",
           "uniqueItems": true
         },
+        "schema:additionalType": {
+          "description": "An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DefinedTerm"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:contentSize": {
+          "description": "File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]",
+          "minLength": 1,
+          "type": "string"
+        },
         "schema:description": {
           "description": "A description of the item. [schema.org: https://schema.org/description]",
           "minLength": 1,
@@ -13746,6 +14963,14 @@
           "type": "array",
           "uniqueItems": true
         },
+        "schema:height": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/schema.QuantitativeValue"
+            }
+          ],
+          "description": "The height of the item. [schema.org: https://schema.org/height]"
+        },
         "schema:name": {
           "description": "Narrowed in cdifManifest: [1..1] String (Universe: [0..1] String).",
           "minLength": 1,
@@ -13758,6 +14983,14 @@
             }
           ],
           "description": "A standardized size of a product or creative work, specified either through a simple textual string (for example 'XL', '32Wx34L'), a QuantitativeValue with a unitCode, or a comprehensive and structured SizeSpecification; in other cases, the width, height, depth and weight properties may be more applicable. [schema.org: https://schema.org/size]"
+        },
+        "schema:width": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/schema.QuantitativeValue"
+            }
+          ],
+          "description": "The width of the item. [schema.org: https://schema.org/width]"
         },
         "spdx:checksum": {
           "allOf": [
@@ -13991,6 +15224,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -14787,87 +16068,6 @@
             }
           ]
         },
-        "schema:alternateName": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/schema.DefinedTerm"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                },
-                {
-                  "not": {
-                    "type": "object"
-                  }
-                },
-                {
-                  "required": [
-                    "@value"
-                  ],
-                  "type": "object"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/schema.DefinedTerm"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "not": {
-                      "type": "object"
-                    }
-                  },
-                  {
-                    "required": [
-                      "@value"
-                    ],
-                    "type": "object"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/schema.DefinedTerm"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      },
-                      {
-                        "not": {
-                          "type": "object"
-                        }
-                      },
-                      {
-                        "required": [
-                          "@value"
-                        ],
-                        "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "schema:geo": {
           "anyOf": [
             {
@@ -15005,6 +16205,96 @@
               "type": "object"
             }
           ]
+        },
+        "schema:name": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.DefinedTerm"
+                },
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -15048,6 +16338,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -15332,6 +16670,54 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "schema:query-input": {
           "anyOf": [
             {
@@ -15483,6 +16869,49 @@
       "title": "SearchAction",
       "type": "object"
     },
+    "schema.Thing": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:Thing",
+                  "http://schema.org/Thing"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:Thing",
+                    "http://schema.org/Thing"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "The most generic type of item. [schema.org: https://schema.org/Thing]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Thing",
+      "type": "object"
+    },
     "schema.TransferAction": {
       "allOf": [
         {
@@ -15518,6 +16947,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -15705,6 +17182,54 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:object": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Thing"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Thing"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Thing"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:query-input": {
           "anyOf": [
@@ -16138,6 +17663,9 @@
                   "$ref": "#/$defs/schema.DefinedTerm"
                 },
                 {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 },
                 {
@@ -16158,6 +17686,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -16184,6 +17715,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -16780,6 +18314,54 @@
             }
           ]
         },
+        "skos:related": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "skos:topConceptOf": {
           "anyOf": [
             {
@@ -16871,6 +18453,87 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:conditionsOfAccess": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.LabeledLink"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         },
         "schema:creator": {
           "anyOf": [
@@ -16983,6 +18646,87 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:license": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.LabeledLink"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -17151,9 +18895,26 @@
           "type": "string"
         },
         "spdx:algorithm": {
-          "description": "Name or identifier for the algorithm used to calculate the checksum.\n\nIdentifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]",
-          "minLength": 1,
-          "type": "string"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "Name or identifier for the algorithm used to calculate the checksum.\n\nIdentifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]"
         },
         "spdx:checksumValue": {
           "description": "the checksum string.\n\nThe checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]",
@@ -17476,6 +19237,6 @@
   "required": [
     "@context"
   ],
-  "title": "CDIF Manifest 1.1",
+  "title": "CDIF Manifest 2.0",
   "type": "object"
 }

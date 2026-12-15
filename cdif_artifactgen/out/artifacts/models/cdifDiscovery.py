@@ -1,4 +1,4 @@
-"""CDIF profile cdifDiscovery (https://w3id.org/cdif/discovery/1.1): Pydantic models generated from the resolved workbook model; do not edit.
+"""CDIF profile cdifDiscovery (https://w3id.org/cdif/discovery/2.0): Pydantic models generated from the resolved workbook model; do not edit.
 
 Open (D82 (3)): properties the profile does not select are kept as extra fields. A record of this profile must also
 satisfy the profiles it depends on (cdifCore); validate it with each of their modules
@@ -19,7 +19,7 @@ except ImportError:
     import cdif_runtime as rt
 
 PROFILE = 'cdifDiscovery'
-CONFORMS_TO = 'https://w3id.org/cdif/discovery/1.1'
+CONFORMS_TO = 'https://w3id.org/cdif/discovery/2.0'
 DEPENDS_ON = ('cdifCore',)
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
@@ -49,7 +49,7 @@ class CdifVariableMeasured(rt.CdifNode):
     propertyID: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:propertyID', description='Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
     measurementTechnique: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='schema:measurementTechnique', description='Source definition: A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and "knowledge graphs". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: "mass spectrometry" or "nmr spectroscopy" or "colorimetry" or "immunofluorescence". If the variableMeasured is "depression rating", the measurementTechnique could be "Zung Scale" or "HAM-D" or "Beck Depression Inventory". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]')
     unitText: Optional[NonEmpty] = Field(None, alias='schema:unitText', description="Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]")
-    unitCode: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='schema:unitCode', description='Source definition: The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]')
+    unitCode: Optional[Union[SchemaDefinedTerm, NonEmpty]] = Field(None, alias='schema:unitCode', description='Source definition: The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]')
     minValue: Optional[Decimal] = Field(None, alias='schema:minValue', description='Source definition: The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]')
     maxValue: Optional[Decimal] = Field(None, alias='schema:maxValue', description='Source definition: The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]')
     url: Optional[Union[CdifLabeledLink, XsdAnyURI]] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
@@ -87,8 +87,8 @@ class DqvQualityMeasurement(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    isMeasurementOf: Union[SchemaDefinedTerm, rt.IdRef, NonEmpty] = Field(alias='dqv:isMeasurementOf', description='Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]')
-    value: Union[SchemaDefinedTerm, NonEmpty] = Field(alias='dqv:value', description='Source definition: Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]')
+    isMeasurementOf: Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='dqv:isMeasurementOf', description='Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]')
+    value: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='dqv:value', description='Source definition: Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]')
 
 
 class SchemaDataset(rt.CdifNode):
@@ -112,7 +112,7 @@ class SchemaDataset(rt.CdifNode):
     def _rule_ruleDISCConformance(self):
         """[violation] A record of cdifDiscovery declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))."""
         n = rt.raw(self)
-        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/discovery/1.1', 'cdif:discovery/1.1')))):
+        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/discovery/2.0', 'cdif:discovery/2.0')))):
             rt.report('ruleDISCConformance', 'violation', 'A record of cdifDiscovery declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).')
         return self
 
@@ -129,9 +129,9 @@ class SchemaDefinedTerm(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    identifier: Optional[Union[CdifIdentifier, XsdAnyURI]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     termCode: Optional[NonEmpty] = Field(None, alias='schema:termCode', description='Source definition: A code that identifies this DefinedTerm within a DefinedTermSet. [schema.org: https://schema.org/termCode]\n\nProfile note (cdifDiscovery): A representative code for this keyword in the controlled vocabulary. Analogous to skos:Notation.')
-    inDefinedTermSet: Optional[NonEmpty] = Field(None, alias='schema:inDefinedTermSet', description='Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]')
+    inDefinedTermSet: Optional[Union[rt.IdRef, NonEmpty]] = Field(None, alias='schema:inDefinedTermSet', description='Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]')
 
 
 class SchemaGeoCoordinates(rt.CdifNode):
@@ -196,12 +196,13 @@ class SchemaPlace(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    identifier: Optional[Union[CdifIdentifier, XsdAnyURI]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
-    alternateName: Optional[Annotated[List[Union[SchemaDefinedTerm, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:alternateName', description='Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]')
+    name: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    alternateName: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:alternateName', description='Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]')
     additionalType: Optional[Annotated[List[Union[SchemaDefinedTerm, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:additionalType', description='Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
     geo: Optional[Union[SchemaGeoCoordinates, SchemaGeoShape]] = Field(None, alias='schema:geo', description='Source definition: The geo coordinates of the place. [schema.org: https://schema.org/geo]')
     hasGeometry: Optional[Union[SfPoint, SfLineString, SfPolygon, SfMultiPoint, SfMultiLineString, SfMultiPolygon, SfGeometryCollection]] = Field(None, alias='geosparql:hasGeometry', description='Source definition: A spatial representation for a given Feature. [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#hasGeometry]')
+    sameAs: Optional[Annotated[List[Union[rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:sameAs', description="Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]")
 
     @model_validator(mode='after')
     def _rule_R_DISC_01(self):
@@ -406,14 +407,6 @@ class TimeProperInterval(rt.CdifNode):
     hasEnd: Optional[TimeInstant] = Field(None, alias='time:hasEnd', description='Temporal position for the end (younger bound) of the interval, located by a numeric value in a temporal reference system\n\nSource definition: End of a temporal entity. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasEnd]')
 
     @model_validator(mode='after')
-    def _rule_R_DISC_03(self):
-        """[violation] R-DISC-03: An interval is bounded either by eras or by numeric positions, not both."""
-        n = rt.raw(self)
-        if not (sum([(rt.present(n, 'time:intervalStartedBy') or rt.present(n, 'time:intervalFinishedBy')), (rt.present(n, 'time:hasBeginning') or rt.present(n, 'time:hasEnd'))]) <= 1):
-            rt.report('R-DISC-03', 'violation', 'R-DISC-03: An interval is bounded either by eras or by numeric positions, not both.')
-        return self
-
-    @model_validator(mode='after')
     def _rule_R_DISC_04(self):
         """[violation] R-DISC-04: An interval has at least one bound."""
         n = rt.raw(self)
@@ -430,7 +423,7 @@ class TimeTimePosition(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    hasTRS: rt.IdRef = Field(rt.IdRef(**{"@id": 'http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime'}), alias='time:hasTRS', description='identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\n\nSource definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]')
+    hasTRS: Union[rt.IdRef, XsdAnyURI] = Field(rt.IdRef(**{"@id": 'http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime'}), alias='time:hasTRS', description='identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\n\nSource definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]')
     numericPosition: Decimal = Field(alias='time:numericPosition', description='Number that locates a temporal position in the reference frame defined by the hasTRS property.\n\nSource definition: The (numeric) value indicating position within a temporal coordinate system [OWL-Time 2016 (published version): http://www.w3.org/2006/time#numericPosition]')
 
 

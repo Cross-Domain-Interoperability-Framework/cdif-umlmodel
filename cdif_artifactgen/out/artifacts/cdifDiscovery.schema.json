@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cdifDiscovery.schema.json",
-  "title": "CDIF Discovery 1.1 - profile schema",
-  "description": "Profile artifact of cdifDiscovery (https://w3id.org/cdif/discovery/1.1). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifDiscovery.entry.schema.json, which adds the profiles this one depends on (cdifCore), the closed check and the root check (D75 (1), D84 (2)). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThe CDIF Discovery profile module (cdifDiscovery) defines optional properties measurement technique, spatial and temporal coverage, and quality measurements to extend the core profile with properties useful for describing a subset of resources, but are not generally applicable.",
+  "title": "CDIF Discovery 2.0 - profile schema",
+  "description": "Profile artifact of cdifDiscovery (https://w3id.org/cdif/discovery/2.0). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifDiscovery.entry.schema.json, which adds the profiles this one depends on (cdifCore), the closed check and the root check (D75 (1), D84 (2)). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThe CDIF Discovery profile module (cdifDiscovery) defines optional properties measurement technique, spatial and temporal coverage, and quality measurements to extend the core profile with properties useful for describing a subset of resources, but are not generally applicable.",
   "allOf": [
     {
       "anyOf": [
@@ -173,16 +173,6 @@
           "anyOf": [
             {
               "$ref": "#/$defs/schema.DefinedTerm"
-            },
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
             },
             {
               "type": "string",
@@ -442,24 +432,46 @@
         },
         "dqv:isMeasurementOf": {
           "description": "Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/schema.DefinedTerm"
-            },
-            {
-              "$ref": "#/$defs/idRef"
-            },
-            {
-              "type": "string",
-              "minLength": 1
-            }
-          ]
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DefinedTerm"
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true,
+          "minItems": 1
         },
         "dqv:value": {
           "description": "Source definition: Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]",
           "anyOf": [
             {
               "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
             },
             {
               "type": "string",
@@ -620,8 +632,8 @@
                               "properties": {
                                 "@id": {
                                   "enum": [
-                                    "https://w3id.org/cdif/discovery/1.1",
-                                    "cdif:discovery/1.1"
+                                    "https://w3id.org/cdif/discovery/2.0",
+                                    "cdif:discovery/2.0"
                                   ]
                                 }
                               }
@@ -646,8 +658,8 @@
                                       "properties": {
                                         "@id": {
                                           "enum": [
-                                            "https://w3id.org/cdif/discovery/1.1",
-                                            "cdif:discovery/1.1"
+                                            "https://w3id.org/cdif/discovery/2.0",
+                                            "cdif:discovery/2.0"
                                           ]
                                         }
                                       }
@@ -680,8 +692,8 @@
                                 "properties": {
                                   "@id": {
                                     "enum": [
-                                      "https://w3id.org/cdif/discovery/1.1",
-                                      "cdif:discovery/1.1"
+                                      "https://w3id.org/cdif/discovery/2.0",
+                                      "cdif:discovery/2.0"
                                     ]
                                   }
                                 }
@@ -721,8 +733,8 @@
                                       "properties": {
                                         "@id": {
                                           "enum": [
-                                            "https://w3id.org/cdif/discovery/1.1",
-                                            "cdif:discovery/1.1"
+                                            "https://w3id.org/cdif/discovery/2.0",
+                                            "cdif:discovery/2.0"
                                           ]
                                         }
                                       }
@@ -747,8 +759,8 @@
                                               "properties": {
                                                 "@id": {
                                                   "enum": [
-                                                    "https://w3id.org/cdif/discovery/1.1",
-                                                    "cdif:discovery/1.1"
+                                                    "https://w3id.org/cdif/discovery/2.0",
+                                                    "cdif:discovery/2.0"
                                                   ]
                                                 }
                                               }
@@ -781,8 +793,8 @@
                                         "properties": {
                                           "@id": {
                                             "enum": [
-                                              "https://w3id.org/cdif/discovery/1.1",
-                                              "cdif:discovery/1.1"
+                                              "https://w3id.org/cdif/discovery/2.0",
+                                              "cdif:discovery/2.0"
                                             ]
                                           }
                                         }
@@ -830,8 +842,8 @@
                                 "properties": {
                                   "@id": {
                                     "enum": [
-                                      "https://w3id.org/cdif/discovery/1.1",
-                                      "cdif:discovery/1.1"
+                                      "https://w3id.org/cdif/discovery/2.0",
+                                      "cdif:discovery/2.0"
                                     ]
                                   }
                                 }
@@ -856,8 +868,8 @@
                                         "properties": {
                                           "@id": {
                                             "enum": [
-                                              "https://w3id.org/cdif/discovery/1.1",
-                                              "cdif:discovery/1.1"
+                                              "https://w3id.org/cdif/discovery/2.0",
+                                              "cdif:discovery/2.0"
                                             ]
                                           }
                                         }
@@ -890,8 +902,8 @@
                                   "properties": {
                                     "@id": {
                                       "enum": [
-                                        "https://w3id.org/cdif/discovery/1.1",
-                                        "cdif:discovery/1.1"
+                                        "https://w3id.org/cdif/discovery/2.0",
+                                        "cdif:discovery/2.0"
                                       ]
                                     }
                                   }
@@ -960,8 +972,7 @@
             },
             {
               "type": "string",
-              "minLength": 1,
-              "pattern": "^\\S*$"
+              "minLength": 1
             }
           ]
         },
@@ -972,8 +983,15 @@
         },
         "schema:inDefinedTermSet": {
           "description": "Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]",
-          "type": "string",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
         }
       },
       "required": [
@@ -1261,8 +1279,25 @@
         },
         "schema:name": {
           "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
-          "type": "string",
-          "minLength": 1
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
         },
         "schema:identifier": {
           "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
@@ -1272,8 +1307,7 @@
             },
             {
               "type": "string",
-              "minLength": 1,
-              "pattern": "^\\S*$"
+              "minLength": 1
             }
           ]
         },
@@ -1281,15 +1315,8 @@
           "description": "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]",
           "type": "array",
           "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/schema.DefinedTerm"
-              },
-              {
-                "type": "string",
-                "minLength": 1
-              }
-            ]
+            "type": "string",
+            "minLength": 1
           },
           "uniqueItems": true
         },
@@ -1348,6 +1375,22 @@
               "$ref": "#/$defs/sf.GeometryCollection"
             }
           ]
+        },
+        "schema:sameAs": {
+          "description": "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/idRef"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -2114,7 +2157,7 @@
     "time.ProperInterval": {
       "$comment": "class time:ProperInterval (Classes row 55)",
       "type": "object",
-      "description": "Intervals can be bounded by named ordinal eras (e.g. Jurassic, Tang dynasty, Paleolithic) identified by URI, or by numeric bounds that are time coordinates in a specified reference system (implemented by the TimePosition data type). This implementation is a simplified profile based on the W3C OWL time specification (https://www.w3.org/TR/owl-time/), using the http://www.w3.org/2006/time# namespace, which is included in the default context for this profile.\n\nSource definition: A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different [OWL-Time 2016 (published version): http://www.w3.org/2006/time#ProperInterval]\n\nRules (D84 (3)):\n- R-DISC-03: An interval is bounded either by eras or by numeric positions, not both. [violation, enforced]\n- R-DISC-04: An interval has at least one bound. [violation, enforced]",
+      "description": "Intervals can be bounded by named ordinal eras (e.g. Jurassic, Tang dynasty, Paleolithic) identified by URI, or by numeric bounds that are time coordinates in a specified reference system (implemented by the TimePosition data type). This implementation is a simplified profile based on the W3C OWL time specification (https://www.w3.org/TR/owl-time/), using the http://www.w3.org/2006/time# namespace, which is included in the default context for this profile.\n\nSource definition: A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different [OWL-Time 2016 (published version): http://www.w3.org/2006/time#ProperInterval]\n\nRules (D84 (3)):\n- R-DISC-04: An interval has at least one bound. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -2167,169 +2210,6 @@
         "@type"
       ],
       "allOf": [
-        {
-          "not": {
-            "allOf": [
-              {
-                "anyOf": [
-                  {
-                    "required": [
-                      "time:intervalStartedBy"
-                    ],
-                    "properties": {
-                      "time:intervalStartedBy": {
-                        "not": {
-                          "anyOf": [
-                            {
-                              "type": "null"
-                            },
-                            {
-                              "type": "array",
-                              "maxItems": 0
-                            },
-                            {
-                              "allOf": [
-                                {
-                                  "type": "object",
-                                  "required": [
-                                    "@list"
-                                  ]
-                                },
-                                {
-                                  "properties": {
-                                    "@list": {
-                                      "maxItems": 0
-                                    }
-                                  }
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "required": [
-                      "time:intervalFinishedBy"
-                    ],
-                    "properties": {
-                      "time:intervalFinishedBy": {
-                        "not": {
-                          "anyOf": [
-                            {
-                              "type": "null"
-                            },
-                            {
-                              "type": "array",
-                              "maxItems": 0
-                            },
-                            {
-                              "allOf": [
-                                {
-                                  "type": "object",
-                                  "required": [
-                                    "@list"
-                                  ]
-                                },
-                                {
-                                  "properties": {
-                                    "@list": {
-                                      "maxItems": 0
-                                    }
-                                  }
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "anyOf": [
-                  {
-                    "required": [
-                      "time:hasBeginning"
-                    ],
-                    "properties": {
-                      "time:hasBeginning": {
-                        "not": {
-                          "anyOf": [
-                            {
-                              "type": "null"
-                            },
-                            {
-                              "type": "array",
-                              "maxItems": 0
-                            },
-                            {
-                              "allOf": [
-                                {
-                                  "type": "object",
-                                  "required": [
-                                    "@list"
-                                  ]
-                                },
-                                {
-                                  "properties": {
-                                    "@list": {
-                                      "maxItems": 0
-                                    }
-                                  }
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  },
-                  {
-                    "required": [
-                      "time:hasEnd"
-                    ],
-                    "properties": {
-                      "time:hasEnd": {
-                        "not": {
-                          "anyOf": [
-                            {
-                              "type": "null"
-                            },
-                            {
-                              "type": "array",
-                              "maxItems": 0
-                            },
-                            {
-                              "allOf": [
-                                {
-                                  "type": "object",
-                                  "required": [
-                                    "@list"
-                                  ]
-                                },
-                                {
-                                  "properties": {
-                                    "@list": {
-                                      "maxItems": 0
-                                    }
-                                  }
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          "description": "R-DISC-03: An interval is bounded either by eras or by numeric positions, not both. [violation]"
-        },
         {
           "anyOf": [
             {
@@ -2517,7 +2397,16 @@
         },
         "time:hasTRS": {
           "description": "identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\n\nSource definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]",
-          "$ref": "#/$defs/idRef",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ],
           "default": {
             "@id": "http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime"
           }

@@ -1,8 +1,8 @@
 {
   "profile": "cdifCore",
   "title": "CDIF Core",
-  "conformsTo": "https://w3id.org/cdif/core/1.1",
-  "modelRelease": "1.1",
+  "conformsTo": "https://w3id.org/cdif/core/2.0",
+  "modelRelease": "2.0",
   "roots": [
     "schema.Dataset"
   ],
@@ -122,12 +122,26 @@
           "property": "cdif.Contributor.roleName",
           "min": 1,
           "max": 1,
-          "type": "unions.DefinedTermOrString"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "schema:contributor",
           "property": "cdif.Contributor.contributor",
-          "min": 1,
+          "min": 0,
+          "max": 1,
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:agent",
+          "property": "cdif.Contributor.agent",
+          "min": 0,
+          "max": 1,
+          "type": "unions.Agent"
+        },
+        {
+          "key": "schema:participant",
+          "property": "cdif.Contributor.participant",
+          "min": 0,
           "max": 1,
           "type": "unions.Agent"
         }
@@ -153,7 +167,7 @@
           "property": "cdif.Identifier.url",
           "min": 0,
           "max": 1,
-          "type": "patterns.HttpUrl"
+          "type": "xsd.anyURI"
         },
         {
           "key": "schema:propertyID",
@@ -175,9 +189,9 @@
         {
           "key": "schema:url",
           "property": "cdif.LabeledLink.url",
-          "min": 1,
+          "min": 0,
           "max": 1,
-          "type": "patterns.HttpUrl"
+          "type": "xsd.anyURI"
         },
         {
           "key": "schema:name",
@@ -192,6 +206,20 @@
           "min": 0,
           "max": 1,
           "type": "prim:String"
+        },
+        {
+          "key": "dcat:hadRole",
+          "property": "cdif.LabeledLink.hadRole",
+          "min": 0,
+          "max": 1,
+          "type": "unions.RoleOrConceptOrTermOrString"
+        },
+        {
+          "key": "dcterms:relation",
+          "property": "cdif.LabeledLink.relation",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ResourceOrURI"
         }
       ]
     },
@@ -207,7 +235,7 @@
           "key": "schema:encodingFormat",
           "property": "cdif.LinkEntryPoint.encodingFormat",
           "min": 0,
-          "max": 1,
+          "max": "*",
           "type": "prim:String"
         },
         {
@@ -222,7 +250,7 @@
           "property": "cdif.LinkEntryPoint.url",
           "min": 1,
           "max": 1,
-          "type": "patterns.HttpUrl"
+          "type": "xsd.anyURI"
         }
       ]
     },
@@ -239,7 +267,7 @@
           "property": "prov.Activity.used",
           "min": 0,
           "max": "*",
-          "type": "unions.EntityOrResourceOrString"
+          "type": "unions.ResourceOrString"
         }
       ]
     },
@@ -277,7 +305,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -322,7 +350,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -367,7 +395,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -389,9 +417,16 @@
         {
           "key": "schema:email",
           "property": "schema.ContactPoint.email",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "type": "patterns.Email"
+        },
+        {
+          "key": "schema:url",
+          "property": "schema.ContactPoint.url",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.anyURI"
         }
       ]
     },
@@ -429,7 +464,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -474,7 +509,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -505,14 +540,14 @@
           "property": "schema.DataCatalog.url",
           "min": 0,
           "max": 1,
-          "type": "patterns.HttpUrl"
+          "type": "xsd.anyURI"
         },
         {
           "key": "schema:identifier",
           "property": "schema.DataCatalog.identifier",
           "min": 0,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         }
       ]
     },
@@ -527,7 +562,7 @@
         {
           "key": "schema:contentUrl",
           "property": "schema.DataDownload.contentUrl",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "type": "xsd.anyURI"
         },
@@ -578,10 +613,31 @@
         },
         {
           "key": "schema:contentSize",
-          "property": "schema.DataDownload.contentSize",
+          "property": "schema.MediaObject.contentSize",
           "min": 0,
           "max": 1,
           "type": "prim:String"
+        },
+        {
+          "key": "schema:additionalType",
+          "property": "schema.MediaObject.additionalType",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrResourceOrString"
+        },
+        {
+          "key": "schema:width",
+          "property": "schema.MediaObject.width",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
+        },
+        {
+          "key": "schema:height",
+          "property": "schema.MediaObject.height",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
         }
       ]
     },
@@ -605,7 +661,7 @@
           "property": "schema.Dataset.identifier",
           "min": 1,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:dateModified",
@@ -625,7 +681,7 @@
           "key": "schema:license",
           "property": "schema.Dataset.license",
           "min": 0,
-          "max": 1,
+          "max": "*",
           "type": "unions.LabeledLinkOrString"
         },
         {
@@ -710,7 +766,7 @@
           "property": "schema.Dataset.keywords",
           "min": 0,
           "max": "*",
-          "type": "unions.DefinedTermOrString"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "schema:creator",
@@ -783,7 +839,7 @@
           "property": "schema.DefinedTerm.identifier",
           "min": 0,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:termCode",
@@ -797,7 +853,14 @@
           "property": "schema.DefinedTerm.inDefinedTermSet",
           "min": 0,
           "max": 1,
-          "type": "prim:String"
+          "type": "unions.ResourceOrString"
+        },
+        {
+          "key": "schema:about",
+          "property": "schema.DefinedTerm.about",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ResourceOrString"
         }
       ]
     },
@@ -835,7 +898,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -880,7 +943,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -925,7 +988,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -949,7 +1012,7 @@
           "property": "schema.LinkRole.linkRelationship",
           "min": 1,
           "max": 1,
-          "type": "unions.DefinedTermOrString"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "schema:target",
@@ -973,7 +1036,7 @@
           "property": "schema.MonetaryGrant.identifier",
           "min": 0,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:name",
@@ -1032,7 +1095,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -1063,7 +1126,7 @@
           "property": "schema.Organization.identifier",
           "min": 0,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:additionalType",
@@ -1076,7 +1139,7 @@
           "key": "schema:alternateName",
           "property": "schema.Organization.alternateName",
           "min": 0,
-          "max": 1,
+          "max": "*",
           "type": "prim:String"
         },
         {
@@ -1115,7 +1178,7 @@
           "property": "schema.Person.identifier",
           "min": 0,
           "max": 1,
-          "type": "unions.IdentifierOrURI"
+          "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:description",
@@ -1128,7 +1191,7 @@
           "key": "schema:alternateName",
           "property": "schema.Person.alternateName",
           "min": 0,
-          "max": 1,
+          "max": "*",
           "type": "prim:String"
         },
         {
@@ -1188,7 +1251,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -1271,7 +1334,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -1316,7 +1379,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -1361,7 +1424,7 @@
           "property": "schema.Action.object",
           "min": 0,
           "max": 1,
-          "type": "common.Resource"
+          "type": "schema.Thing"
         },
         {
           "key": "schema:query-input",
@@ -1384,8 +1447,8 @@
           "key": "schema:serviceType",
           "property": "schema.WebAPI.serviceType",
           "min": 1,
-          "max": 1,
-          "type": "unions.DefinedTermOrString"
+          "max": "*",
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "schema:termsOfService",
@@ -1423,7 +1486,7 @@
           "property": "spdx.Checksum.algorithm",
           "min": 1,
           "max": 1,
-          "type": "prim:String"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "spdx:checksumValue",
@@ -1456,11 +1519,16 @@
     "ruleCORE10a",
     "ruleCORE10c",
     "ruleCORE10d",
-    "ruleCORE11"
+    "ruleCORE11",
+    "ruleCORE12",
+    "ruleCORE13",
+    "ruleCORE14",
+    "ruleCORE15"
   ],
   "entryReach": [
     "cdi.AttributeComponent",
     "cdi.CategoryStatistics",
+    "cdi.ComponentPosition",
     "cdi.DescriptorValueDomain",
     "cdi.DescriptorVariable",
     "cdi.DimensionComponent",
@@ -1496,9 +1564,9 @@
     "cdif.TextMapping",
     "cdif.VariableMeasured",
     "common.LanguageTaggedValue",
+    "dcat.Role",
     "dqv.QualityMeasurement",
     "prov.Activity",
-    "prov.Entity",
     "schema.Action",
     "schema.AssessAction",
     "schema.ConsumeAction",
@@ -1526,6 +1594,7 @@
     "schema.PropertyValueSpecification",
     "schema.QuantitativeValue",
     "schema.SearchAction",
+    "schema.Thing",
     "schema.TransferAction",
     "schema.UpdateAction",
     "schema.WebAPI",

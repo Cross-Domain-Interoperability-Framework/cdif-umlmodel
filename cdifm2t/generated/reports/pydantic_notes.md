@@ -10,7 +10,7 @@
 
 ## cdifCore
 
-- none
+- graph-only: ruleCORE15 on DataDownload: inverse path (profile=cdifCore; appliesTo=schema:DataDownload; kind=conditional; severity=violation; if=not (@type contains schema:Collection) and (inverse of schema:result) absent; then=schema:contentUrl present)
 
 ## cdifDataDescription
 

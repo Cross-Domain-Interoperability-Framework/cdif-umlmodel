@@ -7,14 +7,14 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix shp: <https://w3id.org/cdif/data_structure/1.1/shapes#> .
+@prefix shp: <https://w3id.org/cdif/data_structure/2.0/shapes#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/cdif/data_structure/1.1/shapes>
+<https://w3id.org/cdif/data_structure/2.0/shapes>
     a owl:Ontology ;
-    rdfs:label "CDIF Data Structure 1.1 - profile shapes" ;
-    rdfs:comment "Shapes graph of cdifDataStructure (https://w3id.org/cdif/data_structure/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_structure/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+    rdfs:label "CDIF Data Structure 2.0 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifDataStructure (https://w3id.org/cdif/data_structure/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_structure/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
 
 shp:cdi_AttributeComponent
     a sh:NodeShape ;
@@ -27,25 +27,6 @@ Source definition: Role given to a represented variable in the context of a data
     sh:property [
         sh:path rdf:type ;
         sh:hasValue cdi:AttributeComponent
-    ] ,
-        [
-        sh:path cdif:isDefinedByRepresentedVariable ;
-        sh:name "cdif:isDefinedByRepresentedVariable" ;
-        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:or ( [
-                        sh:node shp:cdi_RepresentedVariable
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:or ( [
-                        sh:node shp:cdi_InstanceVariable
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] )
     ] ,
         [
         sh:path cdif:qualifies ;
@@ -92,18 +73,6 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
             ] )
     ] ,
         [
-        sh:path cdif:identifier ;
-        sh:name "cdif:identifier" ;
-        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:cdif_Identifier
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
         sh:path cdif:semantic ;
         sh:name "cdif:semantic" ;
         sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
@@ -118,14 +87,67 @@ Source definition: Qualifies the purpose or use expressed as a paired external c
                         sh:nodeKind sh:IRI
                     ] )
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_RepresentedVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_InstanceVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:cdi_ComponentPosition
+    a sh:NodeShape ;
+    rdfs:label "cdi:ComponentPosition" ;
+    sh:description "Source definition: Indexes the components in a data structure using integers with a position indicated by incrementing upward from 0 or 1. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition]" ;
+    sh:targetClass cdi:ComponentPosition ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:ComponentPosition
+    ] ,
+        [
+        sh:path cdif:indexes ;
+        sh:name "cdif:indexes" ;
+        sh:description "The variable at this position of a key: an @id reference to a represented or instance variable." ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:value ;
+        sh:name "cdif:value" ;
+        sh:description "Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition-value]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
     ] .
 
 shp:cdi_DescriptorValueDomain
@@ -169,22 +191,39 @@ Source definition: Variable that provides codes for variable identification in t
         sh:hasValue cdi:DescriptorVariable
     ] ,
         [
-        sh:path cdif:name ;
-        sh:name "cdif:name" ;
-        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
-        sh:minCount 1 ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
-    ] ,
-        [
         sh:path cdif:hasValuesFrom ;
         sh:name "cdif:hasValuesFrom" ;
         sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]" ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:node shp:cdi_DescriptorValueDomain
+    ] ,
+        [
+        sh:path cdif:describedUnitOfMeasure ;
+        sh:name "cdif:describedUnitOfMeasure" ;
+        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] ,
         [
         sh:path cdif:displayLabel ;
@@ -225,46 +264,11 @@ Source definition: Natural language statement conveying the meaning of a concept
         sh:minLength 1
     ] ,
         [
-        sh:path cdif:identifier ;
-        sh:name "cdif:identifier" ;
-        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:cdif_Identifier
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
         sh:path cdif:hasIntendedDataType ;
         sh:name "cdif:hasIntendedDataType" ;
         sh:description """Intended physical datatype for variable values.
 
 Source definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]""" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:schema_DefinedTerm-stub
-            ] [
-                sh:or ( [
-                        sh:node shp:skos_Concept-stub
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
-        sh:path cdif:describedUnitOfMeasure ;
-        sh:name "cdif:describedUnitOfMeasure" ;
-        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:schema_DefinedTerm-stub
@@ -354,6 +358,18 @@ Source definition: A represented variable may have more than one sets of sentine
             ] [
                 sh:nodeKind sh:IRI
             ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] .
 
 shp:cdi_DimensionComponent
@@ -367,6 +383,13 @@ Source definition: Role given to a represented variable in the context of a dime
     sh:property [
         sh:path rdf:type ;
         sh:hasValue cdi:DimensionComponent
+    ] ,
+        [
+        sh:path cdif:categoricalAdditivity ;
+        sh:name "cdif:categoricalAdditivity" ;
+        sh:description "Source definition: Indicates whether categories at a specific level can be combined to provide the value for their shared parent category. Value is True if categories can be added together (collapsed) to create higher-level categories. An example would be age categories. Five-year age categories can be collapsed into 10-year age categories. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent-categoricalAdditivity]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
     ] ,
         [
         sh:path cdif:isDefinedByRepresentedVariable ;
@@ -386,6 +409,18 @@ Source definition: Role given to a represented variable in the context of a dime
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] .
 
@@ -413,11 +448,22 @@ Source definition: Collection of dimensions that can be reused across multiple d
             ] )
     ] ,
         [
-        sh:path cdif:name ;
-        sh:name "cdif:name" ;
-        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup-name]""" ;
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup-name]" ;
+        sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
     ] .
@@ -546,6 +592,18 @@ Source definition: Role given to a represented variable in the context of a long
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] .
 
 shp:cdi_InstanceVariable
@@ -559,11 +617,29 @@ shp:cdi_InstanceVariable
         sh:hasValue cdi:InstanceVariable
     ] ,
         [
-        sh:path cdif:name ;
-        sh:name "cdif:name" ;
-        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
+        sh:path cdif:describedUnitOfMeasure ;
+        sh:name "cdif:describedUnitOfMeasure" ;
+        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
     ] ,
@@ -606,46 +682,11 @@ Source definition: Natural language statement conveying the meaning of a concept
         sh:minLength 1
     ] ,
         [
-        sh:path cdif:identifier ;
-        sh:name "cdif:identifier" ;
-        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:cdif_Identifier
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
         sh:path cdif:hasIntendedDataType ;
         sh:name "cdif:hasIntendedDataType" ;
         sh:description """Intended physical datatype for variable values.
 
 Source definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]""" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:schema_DefinedTerm-stub
-            ] [
-                sh:or ( [
-                        sh:node shp:skos_Concept-stub
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
-        sh:path cdif:describedUnitOfMeasure ;
-        sh:name "cdif:describedUnitOfMeasure" ;
-        sh:description "Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:schema_DefinedTerm-stub
@@ -734,6 +775,18 @@ Source definition: A represented variable may have more than one sets of sentine
                 sh:node shp:skos_Concept-stub
             ] [
                 sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] .
 
@@ -833,6 +886,45 @@ Source definition: Role given to a represented variable in the context of a data
         sh:hasValue cdi:MeasureComponent
     ] ,
         [
+        sh:path cdif:semantic ;
+        sh:name "cdif:semantic" ;
+        sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
+
+Source definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]""" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
         sh:path cdif:isDefinedByRepresentedVariable ;
         sh:name "cdif:isDefinedByRepresentedVariable" ;
         sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
@@ -850,51 +942,6 @@ Source definition: Role given to a represented variable in the context of a data
                         sh:nodeKind sh:IRI
                     ] )
             ] )
-    ] ,
-        [
-        sh:path cdif:name ;
-        sh:name "cdif:name" ;
-        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]""" ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
-    ] ,
-        [
-        sh:path cdif:identifier ;
-        sh:name "cdif:identifier" ;
-        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:cdif_Identifier
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
-        sh:path cdif:semantic ;
-        sh:name "cdif:semantic" ;
-        sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
-
-Source definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]""" ;
-        sh:or ( [
-                sh:node shp:schema_DefinedTerm-stub
-            ] [
-                sh:or ( [
-                        sh:node shp:skos_Concept-stub
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
-                sh:minLength 1
-            ] )
     ] .
 
 shp:cdi_RepresentedVariable
@@ -908,15 +955,6 @@ Source definition: Conceptual variable with a substantive value domain specified
     sh:property [
         sh:path rdf:type ;
         sh:hasValue cdi:RepresentedVariable
-    ] ,
-        [
-        sh:path cdif:name ;
-        sh:name "cdif:name" ;
-        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
     ] ,
         [
         sh:path cdif:displayLabel ;
@@ -957,18 +995,6 @@ Source definition: Natural language statement conveying the meaning of a concept
         sh:minLength 1
     ] ,
         [
-        sh:path cdif:identifier ;
-        sh:name "cdif:identifier" ;
-        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:cdif_Identifier
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
         sh:path cdif:hasIntendedDataType ;
         sh:name "cdif:hasIntendedDataType" ;
         sh:description """Intended physical datatype for variable values.
@@ -984,12 +1010,7 @@ Source definition: The data type intended to be used by this variable. Supports 
                         sh:nodeKind sh:IRI
                     ] )
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -1086,6 +1107,26 @@ Source definition: A represented variable may have more than one sets of sentine
             ] [
                 sh:nodeKind sh:IRI
             ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:cdi_UnitType
@@ -1137,6 +1178,36 @@ Source definition: Natural language statement conveying the meaning of a concept
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:usesConcept ;
+        sh:name "cdif:usesConcept" ;
+        sh:description "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]" ;
+        sh:or ( [
+                sh:node shp:skos_Concept-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:cdi_VariableDescriptorComponent
@@ -1163,21 +1234,8 @@ Source definition: Role given to a represented variable in the context of a data
         sh:path cdif:refersTo ;
         sh:name "cdif:refersTo" ;
         sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent_refersTo_VariableValueComponent]" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:nodeKind sh:IRI
-    ] ,
-        [
-        sh:path cdif:identifier ;
-        sh:name "cdif:identifier" ;
-        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:cdif_Identifier
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
     ] ,
         [
         sh:path cdif:semantic ;
@@ -1194,27 +1252,21 @@ Source definition: Qualifies the purpose or use expressed as a paired external c
                         sh:nodeKind sh:IRI
                     ] )
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
-    ] .
-
-shp:cdi_VariableValueComponent
-    a sh:NodeShape ;
-    rdfs:label "cdi:VariableValueComponent" ;
-    sh:description """Role given to a represented variable that carries the value of whichever logical variable the row's VariableDescriptorComponent identifies. Used only in cdi:LongDataStructure.
-
-Source definition: Role given to a represented variable in the context of a data structure to record values of multiple variables. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent]""" ;
-    sh:targetClass cdi:VariableValueComponent ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue cdi:VariableValueComponent
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] ,
         [
         sh:path cdif:isDefinedByRepresentedVariable ;
@@ -1234,6 +1286,19 @@ Source definition: Role given to a represented variable in the context of a data
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] .
+
+shp:cdi_VariableValueComponent
+    a sh:NodeShape ;
+    rdfs:label "cdi:VariableValueComponent" ;
+    sh:description """Role given to a represented variable that carries the value of whichever logical variable the row's VariableDescriptorComponent identifies. Used only in cdi:LongDataStructure.
+
+Source definition: Role given to a represented variable in the context of a data structure to record values of multiple variables. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent]""" ;
+    sh:targetClass cdi:VariableValueComponent ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:VariableValueComponent
     ] ,
         [
         sh:path cdif:semantic ;
@@ -1250,13 +1315,39 @@ Source definition: Qualifies the purpose or use expressed as a paired external c
                         sh:nodeKind sh:IRI
                     ] )
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path cdif:isDefinedByRepresentedVariable ;
+        sh:name "cdif:isDefinedByRepresentedVariable" ;
+        sh:description "Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdi_RepresentedVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:cdi_InstanceVariable
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
             ] )
     ] .
 
@@ -1381,16 +1472,8 @@ shp:cdif_ForeignKey
         [
         sh:path cdif:isComposedOf ;
         sh:name "cdif:isComposedOf" ;
-        sh:maxCount 1 ;
-        sh:minCount 1
-    ] ,
-        [
-        sh:path ( cdif:isComposedOf [
-                sh:zeroOrMorePath rdf:rest
-            ] rdf:first ) ;
-        sh:name "cdif:isComposedOf (list members)" ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1
+        sh:minCount 1 ;
+        sh:node shp:cdi_ComponentPosition
     ] ,
         [
         sh:path cdif:references ;
@@ -1440,9 +1523,9 @@ Source definition: A property-value pair, e.g. representing a feature of a produ
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
             ] ) ;
-        sh:pattern "^https?://[^\\s]+$" ;
         sh:minLength 1
     ] .
 
@@ -1459,16 +1542,8 @@ shp:cdif_PrimaryKey
         [
         sh:path cdif:isComposedOf ;
         sh:name "cdif:isComposedOf" ;
-        sh:maxCount 1 ;
-        sh:minCount 1
-    ] ,
-        [
-        sh:path ( cdif:isComposedOf [
-                sh:zeroOrMorePath rdf:rest
-            ] rdf:first ) ;
-        sh:name "cdif:isComposedOf (list members)" ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1
+        sh:minCount 1 ;
+        sh:node shp:cdi_ComponentPosition
     ] .
 
 shp:schema_DataDownload
@@ -1527,7 +1602,7 @@ shp:rule-ruleDSConformance-schema_Dataset
         ] [
             sh:property [
                 sh:path ( schema:subjectOf dcterms:conformsTo ) ;
-                sh:hasValue <https://w3id.org/cdif/data_structure/1.1>
+                sh:hasValue <https://w3id.org/cdif/data_structure/2.0>
             ]
         ] ) .
 
@@ -1551,7 +1626,7 @@ shp:rule-R-DS-01-schema_Dataset
                     sh:not [
                         sh:property [
                             sh:path ( schema:subjectOf dcterms:conformsTo ) ;
-                            sh:hasValue <https://w3id.org/cdif/data_structure/1.1>
+                            sh:hasValue <https://w3id.org/cdif/data_structure/2.0>
                         ]
                     ]
                 ] [
@@ -1622,9 +1697,7 @@ shp:rule-R-DS-11-cdi_DimensionalDataStructure
     sh:targetClass cdi:DimensionalDataStructure ;
     sh:and ( [
             sh:property [
-                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf cdif:indexes ) ;
                 sh:node [
                     sh:property [
                         sh:path rdf:type ;
@@ -1634,15 +1707,32 @@ shp:rule-R-DS-11-cdi_DimensionalDataStructure
             ]
         ] [
             sh:property [
-                sh:path ( cdif:hasForeignKey cdif:isComposedOf [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path ( cdif:hasForeignKey cdif:isComposedOf cdif:indexes ) ;
                 sh:node [
                     sh:property [
                         sh:path rdf:type ;
                         sh:hasValue cdi:RepresentedVariable
                     ]
                 ]
+            ]
+        ] ) .
+
+shp:rule-R-DS-13-cdi_DimensionalDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-13 on cdi:DimensionalDataStructure" ;
+    sh:message "R-DS-13: A dimensional data structure should have at least one cdi:DimensionComponent." ;
+    sh:severity sh:Warning ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:hasDataStructureComponent ;
+                sh:qualifiedValueShape [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:DimensionComponent
+                    ]
+                ] ;
+                sh:qualifiedMinCount 1
             ]
         ] ) .
 
@@ -1682,10 +1772,22 @@ shp:rule-R-DS-03-cdi_LongDataStructure
 shp:rule-R-DS-07-cdi_LongDataStructure
     a sh:NodeShape ;
     rdfs:label "R-DS-07 on cdi:LongDataStructure" ;
-    sh:message "R-DS-07: A long structure has exactly one variable descriptor and one variable value component." ;
+    sh:message "R-DS-07: A long structure has exactly one identifier, one variable descriptor and one variable value component." ;
     sh:severity sh:Warning ;
     sh:targetClass cdi:LongDataStructure ;
     sh:and ( [
+            sh:property [
+                sh:path cdif:hasDataStructureComponent ;
+                sh:qualifiedValueShape [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue cdi:IdentifierComponent
+                    ]
+                ] ;
+                sh:qualifiedMinCount 1 ;
+                sh:qualifiedMaxCount 1
+            ]
+        ] [
             sh:property [
                 sh:path cdif:hasDataStructureComponent ;
                 sh:qualifiedValueShape [
@@ -1719,9 +1821,7 @@ shp:rule-R-DS-11-cdi_LongDataStructure
     sh:targetClass cdi:LongDataStructure ;
     sh:and ( [
             sh:property [
-                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf cdif:indexes ) ;
                 sh:node [
                     sh:property [
                         sh:path rdf:type ;
@@ -1731,9 +1831,7 @@ shp:rule-R-DS-11-cdi_LongDataStructure
             ]
         ] [
             sh:property [
-                sh:path ( cdif:hasForeignKey cdif:isComposedOf [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path ( cdif:hasForeignKey cdif:isComposedOf cdif:indexes ) ;
                 sh:node [
                     sh:property [
                         sh:path rdf:type ;
@@ -1779,9 +1877,7 @@ shp:rule-R-DS-11-cdi_WideDataStructure
     sh:targetClass cdi:WideDataStructure ;
     sh:and ( [
             sh:property [
-                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf cdif:indexes ) ;
                 sh:node [
                     sh:property [
                         sh:path rdf:type ;
@@ -1791,9 +1887,7 @@ shp:rule-R-DS-11-cdi_WideDataStructure
             ]
         ] [
             sh:property [
-                sh:path ( cdif:hasForeignKey cdif:isComposedOf [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path ( cdif:hasForeignKey cdif:isComposedOf cdif:indexes ) ;
                 sh:node [
                     sh:property [
                         sh:path rdf:type ;
@@ -1811,7 +1905,7 @@ shp:rule-R-DS-08-cdif_ForeignKey
     sh:targetClass cdif:ForeignKey ;
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:select "SELECT $this WHERE { OPTIONAL { SELECT $this (COUNT(?a) AS ?ca) WHERE { $this <https://w3id.org/cdif/isComposedOf>/<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/<http://www.w3.org/1999/02/22-rdf-syntax-ns#first> ?a } GROUP BY $this } OPTIONAL { SELECT $this (COUNT(?b) AS ?cb) WHERE { $this <https://w3id.org/cdif/references>/<https://w3id.org/cdif/isComposedOf>/<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/<http://www.w3.org/1999/02/22-rdf-syntax-ns#first> ?b } GROUP BY $this } FILTER (COALESCE(?ca, 0) != COALESCE(?cb, 0)) }"
+        sh:select "SELECT $this WHERE { OPTIONAL { SELECT $this (COUNT(?a) AS ?ca) WHERE { $this <https://w3id.org/cdif/isComposedOf> ?a } GROUP BY $this } OPTIONAL { SELECT $this (COUNT(?b) AS ?cb) WHERE { $this <https://w3id.org/cdif/references>/<https://w3id.org/cdif/isComposedOf> ?b } GROUP BY $this } FILTER (COALESCE(?ca, 0) != COALESCE(?cb, 0)) }"
     ] .
 
 shp:rule-R-DS-09-cdi_RepresentedVariable
@@ -1837,12 +1931,12 @@ shp:rule-R-DS-09-cdi_RepresentedVariable
 shp:rule-recDSRepresentedVariableName-cdi_RepresentedVariable
     a sh:NodeShape ;
     rdfs:label "recDSRepresentedVariableName on cdi:RepresentedVariable" ;
-    sh:message "cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
+    sh:message "schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
     sh:severity sh:Warning ;
     sh:targetClass cdi:RepresentedVariable ;
     sh:and ( [
             sh:property [
-                sh:path cdif:name ;
+                sh:path schema:name ;
                 sh:minCount 1
             ]
         ] ) .
@@ -1870,12 +1964,12 @@ shp:rule-R-DS-09-cdi_InstanceVariable
 shp:rule-recDSRepresentedVariableName-cdi_InstanceVariable
     a sh:NodeShape ;
     rdfs:label "recDSRepresentedVariableName on cdi:InstanceVariable" ;
-    sh:message "cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
+    sh:message "schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
     sh:severity sh:Warning ;
     sh:targetClass cdi:InstanceVariable ;
     sh:and ( [
             sh:property [
-                sh:path cdif:name ;
+                sh:path schema:name ;
                 sh:minCount 1
             ]
         ] ) .
@@ -1916,12 +2010,12 @@ shp:rule-R-DS-12-cdi_DescriptorVariable
 shp:rule-recDSRepresentedVariableName-cdi_DescriptorVariable
     a sh:NodeShape ;
     rdfs:label "recDSRepresentedVariableName on cdi:DescriptorVariable" ;
-    sh:message "cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
+    sh:message "schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)." ;
     sh:severity sh:Warning ;
     sh:targetClass cdi:DescriptorVariable ;
     sh:and ( [
             sh:property [
-                sh:path cdif:name ;
+                sh:path schema:name ;
                 sh:minCount 1
             ]
         ] ) .
@@ -1942,7 +2036,7 @@ shp:rule-recDSIdentifierPropertyID-cdif_Identifier
     rdfs:label "recDSIdentifierPropertyID on cdif:Identifier" ;
     sh:message "schema:propertyID is recommended on cdif:Identifier in cdifDataStructure: a record without it gets a warning (D56)." ;
     sh:severity sh:Warning ;
-    sh:targetObjectsOf cdif:identifier ;
+    sh:targetObjectsOf schema:identifier ;
     sh:or ( [
             sh:not [
                 sh:property [
@@ -1954,6 +2048,19 @@ shp:rule-recDSIdentifierPropertyID-cdif_Identifier
             sh:property [
                 sh:path schema:propertyID ;
                 sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-rangeComponentPositionValue-cdi_ComponentPosition
+    a sh:NodeShape ;
+    rdfs:label "rangeComponentPositionValue on cdi:ComponentPosition" ;
+    sh:message "Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:ComponentPosition ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:value ;
+                sh:minInclusive 1
             ]
         ] ) .
 

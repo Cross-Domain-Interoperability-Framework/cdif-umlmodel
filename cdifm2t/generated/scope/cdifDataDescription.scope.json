@@ -1,8 +1,8 @@
 {
   "profile": "cdifDataDescription",
   "title": "CDIF Data Description",
-  "conformsTo": "https://w3id.org/cdif/data_description/1.1",
-  "modelRelease": "1.1",
+  "conformsTo": "https://w3id.org/cdif/data_description/2.0",
+  "modelRelease": "2.0",
   "roots": [
     "schema.Dataset"
   ],
@@ -28,14 +28,14 @@
           "property": "cdi.CategoryStatistics.for",
           "min": 1,
           "max": 1,
-          "type": "skos.Concept"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "cdif:typeOfStatistic",
           "property": "cdi.Statistics.typeOfStatistic",
           "min": 0,
           "max": 1,
-          "type": "skos.Concept"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "cdif:statistic",
@@ -68,6 +68,30 @@
         }
       ]
     },
+    "cdi.ComponentPosition": {
+      "curie": "cdi:ComponentPosition",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:ComponentPosition"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:indexes",
+          "property": "cdi.ComponentPosition.indexes",
+          "min": 1,
+          "max": 1,
+          "type": "unions.RepresentedOrInstanceVariableRef"
+        },
+        {
+          "key": "cdif:value",
+          "property": "cdi.ComponentPosition.value",
+          "min": 1,
+          "max": 1,
+          "type": "prim:Integer"
+        }
+      ]
+    },
     "cdi.DescriptorVariable": {
       "curie": "cdi:DescriptorVariable",
       "kind": "ordinary",
@@ -77,18 +101,19 @@
       "identity": "optional",
       "properties": [
         {
-          "key": "cdif:name",
-          "property": "cdi.DescriptorVariable.name",
-          "min": 1,
-          "max": "*",
-          "type": "prim:String"
-        },
-        {
           "key": "cdif:hasValuesFrom",
           "property": "cdi.DescriptorVariable.hasValuesFrom",
           "min": 1,
           "max": 1,
           "type": "cdi.DescriptorValueDomain"
+        },
+        {
+          "key": "schema:name",
+          "property": "cdi.RepresentedVariable.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String",
+          "narrowedBy": "cdifDataDescription.DescriptorVariable.name"
         },
         {
           "key": "cdif:physicalDataType",
@@ -110,13 +135,6 @@
           "min": 0,
           "max": 1,
           "type": "prim:String"
-        },
-        {
-          "key": "cdif:uses",
-          "property": "cdi.InstanceVariable.uses",
-          "min": 0,
-          "max": 1,
-          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "cdif:function",
@@ -151,8 +169,7 @@
           "property": "cdi.RepresentedVariable.describedUnitOfMeasure",
           "min": 0,
           "max": 1,
-          "type": "cdifDataDescription.ConceptOrTermOrString",
-          "narrowedBy": "cdifDataDescription.InstanceVariable.describedUnitOfMeasure"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "cdif:qualifies",
@@ -181,6 +198,20 @@
           "min": 0,
           "max": 1,
           "type": "cdi.RepresentedVariable"
+        },
+        {
+          "key": "cdif:usesConcept",
+          "property": "cdi.RepresentedVariable.usesConcept",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        },
+        {
+          "key": "cdif:displayLabel",
+          "property": "cdi.RepresentedVariable.displayLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
         }
       ]
     },
@@ -215,13 +246,6 @@
           "propertyNote": "The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system)or needed (as in the case of broad agreement within the community of use [i.e., ISOcountry codes, currencies, etc. in SDMX]). Use cdif:describedUnitOfMeasure if there is a unit of measure definition from a published vocabulary that can be cited. type: string"
         },
         {
-          "key": "cdif:uses",
-          "property": "cdi.InstanceVariable.uses",
-          "min": 0,
-          "max": 1,
-          "type": "unions.ConceptOrTermOrString"
-        },
-        {
           "key": "cdif:function",
           "property": "cdi.InstanceVariable.function",
           "min": 0,
@@ -254,8 +278,8 @@
           "property": "cdi.RepresentedVariable.describedUnitOfMeasure",
           "min": 0,
           "max": 1,
-          "type": "cdifDataDescription.ConceptOrTermOrString",
-          "narrowedBy": "cdifDataDescription.InstanceVariable.describedUnitOfMeasure"
+          "type": "unions.ConceptOrTermOrString",
+          "propertyNote": "The unit in which the data values are measured, expressed as a controlled-vocabulary entry. For a plain-string unit, use cdif:simpleUnitOfMeasure instead. type: cdifConceptOrTerm"
         },
         {
           "key": "cdif:qualifies",
@@ -286,6 +310,20 @@
           "min": 0,
           "max": 1,
           "type": "cdi.RepresentedVariable"
+        },
+        {
+          "key": "cdif:usesConcept",
+          "property": "cdi.RepresentedVariable.usesConcept",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        },
+        {
+          "key": "cdif:displayLabel",
+          "property": "cdi.RepresentedVariable.displayLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
         }
       ]
     },
@@ -376,7 +414,7 @@
           "property": "cdi.Statistics.typeOfStatistic",
           "min": 0,
           "max": 1,
-          "type": "skos.Concept"
+          "type": "unions.ConceptOrTermOrString"
         },
         {
           "key": "cdif:statistic",
@@ -478,6 +516,156 @@
         }
       ]
     },
+    "cdi.TabularTextDataSet": {
+      "curie": "cdi:TabularTextDataSet",
+      "kind": "ordinary",
+      "typeValues": [
+        "cdi:TabularTextDataSet"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "cdif:arrayBase",
+          "property": "cdi.TabularTextDataSet.arrayBase",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Integer"
+        },
+        {
+          "key": "cdif:commentPrefix",
+          "property": "cdi.TabularTextDataSet.commentPrefix",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:delimiter",
+          "property": "cdi.TabularTextDataSet.delimiter",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:escapeCharacter",
+          "property": "cdi.TabularTextDataSet.escapeCharacter",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:hasHeader",
+          "property": "cdi.TabularTextDataSet.hasHeader",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "cdif:headerIsCaseSensitive",
+          "property": "cdi.TabularTextDataSet.headerIsCaseSensitive",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "cdif:headerRowCount",
+          "property": "cdi.TabularTextDataSet.headerRowCount",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Integer"
+        },
+        {
+          "key": "cdif:isDelimited",
+          "property": "cdi.TabularTextDataSet.isDelimited",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "cdif:isFixedWidth",
+          "property": "cdi.TabularTextDataSet.isFixedWidth",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "cdif:lineTerminator",
+          "property": "cdi.TabularTextDataSet.lineTerminator",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:nullSequence",
+          "property": "cdi.TabularTextDataSet.nullSequence",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:quoteCharacter",
+          "property": "cdi.TabularTextDataSet.quoteCharacter",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "cdif:skipBlankRows",
+          "property": "cdi.TabularTextDataSet.skipBlankRows",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "cdif:skipDataColumns",
+          "property": "cdi.TabularTextDataSet.skipDataColumns",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Integer"
+        },
+        {
+          "key": "cdif:skipInitialSpace",
+          "property": "cdi.TabularTextDataSet.skipInitialSpace",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "cdif:skipRows",
+          "property": "cdi.TabularTextDataSet.skipRows",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Integer"
+        },
+        {
+          "key": "cdif:tableDirection",
+          "property": "cdi.TabularTextDataSet.tableDirection",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.TableDirection"
+        },
+        {
+          "key": "cdif:textDirection",
+          "property": "cdi.TabularTextDataSet.textDirection",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.TextDirection"
+        },
+        {
+          "key": "cdif:treatConsecutiveDelimitersAsOne",
+          "property": "cdi.TabularTextDataSet.treatConsecutiveDelimitersAsOne",
+          "min": 0,
+          "max": 1,
+          "type": "prim:Boolean"
+        },
+        {
+          "key": "cdif:trim",
+          "property": "cdi.TabularTextDataSet.trim",
+          "min": 0,
+          "max": 1,
+          "type": "cdif.Trim"
+        }
+      ]
+    },
     "cdi.ValueAndConceptDescription": {
       "curie": "cdi:ValueAndConceptDescription",
       "kind": "ordinary",
@@ -560,13 +748,6 @@
       "identity": "optional",
       "properties": [
         {
-          "key": "cdif:identifier",
-          "property": "cdif.EnumerationDomain.identifier",
-          "min": 0,
-          "max": 1,
-          "type": "unions.IdentifierOrString"
-        },
-        {
           "key": "schema:name",
           "property": "cdif.EnumerationDomain.name",
           "min": 0,
@@ -576,13 +757,27 @@
         {
           "key": "cdif:references",
           "property": "cdif.EnumerationDomain.references",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "type": "skos.ConceptScheme"
         },
         {
           "key": "cdif:purpose",
           "property": "cdif.EnumerationDomain.purpose",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:identifier",
+          "property": "cdif.EnumerationDomain.identifier",
+          "min": 0,
+          "max": 1,
+          "type": "unions.IdentifierOrString"
+        },
+        {
+          "key": "schema:description",
+          "property": "cdif.EnumerationDomain.description",
           "min": 0,
           "max": 1,
           "type": "prim:String"
@@ -797,7 +992,7 @@
           "property": "cdif.PrimaryKey.isComposedOf",
           "min": 1,
           "max": "*",
-          "type": "unions.RepresentedOrInstanceVariableRef"
+          "type": "cdi.ComponentPosition"
         }
       ]
     },
@@ -924,6 +1119,86 @@
         }
       ]
     },
+    "cdif.VariableMeasured": {
+      "curie": "cdif:VariableMeasured",
+      "kind": "ordinary",
+      "typeValues": [
+        "schema:PropertyValue"
+      ],
+      "identity": "optional",
+      "properties": [
+        {
+          "key": "schema:name",
+          "property": "cdif.VariableMeasured.name",
+          "min": 1,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:description",
+          "property": "cdif.VariableMeasured.description",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:alternateName",
+          "property": "cdif.VariableMeasured.alternateName",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:propertyID",
+          "property": "cdif.VariableMeasured.propertyID",
+          "min": 0,
+          "max": "*",
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "schema:measurementTechnique",
+          "property": "cdif.VariableMeasured.measurementTechnique",
+          "min": 0,
+          "max": 1,
+          "type": "unions.ConceptOrTermOrString"
+        },
+        {
+          "key": "schema:unitText",
+          "property": "cdif.VariableMeasured.unitText",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:unitCode",
+          "property": "cdif.VariableMeasured.unitCode",
+          "min": 0,
+          "max": 1,
+          "type": "unions.DefinedTermOrString"
+        },
+        {
+          "key": "schema:minValue",
+          "property": "cdif.VariableMeasured.minValue",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.decimal"
+        },
+        {
+          "key": "schema:maxValue",
+          "property": "cdif.VariableMeasured.maxValue",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.decimal"
+        },
+        {
+          "key": "schema:url",
+          "property": "cdif.VariableMeasured.url",
+          "min": 0,
+          "max": 1,
+          "type": "unions.LabeledLinkOrURI"
+        }
+      ]
+    },
     "schema.DataDownload": {
       "curie": "schema:DataDownload",
       "kind": "ordinary",
@@ -984,13 +1259,11 @@
   "profileClasses": {
     "cdi.CategoryStatistics": "cdifDataDescription.CategoryStatistics",
     "cdi.DescriptorVariable": "cdifDataDescription.DescriptorVariable",
-    "cdi.InstanceVariable": "cdifDataDescription.InstanceVariable",
     "cdi.Statistics": "cdifDataDescription.Statistics",
     "cdif.TextMapping": "cdifDataDescription.TextMapping",
     "schema.Dataset": "cdifDataDescription.Dataset"
   },
   "profileUnions": {
-    "unions.ConceptOrTermOrString": "cdifDataDescription.ConceptOrTermOrString",
     "unions.VariableMeasuredOrInstanceVariable": "cdifDataDescription.VariableMeasuredOrInstanceVariable"
   },
   "rules": [
@@ -999,6 +1272,7 @@
     "recDDPhysicalMappingFormatsInstanceVariable",
     "recDDSentinelValueDomainDisplayLabel",
     "recDDSubstantiveValueDomainDisplayLabel",
+    "recDDVariableMeasuredPropertyID",
     "ruleDD01",
     "ruleDD02",
     "ruleDD03",
@@ -1009,12 +1283,16 @@
     "ruleDD08",
     "ruleDD09",
     "ruleDD10",
+    "ruleDD11",
     "ruleDD12",
+    "ruleDD13",
+    "ruleDD14",
     "ruleDDConformance"
   ],
   "entryReach": [
     "cdi.AttributeComponent",
     "cdi.CategoryStatistics",
+    "cdi.ComponentPosition",
     "cdi.DescriptorValueDomain",
     "cdi.DescriptorVariable",
     "cdi.DimensionComponent",
@@ -1050,9 +1328,9 @@
     "cdif.TextMapping",
     "cdif.VariableMeasured",
     "common.LanguageTaggedValue",
+    "dcat.Role",
     "dqv.QualityMeasurement",
     "prov.Activity",
-    "prov.Entity",
     "schema.Action",
     "schema.AssessAction",
     "schema.ConsumeAction",
@@ -1080,6 +1358,7 @@
     "schema.PropertyValueSpecification",
     "schema.QuantitativeValue",
     "schema.SearchAction",
+    "schema.Thing",
     "schema.TransferAction",
     "schema.UpdateAction",
     "schema.WebAPI",

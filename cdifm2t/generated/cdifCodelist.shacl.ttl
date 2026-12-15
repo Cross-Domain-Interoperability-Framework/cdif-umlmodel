@@ -17,10 +17,10 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 
-<https://w3id.org/cdif/codelist/1.1/shapes> a owl:Ontology ;
-    rdfs:label "CDIF Codelist 1.1 - shapes" .
+<https://w3id.org/cdif/codelist/2.0/shapes> a owl:Ontology ;
+    rdfs:label "CDIF Codelist 2.0 - shapes" .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#cdif_CatalogRecord> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#cdif_CatalogRecord> a sh:NodeShape ;
     sh:name "CatalogRecord" ;
     sh:description """This is the class used to provide information about the metadata record itself.
 
@@ -28,7 +28,7 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:nodeKind sh:IRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> a sh:NodeShape ;
     sh:name "Identifier" ;
     sh:description """Identifier of a component or variable in a global context.
 
@@ -36,7 +36,23 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:nodeKind sh:BlankNode ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_ContactPoint> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#cdif_LabeledLink> a sh:NodeShape ;
+    sh:name "LabeledLink" ;
+    sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] .
+
+<https://w3id.org/cdif/codelist/2.0/shapes#dcat_Role> a sh:NodeShape ;
+    sh:name "Role" ;
+    sh:description "A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Class:Role)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue dcat:Role ] .
+
+<https://w3id.org/cdif/codelist/2.0/shapes#dcat_Role-target> a sh:NodeShape ;
+    sh:targetClass dcat:Role ;
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#dcat_Role> .
+
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_ContactPoint> a sh:NodeShape ;
     sh:name "ContactPoint" ;
     sh:description """Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.
 
@@ -44,61 +60,61 @@ A contact point&#x2014;for example, a Customer Complaints department. [schema.or
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:ContactPoint ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_ContactPoint-target> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_ContactPoint-target> a sh:NodeShape ;
     sh:targetClass schema:ContactPoint ;
-    sh:node <https://w3id.org/cdif/codelist/1.1/shapes#schema_ContactPoint> .
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#schema_ContactPoint> .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_DataCatalog> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_DataCatalog> a sh:NodeShape ;
     sh:name "DataCatalog" ;
     sh:description """An accessible collection of data. The data might be metadata (about other resources) or datasets.
 
 A collection of datasets. [schema.org: https://schema.org/DataCatalog]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:DataCatalog ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] ) ] ] ) ] .
+    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_DataCatalog-target> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_DataCatalog-target> a sh:NodeShape ;
     sh:targetClass schema:DataCatalog ;
-    sh:node <https://w3id.org/cdif/codelist/1.1/shapes#schema_DataCatalog> .
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#schema_DataCatalog> .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_DefinedTerm> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_DefinedTerm> a sh:NodeShape ;
     sh:name "DefinedTerm" ;
     sh:description """A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.
 
 A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:DefinedTerm ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] ) ] ] ) ] .
+    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_DefinedTerm-target> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_DefinedTerm-target> a sh:NodeShape ;
     sh:targetClass schema:DefinedTerm ;
-    sh:node <https://w3id.org/cdif/codelist/1.1/shapes#schema_DefinedTerm> .
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#schema_DefinedTerm> .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_Organization> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_Organization> a sh:NodeShape ;
     sh:name "Organization" ;
     sh:description "An organization such as a school, NGO, corporation, club, etc. [schema.org: https://schema.org/Organization]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Organization ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] ) ] ] ) ] .
+    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_Organization-target> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_Organization-target> a sh:NodeShape ;
     sh:targetClass schema:Organization ;
-    sh:node <https://w3id.org/cdif/codelist/1.1/shapes#schema_Organization> .
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#schema_Organization> .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_Person> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_Person> a sh:NodeShape ;
     sh:name "Person" ;
     sh:description """Object representing a person.
 
 A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Person]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Person ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] ) ] ] ) ] .
+    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#schema_Person-target> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#schema_Person-target> a sh:NodeShape ;
     sh:targetClass schema:Person ;
-    sh:node <https://w3id.org/cdif/codelist/1.1/shapes#schema_Person> .
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#schema_Person> .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#skos_Concept> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#skos_Concept> a sh:NodeShape ;
     sh:name "Concept" ;
     sh:description """SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.
 
@@ -113,10 +129,10 @@ Relates a resource (for example a concept) to a concept scheme in which it is in
 A statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path skos:broader ; sh:name "skos:broader" ; sh:description """Broader (parent) concepts. Any concept that is the target of skos:narrower on another concept must declare skos:broader pointing back. See Bidirectional hierarchy below. Each item is {"@id": "parent-concept-uri"}.
 
-Relates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]""" ; sh:nodeKind sh:IRI ] ;
+Relates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path skos:narrower ; sh:name "skos:narrower" ; sh:description """Narrower (child) concepts. If present, each inline child concept must have skos:broader pointing back to this concept. Items can be full inline concept objects (for building the JSON tree) or {"@id": "child-uri"} references.
 
-Relates a concept to a concept that is more specific in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrower]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] ;
+Relates a concept to a concept that is more specific in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrower]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path skos:altLabel ; sh:name "skos:altLabel" ; sh:description """Alternative labels.
 
 An alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
@@ -129,13 +145,33 @@ Relates a concept to the concept scheme that it is a top level concept of. [SKOS
     sh:property [ sh:path skos:prefLabel ; sh:name "skos:prefLabel" ; sh:description """Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).
 
 The preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]""" ; sh:minCount 1 ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path skos:notation ; sh:name "skos:notation" ; sh:description "Narrowed in cdifCodelist: [1..1] String (Universe: [0..*] String)." ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+    sh:property [ sh:path skos:notation ; sh:name "skos:notation" ; sh:description "Narrowed in cdifCodelist: [1..1] String (Universe: [0..*] String)." ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path skos:scopeNote ; sh:name "skos:scopeNote" ; sh:description """A note that helps to clarify the meaning or the use of a concept.
 
-<https://w3id.org/cdif/codelist/1.1/shapes#skos_Concept-target> a sh:NodeShape ;
+A note that helps to clarify the meaning and/or the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#scopeNote]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path skos:changeNote ; sh:name "skos:changeNote" ; sh:description """A note about a modification to a concept.
+
+A note about a modification to a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#changeNote]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path skos:editorialNote ; sh:name "skos:editorialNote" ; sh:description """A note for an editor, translator or maintainer of the vocabulary.
+
+A note for an editor, translator or maintainer of the vocabulary. [SKOS 2009: http://www.w3.org/2004/02/skos/core#editorialNote]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path skos:historyNote ; sh:name "skos:historyNote" ; sh:description """A note about the past state, use or meaning of a concept.
+
+A note about the past state/use/meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#historyNote]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path skos:broadMatch ; sh:name "skos:broadMatch" ; sh:description "skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broadMatch]" ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path skos:closeMatch ; sh:name "skos:closeMatch" ; sh:description """skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of "compound errors" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property. [SKOS 2009: http://www.w3.org/2004/02/skos/core#closeMatch]""" ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path skos:exactMatch ; sh:name "skos:exactMatch" ; sh:description "skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch. [SKOS 2009: http://www.w3.org/2004/02/skos/core#exactMatch]" ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path skos:narrowMatch ; sh:name "skos:narrowMatch" ; sh:description "skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrowMatch]" ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path skos:relatedMatch ; sh:name "skos:relatedMatch" ; sh:description "skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#relatedMatch]" ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path skos:related ; sh:name "skos:related" ; sh:description "Relates a concept to a concept with which there is an associative semantic relationship. [SKOS 2009: http://www.w3.org/2004/02/skos/core#related]" ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] ;
+    sh:property [ sh:path skos:example ; sh:name "skos:example" ; sh:description "An example of the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#example]" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path skos:hiddenLabel ; sh:name "skos:hiddenLabel" ; sh:description "A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hiddenLabel]" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] .
+
+<https://w3id.org/cdif/codelist/2.0/shapes#skos_Concept-target> a sh:NodeShape ;
     sh:targetClass skos:Concept ;
-    sh:node <https://w3id.org/cdif/codelist/1.1/shapes#skos_Concept> .
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#skos_Concept> .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#skos_ConceptScheme> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#skos_ConceptScheme> a sh:NodeShape ;
     sh:name "ConceptScheme" ;
     sh:description """The root object representing the concept scheme.
 
@@ -147,14 +183,14 @@ A set of concepts, optionally including statements about semantic relationships 
 The preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]""" ; sh:minCount 1 ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path skos:hasTopConcept ; sh:name "skos:hasTopConcept" ; sh:description """Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.
 
-Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]""" ; sh:minCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] ;
-    sh:property [ sh:path schema:identifier ; sh:name "schema:identifier" ; sh:description "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_Identifier> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]""" ; sh:minCount 1 ; sh:node <https://w3id.org/cdif/codelist/2.0/shapes#skos_Concept> ] ;
+    sh:property [ sh:path schema:identifier ; sh:name "schema:identifier" ; sh:description "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:dateModified ; sh:name "schema:dateModified" ; sh:description "The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:datatype xsd:gYear ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:gYearMonth ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:name "schema:license" ; sh:description "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:name "schema:conditionsOfAccess" ; sh:description """Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]""" ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path schema:license ; sh:name "schema:license" ; sh:description "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ; sh:name "schema:conditionsOfAccess" ; sh:description """Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]""" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ;
     sh:property [ sh:path schema:creator ; sh:maxCount 1 ] ;
-    sh:property [ sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:name "schema:creator" ; sh:description "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
+    sh:property [ sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:name "schema:creator" ; sh:description "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/codelist/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path skos:definition ; sh:name "skos:definition" ; sh:description """Formal definition of this concept.
 
 A statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
@@ -164,44 +200,50 @@ An alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/
     sh:property [ sh:path skos:note ; sh:name "skos:note" ; sh:description """General note.
 
 A general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path schema:subjectOf ; sh:name "schema:subjectOf" ; sh:description "A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/codelist/1.1/shapes#cdif_CatalogRecord> ] [ sh:nodeKind sh:IRI ] ) ] .
+    sh:property [ sh:path schema:subjectOf ; sh:name "schema:subjectOf" ; sh:description "Narrowed in cdifCodelist: [1..1] CatalogRecord (Universe: [0..1] CatalogRecord)." ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/codelist/2.0/shapes#cdif_CatalogRecord> ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#skos_ConceptScheme-target> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#skos_ConceptScheme-target> a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
-    sh:node <https://w3id.org/cdif/codelist/1.1/shapes#skos_ConceptScheme> .
+    sh:node <https://w3id.org/cdif/codelist/2.0/shapes#skos_ConceptScheme> .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#ruleCL01> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#recCLConceptDefinition> a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:severity sh:Warning ;
+    sh:message "skos:definition is recommended on skos:Concept in cdifCodelist: a record without it gets a warning (D56)." ;
+    sh:property [ sh:severity sh:Warning ; sh:message "skos:definition is recommended on skos:Concept in cdifCodelist: a record without it gets a warning (D56)." ; sh:path skos:definition ; sh:minCount 1 ] .
+
+<https://w3id.org/cdif/codelist/2.0/shapes#ruleCL01> a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
     sh:severity sh:Violation ;
     sh:message "R-CL-01: A codelist needs a licence or conditions of access (schema anyOf required license | conditionsOfAccess)." ;
     sh:or ( [ sh:property [ sh:path schema:license ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:conditionsOfAccess ; sh:minCount 1 ] ] ) .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#ruleCL02> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#ruleCL02> a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:severity sh:Violation ;
     sh:message "R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted)." ;
     sh:property [ sh:severity sh:Violation ; sh:message "R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted)." ; sh:path [ sh:inversePath skos:broader ] ; sh:equals skos:narrower ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#ruleCL03> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#ruleCL03> a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:severity sh:Violation ;
     sh:message "R-CL-03: At most one prefLabel per language on a concept (Codelist IG)." ;
     sh:property [ sh:severity sh:Violation ; sh:message "R-CL-03: At most one prefLabel per language on a concept (Codelist IG)." ; sh:path skos:prefLabel ; sh:uniqueLang true ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#ruleCL04> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#ruleCL04> a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
     sh:severity sh:Violation ;
     sh:message "R-CL-04: At most one prefLabel per language on the codelist." ;
     sh:property [ sh:severity sh:Violation ; sh:message "R-CL-04: At most one prefLabel per language on the codelist." ; sh:path skos:prefLabel ; sh:uniqueLang true ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#ruleCL05> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#ruleCL05> a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:severity sh:Violation ;
     sh:message "R-CL-05: A concept is not its own broader concept." ;
     sh:sparql [ a sh:SPARQLConstraint ; sh:message "R-CL-05: A concept is not its own broader concept." ; sh:select """SELECT $this WHERE { $this <http://www.w3.org/2004/02/skos/core#broader> $this . }""" ] .
 
-<https://w3id.org/cdif/codelist/1.1/shapes#ruleCLConformance> a sh:NodeShape ;
+<https://w3id.org/cdif/codelist/2.0/shapes#ruleCLConformance> a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
     sh:severity sh:Violation ;
     sh:message "A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/codelist/1.1> ] .
+    sh:property [ sh:severity sh:Violation ; sh:message "A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/codelist/2.0> ] .

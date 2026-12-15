@@ -1,8 +1,8 @@
 {
   "profile": "cdifCodelist",
   "title": "CDIF Codelist",
-  "conformsTo": "https://w3id.org/cdif/codelist/1.1",
-  "modelRelease": "1.1",
+  "conformsTo": "https://w3id.org/cdif/codelist/2.0",
+  "modelRelease": "2.0",
   "roots": [
     "skos.ConceptScheme"
   ],
@@ -83,6 +83,90 @@
           "max": 1,
           "type": "prim:String",
           "narrowedBy": "cdifCodelist.Concept.notation"
+        },
+        {
+          "key": "skos:broadMatch",
+          "property": "skos.Concept.broadMatch",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "skos:closeMatch",
+          "property": "skos.Concept.closeMatch",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "skos:exactMatch",
+          "property": "skos.Concept.exactMatch",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "skos:narrowMatch",
+          "property": "skos.Concept.narrowMatch",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "skos:relatedMatch",
+          "property": "skos.Concept.relatedMatch",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "skos:related",
+          "property": "skos.Concept.related",
+          "min": 0,
+          "max": "*",
+          "type": "skos.Concept"
+        },
+        {
+          "key": "skos:changeNote",
+          "property": "skos.Concept.changeNote",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:editorialNote",
+          "property": "skos.Concept.editorialNote",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:historyNote",
+          "property": "skos.Concept.historyNote",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:scopeNote",
+          "property": "skos.Concept.scopeNote",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:example",
+          "property": "skos.Concept.example",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
+        },
+        {
+          "key": "skos:hiddenLabel",
+          "property": "skos.Concept.hiddenLabel",
+          "min": 0,
+          "max": "*",
+          "type": "unions.LangStringOrString"
         }
       ]
     },
@@ -127,14 +211,14 @@
           "property": "skos.ConceptScheme.license",
           "min": 0,
           "max": "*",
-          "type": "unions.ResourceOrString"
+          "type": "unions.LabeledLinkOrString"
         },
         {
           "key": "schema:conditionsOfAccess",
           "property": "skos.ConceptScheme.conditionsOfAccess",
           "min": 0,
           "max": "*",
-          "type": "prim:String"
+          "type": "unions.LabeledLinkOrString"
         },
         {
           "key": "schema:url",
@@ -174,18 +258,21 @@
         {
           "key": "schema:subjectOf",
           "property": "skos.ConceptScheme.subjectOf",
-          "min": 0,
+          "min": 1,
           "max": 1,
-          "type": "cdif.CatalogRecord"
+          "type": "cdif.CatalogRecord",
+          "narrowedBy": "cdifCodelist.ConceptScheme.subjectOf"
         }
       ]
     }
   },
   "profileClasses": {
-    "skos.Concept": "cdifCodelist.Concept"
+    "skos.Concept": "cdifCodelist.Concept",
+    "skos.ConceptScheme": "cdifCodelist.ConceptScheme"
   },
   "profileUnions": {},
   "rules": [
+    "recCLConceptDefinition",
     "ruleCL01",
     "ruleCL02",
     "ruleCL03",
@@ -196,7 +283,9 @@
   "entryReach": [
     "cdif.CatalogRecord",
     "cdif.Identifier",
+    "cdif.LabeledLink",
     "common.LanguageTaggedValue",
+    "dcat.Role",
     "schema.ContactPoint",
     "schema.DataCatalog",
     "schema.DefinedTerm",

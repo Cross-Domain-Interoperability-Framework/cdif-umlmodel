@@ -1,29 +1,166 @@
-============================= test session starts ==============================
-platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0
-rootdir: /home/claude/run/cdifm2t
-configfile: pyproject.toml
-testpaths: tests
-plugins: anyio-4.15.1, platformdirs-4.13.5
-collected 398 items
+........................................................................ [ 17%]
+...............................FF....................................... [ 34%]
+........................................................................ [ 51%]
+........................................................................ [ 69%]
+........................................................................ [ 86%]
+.........................................................                [100%]
+================================== FAILURES ===================================
+______________________________ test_mypy_strict _______________________________
 
-tests/test_artifacts.py ................................................ [ 12%]
-................                                                         [ 16%]
-tests/test_compare_1_1.py ..                                             [ 16%]
-tests/test_determinism.py ..                                             [ 17%]
-tests/test_entry_points.py ................                              [ 21%]
-tests/test_independence.py ..                                            [ 21%]
-tests/test_profiles.py ..............                                    [ 25%]
-tests/test_pydantic.py ..........................................        [ 35%]
-tests/test_reader.py ......                                              [ 37%]
-tests/test_reports.py .......                                            [ 38%]
-tests/test_resolve.py ........................                           [ 44%]
-tests/test_rule_fixtures.py ............................................ [ 56%]
-........................................................................ [ 74%]
-........................................................................ [ 92%]
-................                                                         [ 96%]
-tests/test_rule_grammar.py ..                                            [ 96%]
-tests/test_rules.py ........                                             [ 98%]
-tests/test_text.py .....                                                 [100%]
+pkg = WindowsPath('C:/Users/smrTu/AppData/Local/Temp/pytest-of-smrTu/pytest-206/py0')
 
-- generated xml file: /home/claude/run/cdifm2t/generated/test-results/pytest-junit.xml -
-======================= 398 passed in 145.19s (0:02:25) ========================
+    def test_mypy_strict(pkg):                                            # PY-09, Q-11, PY-16 (no model_json_schema)
+        assert not any('model_json_schema' in p.read_text() for p in (pkg / 'cdif_models').glob('*.py'))
+        r = subprocess.run(check=False, args=[sys.executable, '-m', 'mypy', '--strict', '--config-file', 'pyproject.toml', 'cdif_models'],
+                           cwd=pkg, capture_output=True, text=True)
+>       assert r.returncode == 0, r.stdout[-3000:]
+E       AssertionError: 
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['C:\\Python312\\python.exe', '-m', 'mypy', '--strict', '--config-file', 'pyproject.toml', 'cdif_models'], returncode=1, stdout='', stderr='C:\\Python312\\python.exe: No module named mypy\n').returncode
+
+tests\test_pydantic.py:53: AssertionError
+__________________________________ test_ruff __________________________________
+
+pkg = WindowsPath('C:/Users/smrTu/AppData/Local/Temp/pytest-of-smrTu/pytest-206/py0')
+
+    def test_ruff(pkg):                                                   # PY-09, Q-11
+>       r = subprocess.run(check=False, args=['ruff', 'check', '--no-cache', '--config', 'pyproject.toml', 'cdif_models'], cwd=pkg,
+                           capture_output=True, text=True)
+
+tests\test_pydantic.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Python312\Lib\subprocess.py:548: in run
+    with Popen(*popenargs, **kwargs) as process:
+C:\Python312\Lib\subprocess.py:1026: in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <Popen: returncode: None args: ['ruff', 'check', '--no-cache', '--config', '...>
+args = 'ruff check --no-cache --config pyproject.toml cdif_models'
+executable = None, preexec_fn = None, close_fds = False, pass_fds = ()
+cwd = 'C:\\Users\\smrTu\\AppData\\Local\\Temp\\pytest-of-smrTu\\pytest-206\\py0'
+env = None, startupinfo = <subprocess.STARTUPINFO object at 0x000002D0AFC43950>
+creationflags = 0, shell = False, p2cread = Handle(1092), p2cwrite = -1
+c2pread = 11, c2pwrite = Handle(888), errread = 12, errwrite = Handle(1048)
+unused_restore_signals = True, unused_gid = None, unused_gids = None
+unused_uid = None, unused_umask = -1, unused_start_new_session = False
+unused_process_group = -1
+
+    def _execute_child(self, args, executable, preexec_fn, close_fds,
+                       pass_fds, cwd, env,
+                       startupinfo, creationflags, shell,
+                       p2cread, p2cwrite,
+                       c2pread, c2pwrite,
+                       errread, errwrite,
+                       unused_restore_signals,
+                       unused_gid, unused_gids, unused_uid,
+                       unused_umask,
+                       unused_start_new_session, unused_process_group):
+        """Execute program (MS Windows version)"""
+    
+        assert not pass_fds, "pass_fds not supported on Windows."
+    
+        if isinstance(args, str):
+            pass
+        elif isinstance(args, bytes):
+            if shell:
+                raise TypeError('bytes args is not allowed on Windows')
+            args = list2cmdline([args])
+        elif isinstance(args, os.PathLike):
+            if shell:
+                raise TypeError('path-like args is not allowed when '
+                                'shell is true')
+            args = list2cmdline([args])
+        else:
+            args = list2cmdline(args)
+    
+        if executable is not None:
+            executable = os.fsdecode(executable)
+    
+        # Process startup details
+        if startupinfo is None:
+            startupinfo = STARTUPINFO()
+        else:
+            # bpo-34044: Copy STARTUPINFO since it is modified above,
+            # so the caller can reuse it multiple times.
+            startupinfo = startupinfo.copy()
+    
+        use_std_handles = -1 not in (p2cread, c2pwrite, errwrite)
+        if use_std_handles:
+            startupinfo.dwFlags |= _winapi.STARTF_USESTDHANDLES
+            startupinfo.hStdInput = p2cread
+            startupinfo.hStdOutput = c2pwrite
+            startupinfo.hStdError = errwrite
+    
+        attribute_list = startupinfo.lpAttributeList
+        have_handle_list = bool(attribute_list and
+                                "handle_list" in attribute_list and
+                                attribute_list["handle_list"])
+    
+        # If we were given an handle_list or need to create one
+        if have_handle_list or (use_std_handles and close_fds):
+            if attribute_list is None:
+                attribute_list = startupinfo.lpAttributeList = {}
+            handle_list = attribute_list["handle_list"] = \
+                list(attribute_list.get("handle_list", []))
+    
+            if use_std_handles:
+                handle_list += [int(p2cread), int(c2pwrite), int(errwrite)]
+    
+            handle_list[:] = self._filter_handle_list(handle_list)
+    
+            if handle_list:
+                if not close_fds:
+                    warnings.warn("startupinfo.lpAttributeList['handle_list'] "
+                                  "overriding close_fds", RuntimeWarning)
+    
+                # When using the handle_list we always request to inherit
+                # handles but the only handles that will be inherited are
+                # the ones in the handle_list
+                close_fds = False
+    
+        if shell:
+            startupinfo.dwFlags |= _winapi.STARTF_USESHOWWINDOW
+            startupinfo.wShowWindow = _winapi.SW_HIDE
+            if not executable:
+                # gh-101283: without a fully-qualified path, before Windows
+                # checks the system directories, it first looks in the
+                # application directory, and also the current directory if
+                # NeedCurrentDirectoryForExePathW(ExeName) is true, so try
+                # to avoid executing unqualified "cmd.exe".
+                comspec = os.environ.get('ComSpec')
+                if not comspec:
+                    system_root = os.environ.get('SystemRoot', '')
+                    comspec = os.path.join(system_root, 'System32', 'cmd.exe')
+                    if not os.path.isabs(comspec):
+                        raise FileNotFoundError('shell not found: neither %ComSpec% nor %SystemRoot% is set')
+                if os.path.isabs(comspec):
+                    executable = comspec
+            else:
+                comspec = executable
+    
+            args = '{} /c "{}"'.format (comspec, args)
+    
+        if cwd is not None:
+            cwd = os.fsdecode(cwd)
+    
+        sys.audit("subprocess.Popen", executable, args, cwd, env)
+    
+        # Start the process
+        try:
+>           hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                                     # no special security
+                                     None, None,
+                                     int(not close_fds),
+                                     creationflags,
+                                     env,
+                                     cwd,
+                                     startupinfo)
+E                                    FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+C:\Python312\Lib\subprocess.py:1538: FileNotFoundError
+- generated xml file: C:\GithubC\CDIF\cdif-umlmodel\cdifm2t\generated\test-results\pytest-junit.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_pydantic.py::test_mypy_strict - AssertionError: 
+FAILED tests/test_pydantic.py::test_ruff - FileNotFoundError: [WinError 2] Th...
+2 failed, 415 passed in 171.42s (0:02:51)

@@ -1,4 +1,4 @@
-"""CDIF profile cdifCore (https://w3id.org/cdif/core/1.1): Pydantic models generated from the resolved workbook model; do not edit.
+"""CDIF profile cdifCore (https://w3id.org/cdif/core/2.0): Pydantic models generated from the resolved workbook model; do not edit.
 
 Open (D82 (3)): properties the profile does not select are kept as extra fields. A record of this profile must also
 satisfy the profiles it depends on (none); validate it with each of their modules
@@ -6,7 +6,7 @@ satisfy the profiles it depends on (none); validate it with each of their module
 
 Rules evaluated: violations raise ValidationError, warnings issue CdifRuleWarning (D84 (8)).
 Rules not evaluated on the JSON document (graph only, or needing the entry point):
-  none
+  R-CORE-15 on schema:DataDownload: inverse path or this (graph only)
 """
 from __future__ import annotations
 import warnings
@@ -19,14 +19,13 @@ except ImportError:
     import cdif_runtime as rt
 
 PROFILE = 'cdifCore'
-CONFORMS_TO = 'https://w3id.org/cdif/core/1.1'
+CONFORMS_TO = 'https://w3id.org/cdif/core/2.0'
 DEPENDS_ON = ()
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
 Decimal = Union[StrictInt, StrictFloat]
 Email = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$')]
 HexBinary = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^([0-9A-Fa-f]{2})*$')]
-HttpUrl = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^https?://[^\\s]+$'), AfterValidator(rt.base_pattern('^\\S*$'))]
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
 XsdAnyURI = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^\\S*$')]
 XsdDate = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
@@ -90,8 +89,18 @@ class CdifContributor(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    roleName: Union[SchemaDefinedTerm, NonEmpty] = Field(alias='schema:roleName', description="Source definition: A role played, performed or filled by a person or organization. For example, the team of creators for a comic book might fill the roles named 'inker', 'penciller', and 'letterer'; or an athlete in a SportsTeam might play in the position named 'Quarterback'. [schema.org: https://schema.org/roleName]")
-    contributor: Union[SchemaPerson, rt.IdRef, SchemaOrganization] = Field(alias='schema:contributor', description='Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]')
+    roleName: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='schema:roleName', description="Source definition: A role played, performed or filled by a person or organization. For example, the team of creators for a comic book might fill the roles named 'inker', 'penciller', and 'letterer'; or an athlete in a SportsTeam might play in the position named 'Quarterback'. [schema.org: https://schema.org/roleName]")
+    contributor: Optional[Union[SchemaPerson, rt.IdRef, SchemaOrganization]] = Field(None, alias='schema:contributor', description='Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]')
+    agent: Optional[Union[SchemaPerson, rt.IdRef, SchemaOrganization]] = Field(None, alias='schema:agent', description='Source definition: The direct performer or driver of the action (animate or inanimate). E.g. *John* wrote a book. [schema.org: https://schema.org/agent]')
+    participant: Optional[Union[SchemaPerson, rt.IdRef, SchemaOrganization]] = Field(None, alias='schema:participant', description='Source definition: Other co-agents that participated in the action indirectly. E.g. John wrote a book with *Steve*. [schema.org: https://schema.org/participant]')
+
+    @model_validator(mode='after')
+    def _rule_R_CORE_12(self):
+        """[violation] R-CORE-12: A Role names its agent with schema:contributor, schema:agent or schema:participant."""
+        n = rt.raw(self)
+        if not ((rt.present(n, 'schema:contributor')) or (rt.present(n, 'schema:agent')) or (rt.present(n, 'schema:participant'))):
+            rt.report('R-CORE-12', 'violation', 'R-CORE-12: A Role names its agent with schema:contributor, schema:agent or schema:participant.')
+        return self
 
 
 class CdifIdentifier(rt.CdifNode):
@@ -105,7 +114,7 @@ class CdifIdentifier(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'forbidden'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     value: Optional[NonEmpty] = Field(None, alias='schema:value', description="Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
-    url: Optional[HttpUrl] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     propertyID: Optional[Union[rt.IdRef, NonEmpty]] = Field(None, alias='schema:propertyID', description='Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
 
     @model_validator(mode='after')
@@ -141,9 +150,11 @@ class CdifLabeledLink(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    url: HttpUrl = Field(alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
+    hadRole: Optional[Union[DcatRole, SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='dcat:hadRole', description='The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole).')
+    relation: Optional[Union[rt.IdRef, XsdAnyURI]] = Field(None, alias='dcterms:relation', description='Source definition: A related resource. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/relation]')
 
 
 class CdifLinkEntryPoint(rt.CdifNode):
@@ -157,9 +168,9 @@ class CdifLinkEntryPoint(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    encodingFormat: Optional[NonEmpty] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+    encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    url: HttpUrl = Field(alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: XsdAnyURI = Field(alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
 
 
 class ProvActivity(rt.CdifNode):
@@ -170,7 +181,7 @@ class ProvActivity(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    used: Optional[Annotated[List[Union[ProvEntity, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='prov:used', description='Source definition: (definition of the qualified class prov:Usage) Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity. [PROV-O 2013: http://www.w3.org/ns/prov#used]')
+    used: Optional[Annotated[List[Union[rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='prov:used', description='Source definition: (definition of the qualified class prov:Usage) Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity. [PROV-O 2013: http://www.w3.org/ns/prov#used]')
 
     @model_validator(mode='after')
     def _rule_recCOREActivityUsed(self):
@@ -192,7 +203,7 @@ class SchemaAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -207,7 +218,7 @@ class SchemaAssessAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -222,7 +233,7 @@ class SchemaConsumeAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -237,7 +248,16 @@ class SchemaContactPoint(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    email: Email = Field(alias='schema:email', description='Source definition: Email address. [schema.org: https://schema.org/email]')
+    email: Optional[Email] = Field(None, alias='schema:email', description='Source definition: Email address. [schema.org: https://schema.org/email]')
+    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+
+    @model_validator(mode='after')
+    def _rule_R_CORE_13(self):
+        """[violation] R-CORE-13: A contact point gives an email address or a contact web page, or both."""
+        n = rt.raw(self)
+        if not ((rt.present(n, 'schema:email')) or (rt.present(n, 'schema:url'))):
+            rt.report('R-CORE-13', 'violation', 'R-CORE-13: A contact point gives an email address or a contact web page, or both.')
+        return self
 
 
 class SchemaControlAction(rt.CdifNode):
@@ -251,7 +271,7 @@ class SchemaControlAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -266,7 +286,7 @@ class SchemaCreateAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -282,8 +302,8 @@ class SchemaDataCatalog(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    url: Optional[HttpUrl] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
-    identifier: Optional[Union[CdifIdentifier, XsdAnyURI]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
 
 
 class SchemaDataDownload(rt.CdifNode):
@@ -297,7 +317,7 @@ class SchemaDataDownload(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    contentUrl: XsdAnyURI = Field(alias='schema:contentUrl', description='Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
+    contentUrl: Optional[XsdAnyURI] = Field(None, alias='schema:contentUrl', description='Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]\n\nProfile note (cdifCore): String to identify this download option in user interface')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]\n\nProfile note (cdifCore): string providing information to document this download option in user interface')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]\n\nProfile note (cdifCore): Identifier for format from a registry')
@@ -305,6 +325,9 @@ class SchemaDataDownload(rt.CdifNode):
     conformsTo: Optional[Annotated[List[rt.IdRef], AfterValidator(rt.unique)]] = Field(None, alias='dcterms:conformsTo', description="Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.\n\nSource definition: An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]")
     provider: Optional[Annotated[List[Union[SchemaPerson, rt.IdRef, SchemaOrganization]], AfterValidator(rt.unique)]] = Field(None, alias='schema:provider', description='Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]')
     contentSize: Optional[NonEmpty] = Field(None, alias='schema:contentSize', description='Source definition: File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]')
+    additionalType: Optional[Annotated[List[Union[SchemaDefinedTerm, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:additionalType', description='Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
+    width: Optional[SchemaQuantitativeValue] = Field(None, alias='schema:width', description='Source definition: The width of the item. [schema.org: https://schema.org/width]')
+    height: Optional[SchemaQuantitativeValue] = Field(None, alias='schema:height', description='Source definition: The height of the item. [schema.org: https://schema.org/height]')
 
 
 class SchemaDataset(rt.CdifNode):
@@ -319,10 +342,10 @@ class SchemaDataset(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    identifier: Union[CdifIdentifier, XsdAnyURI] = Field(alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    identifier: Union[CdifIdentifier, NonEmpty] = Field(alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     dateModified: Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime] = Field(alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     conditionsOfAccess: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:conditionsOfAccess', description='Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
-    license: Optional[Union[CdifLabeledLink, rt.IdRef, NonEmpty]] = Field(None, alias='schema:license', description='Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
+    license: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:license', description='Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     subjectOf: CdifCatalogRecord = Field(alias='schema:subjectOf', description='Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
@@ -334,7 +357,7 @@ class SchemaDataset(rt.CdifNode):
     datePublished: Optional[Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime]] = Field(None, alias='schema:datePublished', description='Source definition: Date of first publication or broadcast. For example the date a CreativeWork was broadcast or a Certification was issued. [schema.org: https://schema.org/datePublished]')
     relatedLink: Optional[Annotated[List[SchemaLinkRole], AfterValidator(rt.unique)]] = Field(None, alias='schema:relatedLink', description='Source definition: A link related to this web page, for example to other related web pages. [schema.org: https://schema.org/relatedLink]')
     publishingPrinciples: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:publishingPrinciples', description='Source definition: The publishingPrinciples property indicates (typically via URL) a document describing the editorial principles of an Organization (or individual, e.g. a Person writing a blog) that relate to their activities as a publisher, e.g. ethics or diversity policies. When applied to a CreativeWork (e.g. NewsArticle) the principles are those of the party primarily responsible for the creation of the CreativeWork. While such policies are most typically expressed in natural language, sometimes related information (e.g. indicating a funder) can be expressed using schema.org terminology. [schema.org: https://schema.org/publishingPrinciples]')
-    keywords: Optional[Annotated[List[Union[SchemaDefinedTerm, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:keywords', description='Source definition: Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]')
+    keywords: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:keywords', description='Source definition: Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]')
     creator: Optional[Annotated[rt.ListOf[Union[SchemaPerson, rt.IdRef, SchemaOrganization]], AfterValidator(rt.list_len(0, None))]] = Field(None, alias='schema:creator', description='Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
     contributor: Optional[Annotated[List[Union[SchemaPerson, rt.IdRef, SchemaOrganization, CdifContributor]], AfterValidator(rt.unique)]] = Field(None, alias='schema:contributor', description='Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]')
     publisher: Optional[Union[SchemaPerson, rt.IdRef, SchemaOrganization]] = Field(None, alias='schema:publisher', description='Source definition: The publisher of the article in question. [schema.org: https://schema.org/publisher]')
@@ -363,7 +386,7 @@ class SchemaDataset(rt.CdifNode):
     def _rule_R_CORE_08(self):
         """[violation] R-CORE-08: The catalog record declares conformance to CDIF Core."""
         n = rt.raw(self)
-        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/core/1.1', 'cdif:core/1.1')))):
+        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/core/2.0', 'cdif:core/2.0')))):
             rt.report('R-CORE-08', 'violation', 'R-CORE-08: The catalog record declares conformance to CDIF Core.')
         return self
 
@@ -381,6 +404,14 @@ class SchemaDataset(rt.CdifNode):
         n = rt.raw(self)
         if not (rt.every(rt.get(n, 'schema:additionalType'), lambda v1: (not (rt.is_literal(v1))) or (not (rt.matches(v1, '^[A-Za-z][A-Za-z0-9+.-]*:\\S+$'))))):
             rt.report('R-CORE-10c', 'violation', 'R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string.')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_R_CORE_14(self):
+        """[violation] R-CORE-14: A bundle distribution without schema:contentUrl needs a dataset landing page (schema:url)."""
+        n = rt.raw(self)
+        if not ((not (not rt.get(n, 'schema:url'))) or (rt.every(rt.get(n, 'schema:distribution'), lambda v1: (not (rt.type_contains(v1, ('schema:Collection',)))) or (bool(rt.get(v1, 'schema:contentUrl')))))):
+            rt.report('R-CORE-14', 'violation', 'R-CORE-14: A bundle distribution without schema:contentUrl needs a dataset landing page (schema:url).')
         return self
 
     @model_validator(mode='after')
@@ -420,9 +451,10 @@ class SchemaDefinedTerm(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    identifier: Optional[Union[CdifIdentifier, XsdAnyURI]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     termCode: Optional[NonEmpty] = Field(None, alias='schema:termCode', description='Source definition: A code that identifies this DefinedTerm within a DefinedTermSet. [schema.org: https://schema.org/termCode]')
-    inDefinedTermSet: Optional[NonEmpty] = Field(None, alias='schema:inDefinedTermSet', description='Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]')
+    inDefinedTermSet: Optional[Union[rt.IdRef, NonEmpty]] = Field(None, alias='schema:inDefinedTermSet', description='Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]')
+    about: Optional[Union[rt.IdRef, NonEmpty]] = Field(None, alias='schema:about', description='Source definition: The subject matter of an object. [schema.org: https://schema.org/about]')
 
     @model_validator(mode='after')
     def _rule_R_CORE_05(self):
@@ -444,7 +476,7 @@ class SchemaDeleteAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -459,7 +491,7 @@ class SchemaFindAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -474,7 +506,7 @@ class SchemaInteractAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -489,7 +521,7 @@ class SchemaLinkRole(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    linkRelationship: Union[SchemaDefinedTerm, NonEmpty] = Field(alias='schema:linkRelationship', description='Source definition: Indicates the relationship type of a Web link. [schema.org: https://schema.org/linkRelationship]')
+    linkRelationship: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='schema:linkRelationship', description='Source definition: Indicates the relationship type of a Web link. [schema.org: https://schema.org/linkRelationship]')
     target: CdifLinkEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
 
 
@@ -501,7 +533,7 @@ class SchemaMonetaryGrant(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    identifier: Optional[Union[CdifIdentifier, XsdAnyURI]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     funder: Optional[Union[SchemaPerson, rt.IdRef, SchemaOrganization]] = Field(None, alias='schema:funder', description='Source definition: A person or organization that supports (sponsors) something through some kind of financial contribution. [schema.org: https://schema.org/funder]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -526,7 +558,7 @@ class SchemaMoveAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -539,9 +571,9 @@ class SchemaOrganization(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    identifier: Optional[Union[CdifIdentifier, XsdAnyURI]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     additionalType: Optional[Annotated[List[Union[SchemaDefinedTerm, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:additionalType', description='Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
-    alternateName: Optional[NonEmpty] = Field(None, alias='schema:alternateName', description='Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]')
+    alternateName: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:alternateName', description='Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
     sameAs: Optional[Annotated[List[Union[rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:sameAs', description="Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]")
 
@@ -574,9 +606,9 @@ class SchemaPerson(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    identifier: Optional[Union[CdifIdentifier, XsdAnyURI]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
-    alternateName: Optional[NonEmpty] = Field(None, alias='schema:alternateName', description='Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]')
+    alternateName: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:alternateName', description='Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]')
     affiliation: Optional[SchemaOrganization] = Field(None, alias='schema:affiliation', description='Source definition: An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]')
     contactPoint: Optional[SchemaContactPoint] = Field(None, alias='schema:contactPoint', description='Source definition: A contact point for a person or organization. [schema.org: https://schema.org/contactPoint]')
     sameAs: Optional[Annotated[List[Union[rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:sameAs', description="Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]")
@@ -609,7 +641,7 @@ class SchemaPlayAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -641,7 +673,7 @@ class SchemaSearchAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -656,7 +688,7 @@ class SchemaTransferAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -671,7 +703,7 @@ class SchemaUpdateAction(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
     result: Optional[SchemaDataDownload] = Field(None, alias='schema:result', description='Source definition: The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]')
-    object: Optional[rt.IdRef] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
+    object: Optional[SchemaThing] = Field(None, alias='schema:object', description="Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]")
     query_input: Optional[Annotated[List[SchemaPropertyValueSpecification], AfterValidator(rt.unique)]] = Field(None, alias='schema:query-input', description='set of explanations of the parameters in the URL template for the target EntryPoint.')
 
 
@@ -686,10 +718,10 @@ class SchemaWebAPI(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    serviceType: Union[SchemaDefinedTerm, NonEmpty] = Field(alias='schema:serviceType', description="Source definition: The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]")
+    serviceType: Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:serviceType', description="Source definition: The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]")
     termsOfService: Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:termsOfService', description='Source definition: Human-readable terms of service documentation. [schema.org: https://schema.org/termsOfService]')
     documentation: Optional[Union[CdifLabeledLink, rt.IdRef, NonEmpty]] = Field(None, alias='schema:documentation', description='Source definition: Further documentation describing the Web API in more detail. [schema.org: https://schema.org/documentation]')
-    potentialAction: Annotated[List[Union[SchemaAction, rt.IdRef, SchemaAssessAction, SchemaConsumeAction, SchemaControlAction, SchemaCreateAction, SchemaDeleteAction, SchemaFindAction, SchemaInteractAction, SchemaMoveAction, SchemaPlayAction, SchemaSearchAction, SchemaTransferAction, SchemaUpdateAction]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:potentialAction', description="Source definition: Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]")
+    potentialAction: Annotated[List[Union[SchemaAction, SchemaAssessAction, SchemaConsumeAction, SchemaControlAction, SchemaCreateAction, SchemaDeleteAction, SchemaFindAction, SchemaInteractAction, SchemaMoveAction, SchemaPlayAction, SchemaSearchAction, SchemaTransferAction, SchemaUpdateAction]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:potentialAction', description="Source definition: Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]")
 
 
 class SpdxChecksum(rt.CdifNode):
@@ -700,19 +732,43 @@ class SpdxChecksum(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    algorithm: NonEmpty = Field(alias='spdx:algorithm', description='Name or identifier for the algorithm used to calculate the checksum.\n\nSource definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]')
+    algorithm: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='spdx:algorithm', description='Name or identifier for the algorithm used to calculate the checksum.\n\nSource definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]')
     checksumValue: HexBinary = Field(alias='spdx:checksumValue', description='the checksum string.\n\nSource definition: The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]')
 
 
-class ProvEntity(rt.CdifNode):
-    """prov:Entity: not selected by cdifCore. Only its Type values and identity are checked here (A3)."""
+class DcatRole(rt.CdifNode):
+    """dcat:Role: not selected by cdifCore. Only its Type values and identity are checked here (A3)."""
 
-    CLASS: ClassVar[str] = 'prov:Entity'
-    TYPE_VALUES: ClassVar[tuple] = ('prov:Entity',)
+    CLASS: ClassVar[str] = 'dcat:Role'
+    TYPE_VALUES: ClassVar[tuple] = ('dcat:Role',)
     IDENTITY: ClassVar[str] = 'optional'
 
 
-_MODELS = [CdifActionEntryPoint, CdifCatalogRecord, CdifContributor, CdifIdentifier, CdifLabeledLink, CdifLinkEntryPoint, ProvActivity, SchemaAction, SchemaAssessAction, SchemaConsumeAction, SchemaContactPoint, SchemaControlAction, SchemaCreateAction, SchemaDataCatalog, SchemaDataDownload, SchemaDataset, SchemaDefinedTerm, SchemaDeleteAction, SchemaFindAction, SchemaInteractAction, SchemaLinkRole, SchemaMonetaryGrant, SchemaMoveAction, SchemaOrganization, SchemaPerson, SchemaPlayAction, SchemaPropertyValueSpecification, SchemaSearchAction, SchemaTransferAction, SchemaUpdateAction, SchemaWebAPI, SpdxChecksum, ProvEntity]
+class SchemaQuantitativeValue(rt.CdifNode):
+    """schema:QuantitativeValue: not selected by cdifCore. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:QuantitativeValue'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:QuantitativeValue',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SchemaThing(rt.CdifNode):
+    """schema:Thing: not selected by cdifCore. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:Thing'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Thing',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SkosConcept(rt.CdifNode):
+    """skos:Concept: not selected by cdifCore. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'skos:Concept'
+    TYPE_VALUES: ClassVar[tuple] = ('skos:Concept',)
+    IDENTITY: ClassVar[str] = 'required'
+
+
+_MODELS = [CdifActionEntryPoint, CdifCatalogRecord, CdifContributor, CdifIdentifier, CdifLabeledLink, CdifLinkEntryPoint, ProvActivity, SchemaAction, SchemaAssessAction, SchemaConsumeAction, SchemaContactPoint, SchemaControlAction, SchemaCreateAction, SchemaDataCatalog, SchemaDataDownload, SchemaDataset, SchemaDefinedTerm, SchemaDeleteAction, SchemaFindAction, SchemaInteractAction, SchemaLinkRole, SchemaMonetaryGrant, SchemaMoveAction, SchemaOrganization, SchemaPerson, SchemaPlayAction, SchemaPropertyValueSpecification, SchemaSearchAction, SchemaTransferAction, SchemaUpdateAction, SchemaWebAPI, SpdxChecksum, DcatRole, SchemaQuantitativeValue, SchemaThing, SkosConcept]
 for _m in _MODELS:
     _m.model_rebuild()
 

@@ -6,14 +6,15 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix shp: <https://w3id.org/cdif/manifest/1.1/shapes#> .
+@prefix shp: <https://w3id.org/cdif/manifest/2.0/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix spdx: <http://spdx.org/rdf/terms#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/cdif/manifest/1.1/shapes>
+<https://w3id.org/cdif/manifest/2.0/shapes>
     a owl:Ontology ;
-    rdfs:label "CDIF Manifest 1.1 - profile shapes" ;
-    rdfs:comment "Shapes graph of cdifManifest (https://w3id.org/cdif/manifest/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/manifest/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+    rdfs:label "CDIF Manifest 2.0 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifManifest (https://w3id.org/cdif/manifest/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/manifest/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
 
 shp:schema_DataDownload
     a sh:NodeShape ;
@@ -51,7 +52,6 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
         sh:path schema:name ;
         sh:name "schema:name" ;
         sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
@@ -92,6 +92,41 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
 Source definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]""" ;
         sh:maxCount 1 ;
         sh:node shp:spdx_Checksum
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:contentSize ;
+        sh:name "schema:contentSize" ;
+        sh:description "Source definition: File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:width ;
+        sh:name "schema:width" ;
+        sh:description "Source definition: The width of the item. [schema.org: https://schema.org/width]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue
+    ] ,
+        [
+        sh:path schema:height ;
+        sh:name "schema:height" ;
+        sh:description "Source definition: The height of the item. [schema.org: https://schema.org/height]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue
     ] .
 
 shp:schema_Dataset
@@ -158,6 +193,32 @@ Profile note (cdifManifest): A bundle distribution is marked positively, by incl
             ] [
                 sh:node shp:schema_WebAPI-stub
             ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:contentUrl ;
+        sh:name "schema:contentUrl" ;
+        sh:description "Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:schema_Dataset-target
@@ -229,6 +290,41 @@ shp:schema_MediaObject
 Source definition: The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]""" ;
         sh:maxCount 1 ;
         sh:node shp:spdx_Checksum
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:contentSize ;
+        sh:name "schema:contentSize" ;
+        sh:description "Source definition: File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:width ;
+        sh:name "schema:width" ;
+        sh:description "Source definition: The width of the item. [schema.org: https://schema.org/width]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue
+    ] ,
+        [
+        sh:path schema:height ;
+        sh:name "schema:height" ;
+        sh:description "Source definition: The height of the item. [schema.org: https://schema.org/height]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue
     ] .
 
 shp:schema_QuantitativeValue
@@ -286,8 +382,18 @@ Source definition: Identifies the algorithm used to produce the subject Checksum
 Profile note (cdifManifest): (Required) Name or identifier for the algorithm used to calculate the checksum. type: string""" ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] ,
         [
         sh:path spdx:checksumValue ;
@@ -322,7 +428,7 @@ shp:rule-ruleMFConformance-schema_Dataset
         ] [
             sh:property [
                 sh:path ( schema:subjectOf dcterms:conformsTo ) ;
-                sh:hasValue <https://w3id.org/cdif/manifest/1.1>
+                sh:hasValue <https://w3id.org/cdif/manifest/2.0>
             ]
         ] ) .
 
@@ -458,6 +564,16 @@ shp:schema_CreativeWork-stub
         sh:hasValue schema:CreativeWork
     ] .
 
+shp:schema_DefinedTerm-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:DefinedTerm (not selected)" ;
+    sh:description "schema:DefinedTerm: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DefinedTerm
+    ] .
+
 shp:schema_WebAPI-stub
     a sh:NodeShape ;
     rdfs:label "schema:WebAPI (not selected)" ;
@@ -466,4 +582,14 @@ shp:schema_WebAPI-stub
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:WebAPI
+    ] .
+
+shp:skos_Concept-stub
+    a sh:NodeShape ;
+    rdfs:label "skos:Concept (not selected)" ;
+    sh:description "skos:Concept: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept
     ] .

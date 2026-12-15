@@ -1,25 +1,25 @@
 # `generated/` – output of a cdifm2t run
 
 A committed snapshot of everything cdifm2t generates from the model release in `tests/data/cdif-model.xmi`
-(CDIF 1.1), with the reports and the test results of the same run. These files are **generated: do not edit them by
-hand**. To change them, change the specification and the tool, then regenerate them (see below).
+(CDIF 2.0, toolkit branch `toolkit-align-2.0`, D87), with the reports and the test results of the same run. These
+files are **generated: do not edit them by hand**. To change them, change the specification and the tool, then
+regenerate them (see below).
 
-- Run: 13 Dec 2026
+- Run: 15 Dec 2026
 - cdifm2t: 0.1.0
-- Specification: 0.12
-- Model: CDIF 1.1, `cdif-model.xmi` SHA-256 `f8006e09…0bf60`
-- Toolkit release: the one of 10 Dec 2026, used for the 1.1 comparison and the toolkit tests
+- Specification: 0.13
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `6d86b5c3…5ba48c`
+- Toolkit: branch `toolkit-align-2.0` (D87), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
 
 | Check | Result |
 | --- | --- |
-| Generator | 59 files written in 2.8 s; no errors; 5 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous delivered output (stage 4) | none (`reports/divergence_vs_previous.md`) |
-| Comparison with CDIF 1.1 | 642 rows, all matched in the toolkit's `divergence.csv`. Schema 416/416, shacl 37/37, profile 189/189. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
-| Test suite (with the toolkit) | 398 passed, 0 failed, 0 skipped |
-| ruff, mypy on the tool | clean |
-| Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 30 of 30 record checks as expected |
+| Generator | 59 files written; no errors; 6 warnings (rules the Pydantic models leave to SHACL) |
+| Differences from the previous output (CDIF 1.1, 13 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md` |
+| Comparison with CDIF 1.1 | 823 rows, all matched in the toolkit's `divergence.csv`. Schema 593/593, shacl 36/36, profile 194/194. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
+| Test suite (with the toolkit) | 415 passed, 2 failed (mypy and ruff not installed), 0 skipped |
+| ruff, mypy; generated package install check | not run (tools not installed); see `test-results/README.md` |
 
 ## Files per profile
 
@@ -39,7 +39,7 @@ cdifCodelist.
 | Path | Content |
 | --- | --- |
 | `entrypoints.json` | index of the entry points: conformance IRI, dependencies, files, roots and shapes graphs per profile; same structure as the toolkit's reference set |
-| `pyproject.toml` | package metadata of the generated Pydantic package `cdif-models` 1.1.0, with its mypy and ruff settings; `pip install generated/` installs it |
+| `pyproject.toml` | package metadata of the generated Pydantic package `cdif-models` 2.0.0, with its mypy and ruff settings; `pip install generated/` installs it |
 | [`cdif_models/`](cdif_models/) | the Pydantic package |
 | [`scope/`](scope/) | scope manifests: what each profile contains, as the tool resolved it |
 | [`reports/`](reports/) | run report, unmapped elements, rule coverage, trace, Pydantic notes, divergence from the previous run and from 1.1 |

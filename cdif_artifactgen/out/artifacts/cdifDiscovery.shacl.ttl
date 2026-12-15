@@ -8,15 +8,15 @@
 @prefix schema: <http://schema.org/> .
 @prefix sf: <http://www.opengis.net/ont/sf#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix shp: <https://w3id.org/cdif/discovery/1.1/shapes#> .
+@prefix shp: <https://w3id.org/cdif/discovery/2.0/shapes#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/cdif/discovery/1.1/shapes>
+<https://w3id.org/cdif/discovery/2.0/shapes>
     a owl:Ontology ;
-    rdfs:label "CDIF Discovery 1.1 - profile shapes" ;
-    rdfs:comment "Shapes graph of cdifDiscovery (https://w3id.org/cdif/discovery/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/discovery/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+    rdfs:label "CDIF Discovery 2.0 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifDiscovery (https://w3id.org/cdif/discovery/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/discovery/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
 
 shp:cdif_VariableMeasured
     a sh:NodeShape ;
@@ -104,12 +104,6 @@ Source definition: A property-value pair, e.g. representing a feature of a produ
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
             ] [
-                sh:or ( [
-                        sh:node shp:skos_Concept-stub
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
@@ -173,11 +167,14 @@ shp:dqv_QualityMeasurement
         sh:name "dqv:isMeasurementOf" ;
         sh:description "Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]" ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
             ] [
-                sh:nodeKind sh:IRI
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
             ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
@@ -191,6 +188,12 @@ shp:dqv_QualityMeasurement
         sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
             ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
@@ -332,12 +335,7 @@ Source definition: A word, name, acronym, phrase, etc. with a formal definition.
         sh:or ( [
                 sh:node shp:cdif_Identifier-stub
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -356,8 +354,12 @@ Profile note (cdifDiscovery): A representative code for this keyword in the cont
         sh:name "schema:inDefinedTermSet" ;
         sh:description "Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]" ;
         sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] .
 
 shp:schema_GeoCoordinates
@@ -445,8 +447,18 @@ shp:schema_Place
         sh:name "schema:name" ;
         sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
         sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] ,
         [
         sh:path schema:identifier ;
@@ -456,12 +468,7 @@ shp:schema_Place
         sh:or ( [
                 sh:node shp:cdif_Identifier-stub
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -469,12 +476,8 @@ shp:schema_Place
         sh:path schema:alternateName ;
         sh:name "schema:alternateName" ;
         sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
-        sh:or ( [
-                sh:node shp:schema_DefinedTerm
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] ,
         [
         sh:path schema:additionalType ;
@@ -519,6 +522,17 @@ shp:schema_Place
                 sh:node shp:sf_MultiPolygon
             ] [
                 sh:node shp:sf_GeometryCollection
+            ] )
+    ] ,
+        [
+        sh:path schema:sameAs ;
+        sh:name "schema:sameAs" ;
+        sh:description "Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]" ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] .
 
@@ -804,7 +818,17 @@ shp:time_TimePosition
 Source definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]""" ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
     ] ,
         [
         sh:path time:numericPosition ;
@@ -841,7 +865,7 @@ shp:rule-ruleDISCConformance-schema_Dataset
         ] [
             sh:property [
                 sh:path ( schema:subjectOf dcterms:conformsTo ) ;
-                sh:hasValue <https://w3id.org/cdif/discovery/1.1>
+                sh:hasValue <https://w3id.org/cdif/discovery/2.0>
             ]
         ] ) .
 
@@ -913,40 +937,6 @@ shp:rule-R-DISC-02-schema_GeoShape
                 sh:minCount 1
             ]
         ] ) .
-
-shp:rule-R-DISC-03-time_ProperInterval
-    a sh:NodeShape ;
-    rdfs:label "R-DISC-03 on time:ProperInterval" ;
-    sh:message "R-DISC-03: An interval is bounded either by eras or by numeric positions, not both." ;
-    sh:severity sh:Violation ;
-    sh:targetClass time:ProperInterval ;
-    sh:not [
-        sh:and ( [
-                sh:or ( [
-                        sh:property [
-                            sh:path time:intervalStartedBy ;
-                            sh:minCount 1
-                        ]
-                    ] [
-                        sh:property [
-                            sh:path time:intervalFinishedBy ;
-                            sh:minCount 1
-                        ]
-                    ] )
-            ] [
-                sh:or ( [
-                        sh:property [
-                            sh:path time:hasBeginning ;
-                            sh:minCount 1
-                        ]
-                    ] [
-                        sh:property [
-                            sh:path time:hasEnd ;
-                            sh:minCount 1
-                        ]
-                    ] )
-            ] )
-    ] .
 
 shp:rule-R-DISC-04-time_ProperInterval
     a sh:NodeShape ;

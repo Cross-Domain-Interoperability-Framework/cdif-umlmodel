@@ -189,6 +189,148 @@
       "title": "Identifier",
       "type": "object"
     },
+    "cdif.LabeledLink": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:CreativeWork",
+                  "http://schema.org/CreativeWork"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:CreativeWork",
+                    "http://schema.org/CreativeWork"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "dcat:hadRole": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/dcat.Role"
+                },
+                {
+                  "$ref": "#/$defs/schema.DefinedTerm"
+                },
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/dcat.Role"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DefinedTerm"
+                  },
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/dcat.Role"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DefinedTerm"
+                      },
+                      {
+                        "$ref": "#/$defs/skos.Concept"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "LabeledLink",
+      "type": "object"
+    },
     "common.LanguageTaggedValue": {
       "additionalProperties": false,
       "properties": {
@@ -319,6 +461,49 @@
           "type": "array"
         }
       ]
+    },
+    "dcat.Role": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "dcat:Role",
+                  "http://www.w3.org/ns/dcat#Role"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "dcat:Role",
+                    "http://www.w3.org/ns/dcat#Role"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Class:Role).",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Role",
+      "type": "object"
     },
     "idRef": {
       "additionalProperties": false,
@@ -1115,7 +1300,7 @@
           ],
           "description": "Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]"
         },
-        "skos:broader": {
+        "skos:broadMatch": {
           "anyOf": [
             {
               "$ref": "#/$defs/idRef"
@@ -1128,7 +1313,82 @@
               "uniqueItems": true
             }
           ],
+          "description": "skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broadMatch]"
+        },
+        "skos:broader": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
           "description": "Broader (parent) concepts. Any concept that is the target of skos:narrower on another concept must declare skos:broader pointing back. See Bidirectional hierarchy below. Each item is {\"@id\": \"parent-concept-uri\"}.\n\nRelates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]"
+        },
+        "skos:changeNote": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "A note about a modification to a concept.\n\nA note about a modification to a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#changeNote]"
+        },
+        "skos:closeMatch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property. [SKOS 2009: http://www.w3.org/2004/02/skos/core#closeMatch]"
         },
         "skos:definition": {
           "anyOf": [
@@ -1162,6 +1422,145 @@
           ],
           "description": "Narrowed in cdifConceptScheme: [1..*] LangStringOrString (Universe: [0..*] LangStringOrString)."
         },
+        "skos:editorialNote": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "A note for an editor, translator or maintainer of the vocabulary.\n\nA note for an editor, translator or maintainer of the vocabulary. [SKOS 2009: http://www.w3.org/2004/02/skos/core#editorialNote]"
+        },
+        "skos:exactMatch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch. [SKOS 2009: http://www.w3.org/2004/02/skos/core#exactMatch]"
+        },
+        "skos:example": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "An example of the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#example]"
+        },
+        "skos:hiddenLabel": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hiddenLabel]"
+        },
+        "skos:historyNote": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "A note about the past state, use or meaning of a concept.\n\nA note about the past state/use/meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#historyNote]"
+        },
         "skos:inScheme": {
           "anyOf": [
             {
@@ -1177,6 +1576,21 @@
             }
           ],
           "description": "The concept scheme(s) this concept belongs to. Each must be {\"@id\": \"scheme-uri\"}.\n\nRelates a resource (for example a concept) to a concept scheme in which it is included. [SKOS 2009: http://www.w3.org/2004/02/skos/core#inScheme]"
+        },
+        "skos:narrowMatch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrowMatch]"
         },
         "skos:narrower": {
           "anyOf": [
@@ -1287,6 +1701,81 @@
           ],
           "description": "Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]"
         },
+        "skos:related": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Relates a concept to a concept with which there is an associative semantic relationship. [SKOS 2009: http://www.w3.org/2004/02/skos/core#related]"
+        },
+        "skos:relatedMatch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#relatedMatch]"
+        },
+        "skos:scopeNote": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/common.LanguageTaggedValue"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/common.LanguageTaggedValue"
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
+              },
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "A note that helps to clarify the meaning or the use of a concept.\n\nA note that helps to clarify the meaning and/or the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#scopeNote]"
+        },
         "skos:topConceptOf": {
           "anyOf": [
             {
@@ -1379,52 +1868,45 @@
           "properties": {
             "schema:subjectOf": {
               "else": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/idRef"
-                  },
-                  {
-                    "properties": {
-                      "dcterms:conformsTo": {
-                        "else": {
-                          "properties": {
-                            "@id": {
-                              "enum": [
-                                "https://w3id.org/cdif/conceptscheme/1.1",
-                                "cdif:conceptscheme/1.1"
-                              ]
-                            }
-                          },
-                          "required": [
-                            "@id"
-                          ],
-                          "type": "object"
-                        },
-                        "if": {
-                          "type": "array"
-                        },
-                        "then": {
-                          "contains": {
-                            "properties": {
-                              "@id": {
-                                "enum": [
-                                  "https://w3id.org/cdif/conceptscheme/1.1",
-                                  "cdif:conceptscheme/1.1"
-                                ]
-                              }
-                            },
-                            "required": [
-                              "@id"
-                            ],
-                            "type": "object"
-                          }
+                "properties": {
+                  "dcterms:conformsTo": {
+                    "else": {
+                      "properties": {
+                        "@id": {
+                          "enum": [
+                            "https://w3id.org/cdif/conceptscheme/2.0",
+                            "cdif:conceptscheme/2.0"
+                          ]
                         }
-                      }
+                      },
+                      "required": [
+                        "@id"
+                      ],
+                      "type": "object"
                     },
-                    "required": [
-                      "dcterms:conformsTo"
-                    ]
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "contains": {
+                        "properties": {
+                          "@id": {
+                            "enum": [
+                              "https://w3id.org/cdif/conceptscheme/2.0",
+                              "cdif:conceptscheme/2.0"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "@id"
+                        ],
+                        "type": "object"
+                      }
+                    }
                   }
+                },
+                "required": [
+                  "dcterms:conformsTo"
                 ]
               },
               "if": {
@@ -1432,52 +1914,45 @@
               },
               "then": {
                 "contains": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/$defs/idRef"
-                    },
-                    {
-                      "properties": {
-                        "dcterms:conformsTo": {
-                          "else": {
-                            "properties": {
-                              "@id": {
-                                "enum": [
-                                  "https://w3id.org/cdif/conceptscheme/1.1",
-                                  "cdif:conceptscheme/1.1"
-                                ]
-                              }
-                            },
-                            "required": [
-                              "@id"
-                            ],
-                            "type": "object"
-                          },
-                          "if": {
-                            "type": "array"
-                          },
-                          "then": {
-                            "contains": {
-                              "properties": {
-                                "@id": {
-                                  "enum": [
-                                    "https://w3id.org/cdif/conceptscheme/1.1",
-                                    "cdif:conceptscheme/1.1"
-                                  ]
-                                }
-                              },
-                              "required": [
-                                "@id"
-                              ],
-                              "type": "object"
-                            }
+                  "properties": {
+                    "dcterms:conformsTo": {
+                      "else": {
+                        "properties": {
+                          "@id": {
+                            "enum": [
+                              "https://w3id.org/cdif/conceptscheme/2.0",
+                              "cdif:conceptscheme/2.0"
+                            ]
                           }
-                        }
+                        },
+                        "required": [
+                          "@id"
+                        ],
+                        "type": "object"
                       },
-                      "required": [
-                        "dcterms:conformsTo"
-                      ]
+                      "if": {
+                        "type": "array"
+                      },
+                      "then": {
+                        "contains": {
+                          "properties": {
+                            "@id": {
+                              "enum": [
+                                "https://w3id.org/cdif/conceptscheme/2.0",
+                                "cdif:conceptscheme/2.0"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "@id"
+                          ],
+                          "type": "object"
+                        }
+                      }
                     }
+                  },
+                  "required": [
+                    "dcterms:conformsTo"
                   ]
                 }
               }
@@ -1498,13 +1973,41 @@
         "schema:conditionsOfAccess": {
           "anyOf": [
             {
-              "minLength": 1,
-              "type": "string"
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/cdif.LabeledLink"
+                    },
+                    {
+                      "$ref": "#/$defs/idRef"
+                    }
+                  ]
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
             },
             {
               "items": {
-                "minLength": 1,
-                "type": "string"
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                ]
               },
               "type": "array",
               "uniqueItems": true
@@ -1591,7 +2094,14 @@
             {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/idRef"
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/cdif.LabeledLink"
+                    },
+                    {
+                      "$ref": "#/$defs/idRef"
+                    }
+                  ]
                 },
                 {
                   "minLength": 1,
@@ -1603,7 +2113,14 @@
               "items": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/idRef"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
                   },
                   {
                     "minLength": 1,
@@ -1618,15 +2135,12 @@
           "description": "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]"
         },
         "schema:subjectOf": {
-          "anyOf": [
+          "allOf": [
             {
               "$ref": "#/$defs/cdif.CatalogRecord"
-            },
-            {
-              "$ref": "#/$defs/idRef"
             }
           ],
-          "description": "A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]"
+          "description": "Narrowed in cdifConceptScheme: [1..1] CatalogRecord (Universe: [0..1] CatalogRecord)."
         },
         "schema:url": {
           "description": "URL of the item. [schema.org: https://schema.org/url]",
@@ -1712,25 +2226,11 @@
         "skos:hasTopConcept": {
           "anyOf": [
             {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
+              "$ref": "#/$defs/skos.Concept"
             },
             {
               "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/skos.Concept"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
+                "$ref": "#/$defs/skos.Concept"
               },
               "minItems": 1,
               "type": "array",
@@ -1827,7 +2327,8 @@
         "skos:hasTopConcept",
         "schema:identifier",
         "schema:dateModified",
-        "skos:definition"
+        "skos:definition",
+        "schema:subjectOf"
       ],
       "title": "ConceptScheme",
       "type": "object"
@@ -1865,6 +2366,6 @@
   "required": [
     "@context"
   ],
-  "title": "CDIF Concept Scheme 1.1",
+  "title": "CDIF Concept Scheme 2.0",
   "type": "object"
 }

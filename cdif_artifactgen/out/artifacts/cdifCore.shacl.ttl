@@ -6,14 +6,15 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix shp: <https://w3id.org/cdif/core/1.1/shapes#> .
+@prefix shp: <https://w3id.org/cdif/core/2.0/shapes#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix spdx: <http://spdx.org/rdf/terms#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/cdif/core/1.1/shapes>
+<https://w3id.org/cdif/core/2.0/shapes>
     a owl:Ontology ;
-    rdfs:label "CDIF Core 1.1 - profile shapes" ;
-    rdfs:comment "Shapes graph of cdifCore (https://w3id.org/cdif/core/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/core/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+    rdfs:label "CDIF Core 2.0 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifCore (https://w3id.org/cdif/core/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/core/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
 
 shp:cdif_ActionEntryPoint
     a sh:NodeShape ;
@@ -160,6 +161,12 @@ Source definition: Represents additional information about a relationship or pro
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
             ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
@@ -168,7 +175,44 @@ Source definition: Represents additional information about a relationship or pro
         sh:path schema:contributor ;
         sh:name "schema:contributor" ;
         sh:description "Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]" ;
-        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:agent ;
+        sh:name "schema:agent" ;
+        sh:description "Source definition: The direct performer or driver of the action (animate or inanimate). E.g. *John* wrote a book. [schema.org: https://schema.org/agent]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:participant ;
+        sh:name "schema:participant" ;
+        sh:description "Source definition: Other co-agents that participated in the action indirectly. E.g. John wrote a book with *Steve*. [schema.org: https://schema.org/participant]" ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:or ( [
@@ -212,9 +256,9 @@ Source definition: A property-value pair, e.g. representing a feature of a produ
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
             ] ) ;
-        sh:pattern "^https?://[^\\s]+$" ;
         sh:minLength 1
     ] ,
         [
@@ -243,14 +287,13 @@ shp:cdif_LabeledLink
         sh:path schema:url ;
         sh:name "schema:url" ;
         sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
             ] ) ;
-        sh:pattern "^https?://[^\\s]+$" ;
         sh:minLength 1
     ] ,
         [
@@ -268,6 +311,43 @@ shp:cdif_LabeledLink
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
+    ] ,
+        [
+        sh:path dcat:hadRole ;
+        sh:name "dcat:hadRole" ;
+        sh:description "The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole)." ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:dcat_Role-stub
+            ] [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path dcterms:relation ;
+        sh:name "dcterms:relation" ;
+        sh:description "Source definition: A related resource. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/relation]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
     ] .
 
 shp:cdif_LinkEntryPoint
@@ -285,7 +365,6 @@ Source definition: An entry point, within some Web-based protocol. [schema.org: 
         sh:path schema:encodingFormat ;
         sh:name "schema:encodingFormat" ;
         sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
-        sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
     ] ,
@@ -306,9 +385,9 @@ Source definition: An entry point, within some Web-based protocol. [schema.org: 
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
             ] ) ;
-        sh:pattern "^https?://[^\\s]+$" ;
         sh:minLength 1
     ] .
 
@@ -327,8 +406,6 @@ shp:prov_Activity
         sh:name "prov:used" ;
         sh:description "Source definition: (definition of the qualified class prov:Usage) Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity. [PROV-O 2013: http://www.w3.org/ns/prov#used]" ;
         sh:or ( [
-                sh:node shp:prov_Entity-stub
-            ] [
                 sh:nodeKind sh:IRI
             ] [
                 sh:datatype xsd:string ;
@@ -375,7 +452,7 @@ shp:schema_Action
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -423,7 +500,7 @@ shp:schema_AssessAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -471,7 +548,7 @@ shp:schema_ConsumeAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -496,10 +573,22 @@ Source definition: A contact point&#x2014;for example, a Customer Complaints dep
         sh:path schema:email ;
         sh:name "schema:email" ;
         sh:description "Source definition: Email address. [schema.org: https://schema.org/email]" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:pattern "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$" ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
         sh:minLength 1
     ] .
 
@@ -542,7 +631,7 @@ shp:schema_ControlAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -590,7 +679,7 @@ shp:schema_CreateAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -627,9 +716,9 @@ Source definition: A collection of datasets. [schema.org: https://schema.org/Dat
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
             ] ) ;
-        sh:pattern "^https?://[^\\s]+$" ;
         sh:minLength 1
     ] ,
         [
@@ -640,12 +729,7 @@ Source definition: A collection of datasets. [schema.org: https://schema.org/Dat
         sh:or ( [
                 sh:node shp:cdif_Identifier
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] .
@@ -666,7 +750,6 @@ Source definition: All or part of a Dataset in downloadable form. [schema.org: h
         sh:path schema:contentUrl ;
         sh:name "schema:contentUrl" ;
         sh:description "Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:datatype xsd:anyURI
@@ -747,6 +830,33 @@ Source definition: An established standard to which the described resource confo
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:width ;
+        sh:name "schema:width" ;
+        sh:description "Source definition: The width of the item. [schema.org: https://schema.org/width]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue-stub
+    ] ,
+        [
+        sh:path schema:height ;
+        sh:name "schema:height" ;
+        sh:description "Source definition: The height of the item. [schema.org: https://schema.org/height]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_QuantitativeValue-stub
     ] .
 
 shp:schema_Dataset
@@ -780,12 +890,7 @@ Profile notes (cdifCore): This profile applies to description of resources that 
         sh:or ( [
                 sh:node shp:cdif_Identifier
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -848,7 +953,6 @@ Profile notes (cdifCore): This profile applies to description of resources that 
         sh:path schema:license ;
         sh:name "schema:license" ;
         sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
-        sh:maxCount 1 ;
         sh:or ( [
                 sh:or ( [
                         sh:node shp:cdif_LabeledLink
@@ -1018,6 +1122,12 @@ Profile notes (cdifCore): This profile applies to description of resources that 
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
             ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
@@ -1178,12 +1288,7 @@ Source definition: A word, name, acronym, phrase, etc. with a formal definition.
         sh:or ( [
                 sh:node shp:cdif_Identifier
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -1200,8 +1305,24 @@ Source definition: A word, name, acronym, phrase, etc. with a formal definition.
         sh:name "schema:inDefinedTermSet" ;
         sh:description "Source definition: A DefinedTermSet that contains this term. [schema.org: https://schema.org/inDefinedTermSet]" ;
         sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:nodeKind sh:IRI
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] .
 
 shp:schema_DeleteAction
@@ -1243,7 +1364,7 @@ shp:schema_DeleteAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1291,7 +1412,7 @@ shp:schema_FindAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1339,7 +1460,7 @@ shp:schema_InteractAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1368,6 +1489,12 @@ Source definition: A Role that represents a Web link, e.g. as expressed via the 
         sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
             ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
@@ -1400,12 +1527,7 @@ shp:schema_MonetaryGrant
         sh:or ( [
                 sh:node shp:cdif_Identifier
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -1484,7 +1606,7 @@ shp:schema_MoveAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1519,12 +1641,7 @@ shp:schema_Organization
         sh:or ( [
                 sh:node shp:cdif_Identifier
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -1545,7 +1662,6 @@ shp:schema_Organization
         sh:path schema:alternateName ;
         sh:name "schema:alternateName" ;
         sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
-        sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
     ] ,
@@ -1597,12 +1713,7 @@ Source definition: A person (alive, dead, undead, or fictional). [schema.org: ht
         sh:or ( [
                 sh:node shp:cdif_Identifier
             ] [
-                sh:or ( [
-                        sh:datatype xsd:anyURI
-                    ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
-                    ] ) ;
+                sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
     ] ,
@@ -1618,7 +1729,6 @@ Source definition: A person (alive, dead, undead, or fictional). [schema.org: ht
         sh:path schema:alternateName ;
         sh:name "schema:alternateName" ;
         sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
-        sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
     ] ,
@@ -1687,7 +1797,7 @@ shp:schema_PlayAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1781,7 +1891,7 @@ shp:schema_SearchAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1829,7 +1939,7 @@ shp:schema_TransferAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1877,7 +1987,7 @@ shp:schema_UpdateAction
         sh:name "schema:object" ;
         sh:description "Source definition: The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ;
         sh:maxCount 1 ;
-        sh:nodeKind sh:IRI
+        sh:node shp:schema_Thing-stub
     ] ,
         [
         sh:path schema:query-input ;
@@ -1903,9 +2013,14 @@ Source definition: An application programming interface accessible over Web/Inte
         sh:name "schema:serviceType" ;
         sh:description "Source definition: The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]" ;
         sh:minCount 1 ;
-        sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
             ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
@@ -1949,83 +2064,31 @@ Source definition: An application programming interface accessible over Web/Inte
         sh:description "Source definition: Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]" ;
         sh:minCount 1 ;
         sh:or ( [
-                sh:or ( [
-                        sh:node shp:schema_Action
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_Action
             ] [
-                sh:or ( [
-                        sh:node shp:schema_AssessAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_AssessAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_ConsumeAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_ConsumeAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_ControlAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_ControlAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_CreateAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_CreateAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_DeleteAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_DeleteAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_FindAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_FindAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_InteractAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_InteractAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_MoveAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_MoveAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_PlayAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_PlayAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_SearchAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_SearchAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_TransferAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_TransferAction
             ] [
-                sh:or ( [
-                        sh:node shp:schema_UpdateAction
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
+                sh:node shp:schema_UpdateAction
             ] )
     ] .
 
@@ -2047,8 +2110,18 @@ shp:spdx_Checksum
 Source definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]""" ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
     ] ,
         [
         sh:path spdx:checksumValue ;
@@ -2139,7 +2212,7 @@ shp:rule-R-CORE-08-schema_Dataset
         ] [
             sh:property [
                 sh:path ( schema:subjectOf dcterms:conformsTo ) ;
-                sh:hasValue <https://w3id.org/cdif/core/1.1>
+                sh:hasValue <https://w3id.org/cdif/core/2.0>
             ]
         ] ) .
 
@@ -2209,6 +2282,51 @@ shp:rule-R-CORE-10c-schema_Dataset
                         ] )
                 ]
             ]
+        ] ) .
+
+shp:rule-R-CORE-14-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-14 on schema:Dataset" ;
+    sh:message "R-CORE-14: A bundle distribution without schema:contentUrl needs a dataset landing page (schema:url)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:not [
+                sh:not [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:not [
+                        sh:property [
+                            sh:path schema:url ;
+                            sh:maxCount 0
+                        ]
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:node [
+                            sh:or ( [
+                                    sh:not [
+                                        sh:property [
+                                            sh:path rdf:type ;
+                                            sh:hasValue schema:Collection
+                                        ]
+                                    ]
+                                ] [
+                                    sh:property [
+                                        sh:path schema:contentUrl ;
+                                        sh:minCount 1
+                                    ]
+                                ] )
+                        ]
+                    ]
+                ] )
         ] ) .
 
 shp:rule-recCOREDatasetDescription-schema_Dataset
@@ -2497,6 +2615,87 @@ shp:rule-R-CORE-11-cdif_CatalogRecord
             ]
         ] ) .
 
+shp:rule-R-CORE-12-cdif_Contributor
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-12 on cdif:Contributor" ;
+    sh:message "R-CORE-12: A Role names its agent with schema:contributor, schema:agent or schema:participant." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:contributor ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Role
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:contributor ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:agent ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:participant ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-CORE-13-schema_ContactPoint
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-13 on schema:ContactPoint" ;
+    sh:message "R-CORE-13: A contact point gives an email address or a contact web page, or both." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:ContactPoint ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:email ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:url ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-CORE-15-schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-15 on schema:DataDownload" ;
+    sh:message "R-CORE-15: A download that is not a collection, and not the result of an action, gives its schema:contentUrl." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:DataDownload ;
+    sh:or ( [
+            sh:not [
+                sh:and ( [
+                        sh:not [
+                            sh:property [
+                                sh:path rdf:type ;
+                                sh:hasValue schema:Collection
+                            ]
+                        ]
+                    ] [
+                        sh:property [
+                            sh:path [
+                                sh:inversePath schema:result
+                            ] ;
+                            sh:maxCount 0
+                        ]
+                    ] )
+            ]
+        ] [
+            sh:property [
+                sh:path schema:contentUrl ;
+                sh:minCount 1
+            ]
+        ] ) .
+
 shp:rule-recCOREActivityUsed-prov_Activity
     a sh:NodeShape ;
     rdfs:label "recCOREActivityUsed on prov:Activity" ;
@@ -2510,12 +2709,42 @@ shp:rule-recCOREActivityUsed-prov_Activity
             ]
         ] ) .
 
-shp:prov_Entity-stub
+shp:dcat_Role-stub
     a sh:NodeShape ;
-    rdfs:label "prov:Entity (not selected)" ;
-    sh:description "prov:Entity: not selected by cdifCore. Only its Type values and identity are checked here (A3)." ;
+    rdfs:label "dcat:Role (not selected)" ;
+    sh:description "dcat:Role: not selected by cdifCore. Only its Type values and identity are checked here (A3)." ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
         sh:path rdf:type ;
-        sh:hasValue prov:Entity
+        sh:hasValue dcat:Role
+    ] .
+
+shp:schema_QuantitativeValue-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:QuantitativeValue (not selected)" ;
+    sh:description "schema:QuantitativeValue: not selected by cdifCore. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:QuantitativeValue
+    ] .
+
+shp:schema_Thing-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:Thing (not selected)" ;
+    sh:description "schema:Thing: not selected by cdifCore. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Thing
+    ] .
+
+shp:skos_Concept-stub
+    a sh:NodeShape ;
+    rdfs:label "skos:Concept (not selected)" ;
+    sh:description "skos:Concept: not selected by cdifCore. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue skos:Concept
     ] .

@@ -1,8 +1,8 @@
 {
   "profile": "cdifManifest",
   "title": "CDIF Manifest",
-  "conformsTo": "https://w3id.org/cdif/manifest/1.1",
-  "modelRelease": "1.1",
+  "conformsTo": "https://w3id.org/cdif/manifest/2.0",
+  "modelRelease": "2.0",
   "roots": [
     "schema.Dataset"
   ],
@@ -40,10 +40,9 @@
         {
           "key": "schema:name",
           "property": "schema.MediaObject.name",
-          "min": 1,
+          "min": 0,
           "max": 1,
-          "type": "prim:String",
-          "narrowedBy": "cdifManifest.MediaObject.name"
+          "type": "prim:String"
         },
         {
           "key": "schema:description",
@@ -79,6 +78,34 @@
           "min": 0,
           "max": 1,
           "type": "spdx.Checksum"
+        },
+        {
+          "key": "schema:additionalType",
+          "property": "schema.MediaObject.additionalType",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrResourceOrString"
+        },
+        {
+          "key": "schema:contentSize",
+          "property": "schema.MediaObject.contentSize",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:width",
+          "property": "schema.MediaObject.width",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
+        },
+        {
+          "key": "schema:height",
+          "property": "schema.MediaObject.height",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
         }
       ]
     },
@@ -112,6 +139,27 @@
           "max": "*",
           "type": "unions.Distribution",
           "propertyNote": "A bundle distribution is marked positively, by including schema:Collection in its @type alongside schema:DataDownload. When that marker is present the distribution MUST carry schema:hasPart enumerating the member files, each a schema:MediaObject. The archive's media type goes in schema:encodingFormat and is not the trigger — an earlier version keyed off application/zip, which meant the rule silently failed to apply to tar, 7z, or any other bundle format."
+        },
+        {
+          "key": "schema:about",
+          "property": "schema.Dataset.about",
+          "min": 0,
+          "max": "*",
+          "type": "common.Resource"
+        },
+        {
+          "key": "schema:contentUrl",
+          "property": "schema.Dataset.contentUrl",
+          "min": 0,
+          "max": 1,
+          "type": "xsd.anyURI"
+        },
+        {
+          "key": "schema:encodingFormat",
+          "property": "schema.Dataset.encodingFormat",
+          "min": 0,
+          "max": "*",
+          "type": "prim:String"
         }
       ]
     },
@@ -165,6 +213,34 @@
           "min": 0,
           "max": 1,
           "type": "spdx.Checksum"
+        },
+        {
+          "key": "schema:additionalType",
+          "property": "schema.MediaObject.additionalType",
+          "min": 0,
+          "max": "*",
+          "type": "unions.DefinedTermOrResourceOrString"
+        },
+        {
+          "key": "schema:contentSize",
+          "property": "schema.MediaObject.contentSize",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
+        },
+        {
+          "key": "schema:width",
+          "property": "schema.MediaObject.width",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
+        },
+        {
+          "key": "schema:height",
+          "property": "schema.MediaObject.height",
+          "min": 0,
+          "max": 1,
+          "type": "schema.QuantitativeValue"
         }
       ]
     },
@@ -205,7 +281,7 @@
           "property": "spdx.Checksum.algorithm",
           "min": 1,
           "max": 1,
-          "type": "prim:String",
+          "type": "unions.ConceptOrTermOrString",
           "propertyNote": "(Required) Name or identifier for the algorithm used to calculate the checksum. type: string"
         },
         {
@@ -220,7 +296,6 @@
     }
   },
   "profileClasses": {
-    "schema.DataDownload": "cdifManifest.DataDownload",
     "schema.MediaObject": "cdifManifest.MediaObject"
   },
   "profileUnions": {},
@@ -234,6 +309,7 @@
   "entryReach": [
     "cdi.AttributeComponent",
     "cdi.CategoryStatistics",
+    "cdi.ComponentPosition",
     "cdi.DescriptorValueDomain",
     "cdi.DescriptorVariable",
     "cdi.DimensionComponent",
@@ -269,9 +345,9 @@
     "cdif.TextMapping",
     "cdif.VariableMeasured",
     "common.LanguageTaggedValue",
+    "dcat.Role",
     "dqv.QualityMeasurement",
     "prov.Activity",
-    "prov.Entity",
     "schema.Action",
     "schema.AssessAction",
     "schema.ConsumeAction",
@@ -299,6 +375,7 @@
     "schema.PropertyValueSpecification",
     "schema.QuantitativeValue",
     "schema.SearchAction",
+    "schema.Thing",
     "schema.TransferAction",
     "schema.UpdateAction",
     "schema.WebAPI",

@@ -375,6 +375,8 @@ def _lexical(v: Any) -> Any:
 def _ident(v: Any) -> Any:
     if isinstance(v, dict) and '@id' in v:
         return ('id', v['@id'])
+    if isinstance(v, dict) and '@value' not in v:                # an embedded node without @id: a blank node, distinct (RT-12)
+        return ('b', id(v))
     return ('v', json.dumps(_lexical(v), sort_keys=True))
 
 

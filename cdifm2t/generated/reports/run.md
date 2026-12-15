@@ -1,15 +1,15 @@
 # cdifm2t run
 
 - tool version: 0.1.0
-- specification version: 0.12
+- specification version: 0.13
 - model: tests/data/cdif-model.xmi
-- model release: 1.1 (Cross-Domain Interoperability Framework)
-- started: 2026-12-13 16:56:32, duration 2.8 s
+- model release: 2.0 (Cross-Domain Interoperability Framework)
+- started: 2026-12-15 16:25:00, duration 6.3 s
 - targets: scope, jsonschema, shacl, context, pydantic
 
 ## Counts
 
-- classifiers: 226, properties: 639, rules: 90, profiles: 7
+- classifiers: 234, properties: 713, rules: 104, profiles: 7
 - files written: 59
 
 ## Errors
@@ -18,6 +18,7 @@ none
 
 ## Warnings
 
+- cdifCore::DataDownload::ruleCORE15: graph-only (inverse path); the Pydantic models leave it to SHACL (RT-09)
 - cdifDataDescription::Dataset::ruleDD05: graph-only (is a value of); the Pydantic models leave it to SHACL (RT-09)
 - cdifDataStructure::DimensionalDataStructure::ruleDS06: graph-only (is a value of); the Pydantic models leave it to SHACL (RT-09)
 - cdifDataStructure::VariableDescriptorComponent::ruleDS10: graph-only (is a value of); the Pydantic models leave it to SHACL (RT-09)

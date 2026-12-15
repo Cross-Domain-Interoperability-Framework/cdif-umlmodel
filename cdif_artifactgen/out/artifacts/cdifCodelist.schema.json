@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cdifCodelist.schema.json",
-  "title": "CDIF Codelist 1.1 - profile schema",
-  "description": "Profile artifact of cdifCodelist (https://w3id.org/cdif/codelist/1.1). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifCodelist.entry.schema.json, which adds the profiles this one depends on (none), the closed check and the root check (D75 (1), D84 (2)). Repeated values: single-or-array (D66). Generated from the resolved workbook model; do not edit.\n\nThis document describes all classes and properties for the CDIF Codelist profile, which defines how classification schemes used to populate data values are represented as SKOS ConceptSchemes in JSON-LD. The profile composes the base SKOS ConceptScheme and Concept building blocks with CDIF-specific constraints: CDIF core metadata properties for the schema, notation (code) values and labels for all concepts. If the terme in the codelist are hierarchical, both broader and narrower relations must be asserted.\n\nThe implementation uses the SKOS (Simple Knowledge Organization System) (https://www.w3.org/TR/skos-reference/) vocabulary with JSON-LD serialization. This profile aligns with the approach described in 'Modelling of Eurostat's Statistical Classifications in ShowVoc' (https://cros.ec.europa.eu/book-page/modeling-eurostats-statistical-classifications-showvoc).",
+  "title": "CDIF Codelist 2.0 - profile schema",
+  "description": "Profile artifact of cdifCodelist (https://w3id.org/cdif/codelist/2.0). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifCodelist.entry.schema.json, which adds the profiles this one depends on (none), the closed check and the root check (D75 (1), D84 (2)). Repeated values: single-or-array (D66). Generated from the resolved workbook model; do not edit.\n\nThis document describes all classes and properties for the CDIF Codelist profile, which defines how classification schemes used to populate data values are represented as SKOS ConceptSchemes in JSON-LD. The profile composes the base SKOS ConceptScheme and Concept building blocks with CDIF-specific constraints: CDIF core metadata properties for the schema, notation (code) values and labels for all concepts. If the terme in the codelist are hierarchical, both broader and narrower relations must be asserted.\n\nThe implementation uses the SKOS (Simple Knowledge Organization System) (https://www.w3.org/TR/skos-reference/) vocabulary with JSON-LD serialization. This profile aligns with the approach described in 'Modelling of Eurostat's Statistical Classifications in ShowVoc' (https://cros.ec.europa.eu/book-page/modeling-eurostats-statistical-classifications-showvoc).",
   "allOf": [
     {
       "anyOf": [
@@ -66,7 +66,7 @@
     "skos.Concept": {
       "$comment": "class skos:Concept (Classes row 22)",
       "type": "object",
-      "description": "SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.\n\nSource definition: An idea or notion; a unit of thought. [SKOS 2009: http://www.w3.org/2004/02/skos/core#Concept]\n\nProfile notes (cdifCodelist): SKOS Concept with CDIF codelist constraints. Represents a single term or category within a concept scheme.\n\nRules (D84 (3)):\n- R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted). [violation, not checked by JSON Schema: P equals Q (graph only)]\n- R-CL-03: At most one prefLabel per language on a concept (Codelist IG). [violation, not checked by JSON Schema: unique per language (no JSON Schema form)]\n- R-CL-05: A concept is not its own broader concept. [violation, not checked by JSON Schema: P disjoint with Q (graph only)]",
+      "description": "SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.\n\nSource definition: An idea or notion; a unit of thought. [SKOS 2009: http://www.w3.org/2004/02/skos/core#Concept]\n\nProfile notes (cdifCodelist): SKOS Concept with CDIF codelist constraints. Represents a single term or category within a concept scheme.\n\nRules (D84 (3)):\n- R-CL-02: broader and narrower are both written out and agree (Codelist IG introduction: if hierarchical, both relations must be asserted). [violation, not checked by JSON Schema: P equals Q (graph only)]\n- R-CL-03: At most one prefLabel per language on a concept (Codelist IG). [violation, not checked by JSON Schema: unique per language (no JSON Schema form)]\n- R-CL-05: A concept is not its own broader concept. [violation, not checked by JSON Schema: P disjoint with Q (graph only)]\n- skos:definition is recommended on skos:Concept in cdifCodelist: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -144,12 +144,26 @@
           "description": "Broader (parent) concepts. Any concept that is the target of skos:narrower on another concept must declare skos:broader pointing back. See Bidirectional hierarchy below. Each item is {\"@id\": \"parent-concept-uri\"}.\n\nSource definition: Relates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]",
           "anyOf": [
             {
-              "$ref": "#/$defs/idRef"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
             },
             {
               "type": "array",
               "items": {
-                "$ref": "#/$defs/idRef"
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
               },
               "uniqueItems": true
             }
@@ -297,6 +311,296 @@
           "description": "Classification codes. Should be unique within the scheme.\n\nSource definition: A notation, also known as classification code, is a string of characters such as \"T58.5\" or \"303.4833\" used to uniquely identify a concept within the scope of a given concept scheme. [SKOS 2009: http://www.w3.org/2004/02/skos/core#notation]",
           "type": "string",
           "minLength": 1
+        },
+        "skos:broadMatch": {
+          "description": "Source definition: skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broadMatch]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:closeMatch": {
+          "description": "Source definition: skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of \"compound errors\" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property. [SKOS 2009: http://www.w3.org/2004/02/skos/core#closeMatch]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:exactMatch": {
+          "description": "Source definition: skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch. [SKOS 2009: http://www.w3.org/2004/02/skos/core#exactMatch]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:narrowMatch": {
+          "description": "Source definition: skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrowMatch]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:relatedMatch": {
+          "description": "Source definition: skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#relatedMatch]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/idRef"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:related": {
+          "description": "Source definition: Relates a concept to a concept with which there is an associative semantic relationship. [SKOS 2009: http://www.w3.org/2004/02/skos/core#related]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:changeNote": {
+          "description": ".. review 2 (F14): D25; SKOS Reference, section 7\n\nA note about a modification to a concept.\n\nSource definition: A note about a modification to a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#changeNote]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/langString"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/langString"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:editorialNote": {
+          "description": ".. review 2 (F14): D25; SKOS Reference, section 7\n\nA note for an editor, translator or maintainer of the vocabulary.\n\nSource definition: A note for an editor, translator or maintainer of the vocabulary. [SKOS 2009: http://www.w3.org/2004/02/skos/core#editorialNote]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/langString"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/langString"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:historyNote": {
+          "description": ".. review 2 (F14): D25; SKOS Reference, section 7\n\nA note about the past state, use or meaning of a concept.\n\nSource definition: A note about the past state/use/meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#historyNote]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/langString"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/langString"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:scopeNote": {
+          "description": ".. review 2 (F14): D25; SKOS Reference, section 7\n\nA note that helps to clarify the meaning or the use of a concept.\n\nSource definition: A note that helps to clarify the meaning and/or the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#scopeNote]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/langString"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/langString"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:example": {
+          "description": "Source definition: An example of the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#example]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/langString"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/langString"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "skos:hiddenLabel": {
+          "description": "Source definition: A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hiddenLabel]",
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/langString"
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/langString"
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
+              },
+              "uniqueItems": true
+            }
+          ]
         }
       },
       "required": [
@@ -373,26 +677,12 @@
           "description": "Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.\n\nSource definition: Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]",
           "anyOf": [
             {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
+              "$ref": "#/$defs/skos.Concept"
             },
             {
               "type": "array",
               "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/skos.Concept"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
+                "$ref": "#/$defs/skos.Concept"
               },
               "uniqueItems": true,
               "minItems": 1
@@ -442,7 +732,14 @@
             {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/idRef"
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/cdif.LabeledLink"
+                    },
+                    {
+                      "$ref": "#/$defs/idRef"
+                    }
+                  ]
                 },
                 {
                   "type": "string",
@@ -455,7 +752,14 @@
               "items": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/idRef"
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
                   },
                   {
                     "type": "string",
@@ -471,14 +775,42 @@
           "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
           "anyOf": [
             {
-              "type": "string",
-              "minLength": 1
+              "anyOf": [
+                {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/cdif.LabeledLink"
+                    },
+                    {
+                      "$ref": "#/$defs/idRef"
+                    }
+                  ]
+                },
+                {
+                  "type": "string",
+                  "minLength": 1
+                }
+              ]
             },
             {
               "type": "array",
               "items": {
-                "type": "string",
-                "minLength": 1
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                ]
               },
               "uniqueItems": true
             }
@@ -621,14 +953,7 @@
         },
         "schema:subjectOf": {
           "description": "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/cdif.CatalogRecord"
-            },
-            {
-              "$ref": "#/$defs/idRef"
-            }
-          ]
+          "$ref": "#/$defs/cdif.CatalogRecord"
         }
       },
       "required": [
@@ -637,7 +962,8 @@
         "skos:prefLabel",
         "skos:hasTopConcept",
         "schema:identifier",
-        "schema:dateModified"
+        "schema:dateModified",
+        "schema:subjectOf"
       ],
       "allOf": [
         {
@@ -647,103 +973,92 @@
                 {
                   "type": "array",
                   "contains": {
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "required": [
-                          "@id"
-                        ],
-                        "maxProperties": 1
-                      },
-                      {
-                        "properties": {
-                          "dcterms:conformsTo": {
-                            "anyOf": [
-                              {
-                                "type": "array",
-                                "contains": {
-                                  "type": "object",
-                                  "required": [
-                                    "@id"
-                                  ],
-                                  "properties": {
-                                    "@id": {
-                                      "enum": [
-                                        "https://w3id.org/cdif/codelist/1.1",
-                                        "cdif:codelist/1.1"
-                                      ]
-                                    }
-                                  }
+                    "properties": {
+                      "dcterms:conformsTo": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "contains": {
+                              "type": "object",
+                              "required": [
+                                "@id"
+                              ],
+                              "properties": {
+                                "@id": {
+                                  "enum": [
+                                    "https://w3id.org/cdif/codelist/2.0",
+                                    "cdif:codelist/2.0"
+                                  ]
                                 }
+                              }
+                            }
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
                               },
                               {
-                                "allOf": [
-                                  {
-                                    "type": "object",
-                                    "required": [
-                                      "@list"
-                                    ]
-                                  },
-                                  {
-                                    "properties": {
-                                      "@list": {
-                                        "contains": {
-                                          "type": "object",
-                                          "required": [
-                                            "@id"
-                                          ],
-                                          "properties": {
-                                            "@id": {
-                                              "enum": [
-                                                "https://w3id.org/cdif/codelist/1.1",
-                                                "cdif:codelist/1.1"
-                                              ]
-                                            }
-                                          }
+                                "properties": {
+                                  "@list": {
+                                    "contains": {
+                                      "type": "object",
+                                      "required": [
+                                        "@id"
+                                      ],
+                                      "properties": {
+                                        "@id": {
+                                          "enum": [
+                                            "https://w3id.org/cdif/codelist/2.0",
+                                            "cdif:codelist/2.0"
+                                          ]
                                         }
                                       }
                                     }
                                   }
-                                ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "not": {
+                                  "type": "array"
+                                }
                               },
                               {
-                                "allOf": [
-                                  {
-                                    "not": {
-                                      "type": "array"
-                                    }
-                                  },
-                                  {
-                                    "not": {
-                                      "type": "object",
-                                      "required": [
-                                        "@list"
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "type": "object",
-                                    "required": [
-                                      "@id"
-                                    ],
-                                    "properties": {
-                                      "@id": {
-                                        "enum": [
-                                          "https://w3id.org/cdif/codelist/1.1",
-                                          "cdif:codelist/1.1"
-                                        ]
-                                      }
-                                    }
+                                "not": {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "properties": {
+                                  "@id": {
+                                    "enum": [
+                                      "https://w3id.org/cdif/codelist/2.0",
+                                      "cdif:codelist/2.0"
+                                    ]
                                   }
-                                ]
+                                }
                               }
                             ]
                           }
-                        },
-                        "required": [
-                          "dcterms:conformsTo"
                         ]
                       }
+                    },
+                    "required": [
+                      "dcterms:conformsTo"
                     ]
                   }
                 },
@@ -759,103 +1074,92 @@
                       "properties": {
                         "@list": {
                           "contains": {
-                            "anyOf": [
-                              {
-                                "type": "object",
-                                "required": [
-                                  "@id"
-                                ],
-                                "maxProperties": 1
-                              },
-                              {
-                                "properties": {
-                                  "dcterms:conformsTo": {
-                                    "anyOf": [
-                                      {
-                                        "type": "array",
-                                        "contains": {
-                                          "type": "object",
-                                          "required": [
-                                            "@id"
-                                          ],
-                                          "properties": {
-                                            "@id": {
-                                              "enum": [
-                                                "https://w3id.org/cdif/codelist/1.1",
-                                                "cdif:codelist/1.1"
-                                              ]
-                                            }
-                                          }
+                            "properties": {
+                              "dcterms:conformsTo": {
+                                "anyOf": [
+                                  {
+                                    "type": "array",
+                                    "contains": {
+                                      "type": "object",
+                                      "required": [
+                                        "@id"
+                                      ],
+                                      "properties": {
+                                        "@id": {
+                                          "enum": [
+                                            "https://w3id.org/cdif/codelist/2.0",
+                                            "cdif:codelist/2.0"
+                                          ]
                                         }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "allOf": [
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@list"
+                                        ]
                                       },
                                       {
-                                        "allOf": [
-                                          {
-                                            "type": "object",
-                                            "required": [
-                                              "@list"
-                                            ]
-                                          },
-                                          {
-                                            "properties": {
-                                              "@list": {
-                                                "contains": {
-                                                  "type": "object",
-                                                  "required": [
-                                                    "@id"
-                                                  ],
-                                                  "properties": {
-                                                    "@id": {
-                                                      "enum": [
-                                                        "https://w3id.org/cdif/codelist/1.1",
-                                                        "cdif:codelist/1.1"
-                                                      ]
-                                                    }
-                                                  }
+                                        "properties": {
+                                          "@list": {
+                                            "contains": {
+                                              "type": "object",
+                                              "required": [
+                                                "@id"
+                                              ],
+                                              "properties": {
+                                                "@id": {
+                                                  "enum": [
+                                                    "https://w3id.org/cdif/codelist/2.0",
+                                                    "cdif:codelist/2.0"
+                                                  ]
                                                 }
                                               }
                                             }
                                           }
-                                        ]
+                                        }
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "allOf": [
+                                      {
+                                        "not": {
+                                          "type": "array"
+                                        }
                                       },
                                       {
-                                        "allOf": [
-                                          {
-                                            "not": {
-                                              "type": "array"
-                                            }
-                                          },
-                                          {
-                                            "not": {
-                                              "type": "object",
-                                              "required": [
-                                                "@list"
-                                              ]
-                                            }
-                                          },
-                                          {
-                                            "type": "object",
-                                            "required": [
-                                              "@id"
-                                            ],
-                                            "properties": {
-                                              "@id": {
-                                                "enum": [
-                                                  "https://w3id.org/cdif/codelist/1.1",
-                                                  "cdif:codelist/1.1"
-                                                ]
-                                              }
-                                            }
+                                        "not": {
+                                          "type": "object",
+                                          "required": [
+                                            "@list"
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@id"
+                                        ],
+                                        "properties": {
+                                          "@id": {
+                                            "enum": [
+                                              "https://w3id.org/cdif/codelist/2.0",
+                                              "cdif:codelist/2.0"
+                                            ]
                                           }
-                                        ]
+                                        }
                                       }
                                     ]
                                   }
-                                },
-                                "required": [
-                                  "dcterms:conformsTo"
                                 ]
                               }
+                            },
+                            "required": [
+                              "dcterms:conformsTo"
                             ]
                           }
                         }
@@ -879,103 +1183,92 @@
                       }
                     },
                     {
-                      "anyOf": [
-                        {
-                          "type": "object",
-                          "required": [
-                            "@id"
-                          ],
-                          "maxProperties": 1
-                        },
-                        {
-                          "properties": {
-                            "dcterms:conformsTo": {
-                              "anyOf": [
-                                {
-                                  "type": "array",
-                                  "contains": {
-                                    "type": "object",
-                                    "required": [
-                                      "@id"
-                                    ],
-                                    "properties": {
-                                      "@id": {
-                                        "enum": [
-                                          "https://w3id.org/cdif/codelist/1.1",
-                                          "cdif:codelist/1.1"
-                                        ]
-                                      }
-                                    }
+                      "properties": {
+                        "dcterms:conformsTo": {
+                          "anyOf": [
+                            {
+                              "type": "array",
+                              "contains": {
+                                "type": "object",
+                                "required": [
+                                  "@id"
+                                ],
+                                "properties": {
+                                  "@id": {
+                                    "enum": [
+                                      "https://w3id.org/cdif/codelist/2.0",
+                                      "cdif:codelist/2.0"
+                                    ]
                                   }
+                                }
+                              }
+                            },
+                            {
+                              "allOf": [
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
                                 },
                                 {
-                                  "allOf": [
-                                    {
-                                      "type": "object",
-                                      "required": [
-                                        "@list"
-                                      ]
-                                    },
-                                    {
-                                      "properties": {
-                                        "@list": {
-                                          "contains": {
-                                            "type": "object",
-                                            "required": [
-                                              "@id"
-                                            ],
-                                            "properties": {
-                                              "@id": {
-                                                "enum": [
-                                                  "https://w3id.org/cdif/codelist/1.1",
-                                                  "cdif:codelist/1.1"
-                                                ]
-                                              }
-                                            }
+                                  "properties": {
+                                    "@list": {
+                                      "contains": {
+                                        "type": "object",
+                                        "required": [
+                                          "@id"
+                                        ],
+                                        "properties": {
+                                          "@id": {
+                                            "enum": [
+                                              "https://w3id.org/cdif/codelist/2.0",
+                                              "cdif:codelist/2.0"
+                                            ]
                                           }
                                         }
                                       }
                                     }
-                                  ]
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "allOf": [
+                                {
+                                  "not": {
+                                    "type": "array"
+                                  }
                                 },
                                 {
-                                  "allOf": [
-                                    {
-                                      "not": {
-                                        "type": "array"
-                                      }
-                                    },
-                                    {
-                                      "not": {
-                                        "type": "object",
-                                        "required": [
-                                          "@list"
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "type": "object",
-                                      "required": [
-                                        "@id"
-                                      ],
-                                      "properties": {
-                                        "@id": {
-                                          "enum": [
-                                            "https://w3id.org/cdif/codelist/1.1",
-                                            "cdif:codelist/1.1"
-                                          ]
-                                        }
-                                      }
+                                  "not": {
+                                    "type": "object",
+                                    "required": [
+                                      "@list"
+                                    ]
+                                  }
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@id"
+                                  ],
+                                  "properties": {
+                                    "@id": {
+                                      "enum": [
+                                        "https://w3id.org/cdif/codelist/2.0",
+                                        "cdif:codelist/2.0"
+                                      ]
                                     }
-                                  ]
+                                  }
                                 }
                               ]
                             }
-                          },
-                          "required": [
-                            "dcterms:conformsTo"
                           ]
                         }
+                      },
+                      "required": [
+                        "dcterms:conformsTo"
                       ]
                     }
                   ]
@@ -1131,6 +1424,41 @@
           ]
         },
         "@id": false
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "cdif.LabeledLink": {
+      "$comment": "stub cdif:LabeledLink (Classes row 24; A3)",
+      "type": "object",
+      "description": "cdif:LabeledLink: not selected by cdifCodelist. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:CreativeWork"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:CreativeWork"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
       },
       "required": [
         "@type"

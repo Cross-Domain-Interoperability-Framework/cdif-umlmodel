@@ -1,6 +1,6 @@
 # `generated/cdif_models/` – Pydantic package
 
-The Pydantic v2 models of the CDIF 1.1 profiles (spec section 6), package `cdif-models` 1.1.0. Install with
+The Pydantic v2 models of the CDIF 2.0 profiles (spec section 6), package `cdif-models` 2.0.0. Install with
 `pip install generated/`; it needs only Python 3.11 or later and Pydantic 2.
 
 ```python

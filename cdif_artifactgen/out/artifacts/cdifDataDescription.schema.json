@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cdifDataDescription.schema.json",
-  "title": "CDIF Data Description 1.1 - profile schema",
-  "description": "Profile artifact of cdifDataDescription (https://w3id.org/cdif/data_description/1.1). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifDataDescription.entry.schema.json, which adds the profiles this one depends on (cdifCore), the closed check and the root check (D75 (1), D84 (2)). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThe CDIF Data Description profile (cdifDataDescription) documents the internal structure of a dataset's values so that the data can be understood and integrated, not merely discovered. It builds on the CDIF discovery foundation and adds constraints that describe the variables a dataset measures, how those variables map to the physical file, the dataset's keys, and summary statistics.\n\nThis profile is combined with core, discovery and data description profiles in these document specifications:\n\n-  doc-discoverydatadescription — core + discovery + data description.\n-  doc-discoverydatadescriptionstructure — core + discovery + data description + data-structure (keys, components, foreign keys).\n\nThis guide documents the profiles's added constraints; consult those repositories for end-to-end examples.",
+  "title": "CDIF Data Description 2.0 - profile schema",
+  "description": "Profile artifact of cdifDataDescription (https://w3id.org/cdif/data_description/2.0). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifDataDescription.entry.schema.json, which adds the profiles this one depends on (cdifCore), the closed check and the root check (D75 (1), D84 (2)). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThe CDIF Data Description profile (cdifDataDescription) documents the internal structure of a dataset's values so that the data can be understood and integrated, not merely discovered. It builds on the CDIF discovery foundation and adds constraints that describe the variables a dataset measures, how those variables map to the physical file, the dataset's keys, and summary statistics.\n\nThis profile is combined with core, discovery and data description profiles in these document specifications:\n\n-  doc-discoverydatadescription — core + discovery + data description.\n-  doc-discoverydatadescriptionstructure — core + discovery + data description + data-structure (keys, components, foreign keys).\n\nThis guide documents the profiles's added constraints; consult those repositories for end-to-end examples.",
   "allOf": [
     {
       "anyOf": [
@@ -100,10 +100,21 @@
           "description": "The Category this CategoryStatistics is for (inline CDIF Concept or an object reference).\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics_for_Category]",
           "anyOf": [
             {
-              "$ref": "#/$defs/skos.Concept"
+              "$ref": "#/$defs/schema.DefinedTerm"
             },
             {
-              "$ref": "#/$defs/idRef"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
             }
           ]
         },
@@ -111,10 +122,21 @@
           "description": "Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference\n\nSource definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]",
           "anyOf": [
             {
-              "$ref": "#/$defs/skos.Concept"
+              "$ref": "#/$defs/schema.DefinedTerm"
             },
             {
-              "$ref": "#/$defs/idRef"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
             }
           ]
         },
@@ -149,6 +171,89 @@
         "cdif:statistic"
       ]
     },
+    "cdi.ComponentPosition": {
+      "$comment": "class cdi:ComponentPosition (Classes row 16)",
+      "type": "object",
+      "description": "Source definition: Indexes the components in a data structure using integers with a position indicated by incrementing upward from 0 or 1. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition]\n\nRules (D84 (3)):\n- Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66). [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdi:ComponentPosition"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdi:ComponentPosition"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "cdif:indexes": {
+          "description": "The variable at this position of a key: an @id reference to a represented or instance variable.",
+          "$ref": "#/$defs/idRef"
+        },
+        "cdif:value": {
+          "description": "Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition-value]",
+          "type": "integer",
+          "default": "1"
+        }
+      },
+      "required": [
+        "@type",
+        "cdif:indexes",
+        "cdif:value"
+      ],
+      "allOf": [
+        {
+          "properties": {
+            "cdif:value": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 1.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 1.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 1.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66). [violation]"
+        }
+      ]
+    },
     "cdi.DescriptorVariable": {
       "$comment": "class cdi:DescriptorVariable (Classes row 25)",
       "type": "object",
@@ -179,19 +284,14 @@
           "minLength": 1,
           "pattern": "^(?!_:)"
         },
-        "cdif:name": {
-          "description": "Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.\n\nSource definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]",
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "uniqueItems": true,
-          "minItems": 1
-        },
         "cdif:hasValuesFrom": {
           "description": "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]",
           "$ref": "#/$defs/cdi.DescriptorValueDomain"
+        },
+        "schema:name": {
+          "description": "Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]",
+          "type": "string",
+          "minLength": 1
         },
         "cdif:physicalDataType": {
           "description": "Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. \"xsd:decimal\")or a cdifConceptOrTerm.\n\nSource definition: The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: \"datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]",
@@ -231,28 +331,6 @@
           "description": "Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.\n\nSource definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]",
           "type": "string",
           "minLength": 1
-        },
-        "cdif:uses": {
-          "description": "Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'\n\nSource definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/schema.DefinedTerm"
-            },
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
-            },
-            {
-              "type": "string",
-              "minLength": 1
-            }
-          ]
         },
         "cdif:function": {
           "description": "Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm\n\nSource definition: Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]",
@@ -340,6 +418,10 @@
                   "$ref": "#/$defs/idRef"
                 }
               ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
             }
           ]
         },
@@ -374,20 +456,44 @@
           ]
         },
         "cdif:isDefinedByRepresentedVariable": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/cdi.RepresentedVariable"
-            },
-            {
-              "$ref": "#/$defs/idRef"
-            }
-          ]
+          "$ref": "#/$defs/idRef"
+        },
+        "cdif:usesConcept": {
+          "description": "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/skos.Concept"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "cdif:displayLabel": {
+          "description": "A human-readable display label for the value domain. type: string\n\nSource definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/langString"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
         }
       },
       "required": [
         "@type",
-        "cdif:name",
-        "cdif:hasValuesFrom"
+        "cdif:hasValuesFrom",
+        "schema:name"
       ],
       "allOf": [
         {
@@ -997,28 +1103,6 @@
           "type": "string",
           "minLength": 1
         },
-        "cdif:uses": {
-          "description": "Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'\n\nSource definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/schema.DefinedTerm"
-            },
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/skos.Concept"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
-            },
-            {
-              "type": "string",
-              "minLength": 1
-            }
-          ]
-        },
         "cdif:function": {
           "description": "Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm\n\nSource definition: Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]",
           "type": "array",
@@ -1105,6 +1189,10 @@
                   "$ref": "#/$defs/idRef"
                 }
               ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
             }
           ]
         },
@@ -1139,20 +1227,74 @@
           ]
         },
         "cdif:isDefinedByRepresentedVariable": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/cdi.RepresentedVariable"
-            },
-            {
-              "$ref": "#/$defs/idRef"
-            }
-          ]
+          "$ref": "#/$defs/idRef"
+        },
+        "cdif:usesConcept": {
+          "description": "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/skos.Concept"
+              },
+              {
+                "$ref": "#/$defs/idRef"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "cdif:displayLabel": {
+          "description": "A human-readable display label for the value domain. type: string\n\nSource definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/langString"
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
         }
       },
       "required": [
         "@type"
       ],
       "allOf": [
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:PropertyValue"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:PropertyValue"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/cdif.VariableMeasured"
+          },
+          "description": "Co-type cdif:VariableMeasured (D18, D58): a node also typed so satisfies its schema."
+        },
         {
           "if": {
             "required": [
@@ -1944,28 +2086,32 @@
           "description": "Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference\n\nSource definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]",
           "anyOf": [
             {
-              "$ref": "#/$defs/skos.Concept"
+              "$ref": "#/$defs/schema.DefinedTerm"
             },
             {
-              "$ref": "#/$defs/idRef"
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
             }
           ]
         },
         "cdif:statistic": {
           "description": "Per-category Statistic value objects, embedded (D60 (3)).\n\nSource definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]",
-          "type": "object",
-          "properties": {
-            "@list": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/cdi.Statistic"
-              },
-              "minItems": 1
-            }
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cdi.Statistic"
           },
-          "required": [
-            "@list"
-          ]
+          "uniqueItems": true,
+          "minItems": 1
         },
         "cdif:hasWeight": {
           "description": "The InstanceVariable whose values were used as weights (an @id-reference).\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]",
@@ -2245,6 +2391,722 @@
         }
       ]
     },
+    "cdi.TabularTextDataSet": {
+      "$comment": "class cdi:TabularTextDataSet (Classes row 71)",
+      "type": "object",
+      "description": "Source definition: Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]\n\nRules (D84 (3)):\n- R-DD-14: A tabular text dataset is either delimited or fixed width. [violation, enforced]\n- Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdi:TabularTextDataSet"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdi:TabularTextDataSet"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "cdif:arrayBase": {
+          "description": "Source definition: The starting value for the numbering of cells, rows, columns, etc. when they constitute an ordered sequence (an array). Note that in DDI, this is typically either 0 or 1. In related W3C work (Model for Tabular Data and Metadata on the Web), they appear to standardize on 1 (see https://www.w3.org/TR/tabular-data-model/ 4.3 [Columns] and 4.4 [Rows]: \"number - the position of the column amongst the columns for the associated table, starting from 1.\") [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-arrayBase]",
+          "type": "integer",
+          "default": "1"
+        },
+        "cdif:commentPrefix": {
+          "description": "Source definition: A string used to indicate that an input line is a comment, a string which precedes a comment in the data file. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect commentPrefix: 'An atomic property that sets the comment prefix flag to the single provided value, which MUST be a string. The default is \"#\".' [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-commentPrefix]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:delimiter": {
+          "description": "Source definition: The Delimiting character in the data. Must be used if isDelimited is True. \"The separator between cells, set by the delimiter property of a dialect description. The default is ,. See the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-data-model/#encoding). From the \"CSV Dialect\" specification (https://specs.frictionlessdata.io/csv-dialect/#specification): \"delimiter: specifies a one-character string to use as the field separator. Default = ,.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-delimiter]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:escapeCharacter": {
+          "description": "Source definition: \"The string that is used to escape the quote character within escaped cells, or null\" see https://www.w3.org/TR/tabular-data-model/#encoding. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"doubleQuote: A boolean atomic property that, if true, sets the escape character flag to \". If false, to \\. The default is true.\" From http://specs.frictionlessdata.io/csv-dialect/ \"doubleQuote: controls the handling of quotes inside fields. If true, two consecutive quotes should be interpreted as one. Default = true\". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-escapeCharacter]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:hasHeader": {
+          "description": "Source definition: True if the file contains a header containing column names. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"header: A boolean atomic property that, if true, sets the header row count flag to 1, and if false to 0, unless headerRowCount is provided, in which case the value provided for the header property is ignored. The default is true.\" From http://specs.frictionlessdata.io/csv-dialect/ \"header: indicates whether the file includes a header row. If true the first row in the file is a header row, not data. Default = true\". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-hasHeader]",
+          "type": "boolean",
+          "default": true
+        },
+        "cdif:headerIsCaseSensitive": {
+          "description": "Source definition: If True, the case of the labels in the header is significant. From the \"CSV Dialect\" specification (http://specs.frictionlessdata.io/csv-dialect/): \"caseSensitiveHeader: indicates that case in the header is meaningful. For example, columns CAT and Cat should not be equated. Default = false.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerIsCaseSensitive]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:headerRowCount": {
+          "description": "Source definition: The number of lines in the header From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"headerRowCount: A numeric atomic property that sets the header row count flag to the single provided value, which MUST be a non-negative integer. The default is 1.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerRowCount]",
+          "type": "integer",
+          "default": "1"
+        },
+        "cdif:isDelimited": {
+          "description": "Source definition: Indicates whether the data are in a delimited format. If \"true,\" the format is delimited, and the isFixedWidth property must be set to \"false.\" If not set to \"true,\" the property isFixedWitdh must be set to \"true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isDelimited]",
+          "type": "boolean",
+          "default": true
+        },
+        "cdif:isFixedWidth": {
+          "description": "Source definition: Set to true if the file is fixed-width. If true, isDelimited must be set to false. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isFixedWidth]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:lineTerminator": {
+          "description": "Source definition: The strings that can be used at the end of a row, set by the lineTerminators property of a dialect description. The default is [CRLF, LF]. See the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-data-model/#encoding) 5.9 Dialect \"lineTerminators: An atomic property that sets the line terminators flag to either an array containing the single provided string value, or the provided array. The default is ['rn', 'n'].\" Also, from the \"CSV Dialect\" specification (http://specs.frictionlessdata.io/csv-dialect/): \"lineTerminator: specifies the character sequence which should terminate rows. Default = rn.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-lineTerminator]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "cdif:nullSequence": {
+          "description": "character string that flags a null value for this variable. type: string\n\nSource definition: A string indicating a null value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 4.3: \"null: the string or strings which cause the value of cells having string value matching any of these values to be null.\" From the same source, Inherited 5.7: \"null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string ''. The value of this property becomes the null annotation for the described column.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-nullSequence]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:quoteCharacter": {
+          "description": "Source definition: \"The string that is used around escaped cells, or null, set by the quoteChar property of a dialect description. The default is \".\". See W3C Recommendation \"Model for Tabular Data and Metadata on the Web\", https://www.w3.org/TR/tabular-data-model/#parsing. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"quoteChar: An atomic property that sets the quote character flag to the single provided value, which MUST be a string or null. If the value is null, the escape character flag is also set to null. The default is '\"'.\" From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): \"quoteChar: specifies a one-character string to use as the quoting character. Default = \".\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-quoteCharacter]",
+          "type": "string",
+          "minLength": 1,
+          "default": "\""
+        },
+        "cdif:skipBlankRows": {
+          "description": "Source definition: If the value is True, blank rows are ignored. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipBlankRows: A boolean atomic property that sets the skip blank rows flag to the single provided boolean value. The default is false.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipBlankRows]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:skipDataColumns": {
+          "description": "Source definition: The number of columns to skip at the beginning of the row. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipColumns: A numeric atomic property that sets the skip columns flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0.\" A value other than 0 will mean that the source numbers of columns will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipDataColumns]",
+          "type": "integer",
+          "default": "0"
+        },
+        "cdif:skipInitialSpace": {
+          "description": "Source definition: If the value is True, skip whitespace at the beginning of a line or following a delimiter. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipInitialSpace: A boolean atomic property that, if true, sets the trim flag to 'start' and if false, to false. If the trim property is provided, the skipInitialSpace property is ignored. The default is false.\" From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): \"skipInitialSpace: specifies how to interpret whitespace which immediately follows a delimiter; if false, it means that whitespace immediately after a delimiter should be treated as part of the following field. Default = true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipInitialSpace]",
+          "type": "boolean"
+        },
+        "cdif:skipRows": {
+          "description": "Source definition: Number of input rows to skip preceding the header or data. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipRows: A numeric atomic property that sets the skip rows flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0.\" A value greater than 0 will mean that the source numbers of rows will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipRows]",
+          "type": "integer",
+          "default": "0"
+        },
+        "cdif:tableDirection": {
+          "description": "Source definition: Indicates the direction in which columns are arranged in each row. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.3.2: \"tableDirection: An atomic property that MUST have a single string value that is one of 'rtl', 'ltr', or 'auto'. Indicates whether the tables in the group should be displayed with the first column on the right, on the left, or based on the first character in the table that has a specific direction. The value of this property becomes the value of the table direction annotation for all the tables in the table group. See Bidirectional Tables in [tabular-data-model] for details. The default value for this property is 'auto'.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-tableDirection]",
+          "type": "string",
+          "enum": [
+            "Auto",
+            "Ltr",
+            "Rtl"
+          ]
+        },
+        "cdif:textDirection": {
+          "description": "Source definition: Indicates the reading order of text within cells. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: \"textDirection: An atomic property that MUST have a single string value that is one of 'ltr', 'rtl', 'auto' or 'inherit' (the default). Indicates whether the text within cells should be displayed as left-to-right text (ltr), as right-to-left text (rtl), according to the content of the cell (auto) or in the direction inherited from the table direction annotation of the table. The value of this property determines the text direction annotation for the column, and the text direction annotation for the cells within that column: if the value is inherit then the value of the text direction annotation is the value of the table direction annotation on the table, otherwise it is the value of this property. See Bidirectional Tables in [tabular-data-model] for details.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-textDirection]",
+          "type": "string",
+          "enum": [
+            "Auto",
+            "Inherit",
+            "Ltr",
+            "Rtl"
+          ]
+        },
+        "cdif:treatConsecutiveDelimitersAsOne": {
+          "description": "Source definition: If the value is True, consecutive (adjacent) delimiters are treated as a single delimiter; if the value is False consecutive (adjacent) delimiters indicate a missing value. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-treatConsecutiveDelimitersAsOne]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:trim": {
+          "description": "Source definition: Specifies which spaces to remove from a data value (start, end, both, neither) From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"trim: An atomic property that, if the boolean true, sets the trim flag to true and if the boolean false to false. If the value provided is a string, sets the trim flag to the provided value, which MUST be one of 'true', 'false', 'start', or 'end'. The default is true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-trim]",
+          "type": "string",
+          "enum": [
+            "Both",
+            "End",
+            "Neither",
+            "Start"
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "properties": {
+                    "cdif:isDelimited": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "contains": {
+                            "anyOf": [
+                              {
+                                "const": true
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@value"
+                                ],
+                                "properties": {
+                                  "@value": {
+                                    "const": true
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "@list"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "@list": {
+                                  "contains": {
+                                    "anyOf": [
+                                      {
+                                        "const": true
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@value"
+                                        ],
+                                        "properties": {
+                                          "@value": {
+                                            "const": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "not": {
+                                "type": "array"
+                              }
+                            },
+                            {
+                              "not": {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              }
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "cdif:isDelimited"
+                  ]
+                },
+                {
+                  "not": {
+                    "properties": {
+                      "cdif:isFixedWidth": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "contains": {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "@list": {
+                                    "contains": {
+                                      "anyOf": [
+                                        {
+                                          "const": true
+                                        },
+                                        {
+                                          "type": "object",
+                                          "required": [
+                                            "@value"
+                                          ],
+                                          "properties": {
+                                            "@value": {
+                                              "const": true
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "not": {
+                                  "type": "array"
+                                }
+                              },
+                              {
+                                "not": {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                }
+                              },
+                              {
+                                "anyOf": [
+                                  {
+                                    "const": true
+                                  },
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@value"
+                                    ],
+                                    "properties": {
+                                      "@value": {
+                                        "const": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "cdif:isFixedWidth"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "properties": {
+                    "cdif:isFixedWidth": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "contains": {
+                            "anyOf": [
+                              {
+                                "const": true
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@value"
+                                ],
+                                "properties": {
+                                  "@value": {
+                                    "const": true
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "@list"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "@list": {
+                                  "contains": {
+                                    "anyOf": [
+                                      {
+                                        "const": true
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@value"
+                                        ],
+                                        "properties": {
+                                          "@value": {
+                                            "const": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "not": {
+                                "type": "array"
+                              }
+                            },
+                            {
+                              "not": {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              }
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "cdif:isFixedWidth"
+                  ]
+                },
+                {
+                  "not": {
+                    "properties": {
+                      "cdif:isDelimited": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "contains": {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "@list": {
+                                    "contains": {
+                                      "anyOf": [
+                                        {
+                                          "const": true
+                                        },
+                                        {
+                                          "type": "object",
+                                          "required": [
+                                            "@value"
+                                          ],
+                                          "properties": {
+                                            "@value": {
+                                              "const": true
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "not": {
+                                  "type": "array"
+                                }
+                              },
+                              {
+                                "not": {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                }
+                              },
+                              {
+                                "anyOf": [
+                                  {
+                                    "const": true
+                                  },
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@value"
+                                    ],
+                                    "properties": {
+                                      "@value": {
+                                        "const": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "cdif:isDelimited"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "description": "R-DD-14: A tabular text dataset is either delimited or fixed width. [violation]"
+        },
+        {
+          "properties": {
+            "cdif:arrayBase": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        },
+        {
+          "properties": {
+            "cdif:headerRowCount": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        },
+        {
+          "properties": {
+            "cdif:skipDataColumns": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        },
+        {
+          "properties": {
+            "cdif:skipRows": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        }
+      ]
+    },
     "cdi.ValueAndConceptDescription": {
       "$comment": "class cdi:ValueAndConceptDescription (Classes row 64)",
       "type": "object",
@@ -2334,7 +3196,7 @@
     "cdif.EnumerationDomain": {
       "$comment": "class cdif:EnumerationDomain (Classes row 67)",
       "type": "object",
-      "description": "A wrapper acting as an extension point to allow a cdif Codelist to be documented as enumerated value domain.\n\nRules (D84 (3)):\n- schema:name is recommended on cdif:EnumerationDomain in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "description": "A wrapper acting as an extension point to allow a cdif Codelist to be documented as enumerated value domain.\n\nRules (D84 (3)):\n- R-DD-11: An enumeration domain names the codelist that defines its values or describes them in prose. [violation, enforced]\n- schema:name is recommended on cdif:EnumerationDomain in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -2361,18 +3223,6 @@
           "minLength": 1,
           "pattern": "^(?!_:)"
         },
-        "cdif:identifier": {
-          "description": "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain-identifier]",
-          "anyOf": [
-            {
-              "$ref": "#/$defs/cdif.Identifier"
-            },
-            {
-              "type": "string",
-              "minLength": 1
-            }
-          ]
-        },
         "schema:name": {
           "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
           "type": "string",
@@ -2393,11 +3243,108 @@
           "description": "Intent or reason for the Enumerated Domain.    type: string\n\nSource definition: Intent or reason for the object/the description of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain-purpose]",
           "type": "string",
           "minLength": 1
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
-        "@type",
-        "cdif:references"
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "cdif:references"
+              ],
+              "properties": {
+                "cdif:references": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:description"
+              ],
+              "properties": {
+                "schema:description": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-DD-11: An enumeration domain names the codelist that defines its values or describes them in prose. [violation]"
+        }
       ]
     },
     "cdif.LocatorMapping": {
@@ -2931,19 +3878,12 @@
           "pattern": "^(?!_:)"
         },
         "cdif:isComposedOf": {
-          "type": "object",
-          "properties": {
-            "@list": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/idRef"
-              },
-              "minItems": 1
-            }
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cdi.ComponentPosition"
           },
-          "required": [
-            "@list"
-          ]
+          "uniqueItems": true,
+          "minItems": 1
         }
       },
       "required": [
@@ -3252,10 +4192,151 @@
         }
       ]
     },
+    "cdif.VariableMeasured": {
+      "$comment": "class cdif:VariableMeasured (Classes row 60)",
+      "type": "object",
+      "description": "A variable described with the schema.org PropertyValue shape at schema:variableMeasured (Core IG, \"Polymorphism of PropertyValue\"). Serialized as schema:PropertyValue; a cdi:InstanceVariable may carry it as a co-type when Discovery and Data Description are composed (D58).\n\nSource definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]\n\nRules (D84 (3)):\n- schema:propertyID is recommended on cdif:VariableMeasured in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:PropertyValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:PropertyValue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:alternateName": {
+          "description": "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "schema:propertyID": {
+          "description": "Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DefinedTerm"
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/skos.Concept"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:measurementTechnique": {
+          "description": "Source definition: A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and \"knowledge graphs\". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: \"mass spectrometry\" or \"nmr spectroscopy\" or \"colorimetry\" or \"immunofluorescence\". If the variableMeasured is \"depression rating\", the measurementTechnique could be \"Zung Scale\" or \"HAM-D\" or \"Beck Depression Inventory\". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:unitText": {
+          "description": "Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:unitCode": {
+          "description": "Source definition: The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:minValue": {
+          "description": "Source definition: The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]",
+          "type": "number"
+        },
+        "schema:maxValue": {
+          "description": "Source definition: The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]",
+          "type": "number"
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.LabeledLink"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^\\S*$"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@type",
+        "schema:name"
+      ]
+    },
     "schema.DataDownload": {
       "$comment": "class schema:DataDownload (Classes row 20)",
       "type": "object",
-      "description": "file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.\n\nSource definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]",
+      "description": "file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.\n\nSource definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]\n\nRules (D84 (3)):\n- R-DD-13: A tabular text distribution maps its fields (cdif:hasPhysicalMapping). [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -3308,6 +4389,134 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "cdi:TabularTextDataSet"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "cdi:TabularTextDataSet"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/cdi.TabularTextDataSet"
+          },
+          "description": "Co-type cdi:TabularTextDataSet (D18, D58): a node also typed so satisfies its schema."
+        },
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "cdi:TabularTextDataSet"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "cdi:TabularTextDataSet"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "allOf": [
+              {
+                "required": [
+                  "cdif:hasPhysicalMapping"
+                ],
+                "properties": {
+                  "cdif:hasPhysicalMapping": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "array",
+                          "maxItems": 0
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "@list"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "@list": {
+                                  "maxItems": 0
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "cdif:hasPhysicalMapping": {
+                    "if": {
+                      "type": "array"
+                    },
+                    "then": {
+                      "minItems": 1
+                    },
+                    "else": {
+                      "if": {
+                        "type": "object",
+                        "required": [
+                          "@list"
+                        ]
+                      },
+                      "then": {
+                        "properties": {
+                          "@list": {
+                            "minItems": 1
+                          }
+                        }
+                      },
+                      "else": true
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "description": "R-DD-13: A tabular text distribution maps its fields (cdif:hasPhysicalMapping). [violation]"
+        }
       ]
     },
     "schema.Dataset": {
@@ -3426,8 +4635,8 @@
                               "properties": {
                                 "@id": {
                                   "enum": [
-                                    "https://w3id.org/cdif/data_description/1.1",
-                                    "cdif:data_description/1.1"
+                                    "https://w3id.org/cdif/data_description/2.0",
+                                    "cdif:data_description/2.0"
                                   ]
                                 }
                               }
@@ -3452,8 +4661,8 @@
                                       "properties": {
                                         "@id": {
                                           "enum": [
-                                            "https://w3id.org/cdif/data_description/1.1",
-                                            "cdif:data_description/1.1"
+                                            "https://w3id.org/cdif/data_description/2.0",
+                                            "cdif:data_description/2.0"
                                           ]
                                         }
                                       }
@@ -3486,8 +4695,8 @@
                                 "properties": {
                                   "@id": {
                                     "enum": [
-                                      "https://w3id.org/cdif/data_description/1.1",
-                                      "cdif:data_description/1.1"
+                                      "https://w3id.org/cdif/data_description/2.0",
+                                      "cdif:data_description/2.0"
                                     ]
                                   }
                                 }
@@ -3527,8 +4736,8 @@
                                       "properties": {
                                         "@id": {
                                           "enum": [
-                                            "https://w3id.org/cdif/data_description/1.1",
-                                            "cdif:data_description/1.1"
+                                            "https://w3id.org/cdif/data_description/2.0",
+                                            "cdif:data_description/2.0"
                                           ]
                                         }
                                       }
@@ -3553,8 +4762,8 @@
                                               "properties": {
                                                 "@id": {
                                                   "enum": [
-                                                    "https://w3id.org/cdif/data_description/1.1",
-                                                    "cdif:data_description/1.1"
+                                                    "https://w3id.org/cdif/data_description/2.0",
+                                                    "cdif:data_description/2.0"
                                                   ]
                                                 }
                                               }
@@ -3587,8 +4796,8 @@
                                         "properties": {
                                           "@id": {
                                             "enum": [
-                                              "https://w3id.org/cdif/data_description/1.1",
-                                              "cdif:data_description/1.1"
+                                              "https://w3id.org/cdif/data_description/2.0",
+                                              "cdif:data_description/2.0"
                                             ]
                                           }
                                         }
@@ -3636,8 +4845,8 @@
                                 "properties": {
                                   "@id": {
                                     "enum": [
-                                      "https://w3id.org/cdif/data_description/1.1",
-                                      "cdif:data_description/1.1"
+                                      "https://w3id.org/cdif/data_description/2.0",
+                                      "cdif:data_description/2.0"
                                     ]
                                   }
                                 }
@@ -3662,8 +4871,8 @@
                                         "properties": {
                                           "@id": {
                                             "enum": [
-                                              "https://w3id.org/cdif/data_description/1.1",
-                                              "cdif:data_description/1.1"
+                                              "https://w3id.org/cdif/data_description/2.0",
+                                              "cdif:data_description/2.0"
                                             ]
                                           }
                                         }
@@ -3696,8 +4905,8 @@
                                   "properties": {
                                     "@id": {
                                       "enum": [
-                                        "https://w3id.org/cdif/data_description/1.1",
-                                        "cdif:data_description/1.1"
+                                        "https://w3id.org/cdif/data_description/2.0",
+                                        "cdif:data_description/2.0"
                                       ]
                                     }
                                   }
@@ -3742,8 +4951,8 @@
                                 "properties": {
                                   "@id": {
                                     "enum": [
-                                      "https://w3id.org/cdif/data_description/1.1",
-                                      "cdif:data_description/1.1"
+                                      "https://w3id.org/cdif/data_description/2.0",
+                                      "cdif:data_description/2.0"
                                     ]
                                   }
                                 }
@@ -3768,8 +4977,8 @@
                                         "properties": {
                                           "@id": {
                                             "enum": [
-                                              "https://w3id.org/cdif/data_description/1.1",
-                                              "cdif:data_description/1.1"
+                                              "https://w3id.org/cdif/data_description/2.0",
+                                              "cdif:data_description/2.0"
                                             ]
                                           }
                                         }
@@ -3802,8 +5011,8 @@
                                   "properties": {
                                     "@id": {
                                       "enum": [
-                                        "https://w3id.org/cdif/data_description/1.1",
-                                        "cdif:data_description/1.1"
+                                        "https://w3id.org/cdif/data_description/2.0",
+                                        "cdif:data_description/2.0"
                                       ]
                                     }
                                   }
@@ -3843,8 +5052,8 @@
                                         "properties": {
                                           "@id": {
                                             "enum": [
-                                              "https://w3id.org/cdif/data_description/1.1",
-                                              "cdif:data_description/1.1"
+                                              "https://w3id.org/cdif/data_description/2.0",
+                                              "cdif:data_description/2.0"
                                             ]
                                           }
                                         }
@@ -3869,8 +5078,8 @@
                                                 "properties": {
                                                   "@id": {
                                                     "enum": [
-                                                      "https://w3id.org/cdif/data_description/1.1",
-                                                      "cdif:data_description/1.1"
+                                                      "https://w3id.org/cdif/data_description/2.0",
+                                                      "cdif:data_description/2.0"
                                                     ]
                                                   }
                                                 }
@@ -3903,8 +5112,8 @@
                                           "properties": {
                                             "@id": {
                                               "enum": [
-                                                "https://w3id.org/cdif/data_description/1.1",
-                                                "cdif:data_description/1.1"
+                                                "https://w3id.org/cdif/data_description/2.0",
+                                                "cdif:data_description/2.0"
                                               ]
                                             }
                                           }
@@ -3952,8 +5161,8 @@
                                   "properties": {
                                     "@id": {
                                       "enum": [
-                                        "https://w3id.org/cdif/data_description/1.1",
-                                        "cdif:data_description/1.1"
+                                        "https://w3id.org/cdif/data_description/2.0",
+                                        "cdif:data_description/2.0"
                                       ]
                                     }
                                   }
@@ -3978,8 +5187,8 @@
                                           "properties": {
                                             "@id": {
                                               "enum": [
-                                                "https://w3id.org/cdif/data_description/1.1",
-                                                "cdif:data_description/1.1"
+                                                "https://w3id.org/cdif/data_description/2.0",
+                                                "cdif:data_description/2.0"
                                               ]
                                             }
                                           }
@@ -4012,8 +5221,8 @@
                                     "properties": {
                                       "@id": {
                                         "enum": [
-                                          "https://w3id.org/cdif/data_description/1.1",
-                                          "cdif:data_description/1.1"
+                                          "https://w3id.org/cdif/data_description/2.0",
+                                          "cdif:data_description/2.0"
                                         ]
                                       }
                                     }
@@ -4515,6 +5724,41 @@
         "@type"
       ]
     },
+    "cdif.LabeledLink": {
+      "$comment": "stub cdif:LabeledLink (Classes row 24; A3)",
+      "type": "object",
+      "description": "cdif:LabeledLink: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:CreativeWork"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:CreativeWork"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
     "schema.DefinedTerm": {
       "$comment": "stub schema:DefinedTerm (Classes row 21; A3)",
       "type": "object",
@@ -4623,7 +5867,7 @@
       ]
     },
     "walk": {
-      "description": "Applies the entries of cdi:DescriptorVariable, cdif:LocatorMapping, cdif:PhysicalMapping, cdif:TextMapping, schema:DataDownload to every node of their Type values (assumption A2: selected by this profile, or carrying its rules, but reached only through properties of the profiles it depends on).",
+      "description": "Applies the entries of cdi:DescriptorVariable, cdi:TabularTextDataSet, cdif:LocatorMapping, cdif:PhysicalMapping, cdif:TextMapping, schema:DataDownload to every node of their Type values (assumption A2: selected by this profile, or carrying its rules, but reached only through properties of the profiles it depends on).",
       "anyOf": [
         {
           "type": [
@@ -4669,6 +5913,35 @@
               },
               "then": {
                 "$ref": "#/$defs/cdi.DescriptorVariable"
+              }
+            },
+            {
+              "if": {
+                "required": [
+                  "@type"
+                ],
+                "properties": {
+                  "@type": {
+                    "allOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "const": "cdi:TabularTextDataSet"
+                          },
+                          {
+                            "type": "array",
+                            "contains": {
+                              "const": "cdi:TabularTextDataSet"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "$ref": "#/$defs/cdi.TabularTextDataSet"
               }
             },
             {

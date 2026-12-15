@@ -7,14 +7,14 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <http://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix shp: <https://w3id.org/cdif/data_description/1.1/shapes#> .
+@prefix shp: <https://w3id.org/cdif/data_description/2.0/shapes#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/cdif/data_description/1.1/shapes>
+<https://w3id.org/cdif/data_description/2.0/shapes>
     a owl:Ontology ;
-    rdfs:label "CDIF Data Description 1.1 - profile shapes" ;
-    rdfs:comment "Shapes graph of cdifDataDescription (https://w3id.org/cdif/data_description/1.1). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_description/1.1/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+    rdfs:label "CDIF Data Description 2.0 - profile shapes" ;
+    rdfs:comment "Shapes graph of cdifDataDescription (https://w3id.org/cdif/data_description/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_description/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
 
 shp:cdi_CategoryStatistics
     a sh:NodeShape ;
@@ -37,9 +37,16 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
-                sh:node shp:skos_Concept-stub
+                sh:node shp:schema_DefinedTerm-stub
             ] [
-                sh:nodeKind sh:IRI
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] ,
         [
@@ -50,9 +57,16 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
 Source definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ;
         sh:maxCount 1 ;
         sh:or ( [
-                sh:node shp:skos_Concept-stub
+                sh:node shp:schema_DefinedTerm-stub
             ] [
-                sh:nodeKind sh:IRI
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] ,
         [
@@ -85,6 +99,33 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
         sh:node shp:cdi_CategoryStatistics
     ] .
 
+shp:cdi_ComponentPosition
+    a sh:NodeShape ;
+    rdfs:label "cdi:ComponentPosition" ;
+    sh:description "Source definition: Indexes the components in a data structure using integers with a position indicated by incrementing upward from 0 or 1. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition]" ;
+    sh:targetClass cdi:ComponentPosition ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:ComponentPosition
+    ] ,
+        [
+        sh:path cdif:indexes ;
+        sh:name "cdif:indexes" ;
+        sh:description "The variable at this position of a key: an @id reference to a represented or instance variable." ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:value ;
+        sh:name "cdif:value" ;
+        sh:description "Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition-value]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] .
+
 shp:cdi_DescriptorVariable
     a sh:NodeShape ;
     rdfs:label "cdi:DescriptorVariable" ;
@@ -98,22 +139,21 @@ Source definition: Variable that provides codes for variable identification in t
         sh:hasValue cdi:DescriptorVariable
     ] ,
         [
-        sh:path cdif:name ;
-        sh:name "cdif:name" ;
-        sh:description """Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.
-
-Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]""" ;
-        sh:minCount 1 ;
-        sh:datatype xsd:string ;
-        sh:minLength 1
-    ] ,
-        [
         sh:path cdif:hasValuesFrom ;
         sh:name "cdif:hasValuesFrom" ;
         sh:description "Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]" ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:node shp:cdi_DescriptorValueDomain-stub
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] ,
         [
         sh:path cdif:physicalDataType ;
@@ -153,26 +193,6 @@ Source definition: The unit in which the data values are measured (kg, pound, eu
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
-    ] ,
-        [
-        sh:path cdif:uses ;
-        sh:name "cdif:uses" ;
-        sh:description """Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'
-
-Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:schema_DefinedTerm-stub
-            ] [
-                sh:or ( [
-                        sh:node shp:skos_Concept-stub
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
     ] ,
         [
         sh:path cdif:function ;
@@ -253,6 +273,9 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] ,
         [
@@ -291,10 +314,29 @@ Source definition: The substantive representation (substantive value domain) of 
         sh:path cdif:isDefinedByRepresentedVariable ;
         sh:name "cdif:isDefinedByRepresentedVariable" ;
         sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:usesConcept ;
+        sh:name "cdif:usesConcept" ;
+        sh:description "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]" ;
         sh:or ( [
-                sh:node shp:cdi_RepresentedVariable-stub
+                sh:node shp:skos_Concept-stub
             ] [
                 sh:nodeKind sh:IRI
+            ] )
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] .
 
@@ -348,26 +390,6 @@ Profile note (cdifDataDescription): The unit in which the data values are measur
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
-    ] ,
-        [
-        sh:path cdif:uses ;
-        sh:name "cdif:uses" ;
-        sh:description """Essentially the same as schema:propertyID. Specify the concept that this variable measures or represents. When the dataset's distribution carries cdif:isStructuredBy (CDIF Data Structure profile), cdif:uses references the RepresentedVariable that supplies the represented-variable-level properties below, which are then NOT duplicated on the InstanceVariable. type: string or cdifConceptOrTerm'
-
-Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:schema_DefinedTerm-stub
-            ] [
-                sh:or ( [
-                        sh:node shp:skos_Concept-stub
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
     ] ,
         [
         sh:path cdif:function ;
@@ -450,6 +472,9 @@ Profile note (cdifDataDescription): The unit in which the data values are measur
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] ,
         [
@@ -492,12 +517,39 @@ Profile note (cdifDataDescription): Specification of the set of valid, meaningfu
         sh:path cdif:isDefinedByRepresentedVariable ;
         sh:name "cdif:isDefinedByRepresentedVariable" ;
         sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path cdif:usesConcept ;
+        sh:name "cdif:usesConcept" ;
+        sh:description "Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the \"DDI-Cross Domain Integration: Detailed Model\" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]" ;
         sh:or ( [
-                sh:node shp:cdi_RepresentedVariable-stub
+                sh:node shp:skos_Concept-stub
             ] [
                 sh:nodeKind sh:IRI
             ] )
-    ] .
+    ] ,
+        [
+        sh:path cdif:displayLabel ;
+        sh:name "cdif:displayLabel" ;
+        sh:description """A human-readable display label for the value domain. type: string
+
+Source definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ;
+        sh:or ( [
+                sh:datatype rdf:langString
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:PropertyValue
+                ]
+            ]
+        ] shp:cdif_VariableMeasured ) .
 
 shp:cdi_SentinelValueDomain
     a sh:NodeShape ;
@@ -617,9 +669,16 @@ Source definition: Statistics related to an instance variable within a data set.
 Source definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ;
         sh:maxCount 1 ;
         sh:or ( [
-                sh:node shp:skos_Concept-stub
+                sh:node shp:schema_DefinedTerm-stub
             ] [
-                sh:nodeKind sh:IRI
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
             ] )
     ] ,
         [
@@ -628,16 +687,8 @@ Source definition: Type of summary statistics (e.g. count, mean, mode, median, e
         sh:description """Per-category Statistic value objects, embedded (D60 (3)).
 
 Source definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]""" ;
-        sh:maxCount 1 ;
-        sh:minCount 1
-    ] ,
-        [
-        sh:path ( cdif:statistic [
-                sh:zeroOrMorePath rdf:rest
-            ] rdf:first ) ;
-        sh:name "cdif:statistic (list members)" ;
-        sh:node shp:cdi_Statistic ;
-        sh:minCount 1
+        sh:minCount 1 ;
+        sh:node shp:cdi_Statistic
     ] ,
         [
         sh:path cdif:hasWeight ;
@@ -757,6 +808,164 @@ Source definition: A formal description of the set of valid values - for describ
             ] )
     ] .
 
+shp:cdi_TabularTextDataSet
+    a sh:NodeShape ;
+    rdfs:label "cdi:TabularTextDataSet" ;
+    sh:description "Source definition: Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]" ;
+    sh:targetClass cdi:TabularTextDataSet ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:TabularTextDataSet
+    ] ,
+        [
+        sh:path cdif:arrayBase ;
+        sh:name "cdif:arrayBase" ;
+        sh:description "Source definition: The starting value for the numbering of cells, rows, columns, etc. when they constitute an ordered sequence (an array). Note that in DDI, this is typically either 0 or 1. In related W3C work (Model for Tabular Data and Metadata on the Web), they appear to standardize on 1 (see https://www.w3.org/TR/tabular-data-model/ 4.3 [Columns] and 4.4 [Rows]: \"number - the position of the column amongst the columns for the associated table, starting from 1.\") [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-arrayBase]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:commentPrefix ;
+        sh:name "cdif:commentPrefix" ;
+        sh:description "Source definition: A string used to indicate that an input line is a comment, a string which precedes a comment in the data file. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect commentPrefix: 'An atomic property that sets the comment prefix flag to the single provided value, which MUST be a string. The default is \"#\".' [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-commentPrefix]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:delimiter ;
+        sh:name "cdif:delimiter" ;
+        sh:description "Source definition: The Delimiting character in the data. Must be used if isDelimited is True. \"The separator between cells, set by the delimiter property of a dialect description. The default is ,. See the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-data-model/#encoding). From the \"CSV Dialect\" specification (https://specs.frictionlessdata.io/csv-dialect/#specification): \"delimiter: specifies a one-character string to use as the field separator. Default = ,.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-delimiter]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:escapeCharacter ;
+        sh:name "cdif:escapeCharacter" ;
+        sh:description "Source definition: \"The string that is used to escape the quote character within escaped cells, or null\" see https://www.w3.org/TR/tabular-data-model/#encoding. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"doubleQuote: A boolean atomic property that, if true, sets the escape character flag to \". If false, to \\. The default is true.\" From http://specs.frictionlessdata.io/csv-dialect/ \"doubleQuote: controls the handling of quotes inside fields. If true, two consecutive quotes should be interpreted as one. Default = true\". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-escapeCharacter]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:hasHeader ;
+        sh:name "cdif:hasHeader" ;
+        sh:description "Source definition: True if the file contains a header containing column names. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"header: A boolean atomic property that, if true, sets the header row count flag to 1, and if false to 0, unless headerRowCount is provided, in which case the value provided for the header property is ignored. The default is true.\" From http://specs.frictionlessdata.io/csv-dialect/ \"header: indicates whether the file includes a header row. If true the first row in the file is a header row, not data. Default = true\". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-hasHeader]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:headerIsCaseSensitive ;
+        sh:name "cdif:headerIsCaseSensitive" ;
+        sh:description "Source definition: If True, the case of the labels in the header is significant. From the \"CSV Dialect\" specification (http://specs.frictionlessdata.io/csv-dialect/): \"caseSensitiveHeader: indicates that case in the header is meaningful. For example, columns CAT and Cat should not be equated. Default = false.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerIsCaseSensitive]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:headerRowCount ;
+        sh:name "cdif:headerRowCount" ;
+        sh:description "Source definition: The number of lines in the header From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"headerRowCount: A numeric atomic property that sets the header row count flag to the single provided value, which MUST be a non-negative integer. The default is 1.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerRowCount]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:isDelimited ;
+        sh:name "cdif:isDelimited" ;
+        sh:description "Source definition: Indicates whether the data are in a delimited format. If \"true,\" the format is delimited, and the isFixedWidth property must be set to \"false.\" If not set to \"true,\" the property isFixedWitdh must be set to \"true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isDelimited]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:isFixedWidth ;
+        sh:name "cdif:isFixedWidth" ;
+        sh:description "Source definition: Set to true if the file is fixed-width. If true, isDelimited must be set to false. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isFixedWidth]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:lineTerminator ;
+        sh:name "cdif:lineTerminator" ;
+        sh:description "Source definition: The strings that can be used at the end of a row, set by the lineTerminators property of a dialect description. The default is [CRLF, LF]. See the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-data-model/#encoding) 5.9 Dialect \"lineTerminators: An atomic property that sets the line terminators flag to either an array containing the single provided string value, or the provided array. The default is ['rn', 'n'].\" Also, from the \"CSV Dialect\" specification (http://specs.frictionlessdata.io/csv-dialect/): \"lineTerminator: specifies the character sequence which should terminate rows. Default = rn.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-lineTerminator]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:nullSequence ;
+        sh:name "cdif:nullSequence" ;
+        sh:description """character string that flags a null value for this variable. type: string
+
+Source definition: A string indicating a null value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 4.3: "null: the string or strings which cause the value of cells having string value matching any of these values to be null." From the same source, Inherited 5.7: "null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string ''. The value of this property becomes the null annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-nullSequence]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:quoteCharacter ;
+        sh:name "cdif:quoteCharacter" ;
+        sh:description "Source definition: \"The string that is used around escaped cells, or null, set by the quoteChar property of a dialect description. The default is \".\". See W3C Recommendation \"Model for Tabular Data and Metadata on the Web\", https://www.w3.org/TR/tabular-data-model/#parsing. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"quoteChar: An atomic property that sets the quote character flag to the single provided value, which MUST be a string or null. If the value is null, the escape character flag is also set to null. The default is '\"'.\" From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): \"quoteChar: specifies a one-character string to use as the quoting character. Default = \".\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-quoteCharacter]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path cdif:skipBlankRows ;
+        sh:name "cdif:skipBlankRows" ;
+        sh:description "Source definition: If the value is True, blank rows are ignored. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipBlankRows: A boolean atomic property that sets the skip blank rows flag to the single provided boolean value. The default is false.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipBlankRows]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:skipDataColumns ;
+        sh:name "cdif:skipDataColumns" ;
+        sh:description "Source definition: The number of columns to skip at the beginning of the row. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipColumns: A numeric atomic property that sets the skip columns flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0.\" A value other than 0 will mean that the source numbers of columns will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipDataColumns]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:skipInitialSpace ;
+        sh:name "cdif:skipInitialSpace" ;
+        sh:description "Source definition: If the value is True, skip whitespace at the beginning of a line or following a delimiter. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipInitialSpace: A boolean atomic property that, if true, sets the trim flag to 'start' and if false, to false. If the trim property is provided, the skipInitialSpace property is ignored. The default is false.\" From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): \"skipInitialSpace: specifies how to interpret whitespace which immediately follows a delimiter; if false, it means that whitespace immediately after a delimiter should be treated as part of the following field. Default = true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipInitialSpace]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:skipRows ;
+        sh:name "cdif:skipRows" ;
+        sh:description "Source definition: Number of input rows to skip preceding the header or data. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipRows: A numeric atomic property that sets the skip rows flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0.\" A value greater than 0 will mean that the source numbers of rows will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipRows]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:integer
+    ] ,
+        [
+        sh:path cdif:tableDirection ;
+        sh:name "cdif:tableDirection" ;
+        sh:description "Source definition: Indicates the direction in which columns are arranged in each row. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.3.2: \"tableDirection: An atomic property that MUST have a single string value that is one of 'rtl', 'ltr', or 'auto'. Indicates whether the tables in the group should be displayed with the first column on the right, on the left, or based on the first character in the table that has a specific direction. The value of this property becomes the value of the table direction annotation for all the tables in the table group. See Bidirectional Tables in [tabular-data-model] for details. The default value for this property is 'auto'.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-tableDirection]" ;
+        sh:maxCount 1 ;
+        sh:in ( "Auto" "Ltr" "Rtl" )
+    ] ,
+        [
+        sh:path cdif:textDirection ;
+        sh:name "cdif:textDirection" ;
+        sh:description "Source definition: Indicates the reading order of text within cells. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: \"textDirection: An atomic property that MUST have a single string value that is one of 'ltr', 'rtl', 'auto' or 'inherit' (the default). Indicates whether the text within cells should be displayed as left-to-right text (ltr), as right-to-left text (rtl), according to the content of the cell (auto) or in the direction inherited from the table direction annotation of the table. The value of this property determines the text direction annotation for the column, and the text direction annotation for the cells within that column: if the value is inherit then the value of the text direction annotation is the value of the table direction annotation on the table, otherwise it is the value of this property. See Bidirectional Tables in [tabular-data-model] for details.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-textDirection]" ;
+        sh:maxCount 1 ;
+        sh:in ( "Auto" "Inherit" "Ltr" "Rtl" )
+    ] ,
+        [
+        sh:path cdif:treatConsecutiveDelimitersAsOne ;
+        sh:name "cdif:treatConsecutiveDelimitersAsOne" ;
+        sh:description "Source definition: If the value is True, consecutive (adjacent) delimiters are treated as a single delimiter; if the value is False consecutive (adjacent) delimiters indicate a missing value. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-treatConsecutiveDelimitersAsOne]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:boolean
+    ] ,
+        [
+        sh:path cdif:trim ;
+        sh:name "cdif:trim" ;
+        sh:description "Source definition: Specifies which spaces to remove from a data value (start, end, both, neither) From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"trim: An atomic property that, if the boolean true, sets the trim flag to true and if the boolean false to false. If the value provided is a string, sets the trim flag to the provided value, which MUST be one of 'true', 'false', 'start', or 'end'. The default is true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-trim]" ;
+        sh:maxCount 1 ;
+        sh:in ( "Both" "End" "Neither" "Start" )
+    ] .
+
 shp:cdi_ValueAndConceptDescription
     a sh:NodeShape ;
     rdfs:label "cdi:ValueAndConceptDescription" ;
@@ -870,18 +1079,6 @@ shp:cdif_EnumerationDomain
         sh:hasValue cdif:EnumerationDomain
     ] ,
         [
-        sh:path cdif:identifier ;
-        sh:name "cdif:identifier" ;
-        sh:description "Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain-identifier]" ;
-        sh:maxCount 1 ;
-        sh:or ( [
-                sh:node shp:cdif_Identifier-stub
-            ] [
-                sh:datatype xsd:string ;
-                sh:minLength 1
-            ] )
-    ] ,
-        [
         sh:path schema:name ;
         sh:name "schema:name" ;
         sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
@@ -895,7 +1092,6 @@ shp:cdif_EnumerationDomain
         sh:description """a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain.
 
 Source definition: Category set associated with the enumeration. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain_references_CategorySet]""" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:skos_ConceptScheme-stub
@@ -909,6 +1105,26 @@ Source definition: Category set associated with the enumeration. [DDI-CDI 1.1b, 
         sh:description """Intent or reason for the Enumerated Domain.    type: string
 
 Source definition: Intent or reason for the object/the description of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain-purpose]""" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
@@ -1206,16 +1422,8 @@ shp:cdif_PrimaryKey
         [
         sh:path cdif:isComposedOf ;
         sh:name "cdif:isComposedOf" ;
-        sh:maxCount 1 ;
-        sh:minCount 1
-    ] ,
-        [
-        sh:path ( cdif:isComposedOf [
-                sh:zeroOrMorePath rdf:rest
-            ] rdf:first ) ;
-        sh:name "cdif:isComposedOf (list members)" ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1
+        sh:minCount 1 ;
+        sh:node shp:cdi_ComponentPosition
     ] .
 
 shp:cdif_TextMapping
@@ -1389,6 +1597,140 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
         sh:nodeKind sh:IRI
     ] .
 
+shp:cdif_VariableMeasured
+    a sh:NodeShape ;
+    rdfs:label "cdif:VariableMeasured" ;
+    sh:description """A variable described with the schema.org PropertyValue shape at schema:variableMeasured (Core IG, "Polymorphism of PropertyValue"). Serialized as schema:PropertyValue; a cdi:InstanceVariable may carry it as a co-type when Discovery and Data Description are composed (D58).
+
+Source definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:alternateName ;
+        sh:name "schema:alternateName" ;
+        sh:description "Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:propertyID ;
+        sh:name "schema:propertyID" ;
+        sh:description "Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]" ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:measurementTechnique ;
+        sh:name "schema:measurementTechnique" ;
+        sh:description "Source definition: A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and \"knowledge graphs\". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: \"mass spectrometry\" or \"nmr spectroscopy\" or \"colorimetry\" or \"immunofluorescence\". If the variableMeasured is \"depression rating\", the measurementTechnique could be \"Zung Scale\" or \"HAM-D\" or \"Beck Depression Inventory\". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:or ( [
+                        sh:node shp:skos_Concept-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:unitText ;
+        sh:name "schema:unitText" ;
+        sh:description "Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:unitCode ;
+        sh:name "schema:unitCode" ;
+        sh:description "Source definition: The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:schema_DefinedTerm-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:minValue ;
+        sh:name "schema:minValue" ;
+        sh:description "Source definition: The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] ,
+        [
+        sh:path schema:maxValue ;
+        sh:name "schema:maxValue" ;
+        sh:description "Source definition: The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:decimal
+            ] [
+                sh:datatype xsd:integer
+            ] [
+                sh:datatype xsd:double
+            ] )
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_LabeledLink-stub
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:anyURI
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^\\S*$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] .
+
 shp:schema_DataDownload
     a sh:NodeShape ;
     rdfs:label "schema:DataDownload" ;
@@ -1512,7 +1854,7 @@ shp:rule-ruleDDConformance-schema_Dataset
         ] [
             sh:property [
                 sh:path ( schema:subjectOf dcterms:conformsTo ) ;
-                sh:hasValue <https://w3id.org/cdif/data_description/1.1>
+                sh:hasValue <https://w3id.org/cdif/data_description/2.0>
             ]
         ] ) .
 
@@ -1536,7 +1878,7 @@ shp:rule-R-DD-01-schema_Dataset
                     sh:not [
                         sh:property [
                             sh:path ( schema:subjectOf dcterms:conformsTo ) ;
-                            sh:hasValue <https://w3id.org/cdif/data_description/1.1>
+                            sh:hasValue <https://w3id.org/cdif/data_description/2.0>
                         ]
                     ]
                 ] [
@@ -1664,9 +2006,7 @@ shp:rule-R-DD-10-schema_Dataset
             ]
         ] [
             sh:property [
-                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path ( cdif:hasPrimaryKey cdif:isComposedOf cdif:indexes ) ;
                 sh:node [
                     sh:property [
                         sh:path rdf:type ;
@@ -2199,6 +2539,24 @@ shp:rule-rangeTextMappingLength-cdif_TextMapping
             ]
         ] ) .
 
+shp:rule-R-DD-11-cdif_EnumerationDomain
+    a sh:NodeShape ;
+    rdfs:label "R-DD-11 on cdif:EnumerationDomain" ;
+    sh:message "R-DD-11: An enumeration domain names the codelist that defines its values or describes them in prose." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdif:EnumerationDomain ;
+    sh:or ( [
+            sh:property [
+                sh:path cdif:references ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:property [
+                sh:path schema:description ;
+                sh:minCount 1
+            ]
+        ] ) .
+
 shp:rule-recDDEnumerationDomainName-cdif_EnumerationDomain
     a sh:NodeShape ;
     rdfs:label "recDDEnumerationDomainName on cdif:EnumerationDomain" ;
@@ -2209,6 +2567,127 @@ shp:rule-recDDEnumerationDomainName-cdif_EnumerationDomain
             sh:property [
                 sh:path schema:name ;
                 sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-13-schema_DataDownload
+    a sh:NodeShape ;
+    rdfs:label "R-DD-13 on schema:DataDownload" ;
+    sh:message "R-DD-13: A tabular text distribution maps its fields (cdif:hasPhysicalMapping)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:DataDownload ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue cdi:TabularTextDataSet
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path cdif:hasPhysicalMapping ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-R-DD-14-cdi_TabularTextDataSet
+    a sh:NodeShape ;
+    rdfs:label "R-DD-14 on cdi:TabularTextDataSet" ;
+    sh:message "R-DD-14: A tabular text dataset is either delimited or fixed width." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:TabularTextDataSet ;
+    sh:or ( [
+            sh:and ( [
+                    sh:property [
+                        sh:path cdif:isDelimited ;
+                        sh:hasValue true
+                    ]
+                ] [
+                    sh:not [
+                        sh:property [
+                            sh:path cdif:isFixedWidth ;
+                            sh:hasValue true
+                        ]
+                    ]
+                ] )
+        ] [
+            sh:and ( [
+                    sh:property [
+                        sh:path cdif:isFixedWidth ;
+                        sh:hasValue true
+                    ]
+                ] [
+                    sh:not [
+                        sh:property [
+                            sh:path cdif:isDelimited ;
+                            sh:hasValue true
+                        ]
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-rangeTabularTextDataSetArrayBase-cdi_TabularTextDataSet
+    a sh:NodeShape ;
+    rdfs:label "rangeTabularTextDataSetArrayBase on cdi:TabularTextDataSet" ;
+    sh:message "Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:TabularTextDataSet ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:arrayBase ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangeTabularTextDataSetHeaderRowCount-cdi_TabularTextDataSet
+    a sh:NodeShape ;
+    rdfs:label "rangeTabularTextDataSetHeaderRowCount on cdi:TabularTextDataSet" ;
+    sh:message "Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:TabularTextDataSet ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:headerRowCount ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangeTabularTextDataSetSkipDataColumns-cdi_TabularTextDataSet
+    a sh:NodeShape ;
+    rdfs:label "rangeTabularTextDataSetSkipDataColumns on cdi:TabularTextDataSet" ;
+    sh:message "Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:TabularTextDataSet ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:skipDataColumns ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangeTabularTextDataSetSkipRows-cdi_TabularTextDataSet
+    a sh:NodeShape ;
+    rdfs:label "rangeTabularTextDataSetSkipRows on cdi:TabularTextDataSet" ;
+    sh:message "Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:TabularTextDataSet ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:skipRows ;
+                sh:minInclusive 0
+            ]
+        ] ) .
+
+shp:rule-rangeComponentPositionValue-cdi_ComponentPosition
+    a sh:NodeShape ;
+    rdfs:label "rangeComponentPositionValue on cdi:ComponentPosition" ;
+    sh:message "Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66)." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:ComponentPosition ;
+    sh:and ( [
+            sh:property [
+                sh:path cdif:value ;
+                sh:minInclusive 1
             ]
         ] ) .
 
@@ -2240,6 +2719,16 @@ shp:cdif_Identifier-stub
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:PropertyValue
+    ] .
+
+shp:cdif_LabeledLink-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:LabeledLink (not selected)" ;
+    sh:description "cdif:LabeledLink: not selected by cdifDataDescription. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork
     ] .
 
 shp:schema_DefinedTerm-stub

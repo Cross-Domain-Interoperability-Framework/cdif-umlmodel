@@ -1,24 +1,41 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry> a owl:Ontology ;
-    rdfs:label "CDIF Concept Scheme 1.1 - shapes entry point" ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry> a owl:Ontology ;
+    rdfs:label "CDIF Concept Scheme 2.0 - shapes entry point" ;
     rdfs:comment "Imports the shape graphs of the profile and of every profile it depends on (D57, D75 (1)). Generated reference; the imported graphs come from the downstream generators." ;
-    owl:imports <https://w3id.org/cdif/conceptscheme/1.1/shapes> .
+    owl:imports <https://w3id.org/cdif/conceptscheme/2.0/shapes> .
 
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix schema: <http://schema.org/> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-schema_ContactPoint> a sh:NodeShape ;
-    sh:targetClass schema:ContactPoint ;
-    sh:property [ sh:path schema:email ] ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-dcat_Role> a sh:NodeShape ;
+    sh:targetClass dcat:Role ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-schema_DataCatalog> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_ContactPoint> a sh:NodeShape ;
+    sh:targetClass schema:ContactPoint ;
+    sh:property [ sh:path schema:email ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_CreativeWork> a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:property [ sh:path dcat:hadRole ] ;
+    sh:property [ sh:path dcterms:relation ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_DataCatalog> a sh:NodeShape ;
     sh:targetClass schema:DataCatalog ;
     sh:property [ sh:path schema:identifier ] ;
     sh:property [ sh:path schema:name ] ;
@@ -26,7 +43,7 @@
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-schema_Dataset> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_Dataset> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:property [ sh:path dcterms:conformsTo ] ;
     sh:property [ sh:path schema:about ] ;
@@ -38,8 +55,9 @@
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-schema_DefinedTerm> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_DefinedTerm> a sh:NodeShape ;
     sh:targetClass schema:DefinedTerm ;
+    sh:property [ sh:path schema:about ] ;
     sh:property [ sh:path schema:identifier ] ;
     sh:property [ sh:path schema:inDefinedTermSet ] ;
     sh:property [ sh:path schema:name ] ;
@@ -47,7 +65,7 @@
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-schema_Organization> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_Organization> a sh:NodeShape ;
     sh:targetClass schema:Organization ;
     sh:property [ sh:path schema:additionalType ] ;
     sh:property [ sh:path schema:alternateName ] ;
@@ -58,7 +76,7 @@
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-schema_Person> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_Person> a sh:NodeShape ;
     sh:targetClass schema:Person ;
     sh:property [ sh:path schema:affiliation ] ;
     sh:property [ sh:path schema:alternateName ] ;
@@ -70,7 +88,7 @@
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-schema_PropertyValue> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_PropertyValue> a sh:NodeShape ;
     sh:targetClass schema:PropertyValue ;
     sh:property [ sh:path schema:propertyID ] ;
     sh:property [ sh:path schema:url ] ;
@@ -78,21 +96,33 @@
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-skos_Concept> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-skos_Concept> a sh:NodeShape ;
     sh:targetClass skos:Concept ;
     sh:property [ sh:path skos:altLabel ] ;
+    sh:property [ sh:path skos:broadMatch ] ;
     sh:property [ sh:path skos:broader ] ;
+    sh:property [ sh:path skos:changeNote ] ;
+    sh:property [ sh:path skos:closeMatch ] ;
     sh:property [ sh:path skos:definition ] ;
+    sh:property [ sh:path skos:editorialNote ] ;
+    sh:property [ sh:path skos:exactMatch ] ;
+    sh:property [ sh:path skos:example ] ;
+    sh:property [ sh:path skos:hiddenLabel ] ;
+    sh:property [ sh:path skos:historyNote ] ;
     sh:property [ sh:path skos:inScheme ] ;
+    sh:property [ sh:path skos:narrowMatch ] ;
     sh:property [ sh:path skos:narrower ] ;
     sh:property [ sh:path skos:notation ] ;
     sh:property [ sh:path skos:note ] ;
     sh:property [ sh:path skos:prefLabel ] ;
+    sh:property [ sh:path skos:related ] ;
+    sh:property [ sh:path skos:relatedMatch ] ;
+    sh:property [ sh:path skos:scopeNote ] ;
     sh:property [ sh:path skos:topConceptOf ] ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-skos_ConceptScheme> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-skos_ConceptScheme> a sh:NodeShape ;
     sh:targetClass skos:ConceptScheme ;
     sh:property [ sh:path schema:conditionsOfAccess ] ;
     sh:property [ sh:path schema:creator ] ;
@@ -111,11 +141,11 @@
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#closed-common_LanguageTaggedValue> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-common_LanguageTaggedValue> a sh:NodeShape ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 
-<https://w3id.org/cdif/conceptscheme/1.1/shapes/entry#singleRoot> a sh:NodeShape ;
+<https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#singleRoot> a sh:NodeShape ;
     sh:targetClass <http://www.w3.org/2004/02/skos/core#ConceptScheme> ;
     sh:sparql [ a sh:SPARQLConstraint ;
         sh:message "A record has at most one root node (D83 (8), D84 (5))." ;

@@ -1,4 +1,4 @@
-"""CDIF profile cdifDataStructure (https://w3id.org/cdif/data_structure/1.1): Pydantic models generated from the resolved workbook model; do not edit.
+"""CDIF profile cdifDataStructure (https://w3id.org/cdif/data_structure/2.0): Pydantic models generated from the resolved workbook model; do not edit.
 
 Open (D82 (3)): properties the profile does not select are kept as extra fields. A record of this profile must also
 satisfy the profiles it depends on (cdifCore, cdifDiscovery, cdifDataDescription); validate it with each of their modules
@@ -24,11 +24,10 @@ except ImportError:
     import cdif_runtime as rt
 
 PROFILE = 'cdifDataStructure'
-CONFORMS_TO = 'https://w3id.org/cdif/data_structure/1.1'
+CONFORMS_TO = 'https://w3id.org/cdif/data_structure/2.0'
 DEPENDS_ON = ('cdifCore', 'cdifDiscovery', 'cdifDataDescription')
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
-HttpUrl = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^https?://[^\\s]+$'), AfterValidator(rt.base_pattern('^\\S*$'))]
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
 XsdAnyURI = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^\\S*$')]
 
@@ -44,10 +43,30 @@ class CdiAttributeComponent(rt.CdifNode):
     ABSTRACT_PARENTS: ClassVar[tuple] = ('cdi:DataStructureComponent',)       # D16: flattened, base classes for documentation
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    isDefinedByRepresentedVariable: Optional[Union[CdiRepresentedVariable, rt.IdRef, CdiInstanceVariable]] = Field(None, alias='cdif:isDefinedByRepresentedVariable', description='Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]')
     qualifies: Optional[Annotated[List[Union[CdiAttributeComponent, rt.IdRef, CdiDimensionComponent, CdiIdentifierComponent, CdiMeasureComponent, CdiVariableDescriptorComponent, CdiVariableValueComponent]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:qualifies', description='Other components that this attribute qualifies.\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent_qualifies_DataStructureComponent]')
-    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='cdif:identifier', description='Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]')
-    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, XsdAnyURI]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
+    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    isDefinedByRepresentedVariable: Optional[Union[CdiRepresentedVariable, rt.IdRef, CdiInstanceVariable]] = Field(None, alias='cdif:isDefinedByRepresentedVariable', description='Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]')
+
+
+class CdiComponentPosition(rt.CdifNode):
+    """Source definition: Indexes the components in a data structure using integers with a position indicated by incrementing upward from 0 or 1. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition]"""
+
+    CLASS: ClassVar[str] = 'cdi:ComponentPosition'
+    TYPE_VALUES: ClassVar[tuple] = ('cdi:ComponentPosition',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    indexes: rt.IdRef = Field(alias='cdif:indexes', description='The variable at this position of a key: an @id reference to a represented or instance variable.')
+    value: StrictInt = Field('1', alias='cdif:value', description='Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition-value]')
+
+    @model_validator(mode='after')
+    def _rule_rangeComponentPositionValue(self):
+        """[violation] Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66)."""
+        n = rt.raw(self)
+        if not (rt.every(rt.get(n, 'cdif:value'), lambda v1: rt.number(v1) is None or rt.number(v1) >= 1.0)):
+            rt.report('rangeComponentPositionValue', 'violation', 'Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66).')
+        return self
 
 
 class CdiDescriptorValueDomain(rt.CdifNode):
@@ -75,21 +94,21 @@ class CdiDescriptorVariable(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    name: Annotated[List[NonEmpty], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:name', description='Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.\n\nSource definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]')
     hasValuesFrom: CdiDescriptorValueDomain = Field(alias='cdif:hasValuesFrom', description='Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]')
+    describedUnitOfMeasure: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:describedUnitOfMeasure', description='Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]')
+    name: NonEmpty = Field(alias='schema:name', description='Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]')
     displayLabel: Optional[Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:displayLabel', description='A human-readable display label for the value domain. type: string\n\nSource definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]')
     definition: Optional[NonEmpty] = Field(None, alias='cdif:definition', description="Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.\n\nSource definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]")
     externalDefinition: Optional[CdifLabeledLink] = Field(None, alias='cdif:externalDefinition', description='Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]')
     descriptiveText: Optional[NonEmpty] = Field(None, alias='cdif:descriptiveText', description='Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-descriptiveText]')
-    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='cdif:identifier', description='Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]')
-    hasIntendedDataType: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, XsdAnyURI]] = Field(None, alias='cdif:hasIntendedDataType', description='Intended physical datatype for variable values.\n\nSource definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]')
-    describedUnitOfMeasure: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:describedUnitOfMeasure', description='Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]')
+    hasIntendedDataType: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:hasIntendedDataType', description='Intended physical datatype for variable values.\n\nSource definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]')
     simpleUnitOfMeasure: Optional[NonEmpty] = Field(None, alias='cdif:simpleUnitOfMeasure', description='Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.\n\nSource definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]')
     unitOfMeasureKind: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:unitOfMeasureKind', description='Kind of unit (e.g., "temperature", "salinity"), allowing translation between equivalent units.\n\nSource definition: Kind of unit of measure, so that it may be prone to translation to equivalent UOMs. Example values include "acceleration," "temperature," "salinity", etc. This description exists at the conceptual level, indicating a limitation on the type of representations which may be used for the variable as it is made more concrete. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-unitOfMeasureKind]')
     measures: Optional[Union[CdiUnitType, rt.IdRef]] = Field(None, alias='cdif:measures', description='Source definition: The measures association is intended to describe specific relationships between the ConceptualVariable and UnitType classes, and similar relationships between their sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable_measures_UnitType]')
     takesSubstantiveValuesFrom: Optional[Union[CdiSubstantiveValueDomain, rt.IdRef]] = Field(None, alias='cdif:takesSubstantiveValuesFrom', description='The set of valid, meaningful values for this variable.\n\nSource definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]')
     takesSentinelValuesFrom: Optional[Annotated[List[Union[CdiSentinelValueDomain, rt.IdRef]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:takesSentinelValuesFrom', description='Sentinel (missing / not-applicable) values for this variable.\n\nSource definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]')
     usesConcept: Optional[Annotated[List[Union[SkosConcept, rt.IdRef]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:usesConcept', description='Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
 
     @model_validator(mode='after')
     def _rule_R_DS_09(self):
@@ -109,10 +128,10 @@ class CdiDescriptorVariable(rt.CdifNode):
 
     @model_validator(mode='after')
     def _rule_recDSRepresentedVariableName(self):
-        """[warning] cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)."""
+        """[warning] schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)."""
         n = rt.raw(self)
-        if not (bool(rt.get(n, 'cdif:name'))):
-            rt.report('recDSRepresentedVariableName', 'warning', 'cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56).')
+        if not (bool(rt.get(n, 'schema:name'))):
+            rt.report('recDSRepresentedVariableName', 'warning', 'schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56).')
         return self
 
 
@@ -128,7 +147,9 @@ class CdiDimensionComponent(rt.CdifNode):
     ABSTRACT_PARENTS: ClassVar[tuple] = ('cdi:DataStructureComponent',)       # D16: flattened, base classes for documentation
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    categoricalAdditivity: StrictBool = Field(False, alias='cdif:categoricalAdditivity', description='Source definition: Indicates whether categories at a specific level can be combined to provide the value for their shared parent category. Value is True if categories can be added together (collapsed) to create higher-level categories. An example would be age categories. Five-year age categories can be collapsed into 10-year age categories. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent-categoricalAdditivity]')
     isDefinedByRepresentedVariable: Union[CdiRepresentedVariable, rt.IdRef, CdiInstanceVariable] = Field(alias='cdif:isDefinedByRepresentedVariable', description='Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
 
 
 class CdiDimensionGroup(rt.CdifNode):
@@ -143,7 +164,8 @@ class CdiDimensionGroup(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasDimensionComponent: Annotated[List[Union[CdiDimensionComponent, rt.IdRef]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:hasDimensionComponent', description='Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup_has_DimensionComponent]')
-    name: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='cdif:name', description='Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.\n\nSource definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup-name]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup-name]')
 
 
 class CdiDimensionalDataStructure(rt.CdifNode):
@@ -179,6 +201,14 @@ class CdiDimensionalDataStructure(rt.CdifNode):
             rt.report('R-DS-06', 'warning', "R-DS-06: Every dimension of a used DimensionGroup also appears in the structure's components.")
         return self
 
+    @model_validator(mode='after')
+    def _rule_R_DS_13(self):
+        """[warning] R-DS-13: A dimensional data structure should have at least one cdi:DimensionComponent."""
+        n = rt.raw(self)
+        if not (rt.some(rt.get(n, 'cdif:hasDataStructureComponent'), lambda v1: rt.is_ref(v1) or (rt.type_contains(v1, ('cdi:DimensionComponent',))))):
+            rt.report('R-DS-13', 'warning', 'R-DS-13: A dimensional data structure should have at least one cdi:DimensionComponent.')
+        return self
+
 
 class CdiIdentifierComponent(rt.CdifNode):
     """Role given to a represented variable that identifies the unit (individual) that is the subject of properties specified in the record. Used in cdi:WideDataStructure and cdi:LongDataStructure.
@@ -193,6 +223,7 @@ class CdiIdentifierComponent(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     isDefinedByRepresentedVariable: Union[CdiRepresentedVariable, rt.IdRef, CdiInstanceVariable] = Field(alias='cdif:isDefinedByRepresentedVariable', description='Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
 
 
 class CdiInstanceVariable(rt.CdifNode):
@@ -203,20 +234,20 @@ class CdiInstanceVariable(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    name: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='cdif:name', description='Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.\n\nSource definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]')
+    describedUnitOfMeasure: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:describedUnitOfMeasure', description='Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]')
+    name: NonEmpty = Field(alias='schema:name', description='Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]')
     displayLabel: Optional[Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:displayLabel', description='A human-readable display label for the value domain. type: string\n\nSource definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]')
     definition: Optional[NonEmpty] = Field(None, alias='cdif:definition', description="Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.\n\nSource definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]")
     externalDefinition: Optional[CdifLabeledLink] = Field(None, alias='cdif:externalDefinition', description='Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]')
     descriptiveText: Optional[NonEmpty] = Field(None, alias='cdif:descriptiveText', description='Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-descriptiveText]')
-    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='cdif:identifier', description='Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]')
-    hasIntendedDataType: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, XsdAnyURI]] = Field(None, alias='cdif:hasIntendedDataType', description='Intended physical datatype for variable values.\n\nSource definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]')
-    describedUnitOfMeasure: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:describedUnitOfMeasure', description='Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]')
+    hasIntendedDataType: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:hasIntendedDataType', description='Intended physical datatype for variable values.\n\nSource definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]')
     simpleUnitOfMeasure: Optional[NonEmpty] = Field(None, alias='cdif:simpleUnitOfMeasure', description='Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.\n\nSource definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]')
     unitOfMeasureKind: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:unitOfMeasureKind', description='Kind of unit (e.g., "temperature", "salinity"), allowing translation between equivalent units.\n\nSource definition: Kind of unit of measure, so that it may be prone to translation to equivalent UOMs. Example values include "acceleration," "temperature," "salinity", etc. This description exists at the conceptual level, indicating a limitation on the type of representations which may be used for the variable as it is made more concrete. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-unitOfMeasureKind]')
     measures: Optional[Union[CdiUnitType, rt.IdRef]] = Field(None, alias='cdif:measures', description='Source definition: The measures association is intended to describe specific relationships between the ConceptualVariable and UnitType classes, and similar relationships between their sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable_measures_UnitType]')
     takesSubstantiveValuesFrom: Optional[Union[CdiSubstantiveValueDomain, rt.IdRef]] = Field(None, alias='cdif:takesSubstantiveValuesFrom', description='The set of valid, meaningful values for this variable.\n\nSource definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]')
     takesSentinelValuesFrom: Optional[Annotated[List[Union[CdiSentinelValueDomain, rt.IdRef]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:takesSentinelValuesFrom', description='Sentinel (missing / not-applicable) values for this variable.\n\nSource definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]')
     usesConcept: Optional[Annotated[List[Union[SkosConcept, rt.IdRef]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:usesConcept', description='Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
 
     @model_validator(mode='after')
     def _rule_R_DS_09(self):
@@ -228,10 +259,10 @@ class CdiInstanceVariable(rt.CdifNode):
 
     @model_validator(mode='after')
     def _rule_recDSRepresentedVariableName(self):
-        """[warning] cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)."""
+        """[warning] schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)."""
         n = rt.raw(self)
-        if not (bool(rt.get(n, 'cdif:name'))):
-            rt.report('recDSRepresentedVariableName', 'warning', 'cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56).')
+        if not (bool(rt.get(n, 'schema:name'))):
+            rt.report('recDSRepresentedVariableName', 'warning', 'schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56).')
         return self
 
 
@@ -272,10 +303,10 @@ class CdiMeasureComponent(rt.CdifNode):
     ABSTRACT_PARENTS: ClassVar[tuple] = ('cdi:DataStructureComponent',)       # D16: flattened, base classes for documentation
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
+    name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     isDefinedByRepresentedVariable: Optional[Union[CdiRepresentedVariable, rt.IdRef, CdiInstanceVariable]] = Field(None, alias='cdif:isDefinedByRepresentedVariable', description='Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]')
-    name: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='cdif:name', description='Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.\n\nSource definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent-name]')
-    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='cdif:identifier', description='Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]')
-    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, XsdAnyURI]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
 
 
 class CdiRepresentedVariable(rt.CdifNode):
@@ -289,13 +320,11 @@ class CdiRepresentedVariable(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    name: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='cdif:name', description='Human-understandable name for the component. ISO/IEC 11179-5 naming principles may be followed.\n\nSource definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]')
     displayLabel: Optional[Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:displayLabel', description='A human-readable display label for the value domain. type: string\n\nSource definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]')
     definition: Optional[NonEmpty] = Field(None, alias='cdif:definition', description="Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.\n\nSource definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]")
     externalDefinition: Optional[CdifLabeledLink] = Field(None, alias='cdif:externalDefinition', description='Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]')
     descriptiveText: Optional[NonEmpty] = Field(None, alias='cdif:descriptiveText', description='Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-descriptiveText]')
-    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='cdif:identifier', description='Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-identifier]')
-    hasIntendedDataType: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, XsdAnyURI]] = Field(None, alias='cdif:hasIntendedDataType', description='Intended physical datatype for variable values.\n\nSource definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]')
+    hasIntendedDataType: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:hasIntendedDataType', description='Intended physical datatype for variable values.\n\nSource definition: The data type intended to be used by this variable. Supports the optional use of an external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-hasIntendedDataType]')
     describedUnitOfMeasure: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:describedUnitOfMeasure', description='Source definition: The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]')
     simpleUnitOfMeasure: Optional[NonEmpty] = Field(None, alias='cdif:simpleUnitOfMeasure', description='Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.\n\nSource definition: The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]')
     unitOfMeasureKind: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:unitOfMeasureKind', description='Kind of unit (e.g., "temperature", "salinity"), allowing translation between equivalent units.\n\nSource definition: Kind of unit of measure, so that it may be prone to translation to equivalent UOMs. Example values include "acceleration," "temperature," "salinity", etc. This description exists at the conceptual level, indicating a limitation on the type of representations which may be used for the variable as it is made more concrete. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ConceptualVariable-unitOfMeasureKind]')
@@ -303,6 +332,8 @@ class CdiRepresentedVariable(rt.CdifNode):
     takesSubstantiveValuesFrom: Optional[Union[CdiSubstantiveValueDomain, rt.IdRef]] = Field(None, alias='cdif:takesSubstantiveValuesFrom', description='The set of valid, meaningful values for this variable.\n\nSource definition: The substantive representation (substantive value domain) of the variable. This is equivalent to the relationship "Measures" in the Generic Statistical Information Model (GSIM) although GSIM makes no distinction between substantive and sentinel values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSubstantiveValuesFrom_SubstantiveValueDomain]')
     takesSentinelValuesFrom: Optional[Annotated[List[Union[CdiSentinelValueDomain, rt.IdRef]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:takesSentinelValuesFrom', description='Sentinel (missing / not-applicable) values for this variable.\n\nSource definition: A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]')
     usesConcept: Optional[Annotated[List[Union[SkosConcept, rt.IdRef]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:usesConcept', description='Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]')
 
     @model_validator(mode='after')
     def _rule_R_DS_09(self):
@@ -314,10 +345,10 @@ class CdiRepresentedVariable(rt.CdifNode):
 
     @model_validator(mode='after')
     def _rule_recDSRepresentedVariableName(self):
-        """[warning] cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)."""
+        """[warning] schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56)."""
         n = rt.raw(self)
-        if not (bool(rt.get(n, 'cdif:name'))):
-            rt.report('recDSRepresentedVariableName', 'warning', 'cdif:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56).')
+        if not (bool(rt.get(n, 'schema:name'))):
+            rt.report('recDSRepresentedVariableName', 'warning', 'schema:name is recommended on cdi:RepresentedVariable in cdifDataStructure: a record without it gets a warning (D56).')
         return self
 
 
@@ -336,6 +367,9 @@ class CdiUnitType(rt.CdifNode):
     definition: Optional[NonEmpty] = Field(None, alias='cdif:definition', description="Natural-language meaning of the variable. Mutually exclusive with cdif:externalDefinition.\n\nSource definition: Natural language statement conveying the meaning of a concept, differentiating it from other concepts. Supports the use of multiple languages and structured text. 'externalDefinition' can't be used if 'definition' is used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-definition]")
     externalDefinition: Optional[CdifLabeledLink] = Field(None, alias='cdif:externalDefinition', description='Source definition: A reference to an external definition of a concept (that is, a concept which is described outside the content of the DDI-CDI metadata description). An example is a SKOS concept. The definition property is assumed to duplicate the external one referenced if externalDefinition is used. Other corresponding properties are assumed to be included unchanged if used. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-externalDefinition]')
     descriptiveText: Optional[NonEmpty] = Field(None, alias='cdif:descriptiveText', description='Source definition: A short natural language account of the characteristics of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType-descriptiveText]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    usesConcept: Optional[Annotated[List[Union[SkosConcept, rt.IdRef]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:usesConcept', description='Source definition: The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]')
+    name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
 
 
 class CdiVariableDescriptorComponent(rt.CdifNode):
@@ -351,9 +385,10 @@ class CdiVariableDescriptorComponent(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     isDefinedByDescriptorVariable: CdiDescriptorVariable = Field(alias='cdif:isDefinedByDescriptorVariable', description='Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent_isDefinedBy_DescriptorVariable]')
-    refersTo: rt.IdRef = Field(alias='cdif:refersTo', description='Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent_refersTo_VariableValueComponent]')
-    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='cdif:identifier', description='Source definition: Identifier for objects requiring short- or long-lasting referencing and management. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-identifier]')
-    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, XsdAnyURI]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
+    refersTo: Optional[rt.IdRef] = Field(None, alias='cdif:refersTo', description='Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent_refersTo_VariableValueComponent]')
+    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    isDefinedByRepresentedVariable: Optional[Union[CdiRepresentedVariable, rt.IdRef, CdiInstanceVariable]] = Field(None, alias='cdif:isDefinedByRepresentedVariable', description='Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]')
 
 
 class CdiVariableValueComponent(rt.CdifNode):
@@ -368,8 +403,9 @@ class CdiVariableValueComponent(rt.CdifNode):
     ABSTRACT_PARENTS: ClassVar[tuple] = ('cdi:DataStructureComponent',)       # D16: flattened, base classes for documentation
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     isDefinedByRepresentedVariable: Optional[Union[CdiRepresentedVariable, rt.IdRef, CdiInstanceVariable]] = Field(None, alias='cdif:isDefinedByRepresentedVariable', description='Source definition: Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]')
-    semantic: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, XsdAnyURI]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:semantic', description='Qualifies the purpose or use of the component via an external controlled vocabulary.\n\nSource definition: Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]')
 
 
 class CdiWideDataStructure(rt.CdifNode):
@@ -415,7 +451,7 @@ class CdifForeignKey(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    isComposedOf: Annotated[rt.ListOf[rt.IdRef], AfterValidator(rt.list_len(1, None))] = Field(alias='cdif:isComposedOf')
+    isComposedOf: Annotated[List[CdiComponentPosition], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:isComposedOf')
     references: rt.IdRef = Field(alias='cdif:references', description='a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain.')
 
 
@@ -431,7 +467,7 @@ class CdifIdentifier(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     propertyID: Optional[Union[rt.IdRef, NonEmpty]] = Field(None, alias='schema:propertyID', description='Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
     value: Optional[NonEmpty] = Field(None, alias='schema:value', description="Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
-    url: Optional[HttpUrl] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rule_recDSIdentifierPropertyID(self):
@@ -450,7 +486,7 @@ class CdifPrimaryKey(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    isComposedOf: Annotated[rt.ListOf[rt.IdRef], AfterValidator(rt.list_len(1, None))] = Field(alias='cdif:isComposedOf')
+    isComposedOf: Annotated[List[CdiComponentPosition], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:isComposedOf')
 
 
 class SchemaDataDownload(rt.CdifNode):
@@ -502,7 +538,7 @@ class SchemaDataset(rt.CdifNode):
     def _rule_ruleDSConformance(self):
         """[violation] A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))."""
         n = rt.raw(self)
-        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/data_structure/1.1', 'cdif:data_structure/1.1')))):
+        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/data_structure/2.0', 'cdif:data_structure/2.0')))):
             rt.report('ruleDSConformance', 'violation', 'A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).')
         return self
 
@@ -510,7 +546,7 @@ class SchemaDataset(rt.CdifNode):
     def _rule_R_DS_01(self):
         """[violation] R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure."""
         n = rt.raw(self)
-        if not ((not (rt.some([x for v2 in rt.get(n, 'schema:subjectOf') for x in rt.get(v2, 'dcterms:conformsTo')], lambda v3: rt.has_value(v3, ('https://w3id.org/cdif/data_structure/1.1', 'cdif:data_structure/1.1'))))) or (rt.some(rt.get(n, 'schema:distribution'), lambda v1: (rt.type_contains(v1, ('schema:DataDownload',))) and (bool(rt.get(v1, 'cdif:isStructuredBy')))))):
+        if not ((not (rt.some([x for v2 in rt.get(n, 'schema:subjectOf') for x in rt.get(v2, 'dcterms:conformsTo')], lambda v3: rt.has_value(v3, ('https://w3id.org/cdif/data_structure/2.0', 'cdif:data_structure/2.0'))))) or (rt.some(rt.get(n, 'schema:distribution'), lambda v1: (rt.type_contains(v1, ('schema:DataDownload',))) and (bool(rt.get(v1, 'cdif:isStructuredBy')))))):
             rt.report('R-DS-01', 'violation', 'R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure.')
         return self
 
@@ -531,7 +567,7 @@ class SkosConcept(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'required'
 
 
-_MODELS = [CdiAttributeComponent, CdiDescriptorValueDomain, CdiDescriptorVariable, CdiDimensionComponent, CdiDimensionGroup, CdiDimensionalDataStructure, CdiIdentifierComponent, CdiInstanceVariable, CdiLongDataStructure, CdiMeasureComponent, CdiRepresentedVariable, CdiUnitType, CdiVariableDescriptorComponent, CdiVariableValueComponent, CdiWideDataStructure, CdifDescriptorValueEntry, CdifForeignKey, CdifIdentifier, CdifPrimaryKey, SchemaDataDownload, CdiSentinelValueDomain, CdiSubstantiveValueDomain, CdifLabeledLink, SchemaDataset, SchemaDefinedTerm, SkosConcept]
+_MODELS = [CdiAttributeComponent, CdiComponentPosition, CdiDescriptorValueDomain, CdiDescriptorVariable, CdiDimensionComponent, CdiDimensionGroup, CdiDimensionalDataStructure, CdiIdentifierComponent, CdiInstanceVariable, CdiLongDataStructure, CdiMeasureComponent, CdiRepresentedVariable, CdiUnitType, CdiVariableDescriptorComponent, CdiVariableValueComponent, CdiWideDataStructure, CdifDescriptorValueEntry, CdifForeignKey, CdifIdentifier, CdifPrimaryKey, SchemaDataDownload, CdiSentinelValueDomain, CdiSubstantiveValueDomain, CdifLabeledLink, SchemaDataset, SchemaDefinedTerm, SkosConcept]
 for _m in _MODELS:
     _m.model_rebuild()
 
