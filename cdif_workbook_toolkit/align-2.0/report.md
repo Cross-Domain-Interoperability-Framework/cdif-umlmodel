@@ -22,7 +22,7 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 
 | Disposition | Meaning | Lines |
 |---|---|---|
-| KEEP | Keep the toolkit: the review row is DISCUSS or open | 21 |
+| KEEP | Keep the toolkit: the review row is DISCUSS or open | 20 |
 | 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 7 |
 | TOOLKIT-ONLY | No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 schemas are open) | 3 |
 | NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) | 47 |
@@ -30,7 +30,7 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 
 A line is one (kind, class, property); Profiles lists where it occurs. Kinds: schema.missing (the toolkit has it, 2.0 does not), schema.extra (2.0 has it, the toolkit does not), schema.multiplicity, schema.key, schema.class (a selected class with no node of its own in 2.0), shacl.*, and from stage 2 value.reference, value.object, value.literal, value.format, value.enum (see values.py; 2.0 and Toolkit list the value atoms, object @type values in brackets).
 
-## KEEP (21)
+## KEEP (20)
 
 Keep the toolkit: the review row is DISCUSS or open.
 
@@ -53,7 +53,6 @@ Keep the toolkit: the review row is DISCUSS or open.
 | cdif:CatalogRecord | schema:sdDatePublished | schema.missing |  | 0..1 | Codelist,ConceptScheme |  | Group N item 13 (maintainer, 16 Dec 2026): the catalog record of a codelist or concept scheme follows the Core pattern; 2.0 Codelist and ConceptScheme do not declare it |
 | cdif:TextMapping | cdif:displayLabel | schema.multiplicity | 0..* | 0..1 | DataDescription,DataStructure | C10 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern |
 | cdif:TextMapping | cdif:displayLabel | value.object | obj, string | string | DataDescription,DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
-| schema:CreativeWork | schema:url | shacl.extra | 0..* |  | Manifest |  | Open (16 Dec 2026): the part types select no properties of their own (2.0: name, description, url, identifier, licence, ...); since D88 a part's properties are not rejected but listed by the unselected-properties report; selecting 2.0's part properties awaits the maintainer |
 | schema:Dataset | schema:temporalCoverage | value.format | obj, string [time:ProperInterval] | date, obj, string~interval [time:Instant\|time:ProperInterval] | Discovery,DataStructure | C21 REJECT, S43 DISCUSS | DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string |
 | time:Instant | time:inTimePosition | shacl.multiplicity | 0..* | 1..1 | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |
 | time:Instant | time:inXSDDate | schema.extra | 1..1 |  | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |

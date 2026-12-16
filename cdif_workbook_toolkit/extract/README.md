@@ -35,7 +35,7 @@ populate.py → schema_compare.py → apply_d46 → apply_cotypes_patterns → a
 → apply_align20_a_names → apply_align20_b_values → apply_align20_c_core → apply_align20_d_ddds
 → apply_align20_e_manifest → apply_align20_f_skos → apply_align20_g_profiles
 → apply_align20_h_rollback → apply_align20_i_names → apply_align20_j_vocab → apply_align20_k_dimension
-→ apply_align20_l_statistics → apply_align20_m_optional_core → apply_align20_n_records → apply_align20_n_parts → apply_align20_n_dataset_part → apply_align20_n_nested_parts
+→ apply_align20_l_statistics → apply_align20_m_optional_core → apply_align20_n_records → apply_align20_n_parts → apply_align20_n_dataset_part → apply_align20_n_nested_parts → apply_align20_n_part_properties
 → catalogue_widest.py → compose_check.py → wb_build.py
 ```
 
