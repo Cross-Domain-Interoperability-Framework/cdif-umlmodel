@@ -82,3 +82,37 @@ def test_at_least_one_root(model):                                     # Q-27, T
 def test_single_root(model):                                           # D83 (8)
     two = {'@graph': [{'@id': f'https://example.org/d{i}', '@type': 'http://schema.org/Dataset'} for i in (1, 2)]}
     assert not _shacl(model, 'cdifCore', two)
+
+
+def test_undeclared_profile_content_reported(model):                  # JS-12, D91
+    doc = _record('X-undeclared-content')
+    doc['schema:bogus'] = 1
+    errors = {tuple(e.absolute_path): e for e in Draft202012Validator(unselected_schema(model, model.profiles['cdifCore'])).iter_errors(doc)}
+    d = errors[('schema:variableMeasured',)].schema['description']
+    assert 'undeclared profile content (D91): selected by cdifDataDescription, cdifDiscovery' in d and '(cdifCore)' in d
+    assert 'D91' not in errors[()].schema.get('description', '') and 'schema:bogus' in errors[()].message    # D88
+
+
+def test_undeclared_profile_content_shacl_info(model):                # SH-10, D91
+    shapes = Graph().parse(data=entry_shacl(model, model.profiles['cdifCore']), format='turtle')
+    data = Graph().parse(data=json.dumps(_record('X-undeclared-content')), format='json-ld')
+    conforms, rg, _ = validate(data, shacl_graph=shapes, advanced=True)
+    assert not conforms and set(rg.objects(None, SH.resultSeverity)) == {SH.Info}
+    msgs = [str(o) for o in rg.objects(None, SH.resultMessage)]
+    assert msgs == [('schema:variableMeasured: undeclared profile content (D91): selected by cdifDataDescription, cdifDiscovery, '
+                    'which this entry point (cdifCore) does not include. Review: declare the profile, or the key is outside CDIF.')]
+    assert validate(data, shacl_graph=shapes, advanced=True, allow_infos=True)[0]
+
+
+def test_combined_profiles_undeclared(model):                         # JS-12, D84 (2), D91
+    """A record declaring Discovery and Data Description: each entry point lists only the other profile's keys, so the
+    keys every declared entry point lists (the report for the record) are none."""
+    doc = _record('V-combined-disc-dd')
+    doc['schema:spatialCoverage'] = [{'@type': 'schema:Place', 'schema:name': 'Hamburg'}]
+    listed = []
+    for p in ('cdifDataDescription', 'cdifDiscovery'):
+        errors = list(Draft202012Validator(unselected_schema(model, model.profiles[p])).iter_errors(doc))
+        assert all('D91' in e.schema.get('description', '') for e in errors), p
+        listed.append({tuple(e.absolute_path) for e in errors})
+    assert ('schema:spatialCoverage',) in listed[0]
+    assert listed[0] & listed[1] == set()

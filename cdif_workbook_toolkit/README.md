@@ -214,6 +214,7 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   parts (values of `schema:hasPart`, R-MF-14) in every profile, so Core ignores them as in 2.0; recursive properties
   check the value's type only. D90 (16 Dec): a file inside a download bundle is never a dataset part (a scope rule,
   with the rule grammar's new `( one or more of PATH )` and `PATH has type X`), and a dataset or part with parts is
-  typed `schema:Collection`, as in 2.0.
+  typed `schema:Collection`, as in 2.0. D91 (16 Dec): the review report also lists undeclared profile content, a
+  property another CDIF profile selects but the entry point's profiles do not, naming the profiles that select it.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.

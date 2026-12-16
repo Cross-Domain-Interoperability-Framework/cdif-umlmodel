@@ -19,8 +19,8 @@ Needs `rdflib`, `docutils` (existing code), `jsonschema`, `pyshacl`, `pydantic` 
 | `<profile>.schema.json` | JSON Schema 2020-12 profile artifact, open (D82 (3)) |
 | `<profile>.shacl.ttl` | SHACL shapes graph `<conformsTo>/shapes`, open; `schema:Dataset` shapes and rules skip catalog records and package parts (D59 (1), D89); a recursive property (`schema:hasPart` on the part types, `skos:broader` ...) checks only its values' types, each value having its own target shape (D89), as does a value class with a target shape of its own (D90); a scope rule (R-MF-15) narrows the class's targets: files inside a download bundle are not dataset parts (D90) |
 | `models/<profile>.py`, `models/cdif_runtime.py` | Pydantic v2 modules; `validate(document, composed=...)` |
-| `<profile>.entry.*`, `entrypoints.json` | the D75 entry points, written by `generator/divergence/entrypoints.py` (unchanged), so the folder validates as is; open world (D88): the SHACL closed shapes report unselected properties as `sh:Info` |
-| `<profile>.unselected.schema.json` | the unselected-properties report (D88), from the same module: its errors list the properties no CDIF profile selects, for a reviewer; not a validity test |
+| `<profile>.entry.*`, `entrypoints.json` | the D75 entry points, written by `generator/divergence/entrypoints.py` (unchanged), so the folder validates as is; open world (D88): the SHACL closed shapes report unselected properties, and undeclared profile content (D91), as `sh:Info` |
+| `<profile>.unselected.schema.json` | the unselected-properties report (D88), from the same module: its errors list the properties no CDIF profile selects, for a reviewer, and (D91) the undeclared profile content: each property another CDIF profile selects but none of the entry point's profiles does (`{"not": {}}` with a description naming the selecting profiles), e.g. `schema:variableMeasured` in a Core record; not a validity test |
 | `artifact_report.md` | the prototype report: per-profile counts, rules per target, the test-record matrix, assumptions A1–A12, findings F1–F10 |
 | `artifact_divergence.md`, `.csv` | every difference from the 1.1 artifacts, each looked up in `out/divergence.csv` with its decision refs |
 | `rule_coverage.csv`, `artifact_trace.csv`, `coverage.json` | rule copies per target; origin of every artifact element; coverage problems |
@@ -36,6 +36,6 @@ Needs `rdflib`, `docutils` (existing code), `jsonschema`, `pyshacl`, `pydantic` 
 | `turtle.py` | deterministic Turtle output |
 | `runtime/cdif_runtime.py` | shared Pydantic base models and rule helpers, copied next to the generated modules |
 | `compare.py` | test 1 (coverage) and test 6 (artifacts against the composed workbook and against 1.1 via `generator/divergence/artifacts.py`) |
-| `harness.py` | validates a record through a profile's entry point with each target (tests 3 to 5); `unselected(profile, record)` lists the properties no CDIF profile selects (D88) |
+| `harness.py` | validates a record through a profile's entry point with each target (tests 3 to 5); `unselected(profile, record)` lists the properties no CDIF profile selects (D88), `undeclared(profile, record)` the undeclared profile content with the selecting profiles (D91) |
 | `report.py` | `artifact_report.md` |
 | `tests/` | `records.py` (test records and counter-examples), `test_conformance.py` |

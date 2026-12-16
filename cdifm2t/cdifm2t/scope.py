@@ -59,6 +59,49 @@ def allowed_properties(m: Model, cid: str, sel: dict[str, set[str]]) -> list[Pro
     return out
 
 
+def _selected_in(m: Model, pr: Profile, cid: str) -> set[str] | None:
+    """The keys profile `pr` selects on the class, its ancestors and its co-types (with theirs); None if it selects none
+    of them (D91)."""
+    hit: list[str] = []
+    for k in [cid] + m.classifiers[cid].co_types:
+        c: Classifier | None = m.classifiers.get(k)
+        while c is not None:
+            if c.id in pr.selection:
+                hit.append(c.id)
+            c = m.classifiers.get(c.general or '')
+    if not hit:
+        return None
+    return {m.properties[p].key for a in hit for p in pr.selection[a]}
+
+
+def undeclared(m: Model, pr: Profile, cid: str) -> dict[str, list[str]]:
+    """D91 (IS 7.3): the allowed keys of the class that another CDIF profile selects but no profile of the entry point
+    (`pr` and its dependsOn closure) does, each with the profiles that select it. Only for a class the entry point's
+    profiles select: a class reached only through undeclared content is reported at its parent's key."""
+    mine = [x for q in pr.closure if (x := _selected_in(m, m.profiles[q], cid)) is not None]
+    if not mine:
+        return {}
+    declared = set().union(*mine)
+    allowed = {p.key for p in allowed_properties(m, cid, selected_anywhere(m))}
+    out: dict[str, list[str]] = {}
+    for q in m.profiles.values():
+        if q.id not in pr.closure:
+            for k in sorted((_selected_in(m, q, cid) or set()) - declared):
+                out.setdefault(k, []).append(q.id)
+    return {k: sorted(v) for k, v in out.items() if k in allowed}
+
+
+def selected_by_entry(m: Model, pr: Profile, cid: str) -> bool:
+    """A profile of the entry point selects the class (or an ancestor or co-type of it), D91."""
+    return any(_selected_in(m, m.profiles[q], cid) is not None for q in pr.closure)
+
+
+def undeclared_message(key: str, profiles: list[str], pr: Profile) -> str:
+    """D91: the review message of undeclared profile content (IS 7.3), the same in all three report forms."""
+    return (f'{key}: undeclared profile content (D91): selected by {", ".join(profiles)}, which this entry point '
+            f'({", ".join(pr.closure)}) does not include. Review: declare the profile, or the key is outside CDIF.')
+
+
 def reach(m: Model, profile: Profile) -> list[str]:
     """IS 7.3: classes a record can reach from profileRoot, following the Universe types of the allowed properties,
     reference ends included, without subclass expansion, ignoring profile unions. Sorted by xmi:id (RM-11)."""

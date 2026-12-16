@@ -1,9 +1,18 @@
 """SHACL entry points (SH-10, IS 7.3): owl:imports of the composed shapes graphs, closed shapes of severity sh:Info
-(the unselected properties report, D88), singleRoot, and the at-least-one-root check (Q-27)."""
+(the unselected properties report, D88, with undeclared profile content, D91), singleRoot, and the at-least-one-root
+check (Q-27)."""
 from __future__ import annotations
 
 from ..model import Model, Profile, Property
-from ..scope import allowed_properties, reach, selected_anywhere, universe_alternatives
+from ..scope import (
+    allowed_properties,
+    reach,
+    selected_anywhere,
+    selected_by_entry,
+    undeclared,
+    undeclared_message,
+    universe_alternatives,
+)
 from . import turtle as t
 from .profile import list_head
 
@@ -36,16 +45,29 @@ def member_path(key: str, ordered: bool) -> str:
 INFO = ('sh:severity', 'sh:Info')                    # D88: a report for review, not a violation
 
 
-def property_shapes(m: Model, cids: list[str], sel: dict[str, set[str]], base: str) -> list[tuple[str, str]]:
+def property_shapes(m: Model, pr: Profile, cids: list[str], sel: dict[str, set[str]], base: str) -> list[tuple[str, str]]:
     """The keys allowed on any of the classes (D88: a Type value shared by several classes is closed over the union of
-    their properties); a key that reaches only untyped classes closes its values by sh:node, of severity sh:Info."""
+    their properties); a key that reaches only untyped classes closes its values by sh:node, of severity sh:Info. A key
+    some class lists as undeclared profile content and no class the entry point's profiles select declares is an
+    sh:Info result naming the profiles that select it (D91)."""
     by_key: dict[str, list[Property]] = {}
+    und: dict[str, set[str]] = {}
+    declared: set[str] = set()
     for cid in cids:
+        u = undeclared(m, pr, cid)
         for p in allowed_properties(m, cid, sel):
             if not p.key.startswith('@'):
                 by_key.setdefault(p.key, []).append(p)
+                if p.key in u:
+                    und.setdefault(p.key, set()).update(u[p.key])
+                elif selected_by_entry(m, pr, cid):
+                    declared.add(p.key)
     out = []
     for key, ps in by_key.items():
+        if key in und and key not in declared:       # D91: undeclared profile content, an Info result
+            msg = undeclared_message(key, sorted(und[key]), pr)
+            out.append(('sh:property', t.bnode([('sh:path', key), ('sh:maxCount', '0'), INFO, ('sh:message', t.lit(msg))])))
+            continue
         alts = list(dict.fromkeys(a for p in ps for a in universe_alternatives(m, p)))
         nodes = [a for a in alts if a in m.classifiers and untyped(m, a)]
         if nodes and len(nodes) == len(alts):
@@ -85,11 +107,11 @@ def entry_shacl(m: Model, pr: Profile, at_least_one_root: bool = True, composed_
                 for tv in m.classifiers[sup].type_values:
                     by_tv.setdefault(tv, []).append(cid)
         else:
-            out.append(t.subject(t.iri(f'{base}#closed-{local(cid)}'), closed(property_shapes(m, [cid], sel, base))))
+            out.append(t.subject(t.iri(f'{base}#closed-{local(cid)}'), closed(property_shapes(m, pr, [cid], sel, base))))
     for tv in sorted(by_tv):                         # D88: one closed shape per Type value, over its classes' union
         classes = sorted(set(by_tv[tv]))
         out.append(t.subject(t.iri(f'{base}#closed-{local(tv)}'),
-                             [('sh:targetClass', tv)] + closed(property_shapes(m, classes, sel, base))))
+                             [('sh:targetClass', tv)] + closed(property_shapes(m, pr, classes, sel, base))))
     root_tvs = sorted({m.expand(tv) for r in pr.roots for tv in m.classifiers[r].type_values})
     in_list = ', '.join(t.iri(x) for x in root_tvs)
     back = ', '.join(t.iri(x) for x in BACKLINKS)

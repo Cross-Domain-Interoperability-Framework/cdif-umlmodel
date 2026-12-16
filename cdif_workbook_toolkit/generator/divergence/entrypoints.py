@@ -16,6 +16,9 @@ Per profile:
                                 several reached classes is the sh:or of a closed shape per class (review 2 N1);
                                 untyped value classes and DataTypes are closed through sh:node where a property
                                 reaches only them, on the list members for an ordered property (F53, N3).
+  D91: both reports also list undeclared profile content: a property another CDIF profile selects but none of the
+  entry point's profiles does (a JSON Schema error whose key description names the profiles; an sh:Info result with
+  sh:maxCount 0 and that message), for a class the entry point's profiles select.
 and entrypoints.json: per profile its roots, conformsTo, dependency closure and file names.
 Deterministic: sorted keys, no dates.
 """
@@ -43,6 +46,8 @@ class Closure:
 
     def __init__(self, wb: Workbook, profile: str):
         self.wb = wb
+        self.declared_profiles = closure(wb, profile)    # D91: the profiles of this entry point
+        self.per_profile = {p: wb.selected(p) for p in wb.profiles}
         self.sel: dict[str, set] = {}
         for p in wb.profiles:                             # D84 (2): the union of the selections of all profiles, so a
             for c, props in wb.selected(p).items():       # record that declares any combination of profiles passes
@@ -93,6 +98,31 @@ class Closure:
             out |= self.base(t)                                # a co-typed node carries both classes' properties
         return sorted(out)
 
+    def _sel_in(self, q: str, c: str) -> set | None:
+        """The properties profile q selects on c (its ancestors and co-types included); None if q selects none of them."""
+        wb, sel = self.wb, self.per_profile[q]
+        classes = [c] + wb.parents(c)
+        for t in wb.classes[c].co_types if c in wb.classes else []:
+            classes += [t] + wb.parents(t)
+        hit = [a for a in classes if a in sel]
+        return set().union(*(set(sel[a]) for a in hit)) if hit else None
+
+    def undeclared(self, c: str) -> dict[str, list[str]]:
+        """D91: the properties of c that another CDIF profile selects but no profile of this entry point does, each
+        with the profiles that select it. Only for a class this entry point's profiles select: a class reached only
+        through undeclared content is reported at its parent's key."""
+        mine = [x for q in self.declared_profiles if (x := self._sel_in(q, c)) is not None]
+        if not mine:
+            return {}
+        declared = set().union(*mine)
+        out: dict[str, list[str]] = {}
+        for q in self.wb.profiles:
+            if q in self.declared_profiles:
+                continue
+            for p in sorted((self._sel_in(q, c) or set()) - declared):
+                out.setdefault(p, []).append(q)
+        return {p: sorted(v) for p, v in out.items() if p in self.allowed.get(c, [])}
+
     def owner_row(self, c: str, p: str):
         wb = self.wb
         u = wb.universe_prop(c, p)
@@ -102,6 +132,11 @@ class Closure:
 
     def typed(self, c: str) -> bool:
         return bool(self.wb.rdf_types(c))
+
+
+def undeclared_message(p: str, profiles: list[str], entry: list[str]) -> str:
+    return (f'{p}: undeclared profile content (D91): selected by {", ".join(profiles)}, which this entry point '
+            f'({", ".join(entry)}) does not include. Review: declare the profile, or the key is outside CDIF.')
 
 
 def closed_defs(wb: Workbook, cl: Closure) -> dict:
@@ -120,7 +155,11 @@ def closed_defs(wb: Workbook, cl: Closure) -> dict:
         if cl.typed(c) or (k and k.co_types):
             props['@type'] = {}
             props['@context'] = {}
+        und = cl.undeclared(c)
         for p in cl.allowed[c]:
+            if p in und:                                      # D91: listed for review, with the selecting profiles
+                props[json_key(wb, p)] = {'not': {}, 'description': undeclared_message(p, und[p], cl.declared_profiles)}
+                continue
             alts = [{'$ref': f'#/$defs/{name(x)}'} for x in cl.targets[(c, p)]]
             if cl.ref[(c, p)]:
                 alts.append({'$ref': '#/$defs/idRef'})
@@ -163,7 +202,9 @@ def unselected_schema(wb: Workbook, profile: str) -> dict:
         'title': f'{pr.raw.get("Title", profile)} {pr.raw.get("Version", "")} - unselected properties report'.replace('  ', ' '),
         'description': 'Not a validity test (D88). Validating a record against this schema lists, as errors, each '
                        'property that no CDIF profile selects (the union of all profiles\' selections, D84 (2)), for a '
-                       'human reviewer to tell a typo from an intended extension. Validity is decided by '
+                       'human reviewer to tell a typo from an intended extension, and (D91) each property that another '
+                       'CDIF profile selects but this entry point\'s profiles do not (undeclared profile content; the '
+                       'schema description of the key names the profiles). Validity is decided by '
                        f'{profile}.entry.schema.json.',
         **({'anyOf': refs} if len(refs) > 1 else refs[0]),
         '$defs': closed_defs(wb, cl),
@@ -234,8 +275,18 @@ def closed_shapes(wb: Workbook, cl: Closure, base: str) -> str:
         return any((u := cl.owner_row(c, p)) is not None and u.ordered for c in classes)
     def prop_lines(classes):
         out = []
+        und = {}
+        for c in classes:
+            for p, qs in cl.undeclared(c).items():
+                und.setdefault(p, set()).update(qs)
+        declared = set().union(*[set(cl.allowed[c]) - set(cl.undeclared(c)) for c in classes if cl.undeclared(c) or
+                                 any(cl._sel_in(q, c) is not None for q in cl.declared_profiles)] or [set()])
         for p in sorted({p for c in classes for p in cl.allowed[c]}):
             if prefix(p) == 'common':
+                continue
+            if p in und and p not in declared:               # D91: undeclared profile content, an Info result
+                msg = undeclared_message(p, sorted(und[p]), cl.declared_profiles).replace('"', '\\"')
+                out.append(f'    sh:property [ sh:path {term(p)} ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "{msg}" ] ;')
                 continue
             tg = sorted({x for c in classes if (c, p) in cl.targets for x in cl.targets[(c, p)]})
             only_untyped = tg and set(tg) <= untyped and not any(cl.scalar.get((c, p)) for c in classes)

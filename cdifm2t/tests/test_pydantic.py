@@ -115,6 +115,21 @@ def test_unselected_property_warns(cm):                               # Q-29, PY
     assert cm.unselected_properties(record('V-datadescription'), 'cdifDataDescription') == []
 
 
+def test_undeclared_property_warns(cm):                               # PY-18, PY-10, D91
+    doc = record('X-undeclared-content')
+    doc['ex:typo'] = 1
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter('always')
+        cm.validate_entry(doc, 'cdifCore')                             # a report, not an EntryError
+    und = [str(x.message) for x in w if issubclass(x.category, cm.CdifUndeclaredWarning)]
+    assert und == [('/schema:variableMeasured: schema:variableMeasured: undeclared profile content (D91): selected by '
+                   'cdifDataDescription, cdifDiscovery, which this entry point (cdifCore) does not include. Review: declare '
+                   'the profile, or the key is outside CDIF.')]
+    assert [loc for loc, _ in cm.undeclared_properties(doc, 'cdifCore')] == ['/schema:variableMeasured']
+    assert [loc for loc, _ in cm.unselected_properties(doc, 'cdifCore')] == ['/ex:typo']     # D88 only
+    assert cm.undeclared_properties(doc, 'cdifDataDescription') == []
+
+
 def test_unselected_shared_type_value(cm):                            # PY-18, D88: as the SHACL entry graph
     doc = record('V-core')
     doc['schema:subjectOf']['schema:distribution'] = []                # selected on schema:Dataset, not on CatalogRecord

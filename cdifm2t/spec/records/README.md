@@ -9,7 +9,7 @@ The model has no complete example records: its 18 code blocks are fragments or t
 | Group | Instances | Purpose |
 | --- | --- | --- |
 | `V-*` valid | 7 minimal records (one per profile) + `V-combined-disc-dd` + `V-core-creator-array` (an ordered property as a plain array, D85) | must pass every entry point they declare (TST-06, TST-05 (2)) |
-| `X-*` entry-point cases | `X-dd-violates-core`, `X-unknown-root`, `X-unknown-nested`, `X-two-roots`, `X-empty-<profile>` (7) | the behavioural cases of TST-05; since D88 the two `X-unknown-*` records are accepted (unknown properties are reported for review, not rejected), the other 9 rejected |
+| `X-*` entry-point cases | `X-dd-violates-core`, `X-unknown-root`, `X-unknown-nested`, `X-undeclared-content`, `X-two-roots`, `X-empty-<profile>` (7) | the behavioural cases of TST-05; since D88 the two `X-unknown-*` records are accepted (unknown properties are reported for review, not rejected), and since D91 `X-undeclared-content` (undeclared profile content, reported for review); the other 9 rejected |
 | `R-*` rule counter-examples | 10, each a valid record with one rule broken, + `R-core-creator-empty-list` (an ordered property with no value, D85) | must be rejected (TST-06) |
 
 Each file: `entryPoints` (where it is checked), `expect` per entry point (`jsonSchema` pass/fail, `shacl` conforms/Violation/Warning, `pydantic` ok/error/warning), `covers` (test cases, rules, decisions), `why`, `document` (the JSON-LD record with an inline prefix context, CTX-01).
@@ -20,7 +20,7 @@ Each file: `entryPoints` (where it is checked), `expect` per entry point (`jsonS
 | --- | --- | --- |
 | Against the toolkit's reference entry points: closed JSON Schema entries and root, closed SHACL shapes, singleRoot | design time, before the writers existed (`records_check.md`) | 30 checks, 0 mismatches; 17 then pending on the profile artifacts |
 | Against the fixture rule shapes of every rule in each entry point's composition | design time (`records_rules_check.md`) | 220 checks, 0 mismatches |
-| Against the files cdifm2t generates: JSON Schema entry points with the profile schemas, SHACL entry graphs with the profile shapes, Pydantic `validate_entry` | every test run (`tests/test_artifacts.py`, `tests/test_pydantic.py`) | 32 checks per target, 0 mismatches; each valid record round-trips through Pydantic unchanged (TST-10) |
+| Against the files cdifm2t generates: JSON Schema entry points with the profile schemas, SHACL entry graphs with the profile shapes, Pydantic `validate_entry` | every test run (`tests/test_artifacts.py`, `tests/test_pydantic.py`) | 33 checks per target, 0 mismatches; each valid record round-trips through Pydantic unchanged (TST-10) |
 
 The two design-time reports are kept as the record of how the expectations were established; the live checks are the
 tests.
@@ -38,6 +38,7 @@ reject it for DS04 only (a control with a MeasureComponent passes all three).
 5. **Self-broader breaks two rules.** A concept that is its own broader violates ruleCL05 and ruleCL02 (R-cl-05).
 6. **Discovery and Data Description narrow the same union in opposite directions** (Discovery keeps only the PropertyValue alternative of `schema:variableMeasured`, Data Description only the InstanceVariable alternative). A record declaring both must co-type its variables, which ruleDD09 also requires; V-combined-disc-dd and V-datastructure show it.
 7. **Unknown properties are reported, not rejected** (D88, 16 Dec 2026). The closed check of D82 (3) is a report in every target: `<profile>.unselected.schema.json` (JSON Schema), `sh:Info` results of the entry graph (SHACL) and `CdifUnselectedWarning` / `unselected_properties` (Pydantic). The expectations of `X-unknown-root` and `X-unknown-nested` changed from fail/Violation/error to pass/conforms/ok.
+8. **Undeclared profile content is reported, not rejected** (D91, 16 Dec 2026). A key that another CDIF profile selects but the entry point's profiles do not (`schema:variableMeasured` in a Core record) is listed in the same reports, naming the selecting profiles; `CdifUndeclaredWarning` / `undeclared_properties` in Pydantic. `X-undeclared-content` covers it. A plain-string `schema:variableMeasured` in a Core record is rejected by JSON Schema and Pydantic through Core's route-only property (JS-04a), but not by SHACL; the record therefore uses a PropertyValue.
 
 ## Files
 
@@ -79,5 +80,6 @@ Expected result per entry point as JSON Schema / SHACL / Pydantic:
 | `X-empty-cdifDiscovery.json` | cdifDiscovery: fail/Violation/error | The empty record {} is rejected by JSON Schema (the profile schemas in the allOf require the root properties), by SHACL through the at-least-one-root shape of the entry graph (Q-27) and by Pydantic. |
 | `X-empty-cdifManifest.json` | cdifManifest: fail/Violation/error | The empty record {} is rejected by JSON Schema (the profile schemas in the allOf require the root properties), by SHACL through the at-least-one-root shape of the entry graph (Q-27) and by Pydantic. |
 | `X-two-roots.json` | cdifDataDescription: fail/Violation/error | Two root Dataset nodes in one @graph: JSON Schema rejects the @graph form (the root lacks the required properties of the profile schemas; D88 removed the closed root), the SHACL singleRoot constraint rejects two roots, Pydantic counts roots. |
+| `X-undeclared-content.json` | cdifCore: pass/conforms/ok | A Core record with a schema:variableMeasured PropertyValue, a key Data Description and Discovery select: accepted, and listed for review naming both profiles (D91). |
 | `X-unknown-nested.json` | cdifDataDescription: pass/conforms/ok | An unknown property on a nested InstanceVariable: accepted, and reported for review (D88). |
 | `X-unknown-root.json` | cdifDataDescription: pass/conforms/ok | An unknown property on the root node: accepted, and reported for review (D88). |

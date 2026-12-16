@@ -158,11 +158,25 @@ class ClosedEntryPoints(unittest.TestCase):
         self.assertFalse(self.shacl_ok(one % '; schema:bogus 1'))
 
     def test_combined_profiles_outside_one_chain(self):
-        """D84 (2): a record declaring Discovery and Data Description passes both entry points (union closure)."""
+        """D84 (2), D91: a record declaring Discovery and Data Description: each entry point's report lists only the
+        other profile's keys (undeclared for that entry point), so the keys every declared entry point lists, the
+        report for the record, are none."""
         rec = {**self.RECORD, 'schema:spatialCoverage': [{'@type': 'schema:Place', 'schema:name': 'Hamburg'}]}
+        listed = []
         for p in ('cdifDataDescription', 'cdifDiscovery'):
-            v = self.validator(p)
-            self.assertTrue(v.is_valid(rec), (p, [e.message[:120] for e in v.iter_errors(rec)][:3]))
+            errs = list(self.validator(p).iter_errors(rec))
+            self.assertTrue(all('D91' in e.schema.get('description', '') for e in errs), (p, [e.message[:120] for e in errs][:3]))
+            listed.append({tuple(e.absolute_path) for e in errs})
+        self.assertIn(('schema:spatialCoverage',), listed[0])
+        self.assertEqual(listed[0] & listed[1], set())
+
+    def test_undeclared_profile_content(self):
+        """D91: a key another profile selects is listed, naming the profiles; a key no profile selects stays a D88 error."""
+        rec = {**self.RECORD, 'schema:variableMeasured': ['temperature'], 'schema:bogus': 1}
+        errs = {tuple(e.absolute_path): e for e in self.validator('cdifCore').iter_errors(rec)}
+        d = errs[('schema:variableMeasured',)].schema['description']
+        self.assertIn('cdifDataDescription, cdifDiscovery', d)
+        self.assertNotIn('D91', errs[()].schema.get('description', ''))       # schema:bogus: additionalProperties
 
 
 class SingleRoot(unittest.TestCase):

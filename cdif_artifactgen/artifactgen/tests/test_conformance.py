@@ -12,7 +12,8 @@
   6 divergence     every difference from 1.1 is a line of out/divergence.csv; the artifacts equal the composed workbook
 Plus: deterministic output; the entry points written next to the artifacts equal out/entrypoints/; package parts (D89):
 Core skips them, Manifest validates a deep part tree with pyshacl's default depth limit; D90: files inside a download
-bundle are not dataset parts, parts need schema:Collection, a blank-node member is reported once.
+bundle are not dataset parts, parts need schema:Collection, a blank-node member is reported once; D91: undeclared profile
+content (a key another profile selects) is listed with the selecting profiles, apart from the D88 items.
 
 Run: python3 -m pytest -q artifactgen/tests
 """
@@ -159,10 +160,43 @@ def test_3_unselected_names_each_property(h):
     assert len(res['shacl_infos']) == 3, res['shacl_infos']
 
 
+def test_3_undeclared_profile_content(h):
+    """D91: a property another CDIF profile selects but none of the entry point's profiles does is listed with the
+    selecting profiles (JSON Schema report, sh:Info with the D91 message); the record stays valid. A key no profile
+    selects stays a plain D88 item."""
+    doc = R.valid('cdifCore')
+    doc['schema:variableMeasured'] = 'temperature'
+    doc['schema:bogus'] = 'x'
+    res = h.check('cdifCore', doc)
+    assert res['json'] and res['shacl'] and res['pydantic'], res
+    assert res['undeclared'] == [('', 'schema:variableMeasured', ['cdifDataDescription', 'cdifDiscovery'])]
+    assert res['unselected'] == [('', 'schema:bogus')]
+    d91 = [x for x in res['shacl_infos'] if 'undeclared profile content (D91)' in x]
+    assert len(d91) == 1 and 'schema.org/variableMeasured' in d91[0], res['shacl_infos']
+    assert 'selected by cdifDataDescription, cdifDiscovery, which this entry point (cdifCore)' in d91[0]
+    assert [x for x in res['shacl_infos'] if x not in d91] == [x for x in res['shacl_infos'] if 'schema.org/bogus' in x], res['shacl_infos']
+
+
+def test_3_combined_record_undeclared(h):
+    """D91: in a combined Discovery and Data Description record each entry point lists, as undeclared, only the keys the
+    other profile selects; no key is listed by both, and none is a D88 item."""
+    got, other = {}, {'cdifDiscovery': 'cdifDataDescription', 'cdifDataDescription': 'cdifDiscovery'}
+    for p in other:
+        res = h.check(p, combined())
+        assert res['unselected'] == [], res['unselected']
+        assert res['undeclared'] and all(qs == [other[p]] for _, _, qs in res['undeclared']), res['undeclared']
+        got[p] = {k for _, k, _ in res['undeclared']}
+        assert all('undeclared profile content (D91)' in x and f'selected by {other[p]},' in x for x in res['shacl_infos']), res['shacl_infos']
+        assert {x.split(' ')[1].rstrip(':').rsplit('/', 1)[-1] for x in res['shacl_infos']} == {k.split(':')[1] for k in got[p]}, res['shacl_infos']
+    assert got['cdifDiscovery'] == {'cdif:physicalDataType', 'cdif:role'}
+    assert got['cdifDataDescription'] == {'schema:spatialCoverage', 'schema:temporalCoverage'}
+    assert not got['cdifDiscovery'] & got['cdifDataDescription']
+
+
 @pytest.mark.parametrize('p', PROFILES)
 def test_3_valid_record_reports_nothing(h, p):
     infos = []
-    assert h.unselected(p, R.valid(p)) == []
+    assert h.report(p, R.valid(p)) == []
     h.shacl(p, R.valid(p), infos)
     assert not infos, infos
 
