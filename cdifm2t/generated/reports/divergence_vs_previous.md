@@ -1,46 +1,265 @@
 # Divergence from the previous run (REP-06)
 
-Previous output: `generated/` as committed before this run (model release CDIF 2.0, groups A-N with D89, 16 Dec 2026)
+Previous output: `generated/` as committed before this run (model release CDIF 2.0, groups A-N with D90, 16 Dec 2026)
 
-## JS-01 to JS-09: JSON Schema profile schemas
+## JS-12: JSON Schema unselected properties reports
 
-- changed `cdifManifest.schema.json`
-  - changed /$defs/cdif.DatasetPart/allOf
-  - changed /$defs/cdif.DatasetPart/description
-  - changed /$defs/schema.AudioObject/allOf
-  - changed /$defs/schema.CreativeWork/allOf
-  - changed /$defs/schema.Dataset/allOf
-  - changed /$defs/schema.DigitalDocument/allOf
-  - changed /$defs/schema.ImageObject/allOf
-  - changed /$defs/schema.Map/allOf
-  - changed /$defs/schema.SoftwareSourceCode/allOf
-  - changed /$defs/schema.VideoObject/allOf
+- changed `cdifCodelist.unselected.schema.json`
+  - removed /$defs/closed-skos.ConceptScheme/properties/schema:version/anyOf
+  - added /$defs/closed-skos.ConceptScheme/properties/schema:version/description
+  - added /$defs/closed-skos.ConceptScheme/properties/schema:version/not
+  - removed /$defs/closed-skos.ConceptScheme/properties/skos:notation/anyOf
+  - added /$defs/closed-skos.ConceptScheme/properties/skos:notation/description
+  - added /$defs/closed-skos.ConceptScheme/properties/skos:notation/not
+  - changed /description
+- changed `cdifConceptScheme.unselected.schema.json`
+  - changed /description
+- changed `cdifCore.unselected.schema.json`
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:arrayBase/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:arrayBase/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:arrayBase/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:characterSet/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:characterSet/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:characterSet/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:commentPrefix/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:commentPrefix/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:commentPrefix/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:delimiter/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:delimiter/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:delimiter/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:escapeCharacter/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:escapeCharacter/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:escapeCharacter/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:hasHeader/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:hasHeader/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:hasHeader/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:hasPhysicalMapping/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:hasPhysicalMapping/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:hasPhysicalMapping/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:headerIsCaseSensitive/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:headerIsCaseSensitive/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:headerIsCaseSensitive/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:headerRowCount/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:headerRowCount/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:headerRowCount/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:isDelimited/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isDelimited/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isDelimited/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:isFixedWidth/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isFixedWidth/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isFixedWidth/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:isStructuredBy/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isStructuredBy/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isStructuredBy/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:lineTerminator/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:lineTerminator/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:lineTerminator/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:nullSequence/anyOf
+  - ... 72 more
+- changed `cdifDataDescription.unselected.schema.json`
+  - removed /$defs/closed-cdi.DescriptorVariable/properties/cdif:definition/anyOf
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:definition/description
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:definition/not
+  - removed /$defs/closed-cdi.DescriptorVariable/properties/cdif:descriptiveText/anyOf
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:descriptiveText/description
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:descriptiveText/not
+  - removed /$defs/closed-cdi.DescriptorVariable/properties/cdif:externalDefinition/anyOf
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:externalDefinition/description
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:externalDefinition/not
+  - removed /$defs/closed-cdi.DescriptorVariable/properties/cdif:hasIntendedDataType/anyOf
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:hasIntendedDataType/description
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:hasIntendedDataType/not
+  - removed /$defs/closed-cdi.DescriptorVariable/properties/cdif:measures/anyOf
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:measures/description
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:measures/not
+  - removed /$defs/closed-cdi.DescriptorVariable/properties/cdif:unitOfMeasureKind/anyOf
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:unitOfMeasureKind/description
+  - added /$defs/closed-cdi.DescriptorVariable/properties/cdif:unitOfMeasureKind/not
+  - removed /$defs/closed-cdi.DescriptorVariable/properties/schema:identifier/anyOf
+  - added /$defs/closed-cdi.DescriptorVariable/properties/schema:identifier/description
+  - added /$defs/closed-cdi.DescriptorVariable/properties/schema:identifier/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:definition/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:definition/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:definition/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:descriptiveText/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:descriptiveText/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:descriptiveText/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:externalDefinition/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:externalDefinition/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:externalDefinition/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:hasIntendedDataType/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:hasIntendedDataType/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:hasIntendedDataType/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:measures/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:measures/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:measures/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:unitOfMeasureKind/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:unitOfMeasureKind/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:unitOfMeasureKind/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/schema:identifier/anyOf
+  - ... 69 more
+- changed `cdifDataStructure.unselected.schema.json`
+  - removed /$defs/closed-schema.DataDownload/properties/schema:about/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/schema:about/description
+  - added /$defs/closed-schema.DataDownload/properties/schema:about/not
+  - removed /$defs/closed-schema.DataDownload/properties/schema:hasPart/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/schema:hasPart/description
+  - added /$defs/closed-schema.DataDownload/properties/schema:hasPart/not
+  - removed /$defs/closed-schema.DataDownload/properties/schema:size/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/schema:size/description
+  - added /$defs/closed-schema.DataDownload/properties/schema:size/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:about/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:about/description
+  - added /$defs/closed-schema.Dataset/properties/schema:about/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:contentUrl/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:contentUrl/description
+  - added /$defs/closed-schema.Dataset/properties/schema:contentUrl/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:encodingFormat/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:encodingFormat/description
+  - added /$defs/closed-schema.Dataset/properties/schema:encodingFormat/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:hasPart/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:hasPart/description
+  - added /$defs/closed-schema.Dataset/properties/schema:hasPart/not
+  - removed /$defs/closed-schema.MediaObject/properties/schema:about/anyOf
+  - added /$defs/closed-schema.MediaObject/properties/schema:about/description
+  - added /$defs/closed-schema.MediaObject/properties/schema:about/not
+  - removed /$defs/closed-schema.MediaObject/properties/schema:additionalType/anyOf
+  - added /$defs/closed-schema.MediaObject/properties/schema:additionalType/description
+  - added /$defs/closed-schema.MediaObject/properties/schema:additionalType/not
+  - removed /$defs/closed-schema.MediaObject/properties/schema:contentSize/anyOf
+  - added /$defs/closed-schema.MediaObject/properties/schema:contentSize/description
+  - added /$defs/closed-schema.MediaObject/properties/schema:contentSize/not
+  - removed /$defs/closed-schema.MediaObject/properties/schema:description/anyOf
+  - added /$defs/closed-schema.MediaObject/properties/schema:description/description
+  - added /$defs/closed-schema.MediaObject/properties/schema:description/not
+  - removed /$defs/closed-schema.MediaObject/properties/schema:encodingFormat/anyOf
+  - added /$defs/closed-schema.MediaObject/properties/schema:encodingFormat/description
+  - added /$defs/closed-schema.MediaObject/properties/schema:encodingFormat/not
+  - removed /$defs/closed-schema.MediaObject/properties/schema:height/anyOf
+  - added /$defs/closed-schema.MediaObject/properties/schema:height/description
+  - added /$defs/closed-schema.MediaObject/properties/schema:height/not
+  - removed /$defs/closed-schema.MediaObject/properties/schema:name/anyOf
+  - ... 12 more
+- changed `cdifDiscovery.unselected.schema.json`
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:definition/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:definition/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:definition/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:describedUnitOfMeasure/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:describedUnitOfMeasure/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:describedUnitOfMeasure/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:descriptiveText/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:descriptiveText/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:descriptiveText/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:displayLabel/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:displayLabel/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:displayLabel/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:externalDefinition/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:externalDefinition/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:externalDefinition/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:function/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:function/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:function/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:hasIntendedDataType/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:hasIntendedDataType/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:hasIntendedDataType/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:isDefinedByRepresentedVariable/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:isDefinedByRepresentedVariable/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:isDefinedByRepresentedVariable/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:isDescribedByStatisticsCollection/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:isDescribedByStatisticsCollection/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:isDescribedByStatisticsCollection/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:measures/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:measures/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:measures/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:physicalDataType/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:physicalDataType/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:physicalDataType/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:platformType/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:platformType/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:platformType/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:qualifies/anyOf
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:qualifies/description
+  - added /$defs/closed-cdi.InstanceVariable/properties/cdif:qualifies/not
+  - removed /$defs/closed-cdi.InstanceVariable/properties/cdif:role/anyOf
+  - ... 120 more
+- changed `cdifManifest.unselected.schema.json`
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:characterSet/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:characterSet/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:characterSet/not
+  - removed /$defs/closed-schema.DataDownload/properties/cdif:isStructuredBy/anyOf
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isStructuredBy/description
+  - added /$defs/closed-schema.DataDownload/properties/cdif:isStructuredBy/not
+  - removed /$defs/closed-schema.Dataset/properties/cdif:hasPrimaryKey/anyOf
+  - added /$defs/closed-schema.Dataset/properties/cdif:hasPrimaryKey/description
+  - added /$defs/closed-schema.Dataset/properties/cdif:hasPrimaryKey/not
+  - removed /$defs/closed-schema.Dataset/properties/cdif:statistics/anyOf
+  - added /$defs/closed-schema.Dataset/properties/cdif:statistics/description
+  - added /$defs/closed-schema.Dataset/properties/cdif:statistics/not
+  - removed /$defs/closed-schema.Dataset/properties/dqv:hasQualityMeasurement/anyOf
+  - added /$defs/closed-schema.Dataset/properties/dqv:hasQualityMeasurement/description
+  - added /$defs/closed-schema.Dataset/properties/dqv:hasQualityMeasurement/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:measurementTechnique/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:measurementTechnique/description
+  - added /$defs/closed-schema.Dataset/properties/schema:measurementTechnique/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:spatialCoverage/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:spatialCoverage/description
+  - added /$defs/closed-schema.Dataset/properties/schema:spatialCoverage/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:temporalCoverage/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:temporalCoverage/description
+  - added /$defs/closed-schema.Dataset/properties/schema:temporalCoverage/not
+  - removed /$defs/closed-schema.Dataset/properties/schema:variableMeasured/anyOf
+  - added /$defs/closed-schema.Dataset/properties/schema:variableMeasured/description
+  - added /$defs/closed-schema.Dataset/properties/schema:variableMeasured/not
+  - changed /description
 
 ## PY-01 to PY-19: Pydantic modules
 
+- changed `cdif_models/__init__.py`
+  - 0 lines removed, 4 added
+- changed `cdif_models/cdifCodelist.py`
+  - 4 lines removed, 4 added
+- changed `cdif_models/cdifConceptScheme.py`
+  - 2 lines removed, 2 added
+- changed `cdif_models/cdifCore.py`
+  - 58 lines removed, 58 added
+- changed `cdif_models/cdifDataDescription.py`
+  - 65 lines removed, 65 added
+- changed `cdif_models/cdifDataStructure.py`
+  - 24 lines removed, 24 added
+- changed `cdif_models/cdifDiscovery.py`
+  - 146 lines removed, 146 added
 - changed `cdif_models/cdifManifest.py`
-  - 0 lines removed, 67 added
+  - 25 lines removed, 25 added
 
-## RM-10: scope manifests
+## PY-02: Pydantic runtime
 
-- changed `scope/cdifManifest.scope.json`
-  - changed /rules
+- changed `cdif_models/_runtime.py`
+  - 25 lines removed, 53 added
+  - class CdifUndeclaredWarning
 
-## SH-01 to SH-09: SHACL profile shapes
+## SH-10: SHACL entry graphs
 
-- changed `cdifManifest.shacl.ttl`
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#cdif_DatasetPart-target: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#ruleMF04: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#ruleMF05: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#ruleMF06: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#ruleMF14: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF16
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF17
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF18
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF19
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF20
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF21
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF22
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF23
-  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF24
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_Dataset: 1 statements removed, 1 added
+- changed `cdifCodelist.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-skos_ConceptScheme: 2 statements removed, 2 added
+- changed `cdifCore.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_DataDownload: 26 statements removed, 26 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_Dataset: 10 statements removed, 10 added
+- changed `cdifDataDescription.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DescriptorVariable: 7 statements removed, 7 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_InstanceVariable: 7 statements removed, 7 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_DataDownload: 4 statements removed, 4 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_Dataset: 7 statements removed, 7 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_MediaObject: 10 statements removed, 10 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_PropertyValue: 7 statements removed, 7 added
+- changed `cdifDataStructure.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_DataDownload: 3 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_Dataset: 3 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_MediaObject: 10 statements removed, 10 added
+- changed `cdifDiscovery.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_InstanceVariable: 21 statements removed, 21 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_DataDownload: 26 statements removed, 26 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_Dataset: 5 statements removed, 5 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_PropertyValue: 21 statements removed, 21 added
+- changed `cdifManifest.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_DataDownload: 2 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_Dataset: 7 statements removed, 7 added

@@ -1,10 +1,10 @@
 # cdifm2t run
 
 - tool version: 0.1.0
-- specification version: 0.16
+- specification version: 0.17
 - model: tests/data/cdif-model.xmi
 - model release: 2.0 (Cross-Domain Interoperability Framework)
-- started: 2026-12-16 15:10:49, duration 9.6 s
+- started: 2026-12-16 15:53:15, duration 7.5 s
 - targets: scope, jsonschema, shacl, context, pydantic
 
 ## Counts

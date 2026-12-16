@@ -2,10 +2,12 @@
 
 from ._runtime import (
     CdifRuleWarning,
+    CdifUndeclaredWarning,
     CdifUnselectedWarning,
     EntryError,
     as_list,
     resolve,
+    undeclared_properties,
     unselected_properties,
     validate_entry,
 )
@@ -16,10 +18,12 @@ PROFILES = ('cdifCodelist', 'cdifConceptScheme', 'cdifCore', 'cdifDataDescriptio
 __all__ = [
     'PROFILES',
     'CdifRuleWarning',
+    'CdifUndeclaredWarning',
     'CdifUnselectedWarning',
     'EntryError',
     'as_list',
     'resolve',
+    'undeclared_properties',
     'unselected_properties',
     'validate_entry',
 ]

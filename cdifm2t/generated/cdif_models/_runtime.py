@@ -2,8 +2,8 @@
 
 Hand-written and copied unchanged next to the generated profile modules. It holds the JSON-LD value types, the
 `@type` discriminator, the rule interpreter (PY-06, RT-09), the record-level checks (PY-15), the unselected properties
-report (Q-29, PY-18, D88), `load` (PY-14), `validate_entry` (PY-10), `unselected_properties`, `as_list` (PY-12) and
-`resolve` (PY-13). It depends only on Pydantic and the standard library.
+report (Q-29, PY-18, D88) with undeclared profile content (D91), `load` (PY-14), `validate_entry` (PY-10),
+`unselected_properties`, `undeclared_properties`, `as_list` (PY-12) and `resolve` (PY-13). It depends only on Pydantic and the standard library.
 """
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ from pydantic_core import PydanticCustomError
 __all__ = [
     'Bool',
     'CdifRuleWarning',
+    'CdifUndeclaredWarning',
     'CdifUnselectedWarning',
     'EntryError',
     'Forbidden',
@@ -50,6 +51,7 @@ __all__ = [
     'load',
     'pattern',
     'resolve',
+    'undeclared_properties',
     'unselected_properties',
     'validate_entry',
 ]
@@ -70,6 +72,11 @@ class CdifRuleWarning(UserWarning):
 
 class CdifUnselectedWarning(UserWarning):
     """A property no CDIF profile selects, for review: a typo or an extension (D88); the record stays valid."""
+
+
+class CdifUndeclaredWarning(UserWarning):
+    """Undeclared profile content (D91): a property another CDIF profile selects but none of the entry point's profiles
+    does, naming the profiles that select it, for review; the record stays valid."""
 
 
 class EntryError(ValueError):
@@ -586,19 +593,22 @@ def co_type(model: BaseModel, info: ValidationInfo, supplier: type[BaseModel], f
 
 Members: TypeAlias = tuple[tuple[str, ...], bool, bool]
 """(closed classes, reference allowed, literal allowed) of a property (IS 7.3)."""
-Closed: TypeAlias = dict[str, tuple[bool, bool, bool, dict[str, Members]]]
-"""class -> (allows @id, allows @type, allows @context, key -> members)."""
+Closed: TypeAlias = dict[str, tuple[bool, bool, bool, dict[str, Members | str]]]
+"""class -> (allows @id, allows @type, allows @context, key -> members, or the review message of undeclared profile
+content, D91)."""
+Problem: TypeAlias = tuple[str, str, bool]
+"""(location, message, undeclared profile content (D91) rather than a property no profile selects (D88))."""
 
 
-def _closed_problems(v: Any, members: Members, table: Closed, loc: str) -> list[tuple[str, str]]:
+def _closed_problems(v: Any, members: Members, table: Closed, loc: str) -> list[Problem]:
     items = _flat(v, False) if not (isinstance(v, dict) and set(v) == {'@list'}) else _flat(v, True)
-    out: list[tuple[str, str]] = []
+    out: list[Problem] = []
     for i, x in enumerate(items):
         out += _one_problems(x, members, table, f'{loc}/{i}' if isinstance(v, list) else loc)
     return out
 
 
-def _one_problems(x: Any, members: Members, table: Closed, loc: str) -> list[tuple[str, str]]:
+def _one_problems(x: Any, members: Members, table: Closed, loc: str) -> list[Problem]:
     classes, ref_ok, lit_ok = members
     if ref_ok and _is_ref(x):
         return []
@@ -606,41 +616,58 @@ def _one_problems(x: Any, members: Members, table: Closed, loc: str) -> list[tup
                                                          and set(x) <= {'@value', '@type', '@language'})):
         return []
     if not isinstance(x, dict):
-        return [(loc, 'value form not allowed here')]
-    best: list[tuple[str, str]] | None = None
+        return [(loc, 'value form not allowed here', False)]
+    best: list[Problem] | None = None
     for c in classes:
         p = _entry_problems(x, c, table, loc)
         if not p:
             return []
         if best is None or len(p) < len(best):
             best = p
-    return best if best is not None else [(loc, 'no class of this property accepts the node')]
+    return best if best is not None else [(loc, 'no class of this property accepts the node', False)]
 
 
-def _entry_problems(x: dict[str, Any], cls: str, table: Closed, loc: str) -> list[tuple[str, str]]:
+def _entry_problems(x: dict[str, Any], cls: str, table: Closed, loc: str) -> list[Problem]:
     allow_id, allow_type, allow_ctx, props = table[cls]
-    out: list[tuple[str, str]] = []
+    out: list[Problem] = []
     for k, v in x.items():
         if (k == '@id' and allow_id) or (k == '@type' and allow_type) or (k == '@context' and allow_ctx):
             continue
         if k not in props:
-            out.append((f'{loc}/{k}', f'property not selected by any CDIF profile on {cls} (review: a typo or an extension; D88)'))
+            out.append((f'{loc}/{k}', f'property not selected by any CDIF profile on {cls} (review: a typo or an extension; D88)',
+                        False))
             continue
-        out += _closed_problems(v, props[k], table, f'{loc}/{k}')
+        members = props[k]
+        if isinstance(members, str):                 # D91: reported, its value not checked
+            out.append((f'{loc}/{k}', members, True))
+            continue
+        out += _closed_problems(v, members, table, f'{loc}/{k}')
     return out
 
 
-def closed_check(record: Any, roots: tuple[str, ...], table: Closed) -> list[tuple[str, str]]:
+def closed_check(record: Any, roots: tuple[str, ...], table: Closed) -> list[Problem]:
     """Q-29, PY-18: the closed check (IS 7.3), from the same scope data as the unselected properties report of JSON
-    Schema; since D88 a report for review, not a rejection."""
+    Schema; since D88 a report for review, not a rejection. Also lists undeclared profile content (D91)."""
     return _one_problems(record, (roots, False, False), table, '')
+
+
+def _closed_report(data: str | bytes | Mapping[str, Any], profile: str, d91: bool) -> list[tuple[str, str]]:
+    own = importlib.import_module(f'{__name__.rsplit(".", 1)[0]}.{profile}')
+    return [(loc, msg) for loc, msg, u in closed_check(_parse(data), own.ROOTS, own.CLOSED) if u == d91]
 
 
 def unselected_properties(data: str | bytes | Mapping[str, Any], profile: str) -> list[tuple[str, str]]:
     """D88: (location, message) of each property of the record that no CDIF profile selects, for a human to review
     (a typo or an extension). The record is still valid; `validate_entry` warns with `CdifUnselectedWarning`."""
-    own = importlib.import_module(f'{__name__.rsplit(".", 1)[0]}.{profile}')
-    return closed_check(_parse(data), own.ROOTS, own.CLOSED)
+    return _closed_report(data, profile, False)
+
+
+def undeclared_properties(data: str | bytes | Mapping[str, Any], profile: str) -> list[tuple[str, str]]:
+    """D91: (location, message) of each property of the record that another CDIF profile selects but none of the
+    profile's entry point (the profile and its dependsOn closure) does; the message names the selecting profiles.
+    Not a validity test; `validate_entry` warns with `CdifUndeclaredWarning`. A record declaring several profiles
+    outside one chain: a key is undeclared only if every declared profile's report lists it."""
+    return _closed_report(data, profile, True)
 
 
 def record_checks(record: Any) -> list[tuple[str, str]]:
@@ -713,14 +740,15 @@ def load(adapter: TypeAdapter[T], data: str | bytes | Mapping[str, Any], prefixe
 def validate_entry(data: str | bytes | Mapping[str, Any], profile: str) -> Any:
     """PY-10 with Q-29: the record against every module of the profile's dependsOn closure and the record-level checks,
     once; returns the typed root from the profile's own module. Raises EntryError. Properties no CDIF profile selects
-    are not errors (D88): each is reported by a `CdifUnselectedWarning`."""
+    are not errors (D88): each is reported by a `CdifUnselectedWarning`; undeclared profile content (D91) by a
+    `CdifUndeclaredWarning`."""
     record = _parse(data)
     package = __name__.rsplit('.', 1)[0]
     own = importlib.import_module(f'{package}.{profile}')
     errors: list[tuple[str, str, str]] = [(profile, loc, msg) for loc, msg in record_checks(record)]
     if not errors:
-        for loc, msg in closed_check(record, own.ROOTS, own.CLOSED):
-            warnings.warn(f'{loc or "/"}: {msg}', CdifUnselectedWarning, stacklevel=2)
+        for loc, msg, u in closed_check(record, own.ROOTS, own.CLOSED):
+            warnings.warn(f'{loc or "/"}: {msg}', CdifUndeclaredWarning if u else CdifUnselectedWarning, stacklevel=2)
     result: Any = None
     for pid in own.COMPOSITION:
         module = own if pid == profile else importlib.import_module(f'{package}.{pid}')
