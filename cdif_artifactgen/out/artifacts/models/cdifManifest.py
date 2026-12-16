@@ -167,7 +167,7 @@ class SchemaDataset(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     subjectOf: CdifCatalogRecord = Field(alias='schema:subjectOf', description='Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]\n\nProfile note (cdifManifest): (required) conformance statement in the subjectOf/dcat:catalogRecord must include "dcterms:conformsTo" includes    "https://w3id.org/cdif/manifest/1.1"')
-    hasPart: Optional[Annotated[List[Union[SchemaCreativeWork, rt.IdRef, SchemaDataDownload, SchemaDataset, SchemaMediaObject]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+    hasPart: Optional[Annotated[List[Union[SchemaDataset, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description="Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]\n\nProfile note (cdifManifest): A bundle distribution is marked positively, by including schema:Collection in its @type alongside schema:DataDownload. When that marker is present the distribution MUST carry schema:hasPart enumerating the member files, each a schema:MediaObject. The archive's media type goes in schema:encodingFormat and is not the trigger — an earlier version keyed off application/zip, which meant the rule silently failed to apply to tar, 7z, or any other bundle format.")
     about: Optional[Annotated[List[rt.IdRef], AfterValidator(rt.unique)]] = Field(None, alias='schema:about', description='Source definition: The subject matter of an object. [schema.org: https://schema.org/about]')
     contentUrl: Optional[XsdAnyURI] = Field(None, alias='schema:contentUrl', description='Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
@@ -277,6 +277,14 @@ class CdifTextMapping(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
 
 
+class SchemaAudioObject(rt.CdifNode):
+    """schema:AudioObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:AudioObject'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:AudioObject',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
 class SchemaCreativeWork(rt.CdifNode):
     """schema:CreativeWork: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
 
@@ -290,6 +298,46 @@ class SchemaDefinedTerm(rt.CdifNode):
 
     CLASS: ClassVar[str] = 'schema:DefinedTerm'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DefinedTerm',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SchemaDigitalDocument(rt.CdifNode):
+    """schema:DigitalDocument: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:DigitalDocument'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:DigitalDocument',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SchemaImageObject(rt.CdifNode):
+    """schema:ImageObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:ImageObject'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:ImageObject',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SchemaMap(rt.CdifNode):
+    """schema:Map: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:Map'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Map',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SchemaSoftwareSourceCode(rt.CdifNode):
+    """schema:SoftwareSourceCode: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:SoftwareSourceCode'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:SoftwareSourceCode',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SchemaVideoObject(rt.CdifNode):
+    """schema:VideoObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:VideoObject'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:VideoObject',)
     IDENTITY: ClassVar[str] = 'optional'
 
 
@@ -309,7 +357,7 @@ class SkosConcept(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'required'
 
 
-_MODELS = [CdiTabularTextDataSet, SchemaDataDownload, SchemaDataset, SchemaMediaObject, SchemaQuantitativeValue, SpdxChecksum, CdifCatalogRecord, CdifLocatorMapping, CdifPhysicalMapping, CdifTextMapping, SchemaCreativeWork, SchemaDefinedTerm, SchemaWebAPI, SkosConcept]
+_MODELS = [CdiTabularTextDataSet, SchemaDataDownload, SchemaDataset, SchemaMediaObject, SchemaQuantitativeValue, SpdxChecksum, CdifCatalogRecord, CdifLocatorMapping, CdifPhysicalMapping, CdifTextMapping, SchemaAudioObject, SchemaCreativeWork, SchemaDefinedTerm, SchemaDigitalDocument, SchemaImageObject, SchemaMap, SchemaSoftwareSourceCode, SchemaVideoObject, SchemaWebAPI, SkosConcept]
 for _m in _MODELS:
     _m.model_rebuild()
 

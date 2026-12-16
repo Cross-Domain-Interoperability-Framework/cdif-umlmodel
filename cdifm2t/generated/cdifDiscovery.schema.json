@@ -7873,7 +7873,7 @@
           ]
         }
       ],
-      "description": "Identifier of a component or variable in a global context.\n\nA property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]",
+      "description": "Identifier of a component or variable in a global context.\n\nThe identifier node may carry an @id (Identity optional, as in CDIF 2.0; group N, 16 Dec 2026).\n\nA property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]",
       "properties": {
         "@context": {},
         "@id": {
@@ -10245,6 +10245,49 @@
       "title": "AssessAction",
       "type": "object"
     },
+    "schema.AudioObject": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:AudioObject",
+                  "http://schema.org/AudioObject"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:AudioObject",
+                    "http://schema.org/AudioObject"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "An audio file. [schema.org: https://schema.org/AudioObject]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "AudioObject",
+      "type": "object"
+    },
     "schema.ConsumeAction": {
       "allOf": [
         {
@@ -12493,16 +12536,28 @@
             {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/schema.CreativeWork"
-                },
-                {
-                  "$ref": "#/$defs/schema.DataDownload"
-                },
-                {
                   "$ref": "#/$defs/schema.Dataset"
                 },
                 {
-                  "$ref": "#/$defs/schema.MediaObject"
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
                 },
                 {
                   "$ref": "#/$defs/idRef"
@@ -12513,16 +12568,28 @@
               "items": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/schema.CreativeWork"
-                  },
-                  {
-                    "$ref": "#/$defs/schema.DataDownload"
-                  },
-                  {
                     "$ref": "#/$defs/schema.Dataset"
                   },
                   {
-                    "$ref": "#/$defs/schema.MediaObject"
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -12537,16 +12604,28 @@
                   "items": {
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/schema.CreativeWork"
-                      },
-                      {
-                        "$ref": "#/$defs/schema.DataDownload"
-                      },
-                      {
                         "$ref": "#/$defs/schema.Dataset"
                       },
                       {
-                        "$ref": "#/$defs/schema.MediaObject"
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -13589,6 +13668,49 @@
       "title": "DeleteAction",
       "type": "object"
     },
+    "schema.DigitalDocument": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:DigitalDocument",
+                  "http://schema.org/DigitalDocument"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:DigitalDocument",
+                    "http://schema.org/DigitalDocument"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "An electronic file or document. [schema.org: https://schema.org/DigitalDocument]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "DigitalDocument",
+      "type": "object"
+    },
     "schema.FindAction": {
       "allOf": [
         {
@@ -14054,6 +14176,49 @@
       "title": "GeoShape",
       "type": "object"
     },
+    "schema.ImageObject": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:ImageObject",
+                  "http://schema.org/ImageObject"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:ImageObject",
+                    "http://schema.org/ImageObject"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "An image file. [schema.org: https://schema.org/ImageObject]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "ImageObject",
+      "type": "object"
+    },
     "schema.InteractAction": {
       "allOf": [
         {
@@ -14468,6 +14633,49 @@
         "@type"
       ],
       "title": "LinkRole",
+      "type": "object"
+    },
+    "schema.Map": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:Map",
+                  "http://schema.org/Map"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:Map",
+                    "http://schema.org/Map"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "A map. [schema.org: https://schema.org/Map]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "Map",
       "type": "object"
     },
     "schema.MediaObject": {
@@ -16509,6 +16717,49 @@
       "title": "SearchAction",
       "type": "object"
     },
+    "schema.SoftwareSourceCode": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:SoftwareSourceCode",
+                  "http://schema.org/SoftwareSourceCode"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:SoftwareSourceCode",
+                    "http://schema.org/SoftwareSourceCode"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "SoftwareSourceCode",
+      "type": "object"
+    },
     "schema.Thing": {
       "allOf": [
         {
@@ -17020,6 +17271,49 @@
         "@type"
       ],
       "title": "UpdateAction",
+      "type": "object"
+    },
+    "schema.VideoObject": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:VideoObject",
+                  "http://schema.org/VideoObject"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:VideoObject",
+                    "http://schema.org/VideoObject"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "A video file. [schema.org: https://schema.org/VideoObject]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "title": "VideoObject",
       "type": "object"
     },
     "schema.WebAPI": {

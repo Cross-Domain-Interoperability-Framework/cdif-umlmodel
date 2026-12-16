@@ -560,6 +560,8 @@ class Identifier(rt.Node):
 
     Identifier of a component or variable in a global context.
 
+    The identifier node may carry an @id (Identity optional, as in CDIF 2.0; group N, 16 Dec 2026).
+
     A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]
     """
 
@@ -780,6 +782,15 @@ class AssessAction(rt.Node):
     object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
     query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
+class AudioObject(rt.Node):
+    """schema:AudioObject (Type values: schema:AudioObject)
+
+    An audio file. [schema.org: https://schema.org/AudioObject]
+    """
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:AudioObject', 'http://schema.org/AudioObject')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
+
 class ConsumeAction(rt.Node):
     """schema:ConsumeAction (Type values: schema:ConsumeAction)
 
@@ -976,6 +987,15 @@ class DeleteAction(rt.Node):
     object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
     query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
+class DigitalDocument(rt.Node):
+    """schema:DigitalDocument (Type values: schema:DigitalDocument)
+
+    An electronic file or document. [schema.org: https://schema.org/DigitalDocument]
+    """
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:DigitalDocument', 'http://schema.org/DigitalDocument')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
+
 class FindAction(rt.Node):
     """schema:FindAction (Type values: schema:FindAction)
 
@@ -1023,6 +1043,15 @@ class GeoShape(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:GeoShape', 'http://schema.org/GeoShape')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
+class ImageObject(rt.Node):
+    """schema:ImageObject (Type values: schema:ImageObject)
+
+    An image file. [schema.org: https://schema.org/ImageObject]
+    """
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:ImageObject', 'http://schema.org/ImageObject')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
+
 class InteractAction(rt.Node):
     """schema:InteractAction (Type values: schema:InteractAction)
 
@@ -1048,6 +1077,15 @@ class LinkRole(rt.Node):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     link_relationship: rt.Route[_V4] | None = Field(default=None, alias='schema:linkRelationship')
     target: rt.Route[_V50] | None = Field(default=None, alias='schema:target')
+
+class Map(rt.Node):
+    """schema:Map (Type values: schema:Map)
+
+    A map. [schema.org: https://schema.org/Map]
+    """
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Map', 'http://schema.org/Map')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
 class MediaObject(rt.Node):
     """schema:MediaObject (Type values: schema:MediaObject)
@@ -1187,6 +1225,15 @@ class SearchAction(rt.Node):
     object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
     query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
+class SoftwareSourceCode(rt.Node):
+    """schema:SoftwareSourceCode (Type values: schema:SoftwareSourceCode)
+
+    Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]
+    """
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:SoftwareSourceCode', 'http://schema.org/SoftwareSourceCode')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
+
 class Thing(rt.Node):
     """schema:Thing (Type values: schema:Thing)
 
@@ -1221,6 +1268,15 @@ class UpdateAction(rt.Node):
     result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
     object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
     query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
+
+class VideoObject(rt.Node):
+    """schema:VideoObject (Type values: schema:VideoObject)
+
+    A video file. [schema.org: https://schema.org/VideoObject]
+    """
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:VideoObject', 'http://schema.org/VideoObject')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
 class WebAPI(rt.Node):
     """schema:WebAPI (Type values: schema:WebAPI)
@@ -1421,7 +1477,7 @@ _V36 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef
 _V37 = Annotated[Annotated[PhysicalMapping, Tag('PhysicalMapping')] | Annotated[TextMapping, Tag('TextMapping')] | Annotated[LocatorMapping, Tag('LocatorMapping')], Discriminator(rt.pick((('PhysicalMapping', 'node', ('cdif:PhysicalMapping', 'https://w3id.org/cdif/PhysicalMapping')), ('TextMapping', 'node', ('cdif:TextMapping', 'https://w3id.org/cdif/TextMapping')), ('LocatorMapping', 'node', ('cdif:LocatorMapping', 'https://w3id.org/cdif/LocatorMapping')))))]
 _V38 = Annotated[Annotated[DimensionalDataStructure, Tag('DimensionalDataStructure')] | Annotated[LongDataStructure, Tag('LongDataStructure')] | Annotated[WideDataStructure, Tag('WideDataStructure')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionalDataStructure', 'node', ('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')), ('LongDataStructure', 'node', ('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')), ('WideDataStructure', 'node', ('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')), ('IdRef', 'idref', ()))))]
 _V39 = Annotated[Annotated[DataDownload, Tag('DataDownload')] | Annotated[WebAPI, Tag('WebAPI')], Discriminator(rt.pick((('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('WebAPI', 'node', ('schema:WebAPI', 'http://schema.org/WebAPI')))))]
-_V40 = Annotated[Annotated[CreativeWork, Tag('CreativeWork')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[DataDownload, Tag('DataDownload')] | Annotated[Dataset, Tag('Dataset')] | Annotated[MediaObject, Tag('MediaObject')], Discriminator(rt.pick((('CreativeWork', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('Dataset', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('MediaObject', 'node', ('schema:MediaObject', 'http://schema.org/MediaObject')))))]
+_V40 = Annotated[Annotated[Dataset, Tag('Dataset')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[CreativeWork, Tag('CreativeWork')] | Annotated[ImageObject, Tag('ImageObject')] | Annotated[VideoObject, Tag('VideoObject')] | Annotated[AudioObject, Tag('AudioObject')] | Annotated[DigitalDocument, Tag('DigitalDocument')] | Annotated[SoftwareSourceCode, Tag('SoftwareSourceCode')] | Annotated[Map, Tag('Map')], Discriminator(rt.pick((('Dataset', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('IdRef', 'idref', ()), ('CreativeWork', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('ImageObject', 'node', ('schema:ImageObject', 'http://schema.org/ImageObject')), ('VideoObject', 'node', ('schema:VideoObject', 'http://schema.org/VideoObject')), ('AudioObject', 'node', ('schema:AudioObject', 'http://schema.org/AudioObject')), ('DigitalDocument', 'node', ('schema:DigitalDocument', 'http://schema.org/DigitalDocument')), ('SoftwareSourceCode', 'node', ('schema:SoftwareSourceCode', 'http://schema.org/SoftwareSourceCode')), ('Map', 'node', ('schema:Map', 'http://schema.org/Map')))))]
 _V41 = Annotated[Annotated[LinkRole, Tag('LinkRole')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('LinkRole', 'node', ('schema:LinkRole', 'http://schema.org/LinkRole')), ('IdRef', 'idref', ()))))]
 _V42 = Annotated[Annotated[Person, Tag('Person')] | Annotated[Organization, Tag('Organization')] | Annotated[Contributor, Tag('Contributor')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('Contributor', 'node', ('schema:Role', 'http://schema.org/Role')), ('IdRef', 'idref', ()))))]
 _V43 = Annotated[Annotated[MonetaryGrant, Tag('MonetaryGrant')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('MonetaryGrant', 'node', ('schema:MonetaryGrant', 'http://schema.org/MonetaryGrant')), ('IdRef', 'idref', ()))))]
@@ -2027,6 +2083,12 @@ CLOSED: rt.Closed = {
             'schema:query-input': (('schema.PropertyValueSpecification',), True, False),
         },
     ),
+    'schema.AudioObject': (
+        True,
+        True,
+        True,
+        {},
+    ),
     'schema.ConsumeAction': (
         True,
         True,
@@ -2164,7 +2226,7 @@ CLOSED: rt.Closed = {
             'cdif:hasPrimaryKey': (('cdif.PrimaryKey',), True, False),
             'cdif:statistics': (('cdi.Statistics', 'cdi.CategoryStatistics', 'cdi.StatisticsCollection'), True, False),
             'schema:variableMeasured': (('cdif.VariableMeasured', 'cdi.InstanceVariable'), True, False),
-            'schema:hasPart': (('schema.CreativeWork', 'schema.DataDownload', 'schema.Dataset', 'schema.MediaObject'), True, False),
+            'schema:hasPart': (('schema.Dataset', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
             'schema:measurementTechnique': (('schema.DefinedTerm', 'skos.Concept'), True, True),
             'schema:spatialCoverage': (('schema.Place',), True, False),
             'schema:temporalCoverage': (('time.ProperInterval', 'time.Instant'), True, True),
@@ -2198,6 +2260,12 @@ CLOSED: rt.Closed = {
             'schema:query-input': (('schema.PropertyValueSpecification',), True, False),
         },
     ),
+    'schema.DigitalDocument': (
+        True,
+        True,
+        True,
+        {},
+    ),
     'schema.FindAction': (
         True,
         True,
@@ -2228,6 +2296,12 @@ CLOSED: rt.Closed = {
             'schema:line': ((), False, True),
         },
     ),
+    'schema.ImageObject': (
+        True,
+        True,
+        True,
+        {},
+    ),
     'schema.InteractAction': (
         True,
         True,
@@ -2248,6 +2322,12 @@ CLOSED: rt.Closed = {
             'schema:linkRelationship': (('schema.DefinedTerm', 'skos.Concept'), True, True),
             'schema:target': (('cdif.LinkEntryPoint',), True, False),
         },
+    ),
+    'schema.Map': (
+        True,
+        True,
+        True,
+        {},
     ),
     'schema.MediaObject': (
         True,
@@ -2394,6 +2474,12 @@ CLOSED: rt.Closed = {
             'schema:query-input': (('schema.PropertyValueSpecification',), True, False),
         },
     ),
+    'schema.SoftwareSourceCode': (
+        True,
+        True,
+        True,
+        {},
+    ),
     'schema.Thing': (
         True,
         True,
@@ -2423,6 +2509,12 @@ CLOSED: rt.Closed = {
             'schema:object': (('schema.Thing',), True, False),
             'schema:query-input': (('schema.PropertyValueSpecification',), True, False),
         },
+    ),
+    'schema.VideoObject': (
+        True,
+        True,
+        True,
+        {},
     ),
     'schema.WebAPI': (
         True,
@@ -2594,5 +2686,5 @@ def validate(data: str | bytes | Mapping[str, Any]) -> Root:
     return result
 
 
-for _model in (DataStructureComponent, AttributeComponent, CategoryStatistics, ComponentPosition, DescriptorValueDomain, DescriptorVariable, DimensionComponent, DimensionGroup, DataStructure, DimensionalDataStructure, IdentifierComponent, InstanceVariable, LongDataStructure, MeasureComponent, RepresentedVariable, ValueDomain, SentinelValueDomain, Statistic, Statistics, StatisticsCollection, SubstantiveValueDomain, TabularTextDataSet, UnitType, ValueAndConceptDescription, VariableDescriptorComponent, VariableValueComponent, WideDataStructure, ActionEntryPoint, CatalogRecord, Contributor, DescriptorValueEntry, EnumerationDomain, ForeignKey, Identifier, LabeledLink, LinkEntryPoint, LocatorMapping, PhysicalMapping, PrimaryKey, TextMapping, VariableMeasured, Role, QualityMeasurement, Activity, Action, AssessAction, ConsumeAction, ContactPoint, ControlAction, CreateAction, CreativeWork, DataCatalog, DataDownload, Dataset, DefinedTerm, DeleteAction, FindAction, GeoCoordinates, GeoShape, InteractAction, LinkRole, MediaObject, MonetaryGrant, MoveAction, Organization, Person, Place, PlayAction, PropertyValueSpecification, QuantitativeValue, SearchAction, Thing, TransferAction, UpdateAction, WebAPI, Geometry, GeometryCollection, LineString, MultiLineString, MultiPoint, MultiPolygon, Point, Polygon, Concept, ConceptScheme, Checksum, Instant, ProperInterval, TimePosition,):
+for _model in (DataStructureComponent, AttributeComponent, CategoryStatistics, ComponentPosition, DescriptorValueDomain, DescriptorVariable, DimensionComponent, DimensionGroup, DataStructure, DimensionalDataStructure, IdentifierComponent, InstanceVariable, LongDataStructure, MeasureComponent, RepresentedVariable, ValueDomain, SentinelValueDomain, Statistic, Statistics, StatisticsCollection, SubstantiveValueDomain, TabularTextDataSet, UnitType, ValueAndConceptDescription, VariableDescriptorComponent, VariableValueComponent, WideDataStructure, ActionEntryPoint, CatalogRecord, Contributor, DescriptorValueEntry, EnumerationDomain, ForeignKey, Identifier, LabeledLink, LinkEntryPoint, LocatorMapping, PhysicalMapping, PrimaryKey, TextMapping, VariableMeasured, Role, QualityMeasurement, Activity, Action, AssessAction, AudioObject, ConsumeAction, ContactPoint, ControlAction, CreateAction, CreativeWork, DataCatalog, DataDownload, Dataset, DefinedTerm, DeleteAction, DigitalDocument, FindAction, GeoCoordinates, GeoShape, ImageObject, InteractAction, LinkRole, Map, MediaObject, MonetaryGrant, MoveAction, Organization, Person, Place, PlayAction, PropertyValueSpecification, QuantitativeValue, SearchAction, SoftwareSourceCode, Thing, TransferAction, UpdateAction, VideoObject, WebAPI, Geometry, GeometryCollection, LineString, MultiLineString, MultiPoint, MultiPolygon, Point, Polygon, Concept, ConceptScheme, Checksum, Instant, ProperInterval, TimePosition,):
     _model.model_rebuild()

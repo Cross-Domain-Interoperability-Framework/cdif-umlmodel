@@ -317,25 +317,49 @@ Profile note (cdifManifest): (required) conformance statement in the subjectOf/d
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork-stub
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:or ( [
-                        sh:node shp:schema_DataDownload
-                    ] [
-                        sh:nodeKind sh:IRI
-                    ] )
-            ] [
-                sh:or ( [
                         sh:node shp:schema_Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_MediaObject
+                        sh:node shp:schema_CreativeWork-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map-stub
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -837,6 +861,16 @@ shp:cdif_TextMapping-stub
         sh:hasValue cdif:TextMapping
     ] .
 
+shp:schema_AudioObject-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:AudioObject (not selected)" ;
+    sh:description "schema:AudioObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:AudioObject
+    ] .
+
 shp:schema_CreativeWork-stub
     a sh:NodeShape ;
     rdfs:label "schema:CreativeWork (not selected)" ;
@@ -855,6 +889,56 @@ shp:schema_DefinedTerm-stub
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:DefinedTerm
+    ] .
+
+shp:schema_DigitalDocument-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:DigitalDocument (not selected)" ;
+    sh:description "schema:DigitalDocument: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DigitalDocument
+    ] .
+
+shp:schema_ImageObject-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:ImageObject (not selected)" ;
+    sh:description "schema:ImageObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:ImageObject
+    ] .
+
+shp:schema_Map-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:Map (not selected)" ;
+    sh:description "schema:Map: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Map
+    ] .
+
+shp:schema_SoftwareSourceCode-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:SoftwareSourceCode (not selected)" ;
+    sh:description "schema:SoftwareSourceCode: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:SoftwareSourceCode
+    ] .
+
+shp:schema_VideoObject-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:VideoObject (not selected)" ;
+    sh:description "schema:VideoObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:VideoObject
     ] .
 
 shp:schema_WebAPI-stub
