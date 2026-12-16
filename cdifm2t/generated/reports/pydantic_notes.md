@@ -27,4 +27,10 @@
 
 ## cdifManifest
 
-- none
+- graph-only: ruleMF10 on AudioObject: inverse path (profile=cdifManifest; appliesTo=schema:AudioObject; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
+- graph-only: ruleMF07 on CreativeWork: inverse path (profile=cdifManifest; appliesTo=schema:CreativeWork; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
+- graph-only: ruleMF11 on DigitalDocument: inverse path (profile=cdifManifest; appliesTo=schema:DigitalDocument; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
+- graph-only: ruleMF08 on ImageObject: inverse path (profile=cdifManifest; appliesTo=schema:ImageObject; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
+- graph-only: ruleMF13 on Map: inverse path (profile=cdifManifest; appliesTo=schema:Map; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
+- graph-only: ruleMF12 on SoftwareSourceCode: inverse path (profile=cdifManifest; appliesTo=schema:SoftwareSourceCode; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
+- graph-only: ruleMF09 on VideoObject: inverse path (profile=cdifManifest; appliesTo=schema:VideoObject; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))

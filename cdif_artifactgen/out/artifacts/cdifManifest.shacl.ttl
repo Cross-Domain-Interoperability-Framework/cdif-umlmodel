@@ -456,6 +456,157 @@ shp:schema_AudioObject
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:schema_CreativeWork
@@ -521,6 +672,157 @@ shp:schema_CreativeWork
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:schema_DataDownload
@@ -841,6 +1143,157 @@ shp:schema_DigitalDocument
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:schema_ImageObject
@@ -906,6 +1359,157 @@ shp:schema_ImageObject
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:schema_Map
@@ -971,6 +1575,157 @@ shp:schema_Map
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:schema_MediaObject
@@ -1163,6 +1918,157 @@ shp:schema_SoftwareSourceCode
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:schema_VideoObject
@@ -1228,6 +2134,157 @@ shp:schema_VideoObject
                         sh:nodeKind sh:IRI
                     ] )
             ] )
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:encodingFormat ;
+        sh:name "schema:encodingFormat" ;
+        sh:description "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:spdx_Checksum
@@ -1587,6 +2644,209 @@ shp:rule-R-MF-06-cdif_DatasetPart
                                     ]
                                 ] )
                         ]
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-07-schema_CreativeWork
+    a sh:NodeShape ;
+    rdfs:label "R-MF-07 on schema:CreativeWork" ;
+    sh:message "R-MF-07: A package part that is not a dataset gives a url or a distribution, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:CreativeWork ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path [
+                        sh:inversePath schema:hasPart
+                    ] ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-08-schema_ImageObject
+    a sh:NodeShape ;
+    rdfs:label "R-MF-08 on schema:ImageObject" ;
+    sh:message "R-MF-08: A package part that is not a dataset gives a url or a distribution, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:ImageObject ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path [
+                        sh:inversePath schema:hasPart
+                    ] ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-09-schema_VideoObject
+    a sh:NodeShape ;
+    rdfs:label "R-MF-09 on schema:VideoObject" ;
+    sh:message "R-MF-09: A package part that is not a dataset gives a url or a distribution, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:VideoObject ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path [
+                        sh:inversePath schema:hasPart
+                    ] ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-10-schema_AudioObject
+    a sh:NodeShape ;
+    rdfs:label "R-MF-10 on schema:AudioObject" ;
+    sh:message "R-MF-10: A package part that is not a dataset gives a url or a distribution, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:AudioObject ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path [
+                        sh:inversePath schema:hasPart
+                    ] ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-11-schema_DigitalDocument
+    a sh:NodeShape ;
+    rdfs:label "R-MF-11 on schema:DigitalDocument" ;
+    sh:message "R-MF-11: A package part that is not a dataset gives a url or a distribution, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:DigitalDocument ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path [
+                        sh:inversePath schema:hasPart
+                    ] ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-12-schema_SoftwareSourceCode
+    a sh:NodeShape ;
+    rdfs:label "R-MF-12 on schema:SoftwareSourceCode" ;
+    sh:message "R-MF-12: A package part that is not a dataset gives a url or a distribution, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:SoftwareSourceCode ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path [
+                        sh:inversePath schema:hasPart
+                    ] ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-13-schema_Map
+    a sh:NodeShape ;
+    rdfs:label "R-MF-13 on schema:Map" ;
+    sh:message "R-MF-13: A package part that is not a dataset gives a url or a distribution, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Map ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path [
+                        sh:inversePath schema:hasPart
+                    ] ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
                     ]
                 ] )
         ] ) .

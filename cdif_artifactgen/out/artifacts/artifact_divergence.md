@@ -19,9 +19,9 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 | schema | schema.key | JSON key changes (1.1 key -> generated key) | 187 | 187 | 0 |
 | schema | schema.missing | property of the composed profile not in the 1.1 JSON Schema | 271 | 271 | 0 |
 | schema | schema.multiplicity | required / array differs from the composed multiplicity | 112 | 112 | 0 |
-| shacl | shacl.extra | property shape for a property not in the composed profile | 5 | 5 | 0 |
+| shacl | shacl.extra | property shape for a property not in the composed profile | 4 | 4 | 0 |
 | shacl | shacl.missing | required property of the composed profile without a property shape | 14 | 14 | 0 |
-| shacl | shacl.multiplicity | sh:minCount / sh:maxCount differ from the composed multiplicity | 20 | 20 | 0 |
+| shacl | shacl.multiplicity | sh:minCount / sh:maxCount differ from the composed multiplicity | 21 | 21 | 0 |
 
 ## What this comparison does not cover
 
@@ -770,7 +770,7 @@ required / array differs from the composed multiplicity.
 | cdifManifest spdx:Checksum spdx:algorithm | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifManifest spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
 
-### shacl / shacl.extra (5)
+### shacl / shacl.extra (4)
 
 property shape for a property not in the composed profile.
 
@@ -780,7 +780,6 @@ property shape for a property not in the composed profile.
 | cdifDataStructure cdi:RepresentedVariable cdif:isDefinedBy_Concept | 0..* |  | yes | D01 | not in the workbook |
 | cdifDataStructure cdif:EnumerationDomain cdif:identifier | 0..* |  | yes | D59, D87 | dropped (Properties row 167) |
 | cdifManifest cdi:TabularTextDataSet cdif:hasPhysicalMapping | 1..* |  | yes | D01 | not in the workbook |
-| cdifManifest schema:CreativeWork schema:url | 1..* |  | yes | D01 | not in the workbook |
 
 ### shacl / shacl.missing (14)
 
@@ -803,7 +802,7 @@ required property of the composed profile without a property shape.
 | cdifManifest schema:Action schema:name |  | 1..1 | yes | D01 | required, but no property shape |
 | cdifManifest schema:Dataset schema:subjectOf |  | 1..1 | yes | D01 | required, but no property shape |
 
-### shacl / shacl.multiplicity (20)
+### shacl / shacl.multiplicity (21)
 
 sh:minCount / sh:maxCount differ from the composed multiplicity.
 
@@ -828,4 +827,5 @@ sh:minCount / sh:maxCount differ from the composed multiplicity.
 | cdifCodelist skos:Concept skos:inScheme | 1..1 | 1..* | yes | D21, D01 |  |
 | cdifCodelist skos:ConceptScheme schema:dateModified | 1..1 | 0..1 | yes | D46, D01, D87 |  |
 | cdifCodelist skos:ConceptScheme schema:identifier | 1..* | 0..1 | yes | D01, D87 |  |
+| cdifManifest schema:CreativeWork schema:url | 1..* | 0..1 | yes | D87 |  |
 | cdifManifest schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87 |  |

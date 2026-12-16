@@ -8,7 +8,7 @@ regenerate them (see below).
 - Run: 16 Dec 2026
 - cdifm2t: 0.1.0
 - Specification: 0.14
-- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `84bb0365…5f923019`
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `2c4de751…8af333a0`
 - Toolkit: branch `toolkit-align-2.0` (D87), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
@@ -16,7 +16,7 @@ regenerate them (see below).
 | Check | Result |
 | --- | --- |
 | Generator | 66 files written; no errors; 6 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous output (CDIF 2.0, groups A–N with the item 7 part types, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: group N item 7 (c) `cdif:DatasetPart` and (d) parts of parts; D88, the closed check as a report (open entry points, `<profile>.unselected.schema.json`, SHACL `sh:Info`, Pydantic `CdifUnselectedWarning`) |
+| Differences from the previous output (CDIF 2.0, groups A–N with item 7 (c), (d) and D88, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: group N item 7 (e), 2.0's part properties on `schema:CreativeWork` and the six part subtypes, all optional, and R-MF-07 to R-MF-13 (a package part gives a url or a distribution) |
 | Comparison with CDIF 1.1 | 922 rows, all matched in the toolkit's `divergence.csv`. Schema 678/678, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
 | Test suite (with the toolkit) | 433 passed, 0 failed, 0 skipped |
 | ruff, mypy on the tool | clean |

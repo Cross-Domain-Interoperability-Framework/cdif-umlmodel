@@ -1488,7 +1488,7 @@
     "schema.AudioObject": {
       "$comment": "class schema:AudioObject (Classes row 150)",
       "type": "object",
-      "description": "Source definition: An audio file. [schema.org: https://schema.org/AudioObject]",
+      "description": "Source definition: An audio file. [schema.org: https://schema.org/AudioObject]\n\nRules (D84 (3)):\n- R-MF-10: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -1603,6 +1603,166 @@
             ]
           },
           "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -1612,7 +1772,7 @@
     "schema.CreativeWork": {
       "$comment": "class schema:CreativeWork (Classes row 92)",
       "type": "object",
-      "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]",
+      "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]\n\nRules (D84 (3)):\n- R-MF-07: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -1725,6 +1885,166 @@
                 ]
               }
             ]
+          },
+          "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
           },
           "uniqueItems": true
         }
@@ -2665,7 +2985,7 @@
     "schema.DigitalDocument": {
       "$comment": "class schema:DigitalDocument (Classes row 151)",
       "type": "object",
-      "description": "Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]",
+      "description": "Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]\n\nRules (D84 (3)):\n- R-MF-11: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -2780,6 +3100,166 @@
             ]
           },
           "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -2789,7 +3269,7 @@
     "schema.ImageObject": {
       "$comment": "class schema:ImageObject (Classes row 148)",
       "type": "object",
-      "description": "Source definition: An image file. [schema.org: https://schema.org/ImageObject]",
+      "description": "Source definition: An image file. [schema.org: https://schema.org/ImageObject]\n\nRules (D84 (3)):\n- R-MF-08: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -2904,6 +3384,166 @@
             ]
           },
           "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -2913,7 +3553,7 @@
     "schema.Map": {
       "$comment": "class schema:Map (Classes row 153)",
       "type": "object",
-      "description": "Source definition: A map. [schema.org: https://schema.org/Map]",
+      "description": "Source definition: A map. [schema.org: https://schema.org/Map]\n\nRules (D84 (3)):\n- R-MF-13: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -3026,6 +3666,166 @@
                 ]
               }
             ]
+          },
+          "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
           },
           "uniqueItems": true
         }
@@ -3217,7 +4017,7 @@
     "schema.SoftwareSourceCode": {
       "$comment": "class schema:SoftwareSourceCode (Classes row 152)",
       "type": "object",
-      "description": "Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]",
+      "description": "Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]\n\nRules (D84 (3)):\n- R-MF-12: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -3332,6 +4132,166 @@
             ]
           },
           "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
         }
       },
       "required": [
@@ -3341,7 +4301,7 @@
     "schema.VideoObject": {
       "$comment": "class schema:VideoObject (Classes row 149)",
       "type": "object",
-      "description": "Source definition: A video file. [schema.org: https://schema.org/VideoObject]",
+      "description": "Source definition: A video file. [schema.org: https://schema.org/VideoObject]\n\nRules (D84 (3)):\n- R-MF-09: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -3454,6 +4414,166 @@
                 ]
               }
             ]
+          },
+          "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:encodingFormat": {
+          "description": "Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
           },
           "uniqueItems": true
         }

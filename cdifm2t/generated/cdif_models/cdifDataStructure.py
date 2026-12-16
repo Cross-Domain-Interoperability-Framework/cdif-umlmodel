@@ -885,6 +885,11 @@ class AudioObject(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:AudioObject', 'http://schema.org/AudioObject')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_part: rt.Route[_V27] | None = Field(default=None, alias='schema:hasPart')
+    identifier: rt.Route[_V24] | None = Field(default=None, alias='schema:identifier')
+    license: rt.Route[_V25] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V25] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    provider: rt.Route[_V22] | None = Field(default=None, alias='schema:provider')
+    distribution: rt.Route[_V26] | None = Field(default=None, alias='schema:distribution')
 
 class ConsumeAction(rt.Node):
     """schema:ConsumeAction (Type values: schema:ConsumeAction)
@@ -945,6 +950,11 @@ class CreativeWork(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:CreativeWork', 'http://schema.org/CreativeWork')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_part: rt.Route[_V27] | None = Field(default=None, alias='schema:hasPart')
+    identifier: rt.Route[_V24] | None = Field(default=None, alias='schema:identifier')
+    license: rt.Route[_V25] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V25] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    provider: rt.Route[_V22] | None = Field(default=None, alias='schema:provider')
+    distribution: rt.Route[_V26] | None = Field(default=None, alias='schema:distribution')
 
 class DataCatalog(rt.Node):
     """schema:DataCatalog (Type values: schema:DataCatalog)
@@ -1060,6 +1070,11 @@ class DigitalDocument(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:DigitalDocument', 'http://schema.org/DigitalDocument')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_part: rt.Route[_V27] | None = Field(default=None, alias='schema:hasPart')
+    identifier: rt.Route[_V24] | None = Field(default=None, alias='schema:identifier')
+    license: rt.Route[_V25] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V25] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    provider: rt.Route[_V22] | None = Field(default=None, alias='schema:provider')
+    distribution: rt.Route[_V26] | None = Field(default=None, alias='schema:distribution')
 
 class FindAction(rt.Node):
     """schema:FindAction (Type values: schema:FindAction)
@@ -1117,6 +1132,11 @@ class ImageObject(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:ImageObject', 'http://schema.org/ImageObject')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_part: rt.Route[_V27] | None = Field(default=None, alias='schema:hasPart')
+    identifier: rt.Route[_V24] | None = Field(default=None, alias='schema:identifier')
+    license: rt.Route[_V25] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V25] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    provider: rt.Route[_V22] | None = Field(default=None, alias='schema:provider')
+    distribution: rt.Route[_V26] | None = Field(default=None, alias='schema:distribution')
 
 class InteractAction(rt.Node):
     """schema:InteractAction (Type values: schema:InteractAction)
@@ -1153,6 +1173,11 @@ class Map(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Map', 'http://schema.org/Map')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_part: rt.Route[_V27] | None = Field(default=None, alias='schema:hasPart')
+    identifier: rt.Route[_V24] | None = Field(default=None, alias='schema:identifier')
+    license: rt.Route[_V25] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V25] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    provider: rt.Route[_V22] | None = Field(default=None, alias='schema:provider')
+    distribution: rt.Route[_V26] | None = Field(default=None, alias='schema:distribution')
 
 class MediaObject(rt.Node):
     """schema:MediaObject (Type values: schema:MediaObject)
@@ -1288,6 +1313,11 @@ class SoftwareSourceCode(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:SoftwareSourceCode', 'http://schema.org/SoftwareSourceCode')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_part: rt.Route[_V27] | None = Field(default=None, alias='schema:hasPart')
+    identifier: rt.Route[_V24] | None = Field(default=None, alias='schema:identifier')
+    license: rt.Route[_V25] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V25] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    provider: rt.Route[_V22] | None = Field(default=None, alias='schema:provider')
+    distribution: rt.Route[_V26] | None = Field(default=None, alias='schema:distribution')
 
 class Thing(rt.Node):
     """schema:Thing (Type values: schema:Thing)
@@ -1333,6 +1363,11 @@ class VideoObject(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:VideoObject', 'http://schema.org/VideoObject')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_part: rt.Route[_V27] | None = Field(default=None, alias='schema:hasPart')
+    identifier: rt.Route[_V24] | None = Field(default=None, alias='schema:identifier')
+    license: rt.Route[_V25] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V25] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    provider: rt.Route[_V22] | None = Field(default=None, alias='schema:provider')
+    distribution: rt.Route[_V26] | None = Field(default=None, alias='schema:distribution')
 
 class WebAPI(rt.Node):
     """schema:WebAPI (Type values: schema:WebAPI)
@@ -2106,6 +2141,14 @@ CLOSED: rt.Closed = {
             'dcat:hadRole': (('dcat.Role', 'schema.DefinedTerm', 'skos.Concept'), True, True),
             'dcterms:relation': ((), True, True),
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'cdif.LinkEntryPoint': (
@@ -2293,6 +2336,17 @@ CLOSED: rt.Closed = {
         True,
         {
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:name': ((), False, True),
+            'schema:description': ((), False, True),
+            'schema:url': ((), False, True),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'schema.ConsumeAction': (
@@ -2351,6 +2405,14 @@ CLOSED: rt.Closed = {
             'dcat:hadRole': (('dcat.Role', 'schema.DefinedTerm', 'skos.Concept'), True, True),
             'dcterms:relation': ((), True, True),
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'schema.DataCatalog': (
@@ -2483,6 +2545,17 @@ CLOSED: rt.Closed = {
         True,
         {
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:name': ((), False, True),
+            'schema:description': ((), False, True),
+            'schema:url': ((), False, True),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'schema.FindAction': (
@@ -2521,6 +2594,17 @@ CLOSED: rt.Closed = {
         True,
         {
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:name': ((), False, True),
+            'schema:description': ((), False, True),
+            'schema:url': ((), False, True),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'schema.InteractAction': (
@@ -2550,6 +2634,17 @@ CLOSED: rt.Closed = {
         True,
         {
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:name': ((), False, True),
+            'schema:description': ((), False, True),
+            'schema:url': ((), False, True),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'schema.MediaObject': (
@@ -2703,6 +2798,17 @@ CLOSED: rt.Closed = {
         True,
         {
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:name': ((), False, True),
+            'schema:description': ((), False, True),
+            'schema:url': ((), False, True),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'schema.Thing': (
@@ -2741,6 +2847,17 @@ CLOSED: rt.Closed = {
         True,
         {
             'schema:hasPart': (('cdif.DatasetPart', 'schema.CreativeWork', 'schema.ImageObject', 'schema.VideoObject', 'schema.AudioObject', 'schema.DigitalDocument', 'schema.SoftwareSourceCode', 'schema.Map'), True, False),
+            'schema:name': ((), False, True),
+            'schema:description': ((), False, True),
+            'schema:url': ((), False, True),
+            'schema:identifier': (('cdif.Identifier',), True, True),
+            'schema:license': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:about': ((), True, False),
+            'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
+            'schema:dateModified': ((), False, True),
+            'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
+            'schema:encodingFormat': ((), False, True),
         },
     ),
     'schema.WebAPI': (
