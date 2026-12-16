@@ -28,6 +28,76 @@ HexBinary = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^([0-9
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
 XsdAnyURI = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^\\S*$')]
 
+class CdiTabularTextDataSet(rt.CdifNode):
+    """Source definition: Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]"""
+
+    CLASS: ClassVar[str] = 'cdi:TabularTextDataSet'
+    TYPE_VALUES: ClassVar[tuple] = ('cdi:TabularTextDataSet',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    arrayBase: StrictInt = Field('1', alias='cdif:arrayBase', description='Source definition: The starting value for the numbering of cells, rows, columns, etc. when they constitute an ordered sequence (an array). Note that in DDI, this is typically either 0 or 1. In related W3C work (Model for Tabular Data and Metadata on the Web), they appear to standardize on 1 (see https://www.w3.org/TR/tabular-data-model/ 4.3 [Columns] and 4.4 [Rows]: "number - the position of the column amongst the columns for the associated table, starting from 1.") [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-arrayBase]')
+    commentPrefix: Optional[NonEmpty] = Field(None, alias='cdif:commentPrefix', description='Source definition: A string used to indicate that an input line is a comment, a string which precedes a comment in the data file. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect commentPrefix: \'An atomic property that sets the comment prefix flag to the single provided value, which MUST be a string. The default is "#".\' [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-commentPrefix]')
+    delimiter: Optional[NonEmpty] = Field(None, alias='cdif:delimiter', description='Source definition: The Delimiting character in the data. Must be used if isDelimited is True. "The separator between cells, set by the delimiter property of a dialect description. The default is ,. See the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-data-model/#encoding). From the "CSV Dialect" specification (https://specs.frictionlessdata.io/csv-dialect/#specification): "delimiter: specifies a one-character string to use as the field separator. Default = ,." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-delimiter]')
+    escapeCharacter: Optional[NonEmpty] = Field(None, alias='cdif:escapeCharacter', description='Source definition: "The string that is used to escape the quote character within escaped cells, or null" see https://www.w3.org/TR/tabular-data-model/#encoding. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect "doubleQuote: A boolean atomic property that, if true, sets the escape character flag to ". If false, to \\. The default is true." From http://specs.frictionlessdata.io/csv-dialect/ "doubleQuote: controls the handling of quotes inside fields. If true, two consecutive quotes should be interpreted as one. Default = true". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-escapeCharacter]')
+    hasHeader: StrictBool = Field(True, alias='cdif:hasHeader', description='Source definition: True if the file contains a header containing column names. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect "header: A boolean atomic property that, if true, sets the header row count flag to 1, and if false to 0, unless headerRowCount is provided, in which case the value provided for the header property is ignored. The default is true." From http://specs.frictionlessdata.io/csv-dialect/ "header: indicates whether the file includes a header row. If true the first row in the file is a header row, not data. Default = true". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-hasHeader]')
+    headerIsCaseSensitive: StrictBool = Field(False, alias='cdif:headerIsCaseSensitive', description='Source definition: If True, the case of the labels in the header is significant. From the "CSV Dialect" specification (http://specs.frictionlessdata.io/csv-dialect/): "caseSensitiveHeader: indicates that case in the header is meaningful. For example, columns CAT and Cat should not be equated. Default = false." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerIsCaseSensitive]')
+    headerRowCount: StrictInt = Field('1', alias='cdif:headerRowCount', description='Source definition: The number of lines in the header From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect "headerRowCount: A numeric atomic property that sets the header row count flag to the single provided value, which MUST be a non-negative integer. The default is 1." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerRowCount]')
+    isDelimited: StrictBool = Field(True, alias='cdif:isDelimited', description='Source definition: Indicates whether the data are in a delimited format. If "true," the format is delimited, and the isFixedWidth property must be set to "false." If not set to "true," the property isFixedWitdh must be set to "true." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isDelimited]')
+    isFixedWidth: StrictBool = Field(False, alias='cdif:isFixedWidth', description='Source definition: Set to true if the file is fixed-width. If true, isDelimited must be set to false. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isFixedWidth]')
+    lineTerminator: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='cdif:lineTerminator', description='Source definition: The strings that can be used at the end of a row, set by the lineTerminators property of a dialect description. The default is [CRLF, LF]. See the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-data-model/#encoding) 5.9 Dialect "lineTerminators: An atomic property that sets the line terminators flag to either an array containing the single provided string value, or the provided array. The default is [\'rn\', \'n\']." Also, from the "CSV Dialect" specification (http://specs.frictionlessdata.io/csv-dialect/): "lineTerminator: specifies the character sequence which should terminate rows. Default = rn." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-lineTerminator]')
+    nullSequence: Optional[NonEmpty] = Field(None, alias='cdif:nullSequence', description='character string that flags a null value for this variable. type: string\n\nSource definition: A string indicating a null value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 4.3: "null: the string or strings which cause the value of cells having string value matching any of these values to be null." From the same source, Inherited 5.7: "null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string \'\'. The value of this property becomes the null annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-nullSequence]')
+    quoteCharacter: NonEmpty = Field('"', alias='cdif:quoteCharacter', description='Source definition: "The string that is used around escaped cells, or null, set by the quoteChar property of a dialect description. The default is ".". See W3C Recommendation "Model for Tabular Data and Metadata on the Web", https://www.w3.org/TR/tabular-data-model/#parsing. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "quoteChar: An atomic property that sets the quote character flag to the single provided value, which MUST be a string or null. If the value is null, the escape character flag is also set to null. The default is \'"\'." From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): "quoteChar: specifies a one-character string to use as the quoting character. Default = "." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-quoteCharacter]')
+    skipBlankRows: StrictBool = Field(False, alias='cdif:skipBlankRows', description='Source definition: If the value is True, blank rows are ignored. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipBlankRows: A boolean atomic property that sets the skip blank rows flag to the single provided boolean value. The default is false." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipBlankRows]')
+    skipDataColumns: StrictInt = Field('0', alias='cdif:skipDataColumns', description='Source definition: The number of columns to skip at the beginning of the row. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipColumns: A numeric atomic property that sets the skip columns flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0." A value other than 0 will mean that the source numbers of columns will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipDataColumns]')
+    skipInitialSpace: Optional[StrictBool] = Field(None, alias='cdif:skipInitialSpace', description='Source definition: If the value is True, skip whitespace at the beginning of a line or following a delimiter. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipInitialSpace: A boolean atomic property that, if true, sets the trim flag to \'start\' and if false, to false. If the trim property is provided, the skipInitialSpace property is ignored. The default is false." From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): "skipInitialSpace: specifies how to interpret whitespace which immediately follows a delimiter; if false, it means that whitespace immediately after a delimiter should be treated as part of the following field. Default = true." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipInitialSpace]')
+    skipRows: StrictInt = Field('0', alias='cdif:skipRows', description='Source definition: Number of input rows to skip preceding the header or data. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipRows: A numeric atomic property that sets the skip rows flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0." A value greater than 0 will mean that the source numbers of rows will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipRows]')
+    tableDirection: Optional[Literal['Auto', 'Ltr', 'Rtl']] = Field(None, alias='cdif:tableDirection', description='Source definition: Indicates the direction in which columns are arranged in each row. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.3.2: "tableDirection: An atomic property that MUST have a single string value that is one of \'rtl\', \'ltr\', or \'auto\'. Indicates whether the tables in the group should be displayed with the first column on the right, on the left, or based on the first character in the table that has a specific direction. The value of this property becomes the value of the table direction annotation for all the tables in the table group. See Bidirectional Tables in [tabular-data-model] for details. The default value for this property is \'auto\'." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-tableDirection]')
+    textDirection: Optional[Literal['Auto', 'Inherit', 'Ltr', 'Rtl']] = Field(None, alias='cdif:textDirection', description='Source definition: Indicates the reading order of text within cells. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "textDirection: An atomic property that MUST have a single string value that is one of \'ltr\', \'rtl\', \'auto\' or \'inherit\' (the default). Indicates whether the text within cells should be displayed as left-to-right text (ltr), as right-to-left text (rtl), according to the content of the cell (auto) or in the direction inherited from the table direction annotation of the table. The value of this property determines the text direction annotation for the column, and the text direction annotation for the cells within that column: if the value is inherit then the value of the text direction annotation is the value of the table direction annotation on the table, otherwise it is the value of this property. See Bidirectional Tables in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-textDirection]')
+    treatConsecutiveDelimitersAsOne: StrictBool = Field(False, alias='cdif:treatConsecutiveDelimitersAsOne', description='Source definition: If the value is True, consecutive (adjacent) delimiters are treated as a single delimiter; if the value is False consecutive (adjacent) delimiters indicate a missing value. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-treatConsecutiveDelimitersAsOne]')
+    trim: Optional[Literal['Both', 'End', 'Neither', 'Start']] = Field(None, alias='cdif:trim', description='Source definition: Specifies which spaces to remove from a data value (start, end, both, neither) From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "trim: An atomic property that, if the boolean true, sets the trim flag to true and if the boolean false to false. If the value provided is a string, sets the trim flag to the provided value, which MUST be one of \'true\', \'false\', \'start\', or \'end\'. The default is true." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-trim]')
+
+    @model_validator(mode='after')
+    def _rule_R_MF_03(self):
+        """[violation] R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD-14."""
+        n = rt.raw(self)
+        if not (((rt.some(rt.get(n, 'cdif:isDelimited'), lambda v1: rt.has_value(v1, (True,)))) and (not (rt.some(rt.get(n, 'cdif:isFixedWidth'), lambda v2: rt.has_value(v2, (True,)))))) or ((rt.some(rt.get(n, 'cdif:isFixedWidth'), lambda v3: rt.has_value(v3, (True,)))) and (not (rt.some(rt.get(n, 'cdif:isDelimited'), lambda v4: rt.has_value(v4, (True,))))))):
+            rt.report('R-MF-03', 'violation', 'R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD-14.')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_rangeTabularTextDataSetArrayBase(self):
+        """[violation] Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66)."""
+        n = rt.raw(self)
+        if not (rt.every(rt.get(n, 'cdif:arrayBase'), lambda v1: rt.number(v1) is None or rt.number(v1) >= 0.0)):
+            rt.report('rangeTabularTextDataSetArrayBase', 'violation', 'Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_rangeTabularTextDataSetHeaderRowCount(self):
+        """[violation] Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66)."""
+        n = rt.raw(self)
+        if not (rt.every(rt.get(n, 'cdif:headerRowCount'), lambda v1: rt.number(v1) is None or rt.number(v1) >= 0.0)):
+            rt.report('rangeTabularTextDataSetHeaderRowCount', 'violation', 'Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_rangeTabularTextDataSetSkipDataColumns(self):
+        """[violation] Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66)."""
+        n = rt.raw(self)
+        if not (rt.every(rt.get(n, 'cdif:skipDataColumns'), lambda v1: rt.number(v1) is None or rt.number(v1) >= 0.0)):
+            rt.report('rangeTabularTextDataSetSkipDataColumns', 'violation', 'Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_rangeTabularTextDataSetSkipRows(self):
+        """[violation] Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66)."""
+        n = rt.raw(self)
+        if not (rt.every(rt.get(n, 'cdif:skipRows'), lambda v1: rt.number(v1) is None or rt.number(v1) >= 0.0)):
+            rt.report('rangeTabularTextDataSetSkipRows', 'violation', 'Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66).')
+        return self
+
+
 class SchemaDataDownload(rt.CdifNode):
     """file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.
     
@@ -51,6 +121,14 @@ class SchemaDataDownload(rt.CdifNode):
     contentSize: Optional[NonEmpty] = Field(None, alias='schema:contentSize', description='Source definition: File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]')
     width: Optional[SchemaQuantitativeValue] = Field(None, alias='schema:width', description='Source definition: The width of the item. [schema.org: https://schema.org/width]')
     height: Optional[SchemaQuantitativeValue] = Field(None, alias='schema:height', description='Source definition: The height of the item. [schema.org: https://schema.org/height]')
+
+    @model_validator(mode='before')
+    @classmethod
+    def _cotype_CdiTabularTextDataSet(cls, d):
+        """Co-type cdi:TabularTextDataSet (D18, D58): a node also typed so satisfies its model."""
+        if isinstance(d, dict) and rt.type_contains(d, ('cdi:TabularTextDataSet',)):
+            CdiTabularTextDataSet.model_validate(d)
+        return d
 
     @model_validator(mode='after')
     def _rule_R_MF_01(self):
@@ -130,6 +208,14 @@ class SchemaMediaObject(rt.CdifNode):
     contentSize: Optional[NonEmpty] = Field(None, alias='schema:contentSize', description='Source definition: File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]')
     width: Optional[SchemaQuantitativeValue] = Field(None, alias='schema:width', description='Source definition: The width of the item. [schema.org: https://schema.org/width]')
     height: Optional[SchemaQuantitativeValue] = Field(None, alias='schema:height', description='Source definition: The height of the item. [schema.org: https://schema.org/height]')
+
+    @model_validator(mode='before')
+    @classmethod
+    def _cotype_CdiTabularTextDataSet(cls, d):
+        """Co-type cdi:TabularTextDataSet (D18, D58): a node also typed so satisfies its model."""
+        if isinstance(d, dict) and rt.type_contains(d, ('cdi:TabularTextDataSet',)):
+            CdiTabularTextDataSet.model_validate(d)
+        return d
 
 
 class SchemaQuantitativeValue(rt.CdifNode):
@@ -223,7 +309,7 @@ class SkosConcept(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'required'
 
 
-_MODELS = [SchemaDataDownload, SchemaDataset, SchemaMediaObject, SchemaQuantitativeValue, SpdxChecksum, CdifCatalogRecord, CdifLocatorMapping, CdifPhysicalMapping, CdifTextMapping, SchemaCreativeWork, SchemaDefinedTerm, SchemaWebAPI, SkosConcept]
+_MODELS = [CdiTabularTextDataSet, SchemaDataDownload, SchemaDataset, SchemaMediaObject, SchemaQuantitativeValue, SpdxChecksum, CdifCatalogRecord, CdifLocatorMapping, CdifPhysicalMapping, CdifTextMapping, SchemaCreativeWork, SchemaDefinedTerm, SchemaWebAPI, SkosConcept]
 for _m in _MODELS:
     _m.model_rebuild()
 

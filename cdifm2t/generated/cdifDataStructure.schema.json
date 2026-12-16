@@ -678,21 +678,33 @@
           "type": "string"
         },
         "cdif:takesValuesFrom": {
-          "additionalProperties": false,
-          "description": "value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is wrapper for a cdif codelist object.",
-          "properties": {
-            "@list": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "@list": {
+                  "items": {
+                    "$ref": "#/$defs/cdif.DescriptorValueEntry"
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            },
+            {
               "items": {
                 "$ref": "#/$defs/cdif.DescriptorValueEntry"
               },
               "minItems": 1,
-              "type": "array"
+              "type": "array",
+              "uniqueItems": true
             }
-          },
-          "required": [
-            "@list"
           ],
-          "type": "object"
+          "description": "value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is wrapper for a cdif codelist object."
         }
       },
       "required": [
@@ -2490,6 +2502,34 @@
               }
             }
           ]
+        },
+        {
+          "not": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "cdi:DataStructure",
+                    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "cdi:DataStructure",
+                      "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "Structure of a multidimensional (\"cube\") dataset, described by dimension, measure and attribute components. Subtype of cdi:DataStructure.\n\nStructure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure]\n\nruleDS06 (warning): R-DS-06: Every dimension of a used DimensionGroup also appears in the structure's components.\nruleDS13 (warning): R-DS-13: A dimensional data structure should have at least one cdi:DimensionComponent.",
@@ -4380,6 +4420,34 @@
               }
             }
           ]
+        },
+        {
+          "not": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "cdi:DataStructure",
+                    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "cdi:DataStructure",
+                      "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "Structure of a long (\"entity-attribute-value\") dataset, described by identifier, measure, attribute, variable-descriptor and variable-value components. Subtype of cdi:DataStructure.\n\nStructure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure]\n\nruleDS07 (warning): R-DS-07: A long structure has exactly one identifier, one variable descriptor and one variable value component.",
@@ -6925,6 +6993,34 @@
               }
             }
           ]
+        },
+        {
+          "not": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "cdi:DataStructure",
+                    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "cdi:DataStructure",
+                      "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "Structure of a wide (one-row-per-unit) dataset, described by identifier, measure and attribute components. Each record represents properties of one unit in the population. Subtype of cdi:DataStructure.\n\nStructure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure]",
@@ -7826,7 +7922,10 @@
       "description": "Identifier of a component or variable in a global context.\n\nA property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]\n\nrecDSIdentifierPropertyID (warning): schema:propertyID is recommended on cdif:Identifier in cdifDataStructure: a record without it gets a warning (D56).",
       "properties": {
         "@context": {},
-        "@id": false,
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
         "schema:propertyID": {
           "anyOf": [
             {

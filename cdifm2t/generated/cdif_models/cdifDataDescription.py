@@ -710,7 +710,7 @@ class Identifier(rt.Node):
     """
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PropertyValue', 'http://schema.org/PropertyValue')))] = Field(alias='@type')
-    id: rt.Forbidden = Field(default=None, alias='@id')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
 class LabeledLink(rt.Node):
     """cdif:LabeledLink (Type values: schema:CreativeWork)
@@ -1284,6 +1284,12 @@ class MediaObject(rt.Node):
     additional_type: rt.Route[_V40] | None = Field(default=None, alias='schema:additionalType')
     width: rt.Route[_V38] | None = Field(default=None, alias='schema:width')
     height: rt.Route[_V38] | None = Field(default=None, alias='schema:height')
+
+    @model_validator(mode='after')
+    def _co_type_tabular_text_data_set(self, info: ValidationInfo) -> Self:
+        """Co-type (IS 6): a node typed cdi:TabularTextDataSet is also a TabularTextDataSet."""
+        rt.co_type(self, info, TabularTextDataSet, ('cdi:TabularTextDataSet', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet'))
+        return self
 
 class MonetaryGrant(rt.Node):
     """schema:MonetaryGrant (Type values: schema:MonetaryGrant)
@@ -2085,7 +2091,7 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.Identifier': (
-        False,
+        True,
         True,
         True,
         {
@@ -2496,6 +2502,26 @@ CLOSED: rt.Closed = {
             'schema:additionalType': (('schema.DefinedTerm',), True, True),
             'schema:width': (('schema.QuantitativeValue',), True, False),
             'schema:height': (('schema.QuantitativeValue',), True, False),
+            'cdif:arrayBase': ((), False, True),
+            'cdif:commentPrefix': ((), False, True),
+            'cdif:delimiter': ((), False, True),
+            'cdif:escapeCharacter': ((), False, True),
+            'cdif:hasHeader': ((), False, True),
+            'cdif:headerIsCaseSensitive': ((), False, True),
+            'cdif:headerRowCount': ((), False, True),
+            'cdif:isDelimited': ((), False, True),
+            'cdif:isFixedWidth': ((), False, True),
+            'cdif:lineTerminator': ((), False, True),
+            'cdif:nullSequence': ((), False, True),
+            'cdif:quoteCharacter': ((), False, True),
+            'cdif:skipBlankRows': ((), False, True),
+            'cdif:skipDataColumns': ((), False, True),
+            'cdif:skipInitialSpace': ((), False, True),
+            'cdif:skipRows': ((), False, True),
+            'cdif:tableDirection': ((), False, True),
+            'cdif:textDirection': ((), False, True),
+            'cdif:treatConsecutiveDelimitersAsOne': ((), False, True),
+            'cdif:trim': ((), False, True),
         },
     ),
     'schema.MonetaryGrant': (

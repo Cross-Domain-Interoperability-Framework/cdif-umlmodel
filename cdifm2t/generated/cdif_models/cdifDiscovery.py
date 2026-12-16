@@ -513,7 +513,7 @@ class Identifier(rt.Node):
     """
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PropertyValue', 'http://schema.org/PropertyValue')))] = Field(alias='@type')
-    id: rt.Forbidden = Field(default=None, alias='@id')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
 class LabeledLink(rt.Node):
     """cdif:LabeledLink (Type values: schema:CreativeWork)
@@ -1868,7 +1868,7 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.Identifier': (
-        False,
+        True,
         True,
         True,
         {
@@ -2279,6 +2279,26 @@ CLOSED: rt.Closed = {
             'schema:additionalType': (('schema.DefinedTerm',), True, True),
             'schema:width': (('schema.QuantitativeValue',), True, False),
             'schema:height': (('schema.QuantitativeValue',), True, False),
+            'cdif:arrayBase': ((), False, True),
+            'cdif:commentPrefix': ((), False, True),
+            'cdif:delimiter': ((), False, True),
+            'cdif:escapeCharacter': ((), False, True),
+            'cdif:hasHeader': ((), False, True),
+            'cdif:headerIsCaseSensitive': ((), False, True),
+            'cdif:headerRowCount': ((), False, True),
+            'cdif:isDelimited': ((), False, True),
+            'cdif:isFixedWidth': ((), False, True),
+            'cdif:lineTerminator': ((), False, True),
+            'cdif:nullSequence': ((), False, True),
+            'cdif:quoteCharacter': ((), False, True),
+            'cdif:skipBlankRows': ((), False, True),
+            'cdif:skipDataColumns': ((), False, True),
+            'cdif:skipInitialSpace': ((), False, True),
+            'cdif:skipRows': ((), False, True),
+            'cdif:tableDirection': ((), False, True),
+            'cdif:textDirection': ((), False, True),
+            'cdif:treatConsecutiveDelimitersAsOne': ((), False, True),
+            'cdif:trim': ((), False, True),
         },
     ),
     'schema.MonetaryGrant': (

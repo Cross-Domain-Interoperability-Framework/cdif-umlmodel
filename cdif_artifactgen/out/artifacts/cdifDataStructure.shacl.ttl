@@ -166,7 +166,17 @@ Source definition: Set of permissible values for a variable playing the role of 
         sh:path cdif:takesValuesFrom ;
         sh:name "cdif:takesValuesFrom" ;
         sh:description "value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is  wrapper for a cdif codelist object." ;
-        sh:maxCount 1 ;
+        sh:or ( [
+                sh:property [
+                    sh:path rdf:first ;
+                    sh:minCount 1
+                ]
+            ] [
+                sh:node shp:cdif_DescriptorValueEntry
+            ] ) ;
+        sh:not [
+            sh:hasValue rdf:nil
+        ] ;
         sh:minCount 1
     ] ,
         [
@@ -174,8 +184,7 @@ Source definition: Set of permissible values for a variable playing the role of 
                 sh:zeroOrMorePath rdf:rest
             ] rdf:first ) ;
         sh:name "cdif:takesValuesFrom (list members)" ;
-        sh:node shp:cdif_DescriptorValueEntry ;
-        sh:minCount 1
+        sh:node shp:cdif_DescriptorValueEntry
     ] .
 
 shp:cdi_DescriptorVariable
@@ -1490,7 +1499,7 @@ shp:cdif_Identifier
     sh:description """Identifier of a component or variable in a global context.
 
 Source definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
-    sh:nodeKind sh:BlankNode ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:PropertyValue
@@ -1593,10 +1602,22 @@ shp:rule-ruleDSConformance-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -1615,10 +1636,22 @@ shp:rule-R-DS-01-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -1736,6 +1769,19 @@ shp:rule-R-DS-13-cdi_DimensionalDataStructure
             ]
         ] ) .
 
+shp:rule-R-DS-14-cdi_DimensionalDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-14 on cdi:DimensionalDataStructure" ;
+    sh:message "R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:not [
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue cdi:DataStructure
+        ]
+    ] .
+
 shp:rule-R-DS-03-cdi_LongDataStructure
     a sh:NodeShape ;
     rdfs:label "R-DS-03 on cdi:LongDataStructure" ;
@@ -1841,6 +1887,19 @@ shp:rule-R-DS-11-cdi_LongDataStructure
             ]
         ] ) .
 
+shp:rule-R-DS-14-cdi_LongDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-14 on cdi:LongDataStructure" ;
+    sh:message "R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:LongDataStructure ;
+    sh:not [
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue cdi:DataStructure
+        ]
+    ] .
+
 shp:rule-R-DS-04-cdi_WideDataStructure
     a sh:NodeShape ;
     rdfs:label "R-DS-04 on cdi:WideDataStructure" ;
@@ -1896,6 +1955,19 @@ shp:rule-R-DS-11-cdi_WideDataStructure
                 ]
             ]
         ] ) .
+
+shp:rule-R-DS-14-cdi_WideDataStructure
+    a sh:NodeShape ;
+    rdfs:label "R-DS-14 on cdi:WideDataStructure" ;
+    sh:message "R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure." ;
+    sh:severity sh:Violation ;
+    sh:targetClass cdi:WideDataStructure ;
+    sh:not [
+        sh:property [
+            sh:path rdf:type ;
+            sh:hasValue cdi:DataStructure
+        ]
+    ] .
 
 shp:rule-R-DS-08-cdif_ForeignKey
     a sh:NodeShape ;

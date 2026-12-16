@@ -27,6 +27,48 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "properties": {
+            "schema:additionalType": {
+              "else": {
+                "properties": {
+                  "@id": {
+                    "enum": [
+                      "dcat:CatalogRecord",
+                      "http://www.w3.org/ns/dcat#CatalogRecord"
+                    ]
+                  }
+                },
+                "required": [
+                  "@id"
+                ],
+                "type": "object"
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "properties": {
+                    "@id": {
+                      "enum": [
+                        "dcat:CatalogRecord",
+                        "http://www.w3.org/ns/dcat#CatalogRecord"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "@id"
+                  ],
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "required": [
+            "schema:additionalType"
+          ]
         }
       ],
       "description": "This is the class used to provide information about the metadata record itself.\n\nA body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]",
@@ -36,53 +78,58 @@
           "pattern": "^(?!_:)",
           "type": "string"
         },
-        "schema:includedInDataCatalog": {
+        "dcterms:conformsTo": {
           "anyOf": [
             {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/schema.DataCatalog"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
+              "$ref": "#/$defs/idRef"
             },
             {
               "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/schema.DataCatalog"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
+                "$ref": "#/$defs/idRef"
               },
-              "type": "array"
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ],
+          "description": "Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.\n\nAn established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]"
+        },
+        "schema:about": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/idRef"
+            }
+          ],
+          "description": "The subject matter of an object. [schema.org: https://schema.org/about]"
+        },
+        "schema:additionalType": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/idRef"
             },
             {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/schema.DataCatalog"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
+              "items": {
+                "$ref": "#/$defs/idRef"
               },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
             }
-          ]
+          ],
+          "description": "An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]"
+        },
+        "schema:description": {
+          "description": "A description of the item. [schema.org: https://schema.org/description]",
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema:includedInDataCatalog": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/schema.DataCatalog"
+            }
+          ],
+          "description": "A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]"
         },
         "schema:maintainer": {
           "anyOf": [
@@ -92,59 +139,36 @@
                   "$ref": "#/$defs/schema.Person"
                 },
                 {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
                   "$ref": "#/$defs/schema.Organization"
                 },
                 {
                   "$ref": "#/$defs/idRef"
                 }
               ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/schema.Person"
-                  },
-                  {
-                    "$ref": "#/$defs/schema.Organization"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/schema.Person"
-                      },
-                      {
-                        "$ref": "#/$defs/schema.Organization"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
             }
-          ]
+          ],
+          "description": "A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on \"upstream\" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]"
+        },
+        "schema:sdDatePublished": {
+          "description": "Indicates the date on which the current structured data was generated / published. Typically used alongside sdPublisher. [schema.org: https://schema.org/sdDatePublished]",
+          "minLength": 1,
+          "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+          "type": "string"
         }
       },
       "required": [
         "@id",
-        "@type"
+        "@type",
+        "schema:additionalType",
+        "schema:about",
+        "dcterms:conformsTo"
       ],
       "title": "CatalogRecord",
       "type": "object"
@@ -181,7 +205,10 @@
       "description": "Identifier of a component or variable in a global context.\n\nA property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]",
       "properties": {
         "@context": {},
-        "@id": false
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
       },
       "required": [
         "@type"
@@ -1969,10 +1996,45 @@
           "description": "Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]"
         },
         "schema:creator": {
-          "additionalProperties": false,
-          "description": "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]",
-          "properties": {
-            "@list": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/schema.Person"
+                          },
+                          {
+                            "$ref": "#/$defs/idRef"
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/schema.Organization"
+                          },
+                          {
+                            "$ref": "#/$defs/idRef"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            },
+            {
               "items": {
                 "anyOf": [
                   {
@@ -1997,13 +2059,12 @@
                   }
                 ]
               },
-              "type": "array"
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
             }
-          },
-          "required": [
-            "@list"
           ],
-          "type": "object"
+          "description": "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]"
         },
         "schema:dateModified": {
           "anyOf": [

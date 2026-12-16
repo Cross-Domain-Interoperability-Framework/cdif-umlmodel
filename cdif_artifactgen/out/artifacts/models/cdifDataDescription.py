@@ -797,7 +797,7 @@ class CdifIdentifier(rt.CdifNode):
 
     CLASS: ClassVar[str] = 'cdif:Identifier'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValue',)
-    IDENTITY: ClassVar[str] = 'forbidden'
+    IDENTITY: ClassVar[str] = 'optional'
 
 
 class CdifLabeledLink(rt.CdifNode):

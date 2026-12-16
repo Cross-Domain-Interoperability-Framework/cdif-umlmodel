@@ -7933,7 +7933,10 @@
       "description": "Identifier of a component or variable in a global context.\n\nA property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]\n\nrecCOREIdentifierPropertyID (warning): schema:propertyID is recommended on cdif:Identifier in cdifCore: a record without it gets a warning (D56).",
       "properties": {
         "@context": {},
-        "@id": false,
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
         "schema:propertyID": {
           "anyOf": [
             {
@@ -11962,10 +11965,45 @@
           "uniqueItems": true
         },
         "schema:creator": {
-          "additionalProperties": false,
-          "description": "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]",
-          "properties": {
-            "@list": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/schema.Person"
+                          },
+                          {
+                            "$ref": "#/$defs/idRef"
+                          }
+                        ]
+                      },
+                      {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/schema.Organization"
+                          },
+                          {
+                            "$ref": "#/$defs/idRef"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "minItems": 1,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            },
+            {
               "items": {
                 "anyOf": [
                   {
@@ -11990,13 +12028,12 @@
                   }
                 ]
               },
-              "type": "array"
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
             }
-          },
-          "required": [
-            "@list"
           ],
-          "type": "object"
+          "description": "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]"
         },
         "schema:dateModified": {
           "anyOf": [

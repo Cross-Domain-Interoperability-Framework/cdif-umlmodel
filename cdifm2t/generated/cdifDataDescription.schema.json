@@ -7360,7 +7360,10 @@
       "description": "Identifier of a component or variable in a global context.\n\nA property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]",
       "properties": {
         "@context": {},
-        "@id": false
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        }
       },
       "required": [
         "@type"
@@ -14653,6 +14656,37 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "cdi:TabularTextDataSet",
+                    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "cdi:TabularTextDataSet",
+                      "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          },
+          "then": {
+            "$ref": "#/$defs/cdi.TabularTextDataSet"
+          }
         }
       ],
       "description": "A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable dataset i.e. DataDownload. Note that a creative work may have many media objects associated with it on the same web page. For example, a page about a single song (MusicRecording) may have a music video (VideoObject), and a high and low bandwidth audio stream (2 AudioObject's). [schema.org: https://schema.org/MediaObject]",

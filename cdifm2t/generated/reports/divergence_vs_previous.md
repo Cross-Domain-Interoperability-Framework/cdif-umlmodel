@@ -1,124 +1,282 @@
 # Divergence from the previous run (REP-06)
 
-Previous output: `generated/` as committed before this run (model release CDIF 2.0, groups A-L, 15 Dec 2026)
+Previous output: `generated/` as committed before this run (model release CDIF 2.0, groups A-M, 15 Dec 2026)
 
 ## JS-01 to JS-09: JSON Schema profile schemas
 
 - changed `cdifCodelist.schema.json`
-  - changed /$defs/skos.ConceptScheme/allOf
-  - changed /$defs/skos.ConceptScheme/description
-  - added /$defs/skos.ConceptScheme/properties/schema:name
-  - changed /$defs/skos.ConceptScheme/properties/schema:subjectOf/description
-  - changed /$defs/skos.ConceptScheme/required
+  - changed /$defs/cdif.CatalogRecord/allOf
+  - added /$defs/cdif.CatalogRecord/properties/dcterms:conformsTo
+  - added /$defs/cdif.CatalogRecord/properties/schema:about
+  - added /$defs/cdif.CatalogRecord/properties/schema:additionalType
+  - added /$defs/cdif.CatalogRecord/properties/schema:description
+  - added /$defs/cdif.CatalogRecord/properties/schema:includedInDataCatalog/allOf
+  - removed /$defs/cdif.CatalogRecord/properties/schema:includedInDataCatalog/anyOf
+  - added /$defs/cdif.CatalogRecord/properties/schema:includedInDataCatalog/description
+  - changed /$defs/cdif.CatalogRecord/properties/schema:maintainer/anyOf
+  - added /$defs/cdif.CatalogRecord/properties/schema:maintainer/description
+  - added /$defs/cdif.CatalogRecord/properties/schema:sdDatePublished
+  - changed /$defs/cdif.CatalogRecord/required
+  - changed /$defs/cdif.Identifier/properties/@id
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/additionalProperties
+  - added /$defs/skos.ConceptScheme/properties/schema:creator/anyOf
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/properties
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/required
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/type
 - changed `cdifConceptScheme.schema.json`
-  - changed /$defs/skos.ConceptScheme/allOf
-  - changed /$defs/skos.ConceptScheme/description
-  - added /$defs/skos.ConceptScheme/properties/schema:name
-  - changed /$defs/skos.ConceptScheme/properties/schema:subjectOf/description
-  - changed /$defs/skos.ConceptScheme/required
+  - changed /$defs/cdif.CatalogRecord/allOf
+  - added /$defs/cdif.CatalogRecord/properties/dcterms:conformsTo
+  - added /$defs/cdif.CatalogRecord/properties/schema:about
+  - added /$defs/cdif.CatalogRecord/properties/schema:additionalType
+  - added /$defs/cdif.CatalogRecord/properties/schema:description
+  - added /$defs/cdif.CatalogRecord/properties/schema:includedInDataCatalog/allOf
+  - removed /$defs/cdif.CatalogRecord/properties/schema:includedInDataCatalog/anyOf
+  - added /$defs/cdif.CatalogRecord/properties/schema:includedInDataCatalog/description
+  - changed /$defs/cdif.CatalogRecord/properties/schema:maintainer/anyOf
+  - added /$defs/cdif.CatalogRecord/properties/schema:maintainer/description
+  - added /$defs/cdif.CatalogRecord/properties/schema:sdDatePublished
+  - changed /$defs/cdif.CatalogRecord/required
+  - changed /$defs/cdif.Identifier/properties/@id
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/additionalProperties
+  - added /$defs/skos.ConceptScheme/properties/schema:creator/anyOf
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/properties
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/required
+  - removed /$defs/skos.ConceptScheme/properties/schema:creator/type
 - changed `cdifCore.schema.json`
-  - changed /$defs/cdif.LinkEntryPoint/allOf
-  - changed /$defs/cdif.LinkEntryPoint/description
-  - changed /$defs/cdif.LinkEntryPoint/required
+  - changed /$defs/cdif.Identifier/properties/@id
+  - removed /$defs/schema.Dataset/properties/schema:creator/additionalProperties
+  - added /$defs/schema.Dataset/properties/schema:creator/anyOf
+  - removed /$defs/schema.Dataset/properties/schema:creator/properties
+  - removed /$defs/schema.Dataset/properties/schema:creator/required
+  - removed /$defs/schema.Dataset/properties/schema:creator/type
 - changed `cdifDataDescription.schema.json`
-  - changed /$defs/cdif.LinkEntryPoint/description
+  - changed /$defs/cdif.Identifier/properties/@id
+  - changed /$defs/schema.MediaObject/allOf
 - changed `cdifDataStructure.schema.json`
-  - changed /$defs/cdif.LinkEntryPoint/description
+  - removed /$defs/cdi.DescriptorValueDomain/properties/cdif:takesValuesFrom/additionalProperties
+  - added /$defs/cdi.DescriptorValueDomain/properties/cdif:takesValuesFrom/anyOf
+  - removed /$defs/cdi.DescriptorValueDomain/properties/cdif:takesValuesFrom/properties
+  - removed /$defs/cdi.DescriptorValueDomain/properties/cdif:takesValuesFrom/required
+  - removed /$defs/cdi.DescriptorValueDomain/properties/cdif:takesValuesFrom/type
+  - changed /$defs/cdi.DimensionalDataStructure/allOf
+  - changed /$defs/cdi.LongDataStructure/allOf
+  - changed /$defs/cdi.WideDataStructure/allOf
+  - changed /$defs/cdif.Identifier/properties/@id
 - changed `cdifDiscovery.schema.json`
-  - changed /$defs/cdif.LinkEntryPoint/description
+  - changed /$defs/cdif.Identifier/properties/@id
 - changed `cdifManifest.schema.json`
-  - changed /$defs/cdif.LinkEntryPoint/description
+  - added /$defs/cdi.TabularTextDataSet
+  - changed /$defs/cdif.Identifier/properties/@id
+  - added /$defs/cdif.TableDirection
+  - added /$defs/cdif.TextDirection
+  - added /$defs/cdif.Trim
+  - changed /$defs/schema.DataDownload/allOf
+  - changed /$defs/schema.MediaObject/allOf
 
 ## JS-10: JSON Schema entry points
 
 - changed `cdifCodelist.entry.schema.json`
-  - added /$defs/closed-skos.ConceptScheme/properties/schema:name
+  - added /$defs/closed-cdif.Identifier/properties/@id
 - changed `cdifConceptScheme.entry.schema.json`
-  - added /$defs/closed-skos.ConceptScheme/properties/schema:name
+  - added /$defs/closed-cdif.Identifier/properties/@id
 - changed `cdifCore.entry.schema.json`
-  - added /$defs/closed-skos.ConceptScheme/properties/schema:name
+  - added /$defs/closed-cdif.Identifier/properties/@id
+  - added /$defs/closed-schema.MediaObject/properties/cdif:arrayBase
+  - added /$defs/closed-schema.MediaObject/properties/cdif:commentPrefix
+  - added /$defs/closed-schema.MediaObject/properties/cdif:delimiter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:escapeCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:hasHeader
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerIsCaseSensitive
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerRowCount
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isDelimited
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isFixedWidth
+  - added /$defs/closed-schema.MediaObject/properties/cdif:lineTerminator
+  - added /$defs/closed-schema.MediaObject/properties/cdif:nullSequence
+  - added /$defs/closed-schema.MediaObject/properties/cdif:quoteCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipBlankRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipDataColumns
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipInitialSpace
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:tableDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:textDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:treatConsecutiveDelimitersAsOne
+  - added /$defs/closed-schema.MediaObject/properties/cdif:trim
 - changed `cdifDataDescription.entry.schema.json`
-  - added /$defs/closed-skos.ConceptScheme/properties/schema:name
+  - added /$defs/closed-cdif.Identifier/properties/@id
+  - added /$defs/closed-schema.MediaObject/properties/cdif:arrayBase
+  - added /$defs/closed-schema.MediaObject/properties/cdif:commentPrefix
+  - added /$defs/closed-schema.MediaObject/properties/cdif:delimiter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:escapeCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:hasHeader
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerIsCaseSensitive
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerRowCount
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isDelimited
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isFixedWidth
+  - added /$defs/closed-schema.MediaObject/properties/cdif:lineTerminator
+  - added /$defs/closed-schema.MediaObject/properties/cdif:nullSequence
+  - added /$defs/closed-schema.MediaObject/properties/cdif:quoteCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipBlankRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipDataColumns
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipInitialSpace
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:tableDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:textDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:treatConsecutiveDelimitersAsOne
+  - added /$defs/closed-schema.MediaObject/properties/cdif:trim
 - changed `cdifDataStructure.entry.schema.json`
-  - added /$defs/closed-skos.ConceptScheme/properties/schema:name
+  - added /$defs/closed-cdif.Identifier/properties/@id
+  - added /$defs/closed-schema.MediaObject/properties/cdif:arrayBase
+  - added /$defs/closed-schema.MediaObject/properties/cdif:commentPrefix
+  - added /$defs/closed-schema.MediaObject/properties/cdif:delimiter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:escapeCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:hasHeader
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerIsCaseSensitive
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerRowCount
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isDelimited
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isFixedWidth
+  - added /$defs/closed-schema.MediaObject/properties/cdif:lineTerminator
+  - added /$defs/closed-schema.MediaObject/properties/cdif:nullSequence
+  - added /$defs/closed-schema.MediaObject/properties/cdif:quoteCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipBlankRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipDataColumns
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipInitialSpace
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:tableDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:textDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:treatConsecutiveDelimitersAsOne
+  - added /$defs/closed-schema.MediaObject/properties/cdif:trim
 - changed `cdifDiscovery.entry.schema.json`
-  - added /$defs/closed-skos.ConceptScheme/properties/schema:name
+  - added /$defs/closed-cdif.Identifier/properties/@id
+  - added /$defs/closed-schema.MediaObject/properties/cdif:arrayBase
+  - added /$defs/closed-schema.MediaObject/properties/cdif:commentPrefix
+  - added /$defs/closed-schema.MediaObject/properties/cdif:delimiter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:escapeCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:hasHeader
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerIsCaseSensitive
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerRowCount
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isDelimited
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isFixedWidth
+  - added /$defs/closed-schema.MediaObject/properties/cdif:lineTerminator
+  - added /$defs/closed-schema.MediaObject/properties/cdif:nullSequence
+  - added /$defs/closed-schema.MediaObject/properties/cdif:quoteCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipBlankRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipDataColumns
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipInitialSpace
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:tableDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:textDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:treatConsecutiveDelimitersAsOne
+  - added /$defs/closed-schema.MediaObject/properties/cdif:trim
 - changed `cdifManifest.entry.schema.json`
-  - added /$defs/closed-skos.ConceptScheme/properties/schema:name
+  - added /$defs/closed-cdif.Identifier/properties/@id
+  - added /$defs/closed-schema.MediaObject/properties/cdif:arrayBase
+  - added /$defs/closed-schema.MediaObject/properties/cdif:commentPrefix
+  - added /$defs/closed-schema.MediaObject/properties/cdif:delimiter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:escapeCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:hasHeader
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerIsCaseSensitive
+  - added /$defs/closed-schema.MediaObject/properties/cdif:headerRowCount
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isDelimited
+  - added /$defs/closed-schema.MediaObject/properties/cdif:isFixedWidth
+  - added /$defs/closed-schema.MediaObject/properties/cdif:lineTerminator
+  - added /$defs/closed-schema.MediaObject/properties/cdif:nullSequence
+  - added /$defs/closed-schema.MediaObject/properties/cdif:quoteCharacter
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipBlankRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipDataColumns
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipInitialSpace
+  - added /$defs/closed-schema.MediaObject/properties/cdif:skipRows
+  - added /$defs/closed-schema.MediaObject/properties/cdif:tableDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:textDirection
+  - added /$defs/closed-schema.MediaObject/properties/cdif:treatConsecutiveDelimitersAsOne
+  - added /$defs/closed-schema.MediaObject/properties/cdif:trim
 
 ## PY-01 to PY-19: Pydantic modules
 
 - changed `cdif_models/cdifCodelist.py`
-  - 5 lines removed, 42 added
+  - 48 lines removed, 58 added
 - changed `cdif_models/cdifConceptScheme.py`
-  - 5 lines removed, 42 added
+  - 48 lines removed, 58 added
 - changed `cdif_models/cdifCore.py`
-  - 1 lines removed, 11 added
+  - 3 lines removed, 23 added
 - changed `cdif_models/cdifDataDescription.py`
-  - 0 lines removed, 3 added
+  - 2 lines removed, 28 added
 - changed `cdif_models/cdifDataStructure.py`
-  - 0 lines removed, 3 added
+  - 3 lines removed, 44 added
 - changed `cdif_models/cdifDiscovery.py`
-  - 0 lines removed, 3 added
+  - 2 lines removed, 22 added
 - changed `cdif_models/cdifManifest.py`
-  - 0 lines removed, 3 added
+  - 4 lines removed, 109 added
+  - class TabularTextDataSet
 
 ## RM-10: scope manifests
 
 - changed `scope/cdifCodelist.scope.json`
-  - changed /classes/skos.ConceptScheme/properties
-  - removed /profileClasses/skos.ConceptScheme
+  - added /classes/cdif.CatalogRecord
   - changed /rules
 - changed `scope/cdifConceptScheme.scope.json`
-  - changed /classes/skos.ConceptScheme/properties
+  - added /classes/cdif.CatalogRecord
   - changed /rules
 - changed `scope/cdifCore.scope.json`
-  - changed /classes/cdif.LinkEntryPoint/properties
+  - changed /classes/cdif.Identifier/identity
+  - changed /classes/cdif.Identifier/kind
+- changed `scope/cdifDataStructure.scope.json`
+  - changed /classes/cdif.Identifier/identity
+  - changed /classes/cdif.Identifier/kind
+  - changed /rules
+- changed `scope/cdifManifest.scope.json`
+  - added /classes/cdi.TabularTextDataSet
   - changed /rules
 
 ## SH-01 to SH-09: SHACL profile shapes
 
 - changed `cdifCodelist.shacl.ttl`
-  - added https://w3id.org/cdif/codelist/2.0/shapes#recCLConceptSchemeDateModified
-  - added https://w3id.org/cdif/codelist/2.0/shapes#recCLConceptSchemeIdentifier
-  - added https://w3id.org/cdif/codelist/2.0/shapes#recCLConceptSchemeName
-  - added https://w3id.org/cdif/codelist/2.0/shapes#recCLConceptSchemeSubjectOf
-  - added https://w3id.org/cdif/codelist/2.0/shapes#recCLConceptSchemeUrl
-  - changed https://w3id.org/cdif/codelist/2.0/shapes#ruleCL01: 2 statements removed, 2 added
-  - changed https://w3id.org/cdif/codelist/2.0/shapes#skos_ConceptScheme: 3 statements removed, 4 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes#cdif_CatalogRecord: 0 statements removed, 7 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
+  - added https://w3id.org/cdif/codelist/2.0/shapes#ruleCL06
+  - changed https://w3id.org/cdif/codelist/2.0/shapes#skos_ConceptScheme: 1 statements removed, 1 added
 - changed `cdifConceptScheme.shacl.ttl`
-  - added https://w3id.org/cdif/conceptscheme/2.0/shapes#recCSConceptSchemeDateModified
-  - added https://w3id.org/cdif/conceptscheme/2.0/shapes#recCSConceptSchemeIdentifier
-  - added https://w3id.org/cdif/conceptscheme/2.0/shapes#recCSConceptSchemeName
-  - added https://w3id.org/cdif/conceptscheme/2.0/shapes#recCSConceptSchemeSubjectOf
-  - added https://w3id.org/cdif/conceptscheme/2.0/shapes#recCSConceptSchemeUrl
-  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes#ruleCS01: 2 statements removed, 2 added
-  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes#skos_ConceptScheme: 3 statements removed, 4 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_CatalogRecord: 0 statements removed, 7 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
+  - added https://w3id.org/cdif/conceptscheme/2.0/shapes#ruleCS06
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes#skos_ConceptScheme: 1 statements removed, 1 added
 - changed `cdifCore.shacl.ttl`
-  - changed https://w3id.org/cdif/core/2.0/shapes#cdif_LinkEntryPoint: 2 statements removed, 2 added
-  - added https://w3id.org/cdif/core/2.0/shapes#ruleCORE16
+  - changed https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#recCOREDatasetCreator: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_Dataset: 1 statements removed, 1 added
 - changed `cdifDataDescription.shacl.ttl`
-  - changed https://w3id.org/cdif/data_description/2.0/shapes#cdif_LinkEntryPoint: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
 - changed `cdifDataStructure.shacl.ttl`
-  - changed https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LinkEntryPoint: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#cdi_DescriptorValueDomain: 2 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
+  - added https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS14-cdi_DimensionalDataStructure
+  - added https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS14-cdi_LongDataStructure
+  - added https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS14-cdi_WideDataStructure
 - changed `cdifDiscovery.shacl.ttl`
-  - changed https://w3id.org/cdif/discovery/2.0/shapes#cdif_LinkEntryPoint: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
 - changed `cdifManifest.shacl.ttl`
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#cdif_LinkEntryPoint: 1 statements removed, 1 added
+  - added https://w3id.org/cdif/manifest/2.0/shapes#cdi_TabularTextDataSet
+  - added https://w3id.org/cdif/manifest/2.0/shapes#cdi_TabularTextDataSet-target
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
+  - added https://w3id.org/cdif/manifest/2.0/shapes#rangeTabularTextDataSetArrayBase
+  - added https://w3id.org/cdif/manifest/2.0/shapes#rangeTabularTextDataSetHeaderRowCount
+  - added https://w3id.org/cdif/manifest/2.0/shapes#rangeTabularTextDataSetSkipDataColumns
+  - added https://w3id.org/cdif/manifest/2.0/shapes#rangeTabularTextDataSetSkipRows
+  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF03
 
 ## SH-10: SHACL entry graphs
 
-- changed `cdifCodelist.entry.shacl.ttl`
-  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 1 added
-- changed `cdifConceptScheme.entry.shacl.ttl`
-  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 1 added
 - changed `cdifCore.entry.shacl.ttl`
-  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_MediaObject: 0 statements removed, 20 added
 - changed `cdifDataDescription.entry.shacl.ttl`
-  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_MediaObject: 0 statements removed, 20 added
 - changed `cdifDataStructure.entry.shacl.ttl`
-  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_MediaObject: 0 statements removed, 20 added
 - changed `cdifDiscovery.entry.shacl.ttl`
-  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_MediaObject: 0 statements removed, 20 added
 - changed `cdifManifest.entry.shacl.ttl`
-  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_MediaObject: 0 statements removed, 20 added

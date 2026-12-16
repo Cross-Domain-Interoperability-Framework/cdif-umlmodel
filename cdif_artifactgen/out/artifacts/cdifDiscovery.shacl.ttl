@@ -299,10 +299,22 @@ shp:schema_Dataset-target
     sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:property [
-                sh:path schema:additionalType ;
-                sh:hasValue dcat:CatalogRecord
-            ]
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ] )
         ] [
             sh:node shp:schema_Dataset
         ] ) .
@@ -856,10 +868,22 @@ shp:rule-ruleDISCConformance-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -1159,7 +1183,7 @@ shp:cdif_Identifier-stub
     a sh:NodeShape ;
     rdfs:label "cdif:Identifier (not selected)" ;
     sh:description "cdif:Identifier: not selected by cdifDiscovery. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:BlankNode ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:PropertyValue

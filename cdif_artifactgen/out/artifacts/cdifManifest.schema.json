@@ -63,6 +63,722 @@
         "@value"
       ]
     },
+    "cdi.TabularTextDataSet": {
+      "$comment": "class cdi:TabularTextDataSet (Classes row 71)",
+      "type": "object",
+      "description": "Source definition: Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]\n\nRules (D84 (3)):\n- R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD-14. [violation, enforced]\n- Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdi:TabularTextDataSet"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdi:TabularTextDataSet"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "cdif:arrayBase": {
+          "description": "Source definition: The starting value for the numbering of cells, rows, columns, etc. when they constitute an ordered sequence (an array). Note that in DDI, this is typically either 0 or 1. In related W3C work (Model for Tabular Data and Metadata on the Web), they appear to standardize on 1 (see https://www.w3.org/TR/tabular-data-model/ 4.3 [Columns] and 4.4 [Rows]: \"number - the position of the column amongst the columns for the associated table, starting from 1.\") [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-arrayBase]",
+          "type": "integer",
+          "default": "1"
+        },
+        "cdif:commentPrefix": {
+          "description": "Source definition: A string used to indicate that an input line is a comment, a string which precedes a comment in the data file. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect commentPrefix: 'An atomic property that sets the comment prefix flag to the single provided value, which MUST be a string. The default is \"#\".' [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-commentPrefix]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:delimiter": {
+          "description": "Source definition: The Delimiting character in the data. Must be used if isDelimited is True. \"The separator between cells, set by the delimiter property of a dialect description. The default is ,. See the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-data-model/#encoding). From the \"CSV Dialect\" specification (https://specs.frictionlessdata.io/csv-dialect/#specification): \"delimiter: specifies a one-character string to use as the field separator. Default = ,.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-delimiter]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:escapeCharacter": {
+          "description": "Source definition: \"The string that is used to escape the quote character within escaped cells, or null\" see https://www.w3.org/TR/tabular-data-model/#encoding. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"doubleQuote: A boolean atomic property that, if true, sets the escape character flag to \". If false, to \\. The default is true.\" From http://specs.frictionlessdata.io/csv-dialect/ \"doubleQuote: controls the handling of quotes inside fields. If true, two consecutive quotes should be interpreted as one. Default = true\". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-escapeCharacter]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:hasHeader": {
+          "description": "Source definition: True if the file contains a header containing column names. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"header: A boolean atomic property that, if true, sets the header row count flag to 1, and if false to 0, unless headerRowCount is provided, in which case the value provided for the header property is ignored. The default is true.\" From http://specs.frictionlessdata.io/csv-dialect/ \"header: indicates whether the file includes a header row. If true the first row in the file is a header row, not data. Default = true\". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-hasHeader]",
+          "type": "boolean",
+          "default": true
+        },
+        "cdif:headerIsCaseSensitive": {
+          "description": "Source definition: If True, the case of the labels in the header is significant. From the \"CSV Dialect\" specification (http://specs.frictionlessdata.io/csv-dialect/): \"caseSensitiveHeader: indicates that case in the header is meaningful. For example, columns CAT and Cat should not be equated. Default = false.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerIsCaseSensitive]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:headerRowCount": {
+          "description": "Source definition: The number of lines in the header From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect \"headerRowCount: A numeric atomic property that sets the header row count flag to the single provided value, which MUST be a non-negative integer. The default is 1.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerRowCount]",
+          "type": "integer",
+          "default": "1"
+        },
+        "cdif:isDelimited": {
+          "description": "Source definition: Indicates whether the data are in a delimited format. If \"true,\" the format is delimited, and the isFixedWidth property must be set to \"false.\" If not set to \"true,\" the property isFixedWitdh must be set to \"true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isDelimited]",
+          "type": "boolean",
+          "default": true
+        },
+        "cdif:isFixedWidth": {
+          "description": "Source definition: Set to true if the file is fixed-width. If true, isDelimited must be set to false. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isFixedWidth]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:lineTerminator": {
+          "description": "Source definition: The strings that can be used at the end of a row, set by the lineTerminators property of a dialect description. The default is [CRLF, LF]. See the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-data-model/#encoding) 5.9 Dialect \"lineTerminators: An atomic property that sets the line terminators flag to either an array containing the single provided string value, or the provided array. The default is ['rn', 'n'].\" Also, from the \"CSV Dialect\" specification (http://specs.frictionlessdata.io/csv-dialect/): \"lineTerminator: specifies the character sequence which should terminate rows. Default = rn.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-lineTerminator]",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "cdif:nullSequence": {
+          "description": "character string that flags a null value for this variable. type: string\n\nSource definition: A string indicating a null value. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 4.3: \"null: the string or strings which cause the value of cells having string value matching any of these values to be null.\" From the same source, Inherited 5.7: \"null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string ''. The value of this property becomes the null annotation for the described column.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-nullSequence]",
+          "type": "string",
+          "minLength": 1
+        },
+        "cdif:quoteCharacter": {
+          "description": "Source definition: \"The string that is used around escaped cells, or null, set by the quoteChar property of a dialect description. The default is \".\". See W3C Recommendation \"Model for Tabular Data and Metadata on the Web\", https://www.w3.org/TR/tabular-data-model/#parsing. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"quoteChar: An atomic property that sets the quote character flag to the single provided value, which MUST be a string or null. If the value is null, the escape character flag is also set to null. The default is '\"'.\" From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): \"quoteChar: specifies a one-character string to use as the quoting character. Default = \".\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-quoteCharacter]",
+          "type": "string",
+          "minLength": 1,
+          "default": "\""
+        },
+        "cdif:skipBlankRows": {
+          "description": "Source definition: If the value is True, blank rows are ignored. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipBlankRows: A boolean atomic property that sets the skip blank rows flag to the single provided boolean value. The default is false.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipBlankRows]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:skipDataColumns": {
+          "description": "Source definition: The number of columns to skip at the beginning of the row. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipColumns: A numeric atomic property that sets the skip columns flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0.\" A value other than 0 will mean that the source numbers of columns will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipDataColumns]",
+          "type": "integer",
+          "default": "0"
+        },
+        "cdif:skipInitialSpace": {
+          "description": "Source definition: If the value is True, skip whitespace at the beginning of a line or following a delimiter. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipInitialSpace: A boolean atomic property that, if true, sets the trim flag to 'start' and if false, to false. If the trim property is provided, the skipInitialSpace property is ignored. The default is false.\" From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): \"skipInitialSpace: specifies how to interpret whitespace which immediately follows a delimiter; if false, it means that whitespace immediately after a delimiter should be treated as part of the following field. Default = true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipInitialSpace]",
+          "type": "boolean"
+        },
+        "cdif:skipRows": {
+          "description": "Source definition: Number of input rows to skip preceding the header or data. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"skipRows: A numeric atomic property that sets the skip rows flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0.\" A value greater than 0 will mean that the source numbers of rows will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipRows]",
+          "type": "integer",
+          "default": "0"
+        },
+        "cdif:tableDirection": {
+          "description": "Source definition: Indicates the direction in which columns are arranged in each row. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.3.2: \"tableDirection: An atomic property that MUST have a single string value that is one of 'rtl', 'ltr', or 'auto'. Indicates whether the tables in the group should be displayed with the first column on the right, on the left, or based on the first character in the table that has a specific direction. The value of this property becomes the value of the table direction annotation for all the tables in the table group. See Bidirectional Tables in [tabular-data-model] for details. The default value for this property is 'auto'.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-tableDirection]",
+          "type": "string",
+          "enum": [
+            "Auto",
+            "Ltr",
+            "Rtl"
+          ]
+        },
+        "cdif:textDirection": {
+          "description": "Source definition: Indicates the reading order of text within cells. From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: \"textDirection: An atomic property that MUST have a single string value that is one of 'ltr', 'rtl', 'auto' or 'inherit' (the default). Indicates whether the text within cells should be displayed as left-to-right text (ltr), as right-to-left text (rtl), according to the content of the cell (auto) or in the direction inherited from the table direction annotation of the table. The value of this property determines the text direction annotation for the column, and the text direction annotation for the cells within that column: if the value is inherit then the value of the text direction annotation is the value of the table direction annotation on the table, otherwise it is the value of this property. See Bidirectional Tables in [tabular-data-model] for details.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-textDirection]",
+          "type": "string",
+          "enum": [
+            "Auto",
+            "Inherit",
+            "Ltr",
+            "Rtl"
+          ]
+        },
+        "cdif:treatConsecutiveDelimitersAsOne": {
+          "description": "Source definition: If the value is True, consecutive (adjacent) delimiters are treated as a single delimiter; if the value is False consecutive (adjacent) delimiters indicate a missing value. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-treatConsecutiveDelimitersAsOne]",
+          "type": "boolean",
+          "default": false
+        },
+        "cdif:trim": {
+          "description": "Source definition: Specifies which spaces to remove from a data value (start, end, both, neither) From the W3C Recommendation \"Metadata Vocabulary for Tabular Data\" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: \"trim: An atomic property that, if the boolean true, sets the trim flag to true and if the boolean false to false. If the value provided is a string, sets the trim flag to the provided value, which MUST be one of 'true', 'false', 'start', or 'end'. The default is true.\" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-trim]",
+          "type": "string",
+          "enum": [
+            "Both",
+            "End",
+            "Neither",
+            "Start"
+          ]
+        }
+      },
+      "required": [
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "allOf": [
+                {
+                  "properties": {
+                    "cdif:isDelimited": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "contains": {
+                            "anyOf": [
+                              {
+                                "const": true
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@value"
+                                ],
+                                "properties": {
+                                  "@value": {
+                                    "const": true
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "@list"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "@list": {
+                                  "contains": {
+                                    "anyOf": [
+                                      {
+                                        "const": true
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@value"
+                                        ],
+                                        "properties": {
+                                          "@value": {
+                                            "const": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "not": {
+                                "type": "array"
+                              }
+                            },
+                            {
+                              "not": {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              }
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "cdif:isDelimited"
+                  ]
+                },
+                {
+                  "not": {
+                    "properties": {
+                      "cdif:isFixedWidth": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "contains": {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "@list": {
+                                    "contains": {
+                                      "anyOf": [
+                                        {
+                                          "const": true
+                                        },
+                                        {
+                                          "type": "object",
+                                          "required": [
+                                            "@value"
+                                          ],
+                                          "properties": {
+                                            "@value": {
+                                              "const": true
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "not": {
+                                  "type": "array"
+                                }
+                              },
+                              {
+                                "not": {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                }
+                              },
+                              {
+                                "anyOf": [
+                                  {
+                                    "const": true
+                                  },
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@value"
+                                    ],
+                                    "properties": {
+                                      "@value": {
+                                        "const": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "cdif:isFixedWidth"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "properties": {
+                    "cdif:isFixedWidth": {
+                      "anyOf": [
+                        {
+                          "type": "array",
+                          "contains": {
+                            "anyOf": [
+                              {
+                                "const": true
+                              },
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@value"
+                                ],
+                                "properties": {
+                                  "@value": {
+                                    "const": true
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "type": "object",
+                              "required": [
+                                "@list"
+                              ]
+                            },
+                            {
+                              "properties": {
+                                "@list": {
+                                  "contains": {
+                                    "anyOf": [
+                                      {
+                                        "const": true
+                                      },
+                                      {
+                                        "type": "object",
+                                        "required": [
+                                          "@value"
+                                        ],
+                                        "properties": {
+                                          "@value": {
+                                            "const": true
+                                          }
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "allOf": [
+                            {
+                              "not": {
+                                "type": "array"
+                              }
+                            },
+                            {
+                              "not": {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              }
+                            },
+                            {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "cdif:isFixedWidth"
+                  ]
+                },
+                {
+                  "not": {
+                    "properties": {
+                      "cdif:isDelimited": {
+                        "anyOf": [
+                          {
+                            "type": "array",
+                            "contains": {
+                              "anyOf": [
+                                {
+                                  "const": true
+                                },
+                                {
+                                  "type": "object",
+                                  "required": [
+                                    "@value"
+                                  ],
+                                  "properties": {
+                                    "@value": {
+                                      "const": true
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "@list"
+                                ]
+                              },
+                              {
+                                "properties": {
+                                  "@list": {
+                                    "contains": {
+                                      "anyOf": [
+                                        {
+                                          "const": true
+                                        },
+                                        {
+                                          "type": "object",
+                                          "required": [
+                                            "@value"
+                                          ],
+                                          "properties": {
+                                            "@value": {
+                                              "const": true
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "allOf": [
+                              {
+                                "not": {
+                                  "type": "array"
+                                }
+                              },
+                              {
+                                "not": {
+                                  "type": "object",
+                                  "required": [
+                                    "@list"
+                                  ]
+                                }
+                              },
+                              {
+                                "anyOf": [
+                                  {
+                                    "const": true
+                                  },
+                                  {
+                                    "type": "object",
+                                    "required": [
+                                      "@value"
+                                    ],
+                                    "properties": {
+                                      "@value": {
+                                        "const": true
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "cdif:isDelimited"
+                    ]
+                  }
+                }
+              ]
+            }
+          ],
+          "description": "R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD-14. [violation]"
+        },
+        {
+          "properties": {
+            "cdif:arrayBase": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        },
+        {
+          "properties": {
+            "cdif:headerRowCount": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        },
+        {
+          "properties": {
+            "cdif:skipDataColumns": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        },
+        {
+          "properties": {
+            "cdif:skipRows": {
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "items": {
+                  "minimum": 0.0
+                }
+              },
+              "else": {
+                "if": {
+                  "type": "object",
+                  "required": [
+                    "@list"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "@list": {
+                      "items": {
+                        "minimum": 0.0
+                      }
+                    }
+                  }
+                },
+                "else": {
+                  "minimum": 0.0
+                }
+              }
+            }
+          },
+          "description": "Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66). [violation]"
+        }
+      ]
+    },
     "schema.DataDownload": {
       "$comment": "class schema:DataDownload (Classes row 20)",
       "type": "object",
@@ -191,6 +907,36 @@
         "@type"
       ],
       "allOf": [
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "cdi:TabularTextDataSet"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "cdi:TabularTextDataSet"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/cdi.TabularTextDataSet"
+          },
+          "description": "Co-type cdi:TabularTextDataSet (D18, D58): a node also typed so satisfies its schema."
+        },
         {
           "if": {
             "required": [
@@ -1023,6 +1769,38 @@
       "required": [
         "@type",
         "schema:name"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "cdi:TabularTextDataSet"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "cdi:TabularTextDataSet"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/cdi.TabularTextDataSet"
+          },
+          "description": "Co-type cdi:TabularTextDataSet (D18, D58): a node also typed so satisfies its schema."
+        }
       ]
     },
     "schema.QuantitativeValue": {

@@ -72,8 +72,8 @@ Statistics related to a specific category of an instance variable within a data 
 Set of permissible values for a variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue cdi:DescriptorValueDomain ] ;
-    sh:property [ sh:path cdif:takesValuesFrom ; sh:maxCount 1 ; sh:minCount 1 ] ;
-    sh:property [ sh:path ( cdif:takesValuesFrom [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:name "cdif:takesValuesFrom" ; sh:description "value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is wrapper for a cdif codelist object." ; sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry> ; sh:minCount 1 ] .
+    sh:property [ sh:path cdif:takesValuesFrom ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry> ] ) ; sh:not [ sh:hasValue rdf:nil ] ; sh:minCount 1 ] ;
+    sh:property [ sh:path ( cdif:takesValuesFrom [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:name "cdif:takesValuesFrom" ; sh:description "value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is wrapper for a cdif codelist object." ; sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry> ] .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_DescriptorValueDomain-target> a sh:NodeShape ;
     sh:targetClass cdi:DescriptorValueDomain ;
@@ -507,7 +507,7 @@ Represents additional information about a relationship or property. For example 
     sh:description """Identifier of a component or variable in a global context.
 
 A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
-    sh:nodeKind sh:BlankNode ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] ;
     sh:property [ sh:path schema:propertyID ; sh:name "schema:propertyID" ; sh:description "A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]" ; sh:maxCount 1 ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:value ; sh:name "schema:value" ; sh:description "The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -1323,6 +1323,24 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:severity sh:Warning ;
     sh:message "R-DS-13: A dimensional data structure should have at least one cdi:DimensionComponent." ;
     sh:property [ sh:severity sh:Warning ; sh:message "R-DS-13: A dimensional data structure should have at least one cdi:DimensionComponent." ; sh:path cdif:hasDataStructureComponent ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:DimensionComponent ] ] ] .
+
+<https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS14-cdi_DimensionalDataStructure> a sh:NodeShape ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:severity sh:Violation ;
+    sh:message "R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure." ;
+    sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:DataStructure ] ] .
+
+<https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS14-cdi_LongDataStructure> a sh:NodeShape ;
+    sh:targetClass cdi:LongDataStructure ;
+    sh:severity sh:Violation ;
+    sh:message "R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure." ;
+    sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:DataStructure ] ] .
+
+<https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS14-cdi_WideDataStructure> a sh:NodeShape ;
+    sh:targetClass cdi:WideDataStructure ;
+    sh:severity sh:Violation ;
+    sh:message "R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure." ;
+    sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:DataStructure ] ] .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#ruleDSConformance> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;

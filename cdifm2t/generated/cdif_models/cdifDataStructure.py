@@ -122,7 +122,7 @@ class DescriptorValueDomain(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:DescriptorValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    takes_values_from: Annotated[rt.ListValue[DescriptorValueEntry], AfterValidator(rt.list_len(1, None))] = Field(alias='cdif:takesValuesFrom', description='value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is wrapper for a cdif codelist object.')
+    takes_values_from: Annotated[rt.ListValue[DescriptorValueEntry], AfterValidator(rt.list_len(1, None))] | Annotated[list[DescriptorValueEntry], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:takesValuesFrom', description='value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is wrapper for a cdif codelist object.')
 
 class DescriptorVariable(rt.Node):
     """cdi:DescriptorVariable (Type values: cdi:DescriptorVariable)
@@ -243,6 +243,12 @@ class DimensionalDataStructure(DataStructure):
         rt.check(self, info, RULES['ruleDS13@DimensionalDataStructure'])
         return self
 
+    @model_validator(mode='after')
+    def _rule_ds14(self, info: ValidationInfo) -> Self:
+        """ruleDS14 (violation): profile=cdifDataStructure; appliesTo=cdi:DataStructure; kind=consistency; severity=violation; then=not (@type contains cdi:DataStructure)"""
+        rt.check(self, info, RULES['ruleDS14@DimensionalDataStructure'])
+        return self
+
 class IdentifierComponent(DataStructureComponent):
     """cdi:IdentifierComponent (Type values: cdi:IdentifierComponent)
 
@@ -329,6 +335,12 @@ class LongDataStructure(DataStructure):
     def _rule_ds11(self, info: ValidationInfo) -> Self:
         """ruleDS11 (violation): profile=cdifDataStructure; appliesTo=cdi:DataStructure; kind=consistency; severity=violation; then=every value of cdif:hasPrimaryKey/cdif:isComposedOf/cdif:indexes where (@type contains cdi:RepresentedVariable) and every value of cdif:hasForeignKey/cdif:isComposedOf/cdif:indexes where (@type contains cdi:RepresentedVariable)"""
         rt.check(self, info, RULES['ruleDS11@LongDataStructure'])
+        return self
+
+    @model_validator(mode='after')
+    def _rule_ds14(self, info: ValidationInfo) -> Self:
+        """ruleDS14 (violation): profile=cdifDataStructure; appliesTo=cdi:DataStructure; kind=consistency; severity=violation; then=not (@type contains cdi:DataStructure)"""
+        rt.check(self, info, RULES['ruleDS14@LongDataStructure'])
         return self
 
 class MeasureComponent(DataStructureComponent):
@@ -528,6 +540,12 @@ class WideDataStructure(DataStructure):
         rt.check(self, info, RULES['ruleDS11@WideDataStructure'])
         return self
 
+    @model_validator(mode='after')
+    def _rule_ds14(self, info: ValidationInfo) -> Self:
+        """ruleDS14 (violation): profile=cdifDataStructure; appliesTo=cdi:DataStructure; kind=consistency; severity=violation; then=not (@type contains cdi:DataStructure)"""
+        rt.check(self, info, RULES['ruleDS14@WideDataStructure'])
+        return self
+
 class ActionEntryPoint(rt.Node):
     """cdif:ActionEntryPoint (Type values: schema:EntryPoint)
 
@@ -614,7 +632,7 @@ class Identifier(rt.Node):
     """
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PropertyValue', 'http://schema.org/PropertyValue')))] = Field(alias='@type')
-    id: rt.Forbidden = Field(default=None, alias='@id')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     property_id: _V26 | None = Field(default=None, alias='schema:propertyID', description='A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
     value: rt.Str | None = Field(default=None, alias='schema:value', description="The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
     url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
@@ -1494,6 +1512,9 @@ RULES: dict[str, tuple[Any, ...]] = {
     'ruleDS11@WideDataStructure': ('rule', 'ruleDS11', 'violation', "R-DS-11: The members of a structure's primary and foreign keys are represented variables (DS IG).", None, ('all', (('values', ('path', False, (('cdif:hasPrimaryKey', False), ('cdif:isComposedOf', False), ('cdif:indexes', False))), ('type', ('cdi:RepresentedVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable')), None), ('values', ('path', False, (('cdif:hasForeignKey', False), ('cdif:isComposedOf', False), ('cdif:indexes', False))), ('type', ('cdi:RepresentedVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable')), None)))),
     'ruleDS12@DescriptorVariable': ('rule', 'ruleDS12', 'violation', 'R-DS-12: In Data Structure a descriptor variable takes its values through cdif:hasValuesFrom; the inherited cdif:takesSubstantiveValuesFrom is not used.', None, ('requirement', (('path', False, (('cdif:takesSubstantiveValuesFrom', False),)),), False)),
     'ruleDS13@DimensionalDataStructure': ('rule', 'ruleDS13', 'warning', 'R-DS-13: A dimensional data structure should have at least one cdi:DimensionComponent.', None, ('items', 'some', ('path', False, (('cdif:hasDataStructureComponent', False),)), ('type', ('cdi:DimensionComponent', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent')))),
+    'ruleDS14@DimensionalDataStructure': ('rule', 'ruleDS14', 'violation', 'R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure.', None, ('holds', ('not', ('type', ('cdi:DataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure'))))),
+    'ruleDS14@LongDataStructure': ('rule', 'ruleDS14', 'violation', 'R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure.', None, ('holds', ('not', ('type', ('cdi:DataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure'))))),
+    'ruleDS14@WideDataStructure': ('rule', 'ruleDS14', 'violation', 'R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure.', None, ('holds', ('not', ('type', ('cdi:DataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructure'))))),
     'ruleDSConformance@Dataset': ('rule', 'ruleDSConformance', 'violation', 'A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).', None, ('holds', ('hasValue', ('path', False, (('schema:subjectOf', False), ('dcterms:conformsTo', False))), ('id', ('https://w3id.org/cdif/data_structure/2.0', 'cdif:data_structure/2.0'))))),
 }
 """The rules placed on the classes of this module, as data for the runtime interpreter (PY-06)."""
@@ -1875,7 +1896,7 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.Identifier': (
-        False,
+        True,
         True,
         True,
         {
@@ -2286,6 +2307,26 @@ CLOSED: rt.Closed = {
             'schema:additionalType': (('schema.DefinedTerm',), True, True),
             'schema:width': (('schema.QuantitativeValue',), True, False),
             'schema:height': (('schema.QuantitativeValue',), True, False),
+            'cdif:arrayBase': ((), False, True),
+            'cdif:commentPrefix': ((), False, True),
+            'cdif:delimiter': ((), False, True),
+            'cdif:escapeCharacter': ((), False, True),
+            'cdif:hasHeader': ((), False, True),
+            'cdif:headerIsCaseSensitive': ((), False, True),
+            'cdif:headerRowCount': ((), False, True),
+            'cdif:isDelimited': ((), False, True),
+            'cdif:isFixedWidth': ((), False, True),
+            'cdif:lineTerminator': ((), False, True),
+            'cdif:nullSequence': ((), False, True),
+            'cdif:quoteCharacter': ((), False, True),
+            'cdif:skipBlankRows': ((), False, True),
+            'cdif:skipDataColumns': ((), False, True),
+            'cdif:skipInitialSpace': ((), False, True),
+            'cdif:skipRows': ((), False, True),
+            'cdif:tableDirection': ((), False, True),
+            'cdif:textDirection': ((), False, True),
+            'cdif:treatConsecutiveDelimitersAsOne': ((), False, True),
+            'cdif:trim': ((), False, True),
         },
     ),
     'schema.MonetaryGrant': (

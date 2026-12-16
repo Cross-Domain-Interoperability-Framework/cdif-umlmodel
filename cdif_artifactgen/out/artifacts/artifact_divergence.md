@@ -6,7 +6,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 
 ## Result
 
-- Differences found: 628; listed in `out/divergence.csv`: 628; **unlisted: 0**.
+- Differences found: 713; listed in `out/divergence.csv`: 713; **unlisted: 0**.
 - Lines of `out/divergence.csv` (areas schema and shacl) that the artifacts do not reproduce: 0.
 - Artifacts against the composed workbook (multiplicity facts): 0 differences.
 
@@ -15,11 +15,11 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 | Area | Kind | Meaning | Lines | Listed | Unlisted |
 |---|---|---|---|---|---|
 | schema | schema.class | class of the composed profile without a node in the 1.1 JSON Schema | 79 | 79 | 0 |
-| schema | schema.extra | property in the 1.1 JSON Schema not in the composed profile | 12 | 12 | 0 |
-| schema | schema.key | JSON key changes (1.1 key -> generated key) | 181 | 181 | 0 |
-| schema | schema.missing | property of the composed profile not in the 1.1 JSON Schema | 209 | 209 | 0 |
-| schema | schema.multiplicity | required / array differs from the composed multiplicity | 110 | 110 | 0 |
-| shacl | shacl.extra | property shape for a property not in the composed profile | 3 | 3 | 0 |
+| schema | schema.extra | property in the 1.1 JSON Schema not in the composed profile | 26 | 26 | 0 |
+| schema | schema.key | JSON key changes (1.1 key -> generated key) | 187 | 187 | 0 |
+| schema | schema.missing | property of the composed profile not in the 1.1 JSON Schema | 271 | 271 | 0 |
+| schema | schema.multiplicity | required / array differs from the composed multiplicity | 112 | 112 | 0 |
+| shacl | shacl.extra | property shape for a property not in the composed profile | 4 | 4 | 0 |
 | shacl | shacl.missing | required property of the composed profile without a property shape | 14 | 14 | 0 |
 | shacl | shacl.multiplicity | sh:minCount / sh:maxCount differ from the composed multiplicity | 20 | 20 | 0 |
 
@@ -138,7 +138,7 @@ class of the composed profile without a node in the 1.1 JSON Schema.
 | cdifManifest schema:TransferAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifManifest schema:UpdateAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 
-### schema / schema.extra (12)
+### schema / schema.extra (26)
 
 property in the 1.1 JSON Schema not in the composed profile.
 
@@ -156,8 +156,22 @@ property in the 1.1 JSON Schema not in the composed profile.
 | cdifDataStructure cdif:EnumerationDomain cdif:identifier | 0..1 |  | yes | D59, D87 | dropped (Properties row 167) |
 | cdifDataStructure schema:DataDownload cdi:fingerprint | 0..1 |  | yes | D18, D52, D70 | recorded on the class row of schema:DataDownload |
 | cdifDataStructure sf:Geometry geosparql:crs | 0..1 |  | yes | D50 | dropped (Properties row 214, on sf:SimpleFeature) |
+| cdifManifest cdi:TabularTextDataSet cdif:hasPhysicalMapping | 1..* |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:commentPrefix | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:delimiter | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:header | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:headerRowCount | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:lineTerminators | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:quoteChar | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:skipBlankRows | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:skipColumns | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:skipInitialSpace | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:skipRows | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:tableDirection | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:textDirection | 0..1 |  | yes | D01 | not in the workbook |
+| cdifManifest cdi:TabularTextDataSet csvw:trim | 0..1 |  | yes | D01 | not in the workbook |
 
-### schema / schema.key (181)
+### schema / schema.key (187)
 
 JSON key changes (1.1 key -> generated key).
 
@@ -343,9 +357,15 @@ JSON key changes (1.1 key -> generated key).
 | cdifDataStructure schema:Action schema:queryInput | schema:query-input | schema:queryInput | yes | D41 |  |
 | cdifDataStructure schema:DataDownload cdif:characterSet | cdi:characterSet | cdif:characterSet | yes | D70 |  |
 | cdifDataStructure schema:DataDownload cdif:isStructuredBy | cdi:isStructuredBy | cdif:isStructuredBy | yes | D29, D30, D53, D69 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:arrayBase | cdi:arrayBase | cdif:arrayBase | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:escapeCharacter | cdi:escapeCharacter | cdif:escapeCharacter | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:headerIsCaseSensitive | cdi:headerIsCaseSensitive | cdif:headerIsCaseSensitive | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:isDelimited | cdi:isDelimited | cdif:isDelimited | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:isFixedWidth | cdi:isFixedWidth | cdif:isFixedWidth | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:treatConsecutiveDelimitersAsOne | cdi:treatConsecutiveDelimitersAsOne | cdif:treatConsecutiveDelimitersAsOne | yes | D87 |  |
 | cdifManifest schema:Action schema:queryInput | schema:query-input | schema:queryInput | yes | D41 |  |
 
-### schema / schema.missing (209)
+### schema / schema.missing (271)
 
 property of the composed profile not in the 1.1 JSON Schema.
 
@@ -518,9 +538,17 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifDataStructure schema:DataDownload schema:width |  | 0..1 | yes | D87 |  |
 | cdifDataStructure schema:DefinedTerm schema:about |  | 0..1 | yes | D87 |  |
 | cdifDataStructure schema:Place schema:sameAs |  | 0..* | yes | D87 |  |
+| cdifCodelist cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
+| cdifCodelist cdif:CatalogRecord schema:includedInDataCatalog |  | 0..1 | yes | D01 |  |
+| cdifCodelist cdif:CatalogRecord schema:maintainer |  | 0..1 | yes | D01 |  |
+| cdifCodelist cdif:CatalogRecord schema:sdDatePublished |  | 0..1 | yes | D46 |  |
 | cdifCodelist skos:ConceptScheme schema:creator |  | 0..* | yes | D35, D01, D87 |  |
 | cdifCodelist skos:ConceptScheme schema:name |  | 0..1 | yes | D87 |  |
 | cdifCodelist skos:ConceptScheme skos:altLabel |  | 0..* | yes | D25, D01 |  |
+| cdifConceptScheme cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
+| cdifConceptScheme cdif:CatalogRecord schema:includedInDataCatalog |  | 0..1 | yes | D01 |  |
+| cdifConceptScheme cdif:CatalogRecord schema:maintainer |  | 0..1 | yes | D01 |  |
+| cdifConceptScheme cdif:CatalogRecord schema:sdDatePublished |  | 0..1 | yes | D46 |  |
 | cdifConceptScheme skos:Concept skos:altLabel |  | 0..* | yes | D25, D01 |  |
 | cdifConceptScheme skos:Concept skos:broadMatch |  | 0..* | yes | D87 |  |
 | cdifConceptScheme skos:Concept skos:changeNote |  | 0..* | yes | D25, D84, D87 |  |
@@ -542,11 +570,45 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifConceptScheme skos:ConceptScheme schema:license |  | 0..* | yes | D01, D87 |  |
 | cdifConceptScheme skos:ConceptScheme schema:name |  | 0..1 | yes | D87 |  |
 | cdifConceptScheme skos:ConceptScheme schema:url |  | 0..1 | yes | D46, D01 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:commentPrefix |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:delimiter |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:hasHeader |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:headerRowCount |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:lineTerminator |  | 0..* | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:nullSequence |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:quoteCharacter |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:skipBlankRows |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:skipDataColumns |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:skipInitialSpace |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:skipRows |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:tableDirection |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:textDirection |  | 0..1 | yes | D87 |  |
+| cdifManifest cdi:TabularTextDataSet cdif:trim |  | 0..1 | yes | D87 |  |
 | cdifManifest cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
 | cdifManifest cdif:Contributor schema:agent |  | 0..1 | yes | D87 |  |
 | cdifManifest cdif:Contributor schema:participant |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:ContactPoint schema:url |  | 0..1 | yes | D87 |  |
+| cdifManifest schema:DataDownload cdif:arrayBase |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:commentPrefix |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:delimiter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:escapeCharacter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:hasHeader |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifManifest schema:DataDownload cdif:hasPhysicalMapping |  | 0..* | yes | D01 |  |
+| cdifManifest schema:DataDownload cdif:headerIsCaseSensitive |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:headerRowCount |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:isDelimited |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:isFixedWidth |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:lineTerminator |  | 0..* | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:nullSequence |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:quoteCharacter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:skipBlankRows |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:skipDataColumns |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:skipInitialSpace |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:skipRows |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:tableDirection |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:textDirection |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:treatConsecutiveDelimitersAsOne |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:DataDownload cdif:trim |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifManifest schema:DataDownload schema:about |  | 0..* | yes | D01 |  |
 | cdifManifest schema:DataDownload schema:additionalType |  | 0..* | yes | D87 |  |
 | cdifManifest schema:DataDownload schema:height |  | 0..1 | yes | D87 |  |
@@ -556,12 +618,32 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifManifest schema:Dataset schema:contentUrl |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:Dataset schema:encodingFormat |  | 0..* | yes | D87 |  |
 | cdifManifest schema:DefinedTerm schema:about |  | 0..1 | yes | D87 |  |
+| cdifManifest schema:MediaObject cdif:arrayBase |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:commentPrefix |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:delimiter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:escapeCharacter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:hasHeader |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:headerIsCaseSensitive |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:headerRowCount |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:isDelimited |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:isFixedWidth |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:lineTerminator |  | 0..* | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:nullSequence |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:quoteCharacter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:skipBlankRows |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:skipDataColumns |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:skipInitialSpace |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:skipRows |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:tableDirection |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:textDirection |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:treatConsecutiveDelimitersAsOne |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
+| cdifManifest schema:MediaObject cdif:trim |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifManifest schema:MediaObject schema:additionalType |  | 0..* | yes | D87 |  |
 | cdifManifest schema:MediaObject schema:contentSize |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:MediaObject schema:height |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:MediaObject schema:width |  | 0..1 | yes | D87 |  |
 
-### schema / schema.multiplicity (110)
+### schema / schema.multiplicity (112)
 
 required / array differs from the composed multiplicity.
 
@@ -647,11 +729,13 @@ required / array differs from the composed multiplicity.
 | cdifDataStructure spdx:Checksum spdx:algorithm | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifDataStructure spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
 | cdifDataStructure time:Instant time:inTimePosition | 0..1 | 1..1 | yes | D05 |  |
+| cdifCodelist cdif:CatalogRecord schema:about | 0..1 | 1..1 | yes | D01 |  |
 | cdifCodelist skos:ConceptScheme schema:dateModified | 1..1 | 0..1 | yes | D46, D01, D87 |  |
 | cdifCodelist skos:ConceptScheme schema:identifier | 1..1 | 0..1 | yes | D01, D87 |  |
 | cdifCodelist skos:ConceptScheme skos:definition | 0..1 | 0..* | yes | D25, D61 | array vs single value only |
 | cdifCodelist skos:ConceptScheme skos:note | 0..1 | 0..* | yes | D25, D01 | array vs single value only |
 | cdifCodelist skos:ConceptScheme skos:prefLabel | 1..1 | 1..* | yes | D25, D61 | array vs single value only |
+| cdifConceptScheme cdif:CatalogRecord schema:about | 0..1 | 1..1 | yes | D01 |  |
 | cdifConceptScheme skos:Concept skos:definition | 0..1 | 1..* | yes | D25, D61 |  |
 | cdifConceptScheme skos:Concept skos:inScheme | 0..1 | 1..* | yes | D21, D01 |  |
 | cdifConceptScheme skos:Concept skos:notation | 0..1 | 0..* | yes | D61 | array vs single value only |
@@ -678,7 +762,7 @@ required / array differs from the composed multiplicity.
 | cdifManifest spdx:Checksum spdx:algorithm | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifManifest spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
 
-### shacl / shacl.extra (3)
+### shacl / shacl.extra (4)
 
 property shape for a property not in the composed profile.
 
@@ -687,6 +771,7 @@ property shape for a property not in the composed profile.
 | cdifDataDescription cdif:EnumerationDomain cdif:identifier | 0..* |  | yes | D59, D87 | dropped (Properties row 167) |
 | cdifDataStructure cdi:RepresentedVariable cdif:isDefinedBy_Concept | 0..* |  | yes | D01 | not in the workbook |
 | cdifDataStructure cdif:EnumerationDomain cdif:identifier | 0..* |  | yes | D59, D87 | dropped (Properties row 167) |
+| cdifManifest cdi:TabularTextDataSet cdif:hasPhysicalMapping | 1..* |  | yes | D01 | not in the workbook |
 
 ### shacl / shacl.missing (14)
 

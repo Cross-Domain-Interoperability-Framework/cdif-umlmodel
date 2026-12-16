@@ -31,6 +31,34 @@ XsdDateTime = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?(
 XsdGYear = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
 XsdGYearMonth = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
 
+class CdifCatalogRecord(rt.CdifNode):
+    """This is the class used to provide information about the metadata record itself.
+    
+    Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]
+    """
+
+    CLASS: ClassVar[str] = 'cdif:CatalogRecord'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
+    IDENTITY: ClassVar[str] = 'required'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
+    additionalType: Union[rt.IdRef, Annotated[List[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='schema:additionalType', description='Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
+    about: rt.IdRef = Field(alias='schema:about', description='Source definition: The subject matter of an object. [schema.org: https://schema.org/about]')
+    conformsTo: Union[rt.IdRef, Annotated[List[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='dcterms:conformsTo', description="Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.\n\nSource definition: An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]")
+    description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
+    maintainer: Optional[Union[SchemaPerson, rt.IdRef, SchemaOrganization]] = Field(None, alias='schema:maintainer', description='Source definition: A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on "upstream" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]')
+    sdDatePublished: Optional[XsdDate] = Field(None, alias='schema:sdDatePublished', description='Source definition: Indicates the date on which the current structured data was generated / published. Typically used alongside sdPublisher. [schema.org: https://schema.org/sdDatePublished]')
+    includedInDataCatalog: Optional[SchemaDataCatalog] = Field(None, alias='schema:includedInDataCatalog', description='Source definition: A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]')
+
+    @model_validator(mode='after')
+    def _rule_R_CS_06(self):
+        """[violation] R-CS-06: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI), as R-CORE-11."""
+        n = rt.raw(self)
+        if not (rt.some(rt.get(n, 'schema:additionalType'), lambda v1: rt.has_value(v1, ('dcat:CatalogRecord', 'http://www.w3.org/ns/dcat#CatalogRecord')))):
+            rt.report('R-CS-06', 'violation', 'R-CS-06: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI), as R-CORE-11.')
+        return self
+
+
 class SkosConcept(rt.CdifNode):
     """SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.
     
@@ -99,7 +127,7 @@ class SkosConceptScheme(rt.CdifNode):
     license: Optional[Union[Union[CdifLabeledLink, rt.IdRef, NonEmpty], Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='schema:license', description='Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]\n\nProfile note (cdifConceptScheme): License for the concept scheme. Takes precedence over dcterms:license.')
     conditionsOfAccess: Optional[Union[Union[CdifLabeledLink, rt.IdRef, NonEmpty], Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='schema:conditionsOfAccess', description='Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
     url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description="Source definition: URL of the item. [schema.org: https://schema.org/url]\n\nProfile note (cdifConceptScheme): Web location of a page describing the concept scheme. Default: 'missing'.")
-    creator: Optional[Annotated[rt.ListOf[Union[SchemaPerson, rt.IdRef, SchemaOrganization]], AfterValidator(rt.list_len(0, None))]] = Field(None, alias='schema:creator', description='Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
+    creator: Optional[Union[Annotated[rt.ListOf[Union[SchemaPerson, rt.IdRef, SchemaOrganization]], AfterValidator(rt.list_len(1, None))], Annotated[List[Union[SchemaPerson, rt.IdRef, SchemaOrganization]], Field(min_length=1), AfterValidator(rt.unique)]]] = Field(None, alias='schema:creator', description='Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
     definition: Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='skos:definition', description='Formal definition of this concept.\n\nSource definition: A statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]')
     altLabel: Optional[Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='skos:altLabel', description='Alternative labels.\n\nSource definition: An alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')
     note: Optional[Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='skos:note', description='General note.\n\nSource definition: A general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]')
@@ -173,20 +201,12 @@ class SkosConceptScheme(rt.CdifNode):
         return self
 
 
-class CdifCatalogRecord(rt.CdifNode):
-    """cdif:CatalogRecord: not selected by cdifConceptScheme. Only its Type values and identity are checked here (A3)."""
-
-    CLASS: ClassVar[str] = 'cdif:CatalogRecord'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
-    IDENTITY: ClassVar[str] = 'required'
-
-
 class CdifIdentifier(rt.CdifNode):
     """cdif:Identifier: not selected by cdifConceptScheme. Only its Type values and identity are checked here (A3)."""
 
     CLASS: ClassVar[str] = 'cdif:Identifier'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValue',)
-    IDENTITY: ClassVar[str] = 'forbidden'
+    IDENTITY: ClassVar[str] = 'optional'
 
 
 class CdifLabeledLink(rt.CdifNode):
@@ -194,6 +214,14 @@ class CdifLabeledLink(rt.CdifNode):
 
     CLASS: ClassVar[str] = 'cdif:LabeledLink'
     TYPE_VALUES: ClassVar[tuple] = ('schema:CreativeWork',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class SchemaDataCatalog(rt.CdifNode):
+    """schema:DataCatalog: not selected by cdifConceptScheme. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'schema:DataCatalog'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:DataCatalog',)
     IDENTITY: ClassVar[str] = 'optional'
 
 
@@ -213,7 +241,7 @@ class SchemaPerson(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
 
 
-_MODELS = [SkosConcept, SkosConceptScheme, CdifCatalogRecord, CdifIdentifier, CdifLabeledLink, SchemaOrganization, SchemaPerson]
+_MODELS = [CdifCatalogRecord, SkosConcept, SkosConceptScheme, CdifIdentifier, CdifLabeledLink, SchemaDataCatalog, SchemaOrganization, SchemaPerson]
 for _m in _MODELS:
     _m.model_rebuild()
 

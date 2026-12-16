@@ -541,7 +541,7 @@ class Identifier(rt.Node):
     """
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PropertyValue', 'http://schema.org/PropertyValue')))] = Field(alias='@type')
-    id: rt.Forbidden = Field(default=None, alias='@id')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     property_id: _V29 | None = Field(default=None, alias='schema:propertyID', description='A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
     value: rt.Str | None = Field(default=None, alias='schema:value', description="The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
     url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
@@ -937,7 +937,7 @@ class Dataset(rt.Node):
     related_link: Annotated[list[LinkRole], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:relatedLink', description='A link related to this web page, for example to other related web pages. [schema.org: https://schema.org/relatedLink]')
     publishing_principles: Annotated[list[_V40], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:publishingPrinciples', description='The publishingPrinciples property indicates (typically via URL) a document describing the editorial principles of an Organization (or individual, e.g. a Person writing a blog) that relate to their activities as a publisher, e.g. ethics or diversity policies. When applied to a CreativeWork (e.g. NewsArticle) the principles are those of the party primarily responsible for the creation of the CreativeWork. While such policies are most typically expressed in natural language, sometimes related information (e.g. indicating a funder) can be expressed using schema.org terminology. [schema.org: https://schema.org/publishingPrinciples]')
     keywords: Annotated[list[_V26], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:keywords', description='Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]')
-    creator: rt.ListValue[_V25] | None = Field(default=None, alias='schema:creator', description='The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
+    creator: Annotated[rt.ListValue[_V25], AfterValidator(rt.list_len(1, None))] | Annotated[list[_V25], Field(min_length=1), AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:creator', description='The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
     contributor: Annotated[list[_V43], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:contributor', description='A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]')
     publisher: _V25 | None = Field(default=None, alias='schema:publisher', description='The publisher of the article in question. [schema.org: https://schema.org/publisher]')
     provider: Annotated[list[_V25], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:provider', description='The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]')
@@ -1969,7 +1969,7 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.Identifier': (
-        False,
+        True,
         True,
         True,
         {
@@ -2380,6 +2380,26 @@ CLOSED: rt.Closed = {
             'schema:additionalType': (('schema.DefinedTerm',), True, True),
             'schema:width': (('schema.QuantitativeValue',), True, False),
             'schema:height': (('schema.QuantitativeValue',), True, False),
+            'cdif:arrayBase': ((), False, True),
+            'cdif:commentPrefix': ((), False, True),
+            'cdif:delimiter': ((), False, True),
+            'cdif:escapeCharacter': ((), False, True),
+            'cdif:hasHeader': ((), False, True),
+            'cdif:headerIsCaseSensitive': ((), False, True),
+            'cdif:headerRowCount': ((), False, True),
+            'cdif:isDelimited': ((), False, True),
+            'cdif:isFixedWidth': ((), False, True),
+            'cdif:lineTerminator': ((), False, True),
+            'cdif:nullSequence': ((), False, True),
+            'cdif:quoteCharacter': ((), False, True),
+            'cdif:skipBlankRows': ((), False, True),
+            'cdif:skipDataColumns': ((), False, True),
+            'cdif:skipInitialSpace': ((), False, True),
+            'cdif:skipRows': ((), False, True),
+            'cdif:tableDirection': ((), False, True),
+            'cdif:textDirection': ((), False, True),
+            'cdif:treatConsecutiveDelimitersAsOne': ((), False, True),
+            'cdif:trim': ((), False, True),
         },
     ),
     'schema.MonetaryGrant': (

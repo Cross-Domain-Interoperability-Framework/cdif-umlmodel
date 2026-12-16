@@ -1,3 +1,4 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -12,6 +13,89 @@
     a owl:Ontology ;
     rdfs:label "CDIF Codelist 2.0 - profile shapes" ;
     rdfs:comment "Shapes graph of cdifCodelist (https://w3id.org/cdif/codelist/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/codelist/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+
+shp:cdif_CatalogRecord
+    a sh:NodeShape ;
+    rdfs:label "cdif:CatalogRecord" ;
+    sh:description """This is the class used to provide information about the metadata record itself.
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] ,
+        [
+        sh:path schema:additionalType ;
+        sh:name "schema:additionalType" ;
+        sh:description "Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href=\"https://schema.org/docs/styleguide.html\">style guide</a>. [schema.org: https://schema.org/additionalType]" ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path dcterms:conformsTo ;
+        sh:name "dcterms:conformsTo" ;
+        sh:description """Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.
+
+Source definition: An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]""" ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:maintainer ;
+        sh:name "schema:maintainer" ;
+        sh:description "Source definition: A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on \"upstream\" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:sdDatePublished ;
+        sh:name "schema:sdDatePublished" ;
+        sh:description "Source definition: Indicates the date on which the current structured data was generated / published. Typically used alongside sdPublisher. [schema.org: https://schema.org/sdDatePublished]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:date
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:includedInDataCatalog ;
+        sh:name "schema:includedInDataCatalog" ;
+        sh:description "Source definition: A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]" ;
+        sh:maxCount 1 ;
+        sh:node shp:schema_DataCatalog-stub
+    ] .
 
 shp:skos_Concept
     a sh:NodeShape ;
@@ -390,7 +474,29 @@ Source definition: Relates, by convention, a concept scheme to a concept which i
         sh:path schema:creator ;
         sh:name "schema:creator" ;
         sh:description "Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ;
-        sh:maxCount 1
+        sh:or ( [
+                sh:property [
+                    sh:path rdf:first ;
+                    sh:minCount 1
+                ]
+            ] [
+                sh:or ( [
+                        sh:or ( [
+                                sh:node shp:schema_Person-stub
+                            ] [
+                                sh:nodeKind sh:IRI
+                            ] )
+                    ] [
+                        sh:or ( [
+                                sh:node shp:schema_Organization-stub
+                            ] [
+                                sh:nodeKind sh:IRI
+                            ] )
+                    ] )
+            ] ) ;
+        sh:not [
+            sh:hasValue rdf:nil
+        ]
     ] ,
         [
         sh:path ( schema:creator [
@@ -455,7 +561,7 @@ Source definition: A general note, for any purpose. [SKOS 2009: http://www.w3.or
         sh:name "schema:subjectOf" ;
         sh:description "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]" ;
         sh:maxCount 1 ;
-        sh:node shp:cdif_CatalogRecord-stub
+        sh:node shp:cdif_CatalogRecord
     ] ,
         [
         sh:path schema:name ;
@@ -627,21 +733,31 @@ shp:rule-recCLConceptDefinition-skos_Concept
             ]
         ] ) .
 
-shp:cdif_CatalogRecord-stub
+shp:rule-R-CL-06-cdif_CatalogRecord
     a sh:NodeShape ;
-    rdfs:label "cdif:CatalogRecord (not selected)" ;
-    sh:description "cdif:CatalogRecord: not selected by cdifCodelist. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:IRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue schema:Dataset
-    ] .
+    rdfs:label "R-CL-06 on cdif:CatalogRecord" ;
+    sh:message "R-CL-06: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI), as R-CORE-11." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:subjectOf ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Dataset
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] ) .
 
 shp:cdif_Identifier-stub
     a sh:NodeShape ;
     rdfs:label "cdif:Identifier (not selected)" ;
     sh:description "cdif:Identifier: not selected by cdifCodelist. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:BlankNode ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:PropertyValue
@@ -655,6 +771,16 @@ shp:cdif_LabeledLink-stub
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:CreativeWork
+    ] .
+
+shp:schema_DataCatalog-stub
+    a sh:NodeShape ;
+    rdfs:label "schema:DataCatalog (not selected)" ;
+    sh:description "schema:DataCatalog: not selected by cdifCodelist. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DataCatalog
     ] .
 
 shp:schema_Organization-stub

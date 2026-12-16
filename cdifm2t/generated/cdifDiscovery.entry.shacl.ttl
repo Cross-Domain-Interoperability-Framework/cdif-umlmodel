@@ -69,7 +69,7 @@
 
 <https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DescriptorValueDomain> a sh:NodeShape ;
     sh:targetClass cdi:DescriptorValueDomain ;
-    sh:property [ sh:path cdif:takesValuesFrom ] ;
+    sh:property [ sh:path cdif:takesValuesFrom ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> ] ) ] ;
     sh:property [ sh:path ( cdif:takesValuesFrom [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node <https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> ] ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
@@ -660,6 +660,26 @@
     sh:property [ sh:path schema:additionalType ] ;
     sh:property [ sh:path schema:width ] ;
     sh:property [ sh:path schema:height ] ;
+    sh:property [ sh:path cdif:arrayBase ] ;
+    sh:property [ sh:path cdif:commentPrefix ] ;
+    sh:property [ sh:path cdif:delimiter ] ;
+    sh:property [ sh:path cdif:escapeCharacter ] ;
+    sh:property [ sh:path cdif:hasHeader ] ;
+    sh:property [ sh:path cdif:headerIsCaseSensitive ] ;
+    sh:property [ sh:path cdif:headerRowCount ] ;
+    sh:property [ sh:path cdif:isDelimited ] ;
+    sh:property [ sh:path cdif:isFixedWidth ] ;
+    sh:property [ sh:path cdif:lineTerminator ] ;
+    sh:property [ sh:path cdif:nullSequence ] ;
+    sh:property [ sh:path cdif:quoteCharacter ] ;
+    sh:property [ sh:path cdif:skipBlankRows ] ;
+    sh:property [ sh:path cdif:skipDataColumns ] ;
+    sh:property [ sh:path cdif:skipInitialSpace ] ;
+    sh:property [ sh:path cdif:skipRows ] ;
+    sh:property [ sh:path cdif:tableDirection ] ;
+    sh:property [ sh:path cdif:textDirection ] ;
+    sh:property [ sh:path cdif:treatConsecutiveDelimitersAsOne ] ;
+    sh:property [ sh:path cdif:trim ] ;
     sh:closed true ;
     sh:ignoredProperties ( rdf:type ) .
 

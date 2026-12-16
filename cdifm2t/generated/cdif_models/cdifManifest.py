@@ -9,7 +9,7 @@ Validate a record with `validate_entry(record)`, which also checks the profiles 
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Annotated, Any, Self
+from typing import Annotated, Any, Literal, Self
 
 from pydantic import AfterValidator, Discriminator, Field, Tag, TypeAdapter, ValidationInfo, model_validator
 
@@ -35,6 +35,15 @@ PREFIXES: dict[str, str] = {
     'time': 'http://www.w3.org/2006/time#',
     'xsd': 'http://www.w3.org/2001/XMLSchema#',
 }
+
+TableDirection = Literal['Auto', 'Ltr', 'Rtl']
+"""Closed value set: Auto, Ltr, Rtl."""
+
+TextDirection = Literal['Auto', 'Inherit', 'Ltr', 'Rtl']
+"""Closed value set: Auto, Inherit, Ltr, Rtl."""
+
+Trim = Literal['Both', 'End', 'Neither', 'Start']
+"""Closed value set: Both, End, Neither, Start."""
 
 anyURI = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$'))]
 """An Internationalized Resource Identifier reference (absolute or relative, possibly with a fragment); lexically any finite sequence of XML characters (section 3.3.17). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#anyURI]"""
@@ -348,6 +357,65 @@ class SubstantiveValueDomain(ValueDomain):
     takes_values_from: rt.Route[_V20] | None = Field(default=None, alias='cdif:takesValuesFrom')
     is_described_by: rt.Route[_V21] | None = Field(default=None, alias='cdif:isDescribedBy')
 
+class TabularTextDataSet(rt.Node):
+    """cdi:TabularTextDataSet (Type values: cdi:TabularTextDataSet)
+
+    Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]
+    """
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:TabularTextDataSet', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
+    array_base: rt.Int = Field(default=1, alias='cdif:arrayBase', description='The starting value for the numbering of cells, rows, columns, etc. when they constitute an ordered sequence (an array). Note that in DDI, this is typically either 0 or 1. In related W3C work (Model for Tabular Data and Metadata on the Web), they appear to standardize on 1 (see https://www.w3.org/TR/tabular-data-model/ 4.3 [Columns] and 4.4 [Rows]: "number - the position of the column amongst the columns for the associated table, starting from 1.") [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-arrayBase]')
+    comment_prefix: rt.Str | None = Field(default=None, alias='cdif:commentPrefix', description='A string used to indicate that an input line is a comment, a string which precedes a comment in the data file. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect commentPrefix: \'An atomic property that sets the comment prefix flag to the single provided value, which MUST be a string. The default is "#".\' [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-commentPrefix]')
+    delimiter: rt.Str | None = Field(default=None, alias='cdif:delimiter', description='The Delimiting character in the data. Must be used if isDelimited is True. "The separator between cells, set by the delimiter property of a dialect description. The default is ,. See the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-data-model/#encoding). From the "CSV Dialect" specification (https://specs.frictionlessdata.io/csv-dialect/#specification): "delimiter: specifies a one-character string to use as the field separator. Default = ,." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-delimiter]')
+    escape_character: rt.Str | None = Field(default=None, alias='cdif:escapeCharacter', description='"The string that is used to escape the quote character within escaped cells, or null" see https://www.w3.org/TR/tabular-data-model/#encoding. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect "doubleQuote: A boolean atomic property that, if true, sets the escape character flag to ". If false, to \\. The default is true." From http://specs.frictionlessdata.io/csv-dialect/ "doubleQuote: controls the handling of quotes inside fields. If true, two consecutive quotes should be interpreted as one. Default = true". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-escapeCharacter]')
+    has_header: rt.Bool = Field(default=True, alias='cdif:hasHeader', description='True if the file contains a header containing column names. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect "header: A boolean atomic property that, if true, sets the header row count flag to 1, and if false to 0, unless headerRowCount is provided, in which case the value provided for the header property is ignored. The default is true." From http://specs.frictionlessdata.io/csv-dialect/ "header: indicates whether the file includes a header row. If true the first row in the file is a header row, not data. Default = true". [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-hasHeader]')
+    header_is_case_sensitive: rt.Bool = Field(default=False, alias='cdif:headerIsCaseSensitive', description='If True, the case of the labels in the header is significant. From the "CSV Dialect" specification (http://specs.frictionlessdata.io/csv-dialect/): "caseSensitiveHeader: indicates that case in the header is meaningful. For example, columns CAT and Cat should not be equated. Default = false." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerIsCaseSensitive]')
+    header_row_count: rt.Int = Field(default=1, alias='cdif:headerRowCount', description='The number of lines in the header From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect "headerRowCount: A numeric atomic property that sets the header row count flag to the single provided value, which MUST be a non-negative integer. The default is 1." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-headerRowCount]')
+    is_delimited: rt.Bool = Field(default=True, alias='cdif:isDelimited', description='Indicates whether the data are in a delimited format. If "true," the format is delimited, and the isFixedWidth property must be set to "false." If not set to "true," the property isFixedWitdh must be set to "true." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isDelimited]')
+    is_fixed_width: rt.Bool = Field(default=False, alias='cdif:isFixedWidth', description='Set to true if the file is fixed-width. If true, isDelimited must be set to false. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-isFixedWidth]')
+    line_terminator: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:lineTerminator', description='The strings that can be used at the end of a row, set by the lineTerminators property of a dialect description. The default is [CRLF, LF]. See the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-data-model/#encoding) 5.9 Dialect "lineTerminators: An atomic property that sets the line terminators flag to either an array containing the single provided string value, or the provided array. The default is [\'rn\', \'n\']." Also, from the "CSV Dialect" specification (http://specs.frictionlessdata.io/csv-dialect/): "lineTerminator: specifies the character sequence which should terminate rows. Default = rn." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-lineTerminator]')
+    null_sequence: rt.Str | None = Field(default=None, alias='cdif:nullSequence', description='character string that flags a null value for this variable. type: string\n\nA string indicating a null value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 4.3: "null: the string or strings which cause the value of cells having string value matching any of these values to be null." From the same source, Inherited 5.7: "null: An atomic property giving the string or strings used for null values within the data. If the string value of the cell is equal to any one of these values, the cell value is null. See Parsing Cells in [tabular-data-model] for more details. If not specified, the default for the null property is the empty string \'\'. The value of this property becomes the null annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-nullSequence]')
+    quote_character: rt.Str = Field(default='"', alias='cdif:quoteCharacter', description='"The string that is used around escaped cells, or null, set by the quoteChar property of a dialect description. The default is ".". See W3C Recommendation "Model for Tabular Data and Metadata on the Web", https://www.w3.org/TR/tabular-data-model/#parsing. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "quoteChar: An atomic property that sets the quote character flag to the single provided value, which MUST be a string or null. If the value is null, the escape character flag is also set to null. The default is \'"\'." From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): "quoteChar: specifies a one-character string to use as the quoting character. Default = "." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-quoteCharacter]')
+    skip_blank_rows: rt.Bool = Field(default=False, alias='cdif:skipBlankRows', description='If the value is True, blank rows are ignored. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipBlankRows: A boolean atomic property that sets the skip blank rows flag to the single provided boolean value. The default is false." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipBlankRows]')
+    skip_data_columns: rt.Int = Field(default=0, alias='cdif:skipDataColumns', description='The number of columns to skip at the beginning of the row. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipColumns: A numeric atomic property that sets the skip columns flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0." A value other than 0 will mean that the source numbers of columns will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipDataColumns]')
+    skip_initial_space: rt.Bool | None = Field(default=None, alias='cdif:skipInitialSpace', description='If the value is True, skip whitespace at the beginning of a line or following a delimiter. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipInitialSpace: A boolean atomic property that, if true, sets the trim flag to \'start\' and if false, to false. If the trim property is provided, the skipInitialSpace property is ignored. The default is false." From the CSV Dialect specification (http://specs.frictionlessdata.io/csv-dialect/): "skipInitialSpace: specifies how to interpret whitespace which immediately follows a delimiter; if false, it means that whitespace immediately after a delimiter should be treated as part of the following field. Default = true." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipInitialSpace]')
+    skip_rows: rt.Int = Field(default=0, alias='cdif:skipRows', description='Number of input rows to skip preceding the header or data. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "skipRows: A numeric atomic property that sets the skip rows flag to the single provided numeric value, which MUST be a non-negative integer. The default is 0." A value greater than 0 will mean that the source numbers of rows will be different from their numbers. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-skipRows]')
+    table_direction: TableDirection | None = Field(default=None, alias='cdif:tableDirection', description='Indicates the direction in which columns are arranged in each row. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.3.2: "tableDirection: An atomic property that MUST have a single string value that is one of \'rtl\', \'ltr\', or \'auto\'. Indicates whether the tables in the group should be displayed with the first column on the right, on the left, or based on the first character in the table that has a specific direction. The value of this property becomes the value of the table direction annotation for all the tables in the table group. See Bidirectional Tables in [tabular-data-model] for details. The default value for this property is \'auto\'." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-tableDirection]')
+    text_direction: TextDirection | None = Field(default=None, alias='cdif:textDirection', description='Indicates the reading order of text within cells. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "textDirection: An atomic property that MUST have a single string value that is one of \'ltr\', \'rtl\', \'auto\' or \'inherit\' (the default). Indicates whether the text within cells should be displayed as left-to-right text (ltr), as right-to-left text (rtl), according to the content of the cell (auto) or in the direction inherited from the table direction annotation of the table. The value of this property determines the text direction annotation for the column, and the text direction annotation for the cells within that column: if the value is inherit then the value of the text direction annotation is the value of the table direction annotation on the table, otherwise it is the value of this property. See Bidirectional Tables in [tabular-data-model] for details." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-textDirection]')
+    treat_consecutive_delimiters_as_one: rt.Bool = Field(default=False, alias='cdif:treatConsecutiveDelimitersAsOne', description='If the value is True, consecutive (adjacent) delimiters are treated as a single delimiter; if the value is False consecutive (adjacent) delimiters indicate a missing value. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-treatConsecutiveDelimitersAsOne]')
+    trim: Trim | None = Field(default=None, alias='cdif:trim', description='Specifies which spaces to remove from a data value (start, end, both, neither) From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.9 Dialect: "trim: An atomic property that, if the boolean true, sets the trim flag to true and if the boolean false to false. If the value provided is a string, sets the trim flag to the provided value, which MUST be one of \'true\', \'false\', \'start\', or \'end\'. The default is true." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-trim]')
+
+    @model_validator(mode='after')
+    def _range_tabular_text_data_set_array_base(self, info: ValidationInfo) -> Self:
+        """rangeTabularTextDataSetArrayBase (violation): appliesTo=cdi:TabularTextDataSet; kind=consistency; severity=violation; then=every value of cdif:arrayBase is at least 0"""
+        rt.check(self, info, RULES['rangeTabularTextDataSetArrayBase@TabularTextDataSet'])
+        return self
+
+    @model_validator(mode='after')
+    def _range_tabular_text_data_set_header_row_count(self, info: ValidationInfo) -> Self:
+        """rangeTabularTextDataSetHeaderRowCount (violation): appliesTo=cdi:TabularTextDataSet; kind=consistency; severity=violation; then=every value of cdif:headerRowCount is at least 0"""
+        rt.check(self, info, RULES['rangeTabularTextDataSetHeaderRowCount@TabularTextDataSet'])
+        return self
+
+    @model_validator(mode='after')
+    def _range_tabular_text_data_set_skip_data_columns(self, info: ValidationInfo) -> Self:
+        """rangeTabularTextDataSetSkipDataColumns (violation): appliesTo=cdi:TabularTextDataSet; kind=consistency; severity=violation; then=every value of cdif:skipDataColumns is at least 0"""
+        rt.check(self, info, RULES['rangeTabularTextDataSetSkipDataColumns@TabularTextDataSet'])
+        return self
+
+    @model_validator(mode='after')
+    def _range_tabular_text_data_set_skip_rows(self, info: ValidationInfo) -> Self:
+        """rangeTabularTextDataSetSkipRows (violation): appliesTo=cdi:TabularTextDataSet; kind=consistency; severity=violation; then=every value of cdif:skipRows is at least 0"""
+        rt.check(self, info, RULES['rangeTabularTextDataSetSkipRows@TabularTextDataSet'])
+        return self
+
+    @model_validator(mode='after')
+    def _rule_mf03(self, info: ValidationInfo) -> Self:
+        """ruleMF03 (violation): profile=cdifManifest; appliesTo=cdi:TabularTextDataSet; kind=consistency; severity=violation; then=((cdif:isDelimited has value true and not (cdif:isFixedWidth has value true)) or (cdif:isFixedWidth has value true and not (cdif:isDelimited has value true)))"""
+        rt.check(self, info, RULES['ruleMF03@TabularTextDataSet'])
+        return self
+
 class UnitType(rt.Node):
     """cdi:UnitType (Type values: cdi:UnitType)
 
@@ -496,7 +564,7 @@ class Identifier(rt.Node):
     """
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PropertyValue', 'http://schema.org/PropertyValue')))] = Field(alias='@type')
-    id: rt.Forbidden = Field(default=None, alias='@id')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
 class LabeledLink(rt.Node):
     """cdif:LabeledLink (Type values: schema:CreativeWork)
@@ -809,6 +877,12 @@ class DataDownload(rt.Node):
     provider: rt.Route[_V25] | None = Field(default=None, alias='schema:provider')
 
     @model_validator(mode='after')
+    def _co_type_tabular_text_data_set(self, info: ValidationInfo) -> Self:
+        """Co-type (IS 6): a node typed cdi:TabularTextDataSet is also a TabularTextDataSet."""
+        rt.co_type(self, info, TabularTextDataSet, ('cdi:TabularTextDataSet', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet'))
+        return self
+
+    @model_validator(mode='after')
     def _rec_mf_data_download_has_physical_mapping(self, info: ValidationInfo) -> Self:
         """recMFDataDownloadHasPhysicalMapping (warning): profile=cdifManifest; appliesTo=schema:DataDownload; kind=consistency; severity=warning; then=cdif:hasPhysicalMapping present"""
         rt.check(self, info, RULES['recMFDataDownloadHasPhysicalMapping@DataDownload'])
@@ -993,6 +1067,12 @@ class MediaObject(rt.Node):
     additional_type: Annotated[list[_V36], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
     width: QuantitativeValue | None = Field(default=None, alias='schema:width', description='The width of the item. [schema.org: https://schema.org/width]')
     height: QuantitativeValue | None = Field(default=None, alias='schema:height', description='The height of the item. [schema.org: https://schema.org/height]')
+
+    @model_validator(mode='after')
+    def _co_type_tabular_text_data_set(self, info: ValidationInfo) -> Self:
+        """Co-type (IS 6): a node typed cdi:TabularTextDataSet is also a TabularTextDataSet."""
+        rt.co_type(self, info, TabularTextDataSet, ('cdi:TabularTextDataSet', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet'))
+        return self
 
 class MonetaryGrant(rt.Node):
     """schema:MonetaryGrant (Type values: schema:MonetaryGrant)
@@ -1382,11 +1462,16 @@ RULES: dict[str, tuple[Any, ...]] = {
     'rangePhysicalMappingMinimumLength@LocatorMapping': ('rule', 'rangePhysicalMappingMinimumLength', 'violation', 'Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:minimumLength', False),)), None, ('atLeast', 0))),
     'rangePhysicalMappingMinimumLength@PhysicalMapping': ('rule', 'rangePhysicalMappingMinimumLength', 'violation', 'Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:minimumLength', False),)), None, ('atLeast', 0))),
     'rangePhysicalMappingMinimumLength@TextMapping': ('rule', 'rangePhysicalMappingMinimumLength', 'violation', 'Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:minimumLength', False),)), None, ('atLeast', 0))),
+    'rangeTabularTextDataSetArrayBase@TabularTextDataSet': ('rule', 'rangeTabularTextDataSetArrayBase', 'violation', 'Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:arrayBase', False),)), None, ('atLeast', 0))),
+    'rangeTabularTextDataSetHeaderRowCount@TabularTextDataSet': ('rule', 'rangeTabularTextDataSetHeaderRowCount', 'violation', 'Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:headerRowCount', False),)), None, ('atLeast', 0))),
+    'rangeTabularTextDataSetSkipDataColumns@TabularTextDataSet': ('rule', 'rangeTabularTextDataSetSkipDataColumns', 'violation', 'Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:skipDataColumns', False),)), None, ('atLeast', 0))),
+    'rangeTabularTextDataSetSkipRows@TabularTextDataSet': ('rule', 'rangeTabularTextDataSetSkipRows', 'violation', 'Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:skipRows', False),)), None, ('atLeast', 0))),
     'rangeTextMappingLength@TextMapping': ('rule', 'rangeTextMappingLength', 'violation', 'Every value of cdif:length on cdif:TextMapping must be at least 0 (D66).', None, ('values', ('path', False, (('cdif:length', False),)), None, ('atLeast', 0))),
     'recMFDataDownloadHasPhysicalMapping@DataDownload': ('rule', 'recMFDataDownloadHasPhysicalMapping', 'warning', 'cdif:hasPhysicalMapping is recommended on schema:DataDownload in cdifManifest: a record without it gets a warning (D56).', None, ('holds', ('present', ('path', False, (('cdif:hasPhysicalMapping', False),))))),
     'recMFDatasetDistribution@Dataset': ('rule', 'recMFDatasetDistribution', 'warning', 'schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56).', None, ('holds', ('present', ('path', False, (('schema:distribution', False),))))),
     'ruleMF01@DataDownload': ('rule', 'ruleMF01', 'violation', 'R-MF-01: A bundle distribution lists its member files.', ('type', ('schema:Collection', 'http://schema.org/Collection')), ('cardinality', (('path', False, (('schema:hasPart', False),)),), 1, None)),
     'ruleMF02@DataDownload': ('rule', 'ruleMF02', 'violation', 'R-MF-02: A file inside an archive is a MediaObject and not independently retrievable.', None, ('items', 'every', ('path', False, (('schema:hasPart', False),)), ('and', ('type', ('schema:MediaObject', 'http://schema.org/MediaObject')), ('not', ('type', ('schema:DataDownload', 'http://schema.org/DataDownload')))))),
+    'ruleMF03@TabularTextDataSet': ('rule', 'ruleMF03', 'violation', 'R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD-14.', None, ('holds', ('or', ('and', ('hasValue', ('path', False, (('cdif:isDelimited', False),)), ('lit', True)), ('not', ('hasValue', ('path', False, (('cdif:isFixedWidth', False),)), ('lit', True)))), ('and', ('hasValue', ('path', False, (('cdif:isFixedWidth', False),)), ('lit', True)), ('not', ('hasValue', ('path', False, (('cdif:isDelimited', False),)), ('lit', True))))))),
     'ruleMFConformance@Dataset': ('rule', 'ruleMFConformance', 'violation', 'A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).', None, ('holds', ('hasValue', ('path', False, (('schema:subjectOf', False), ('dcterms:conformsTo', False))), ('id', ('https://w3id.org/cdif/manifest/2.0', 'cdif:manifest/2.0'))))),
 }
 """The rules placed on the classes of this module, as data for the runtime interpreter (PY-06)."""
@@ -1768,7 +1853,7 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.Identifier': (
-        False,
+        True,
         True,
         True,
         {
@@ -2179,6 +2264,26 @@ CLOSED: rt.Closed = {
             'schema:additionalType': (('schema.DefinedTerm',), True, True),
             'schema:width': (('schema.QuantitativeValue',), True, False),
             'schema:height': (('schema.QuantitativeValue',), True, False),
+            'cdif:arrayBase': ((), False, True),
+            'cdif:commentPrefix': ((), False, True),
+            'cdif:delimiter': ((), False, True),
+            'cdif:escapeCharacter': ((), False, True),
+            'cdif:hasHeader': ((), False, True),
+            'cdif:headerIsCaseSensitive': ((), False, True),
+            'cdif:headerRowCount': ((), False, True),
+            'cdif:isDelimited': ((), False, True),
+            'cdif:isFixedWidth': ((), False, True),
+            'cdif:lineTerminator': ((), False, True),
+            'cdif:nullSequence': ((), False, True),
+            'cdif:quoteCharacter': ((), False, True),
+            'cdif:skipBlankRows': ((), False, True),
+            'cdif:skipDataColumns': ((), False, True),
+            'cdif:skipInitialSpace': ((), False, True),
+            'cdif:skipRows': ((), False, True),
+            'cdif:tableDirection': ((), False, True),
+            'cdif:textDirection': ((), False, True),
+            'cdif:treatConsecutiveDelimitersAsOne': ((), False, True),
+            'cdif:trim': ((), False, True),
         },
     ),
     'schema.MonetaryGrant': (
@@ -2489,5 +2594,5 @@ def validate(data: str | bytes | Mapping[str, Any]) -> Root:
     return result
 
 
-for _model in (DataStructureComponent, AttributeComponent, CategoryStatistics, ComponentPosition, DescriptorValueDomain, DescriptorVariable, DimensionComponent, DimensionGroup, DataStructure, DimensionalDataStructure, IdentifierComponent, InstanceVariable, LongDataStructure, MeasureComponent, RepresentedVariable, ValueDomain, SentinelValueDomain, Statistic, Statistics, StatisticsCollection, SubstantiveValueDomain, UnitType, ValueAndConceptDescription, VariableDescriptorComponent, VariableValueComponent, WideDataStructure, ActionEntryPoint, CatalogRecord, Contributor, DescriptorValueEntry, EnumerationDomain, ForeignKey, Identifier, LabeledLink, LinkEntryPoint, LocatorMapping, PhysicalMapping, PrimaryKey, TextMapping, VariableMeasured, Role, QualityMeasurement, Activity, Action, AssessAction, ConsumeAction, ContactPoint, ControlAction, CreateAction, CreativeWork, DataCatalog, DataDownload, Dataset, DefinedTerm, DeleteAction, FindAction, GeoCoordinates, GeoShape, InteractAction, LinkRole, MediaObject, MonetaryGrant, MoveAction, Organization, Person, Place, PlayAction, PropertyValueSpecification, QuantitativeValue, SearchAction, Thing, TransferAction, UpdateAction, WebAPI, Geometry, GeometryCollection, LineString, MultiLineString, MultiPoint, MultiPolygon, Point, Polygon, Concept, ConceptScheme, Checksum, Instant, ProperInterval, TimePosition,):
+for _model in (DataStructureComponent, AttributeComponent, CategoryStatistics, ComponentPosition, DescriptorValueDomain, DescriptorVariable, DimensionComponent, DimensionGroup, DataStructure, DimensionalDataStructure, IdentifierComponent, InstanceVariable, LongDataStructure, MeasureComponent, RepresentedVariable, ValueDomain, SentinelValueDomain, Statistic, Statistics, StatisticsCollection, SubstantiveValueDomain, TabularTextDataSet, UnitType, ValueAndConceptDescription, VariableDescriptorComponent, VariableValueComponent, WideDataStructure, ActionEntryPoint, CatalogRecord, Contributor, DescriptorValueEntry, EnumerationDomain, ForeignKey, Identifier, LabeledLink, LinkEntryPoint, LocatorMapping, PhysicalMapping, PrimaryKey, TextMapping, VariableMeasured, Role, QualityMeasurement, Activity, Action, AssessAction, ConsumeAction, ContactPoint, ControlAction, CreateAction, CreativeWork, DataCatalog, DataDownload, Dataset, DefinedTerm, DeleteAction, FindAction, GeoCoordinates, GeoShape, InteractAction, LinkRole, MediaObject, MonetaryGrant, MoveAction, Organization, Person, Place, PlayAction, PropertyValueSpecification, QuantitativeValue, SearchAction, Thing, TransferAction, UpdateAction, WebAPI, Geometry, GeometryCollection, LineString, MultiLineString, MultiPoint, MultiPolygon, Point, Polygon, Concept, ConceptScheme, Checksum, Instant, ProperInterval, TimePosition,):
     _model.model_rebuild()

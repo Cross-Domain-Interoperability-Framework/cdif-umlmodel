@@ -235,7 +235,7 @@ shp:cdif_Identifier
     sh:description """Identifier of a component or variable in a global context.
 
 Source definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
-    sh:nodeKind sh:BlankNode ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:PropertyValue
@@ -1137,7 +1137,29 @@ Profile notes (cdifCore): This profile applies to description of resources that 
         sh:path schema:creator ;
         sh:name "schema:creator" ;
         sh:description "Source definition: The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ;
-        sh:maxCount 1
+        sh:or ( [
+                sh:property [
+                    sh:path rdf:first ;
+                    sh:minCount 1
+                ]
+            ] [
+                sh:or ( [
+                        sh:or ( [
+                                sh:node shp:schema_Person
+                            ] [
+                                sh:nodeKind sh:IRI
+                            ] )
+                    ] [
+                        sh:or ( [
+                                sh:node shp:schema_Organization
+                            ] [
+                                sh:nodeKind sh:IRI
+                            ] )
+                    ] )
+            ] ) ;
+        sh:not [
+            sh:hasValue rdf:nil
+        ]
     ] ,
         [
         sh:path ( schema:creator [
@@ -1253,10 +1275,22 @@ shp:schema_Dataset-target
     sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:property [
-                sh:path schema:additionalType ;
-                sh:hasValue dcat:CatalogRecord
-            ]
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:additionalType ;
+                        sh:hasValue dcat:CatalogRecord
+                    ]
+                ] )
         ] [
             sh:node shp:schema_Dataset
         ] ) .
@@ -2146,10 +2180,22 @@ shp:rule-R-CORE-01-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2175,10 +2221,22 @@ shp:rule-R-CORE-02-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2204,10 +2262,22 @@ shp:rule-R-CORE-08-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2226,10 +2296,22 @@ shp:rule-R-CORE-09-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2262,10 +2344,22 @@ shp:rule-R-CORE-10c-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2294,10 +2388,22 @@ shp:rule-R-CORE-14-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2339,10 +2445,22 @@ shp:rule-recCOREDatasetDescription-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2361,10 +2479,22 @@ shp:rule-recCOREDatasetKeywords-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
@@ -2383,17 +2513,31 @@ shp:rule-recCOREDatasetCreator-schema_Dataset
     sh:or ( [
             sh:not [
                 sh:not [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:additionalType ;
+                                sh:hasValue dcat:CatalogRecord
+                            ]
+                        ] )
                 ]
             ]
         ] [
             sh:property [
-                sh:path ( schema:creator [
-                        sh:zeroOrMorePath rdf:rest
-                    ] rdf:first ) ;
+                sh:path [
+                    sh:alternativePath ( ( schema:creator [
+                                sh:zeroOrMorePath rdf:rest
+                            ] rdf:first ) schema:creator )
+                ] ;
                 sh:minCount 1
             ]
         ] ) .

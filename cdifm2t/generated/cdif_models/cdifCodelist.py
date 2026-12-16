@@ -42,14 +42,14 @@ PREFIXES: dict[str, str] = {
     'xsd': 'http://www.w3.org/2001/XMLSchema#',
 }
 
+date = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
+"""A span of one day on the timeline, given by year, month and day, with an optional time zone offset (section 3.3.9). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#date]"""
+
 gYear = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
 """A year in the Gregorian calendar, with an optional time zone offset (section 3.3.11). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#gYear]"""
 
 gYearMonth = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
 """A specific month of a specific year in the Gregorian calendar, with an optional time zone offset (section 3.3.10). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#gYearMonth]"""
-
-date = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
-"""A span of one day on the timeline, given by year, month and day, with an optional time zone offset (section 3.3.9). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#date]"""
 
 dateTime = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
 """A point on the timeline given by year, month, day, hour, minute and second (seconds required, optionally fractional), with an optional time zone offset (section 3.3.7). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#dateTime]"""
@@ -72,8 +72,19 @@ class CatalogRecord(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Dataset', 'http://schema.org/Dataset')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
-    maintainer: rt.Route[_V1] | None = Field(default=None, alias='schema:maintainer')
-    included_in_data_catalog: rt.Route[_V2] | None = Field(default=None, alias='schema:includedInDataCatalog')
+    additional_type: rt.IdRef | Annotated[list[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
+    about: rt.IdRef = Field(alias='schema:about', description='The subject matter of an object. [schema.org: https://schema.org/about]')
+    conforms_to: rt.IdRef | Annotated[list[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='dcterms:conformsTo', description="Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.\n\nAn established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]")
+    description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
+    maintainer: _V1 | None = Field(default=None, alias='schema:maintainer', description='A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on "upstream" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]')
+    sd_date_published: date | None = Field(default=None, alias='schema:sdDatePublished', description='Indicates the date on which the current structured data was generated / published. Typically used alongside sdPublisher. [schema.org: https://schema.org/sdDatePublished]')
+    included_in_data_catalog: DataCatalog | None = Field(default=None, alias='schema:includedInDataCatalog', description='A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]')
+
+    @model_validator(mode='after')
+    def _rule_cl06(self, info: ValidationInfo) -> Self:
+        """ruleCL06 (violation): profile=cdifCodelist; appliesTo=cdif:CatalogRecord; kind=restrict-values; severity=violation; then=schema:additionalType has value dcat:CatalogRecord"""
+        rt.check(self, info, RULES['ruleCL06@CatalogRecord'])
+        return self
 
 class Identifier(rt.Node):
     """cdif:Identifier (Type values: schema:PropertyValue)
@@ -84,7 +95,7 @@ class Identifier(rt.Node):
     """
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PropertyValue', 'http://schema.org/PropertyValue')))] = Field(alias='@type')
-    id: rt.Forbidden = Field(default=None, alias='@id')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
 class LabeledLink(rt.Node):
     """cdif:LabeledLink (Type values: schema:CreativeWork)
@@ -94,7 +105,7 @@ class LabeledLink(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:CreativeWork', 'http://schema.org/CreativeWork')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    had_role: rt.Route[_V3] | None = Field(default=None, alias='dcat:hadRole')
+    had_role: rt.Route[_V2] | None = Field(default=None, alias='dcat:hadRole')
 
 class Role(rt.Node):
     """dcat:Role (Type values: dcat:Role)
@@ -126,7 +137,7 @@ class DataCatalog(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:DataCatalog', 'http://schema.org/DataCatalog')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    identifier: rt.Route[_V4] | None = Field(default=None, alias='schema:identifier')
+    identifier: rt.Route[_V3] | None = Field(default=None, alias='schema:identifier')
 
 class DefinedTerm(rt.Node):
     """schema:DefinedTerm (Type values: schema:DefinedTerm)
@@ -138,7 +149,7 @@ class DefinedTerm(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:DefinedTerm', 'http://schema.org/DefinedTerm')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    identifier: rt.Route[_V4] | None = Field(default=None, alias='schema:identifier')
+    identifier: rt.Route[_V3] | None = Field(default=None, alias='schema:identifier')
 
 class Organization(rt.Node):
     """schema:Organization (Type values: schema:Organization)
@@ -148,8 +159,8 @@ class Organization(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Organization', 'http://schema.org/Organization')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    identifier: rt.Route[_V4] | None = Field(default=None, alias='schema:identifier')
-    additional_type: rt.Route[_V5] | None = Field(default=None, alias='schema:additionalType')
+    identifier: rt.Route[_V3] | None = Field(default=None, alias='schema:identifier')
+    additional_type: rt.Route[_V4] | None = Field(default=None, alias='schema:additionalType')
 
 class Person(rt.Node):
     """schema:Person (Type values: schema:Person)
@@ -161,9 +172,9 @@ class Person(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Person', 'http://schema.org/Person')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    identifier: rt.Route[_V4] | None = Field(default=None, alias='schema:identifier')
-    affiliation: rt.Route[_V6] | None = Field(default=None, alias='schema:affiliation')
-    contact_point: rt.Route[_V7] | None = Field(default=None, alias='schema:contactPoint')
+    identifier: rt.Route[_V3] | None = Field(default=None, alias='schema:identifier')
+    affiliation: rt.Route[_V5] | None = Field(default=None, alias='schema:affiliation')
+    contact_point: rt.Route[_V6] | None = Field(default=None, alias='schema:contactPoint')
 
 class Concept(rt.Node):
     """skos:Concept (Type values: skos:Concept)
@@ -176,26 +187,26 @@ class Concept(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
     in_scheme: rt.IdRef | Annotated[list[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:inScheme', description='The concept scheme(s) this concept belongs to. Each must be {"@id": "scheme-uri"}.\n\nRelates a resource (for example a concept) to a concept scheme in which it is included. [SKOS 2009: http://www.w3.org/2004/02/skos/core#inScheme]')
-    definition: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:definition', description='Formal definition of this concept.\n\nA statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]')
-    broader: _V9 | Annotated[list[_V9], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:broader', description='Broader (parent) concepts. Any concept that is the target of skos:narrower on another concept must declare skos:broader pointing back. See Bidirectional hierarchy below. Each item is {"@id": "parent-concept-uri"}.\n\nRelates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]')
-    narrower: _V9 | Annotated[list[_V9], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:narrower', description='Narrower (child) concepts. If present, each inline child concept must have skos:broader pointing back to this concept. Items can be full inline concept objects (for building the JSON tree) or {"@id": "child-uri"} references.\n\nRelates a concept to a concept that is more specific in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrower]')
-    alt_label: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:altLabel', description='Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')
-    note: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:note', description='General note.\n\nA general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]')
+    definition: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:definition', description='Formal definition of this concept.\n\nA statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]')
+    broader: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:broader', description='Broader (parent) concepts. Any concept that is the target of skos:narrower on another concept must declare skos:broader pointing back. See Bidirectional hierarchy below. Each item is {"@id": "parent-concept-uri"}.\n\nRelates a concept to a concept that is more general in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broader]')
+    narrower: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:narrower', description='Narrower (child) concepts. If present, each inline child concept must have skos:broader pointing back to this concept. Items can be full inline concept objects (for building the JSON tree) or {"@id": "child-uri"} references.\n\nRelates a concept to a concept that is more specific in meaning. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrower]')
+    alt_label: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:altLabel', description='Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')
+    note: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:note', description='General note.\n\nA general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]')
     top_concept_of: rt.IdRef | Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:topConceptOf', description='Scheme(s) for which this is a top concept.\n\nRelates a concept to the concept scheme that it is a top level concept of. [SKOS 2009: http://www.w3.org/2004/02/skos/core#topConceptOf]')
-    pref_label: _V8 | Annotated[list[_V8], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:prefLabel', description='Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]')
+    pref_label: _V7 | Annotated[list[_V7], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:prefLabel', description='Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]')
     notation: rt.Str = Field(alias='skos:notation', description='Narrowed in cdifCodelist: [1..1] String (Universe: [0..*] String).')
-    scope_note: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:scopeNote', description='A note that helps to clarify the meaning or the use of a concept.\n\nA note that helps to clarify the meaning and/or the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#scopeNote]')
-    change_note: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:changeNote', description='A note about a modification to a concept.\n\nA note about a modification to a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#changeNote]')
-    editorial_note: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:editorialNote', description='A note for an editor, translator or maintainer of the vocabulary.\n\nA note for an editor, translator or maintainer of the vocabulary. [SKOS 2009: http://www.w3.org/2004/02/skos/core#editorialNote]')
-    history_note: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:historyNote', description='A note about the past state, use or meaning of a concept.\n\nA note about the past state/use/meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#historyNote]')
+    scope_note: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:scopeNote', description='A note that helps to clarify the meaning or the use of a concept.\n\nA note that helps to clarify the meaning and/or the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#scopeNote]')
+    change_note: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:changeNote', description='A note about a modification to a concept.\n\nA note about a modification to a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#changeNote]')
+    editorial_note: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:editorialNote', description='A note for an editor, translator or maintainer of the vocabulary.\n\nA note for an editor, translator or maintainer of the vocabulary. [SKOS 2009: http://www.w3.org/2004/02/skos/core#editorialNote]')
+    history_note: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:historyNote', description='A note about the past state, use or meaning of a concept.\n\nA note about the past state/use/meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#historyNote]')
     broad_match: rt.IdRef | Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:broadMatch', description='skos:broadMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#broadMatch]')
     close_match: rt.IdRef | Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:closeMatch', description='skos:closeMatch is used to link two concepts that are sufficiently similar that they can be used interchangeably in some information retrieval applications. In order to avoid the possibility of "compound errors" when combining mappings across more than two concept schemes, skos:closeMatch is not declared to be a transitive property. [SKOS 2009: http://www.w3.org/2004/02/skos/core#closeMatch]')
     exact_match: rt.IdRef | Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:exactMatch', description='skos:exactMatch is used to link two concepts, indicating a high degree of confidence that the concepts can be used interchangeably across a wide range of information retrieval applications. skos:exactMatch is a transitive property, and is a sub-property of skos:closeMatch. [SKOS 2009: http://www.w3.org/2004/02/skos/core#exactMatch]')
     narrow_match: rt.IdRef | Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:narrowMatch', description='skos:narrowMatch is used to state a hierarchical mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#narrowMatch]')
     related_match: rt.IdRef | Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:relatedMatch', description='skos:relatedMatch is used to state an associative mapping link between two conceptual resources in different concept schemes. [SKOS 2009: http://www.w3.org/2004/02/skos/core#relatedMatch]')
-    related: _V9 | Annotated[list[_V9], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:related', description='Relates a concept to a concept with which there is an associative semantic relationship. [SKOS 2009: http://www.w3.org/2004/02/skos/core#related]')
-    example: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:example', description='An example of the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#example]')
-    hidden_label: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:hiddenLabel', description='A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hiddenLabel]')
+    related: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:related', description='Relates a concept to a concept with which there is an associative semantic relationship. [SKOS 2009: http://www.w3.org/2004/02/skos/core#related]')
+    example: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:example', description='An example of the use of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#example]')
+    hidden_label: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:hiddenLabel', description='A lexical label for a resource that should be hidden when generating visual displays of the resource, but should still be accessible to free text search operations. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hiddenLabel]')
 
     @model_validator(mode='after')
     def _rec_cl_concept_definition(self, info: ValidationInfo) -> Self:
@@ -225,17 +236,17 @@ class ConceptScheme(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('skos:ConceptScheme', 'http://www.w3.org/2004/02/skos/core#ConceptScheme')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
-    pref_label: _V8 | Annotated[list[_V8], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:prefLabel', description='Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]')
+    pref_label: _V7 | Annotated[list[_V7], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:prefLabel', description='Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]')
     has_top_concept: Concept | Annotated[list[Concept], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:hasTopConcept', description='Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.\n\nRelates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]')
-    identifier: _V10 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    identifier: _V9 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     date_modified: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
-    license: _V11 | Annotated[list[_V11], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
-    conditions_of_access: _V11 | Annotated[list[_V11], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
+    license: _V10 | Annotated[list[_V10], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
+    conditions_of_access: _V10 | Annotated[list[_V10], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
     url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
-    creator: rt.ListValue[_V12] | None = Field(default=None, alias='schema:creator', description='The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
-    definition: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:definition', description='Formal definition of this concept.\n\nA statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]')
-    alt_label: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:altLabel', description='Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')
-    note: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:note', description='General note.\n\nA general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]')
+    creator: Annotated[rt.ListValue[_V1], AfterValidator(rt.list_len(1, None))] | Annotated[list[_V1], Field(min_length=1), AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:creator', description='The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
+    definition: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:definition', description='Formal definition of this concept.\n\nA statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]')
+    alt_label: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:altLabel', description='Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')
+    note: _V7 | Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:note', description='General note.\n\nA general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]')
     subject_of: CatalogRecord | None = Field(default=None, alias='schema:subjectOf', description='A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
 
@@ -287,18 +298,16 @@ class ConceptScheme(rt.Node):
         rt.check(self, info, RULES['ruleCLConformance@ConceptScheme'])
         return self
 
-_V1 = Annotated[Annotated[Person, Tag('Person')] | Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
-_V2 = Annotated[Annotated[DataCatalog, Tag('DataCatalog')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DataCatalog', 'node', ('schema:DataCatalog', 'http://schema.org/DataCatalog')), ('IdRef', 'idref', ()))))]
-_V3 = Annotated[Annotated[Role, Tag('Role')] | Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('Role', 'node', ('dcat:Role', 'http://www.w3.org/ns/dcat#Role')), ('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
-_V4 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
-_V5 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
-_V6 = Annotated[Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
-_V7 = Annotated[Annotated[ContactPoint, Tag('ContactPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ContactPoint', 'node', ('schema:ContactPoint', 'http://schema.org/ContactPoint')), ('IdRef', 'idref', ()))))]
-_V8 = Annotated[Annotated[LanguageTaggedValue, Tag('LanguageTaggedValue')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('LanguageTaggedValue', 'lang', ()), ('literal', 'literal', ()))))]
-_V9 = Annotated[Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()))))]
-_V10 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('literal', 'literal', ()))))]
-_V11 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V12 = Annotated[Annotated[Person, Tag('Person')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Organization, Tag('Organization')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('IdRef', 'idref', ()), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')))))]
+_V1 = Annotated[Annotated[Person, Tag('Person')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Organization, Tag('Organization')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('IdRef', 'idref', ()), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')))))]
+_V2 = Annotated[Annotated[Role, Tag('Role')] | Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('Role', 'node', ('dcat:Role', 'http://www.w3.org/ns/dcat#Role')), ('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
+_V3 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
+_V4 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
+_V5 = Annotated[Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
+_V6 = Annotated[Annotated[ContactPoint, Tag('ContactPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ContactPoint', 'node', ('schema:ContactPoint', 'http://schema.org/ContactPoint')), ('IdRef', 'idref', ()))))]
+_V7 = Annotated[Annotated[LanguageTaggedValue, Tag('LanguageTaggedValue')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('LanguageTaggedValue', 'lang', ()), ('literal', 'literal', ()))))]
+_V8 = Annotated[Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()))))]
+_V9 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('literal', 'literal', ()))))]
+_V10 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 
 Root = ConceptScheme
 """The root classes of the profile (profileRoot, PY-14)."""
@@ -315,6 +324,7 @@ RULES: dict[str, tuple[Any, ...]] = {
     'ruleCL03@Concept': ('rule', 'ruleCL03', 'violation', 'R-CL-03: At most one prefLabel per language on a concept (Codelist IG).', None, ('uniqueLang', ('path', False, (('skos:prefLabel', False),)))),
     'ruleCL04@ConceptScheme': ('rule', 'ruleCL04', 'violation', 'R-CL-04: At most one prefLabel per language on the codelist.', None, ('uniqueLang', ('path', False, (('skos:prefLabel', False),)))),
     'ruleCL05@Concept': ('rule', 'ruleCL05', 'violation', 'R-CL-05: A concept is not its own broader concept.', None, ('compare', 'disjoint', ('path', False, (('skos:broader', False),)), ('path', True, ()))),
+    'ruleCL06@CatalogRecord': ('rule', 'ruleCL06', 'violation', 'R-CL-06: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI), as R-CORE-11.', None, ('holds', ('hasValue', ('path', False, (('schema:additionalType', False),)), ('id', ('dcat:CatalogRecord', 'http://www.w3.org/ns/dcat#CatalogRecord'))))),
     'ruleCLConformance@ConceptScheme': ('rule', 'ruleCLConformance', 'violation', 'A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).', None, ('holds', ('hasValue', ('path', False, (('schema:subjectOf', False), ('dcterms:conformsTo', False))), ('id', ('https://w3id.org/cdif/codelist/2.0', 'cdif:codelist/2.0'))))),
 }
 """The rules placed on the classes of this module, as data for the runtime interpreter (PY-06)."""
@@ -338,7 +348,7 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.Identifier': (
-        False,
+        True,
         True,
         True,
         {
