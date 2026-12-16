@@ -11,7 +11,8 @@
   5 agreement      JSON Schema and SHACL agree on every test record except the listed exceptions
   6 divergence     every difference from 1.1 is a line of out/divergence.csv; the artifacts equal the composed workbook
 Plus: deterministic output; the entry points written next to the artifacts equal out/entrypoints/; package parts (D89):
-Core skips them, Manifest validates a deep part tree with pyshacl's default depth limit.
+Core skips them, Manifest validates a deep part tree with pyshacl's default depth limit; D90: files inside a download
+bundle are not dataset parts, parts need schema:Collection, a blank-node member is reported once.
 
 Run: python3 -m pytest -q artifactgen/tests
 """
@@ -73,7 +74,7 @@ def test_1_every_rule_in_every_target(rm, out):
         for r in rm.rules_for(p):
             for t in ('JSON Schema', 'SHACL', 'Pydantic'):
                 assert (p, r.id, t) in got, (p, r.id, t)
-    assert len({r.id for r in rm.rules}) == 130                         # interface specification 7.4: 90 rules in 1.1, 130 in 2.0 (D87 group N, D89)
+    assert len({r.id for r in rm.rules}) == 140                         # interface specification 7.4: 90 rules in 1.1, 140 in 2.0 (D87 group N, D89, D90)
 
 
 # ---------------------------------------------------------------- 2 well-formed
@@ -380,3 +381,53 @@ def test_d89_recursive_properties(rm):
     assert got['cdifManifest'] == [(c, 'schema:hasPart') for c in parts]
     assert got['cdifCodelist'] == [('skos:Concept', x) for x in ('skos:broader', 'skos:narrower', 'skos:related')]
     assert got['cdifCore'] == []
+
+
+# ---------------------------------------------------------------- download bundles, Collection, single report (D90)
+
+def _file(i: int, child=None) -> dict:
+    d = {'@id': f'{EX}A{i}', '@type': ['schema:MediaObject', 'schema:Dataset'], 'schema:name': f'file{i}.csv',
+         'schema:encodingFormat': ['text/csv']}
+    if child:
+        d['schema:hasPart'] = [child]
+    return d
+
+
+def _bundle_record(parts: list) -> dict:
+    r = R.core(['cdifCore', 'cdifManifest'])
+    r['schema:distribution'] = [{'@id': EX + 'bundle', '@type': ['schema:DataDownload', 'schema:Collection'],
+                                 'schema:name': 'bundle.zip', 'schema:contentUrl': EX + 'bundle.zip',
+                                 'schema:encodingFormat': ['application/zip'], 'schema:hasPart': parts}]
+    return r
+
+
+@pytest.mark.parametrize('parts', [[_file(1)], [_file(1, _file(2, _file(3)))]], ids=['flat', 'three-deep'])
+def test_d90_bundle_files_are_not_parts(h, parts):
+    """R-MF-15 (scope): a Dataset-typed file below a distribution through schema:hasPart, at any depth, is a file."""
+    ok, viol, _ = h.shacl('cdifManifest', _bundle_record(parts))
+    assert not any('DatasetPart' in v for v in viol), viol
+
+
+def test_d90_collection_rules(h):
+    r = _tree('cdifManifest', 1)
+    r['@type'] = ['schema:Dataset']
+    ok, viol, _ = h.shacl('cdifManifest', r)
+    assert not ok and any(v.startswith('rule-R-MF-16-') for v in viol), viol
+    r = _tree('cdifManifest', 2)
+    r['schema:hasPart'][0]['@type'] = ['schema:Dataset']
+    ok, viol, _ = h.shacl('cdifManifest', r)
+    assert not ok and any(v.startswith('rule-R-MF-17-') for v in viol), viol
+
+
+def test_d90_blank_member_reported_once(h):
+    """A member without @id is reported on the member only: schema:hasPart on the dataset checks the value's type, the
+    part's own target shape checks the part."""
+    import pyshacl, rdflib
+    SH = rdflib.Namespace('http://www.w3.org/ns/shacl#')
+    r = _tree('cdifManifest', 1)
+    del r['schema:hasPart'][0]['@id']
+    _, rg, _ = pyshacl.validate(h.rdf(r), shacl_graph=h.shapes('cdifManifest'), advanced=True, allow_warnings=True,
+                                allow_infos=True)
+    focus = [rg.value(x, SH.focusNode) for x in rg.objects(None, SH.result)
+             if rg.value(x, SH.resultSeverity) == SH.Violation]
+    assert len(focus) == 1 and isinstance(focus[0], rdflib.BNode), focus

@@ -1,7 +1,8 @@
 """Parser for the rule expressions in Rules: If / Then (D22 grammar of the IG template, extended by D22, D62, D66, D72 GQ-36).
 
 Conditions (If, and the parenthesised part after `where`):
-    @type contains X · PATH present · PATH absent · PATH has value V · PATH matches pattern "R" · is a literal (D62)
+    @type contains X · PATH present · PATH absent · PATH has value V · PATH has type X (D90: some value is typed X)
+    · PATH matches pattern "R" · is a literal (D62)
     · profiles A and B composed · not ( C ) · C and C · C or C · ( C )
 Effects (Then), joined by `and`:
     PATHS requirement required|forbidden · PATHS cardinality m..n · PATHS values restricted to A, B
@@ -14,7 +15,8 @@ Value predicates: is a value of PATH · matches pattern "R" · not ( P ) · is i
     · is between a and b · is at least a · is at most b (D66) · is an IRI in namespace <IRI> (D83 (5): the value is
       an IRI that starts with the namespace IRI)
 Values: "string" · CURIE · number · <IRI> · true | false (D87).
-Paths: STEP ( / STEP )* with STEP = CURIE | this | ( inverse of PATH ).
+Paths: STEP ( / STEP )* with STEP = CURIE | this | ( inverse of PATH ) | ( one or more of PATH ) (D90: the transitive
+    closure, SHACL sh:oneOrMorePath, SPARQL (PATH)+; graph-only, like inverse).
 
 Semantics (D84 (3)):
     · appliesTo is the UML class: the rule goes into that class's schema entry and shape and is copied into every
@@ -24,7 +26,9 @@ Semantics (D84 (3)):
     · `every value of PATH where ( C )` without a value predicate asserts C for every value; with a value predicate the
       where clause is a filter and the predicate is asserted for the values it keeps.
     · the kind is informative; the meaning comes from If / Then / Properties (at-least-one-of = anyOf required,
-      exactly-one-of = oneOf, mutually-exclusive = not both, restrict-values and consistency = Then).
+      exactly-one-of = oneOf, mutually-exclusive = not both, restrict-values and consistency = Then;
+      scope (D90) = Then says which nodes belong to the class: the generators narrow its target to them and do not check
+      it as a constraint).
     · `profiles A and B composed` is evaluated when an entry point is generated: true if its composition holds both.
     · a condition used as an effect may not have a top-level `or` (put it in parentheses).
 
@@ -107,10 +111,12 @@ class Parser:
             self.take(); return ('this',)
         if self.at('(', 'inverse', 'of'):
             self.words('(', 'inverse', 'of'); p = self.path(); self.take(value=')'); return ('inverse', p)
+        if self.at('(', 'one', 'or', 'more', 'of'):                                           # D90
+            self.words('(', 'one', 'or', 'more', 'of'); p = self.path(); self.take(value=')'); return ('oneOrMore', p)
         raise GrammarError(f'expected a property path at {t[2]}, found {t[1] or "end of text"!r}')
 
     def at_path(self) -> bool:
-        return self.peek()[0] == 'curie' or self.at('this') or self.at('(', 'inverse')
+        return self.peek()[0] == 'curie' or self.at('this') or self.at('(', 'inverse') or self.at('(', 'one', 'or', 'more')
 
     def value(self):
         t = self.peek()
@@ -139,7 +145,7 @@ class Parser:
     def cond_atom(self):
         if self.at('not'):
             self.take(); self.take(value='('); c = self.condition(); self.take(value=')'); return ('not', c)
-        if self.at('(') and not self.at('(', 'inverse'):
+        if self.at('(') and not self.at('(', 'inverse') and not self.at('(', 'one', 'or', 'more'):
             self.take(); c = self.condition(); self.take(value=')'); return c
         if self.at('profiles'):
             self.take(); a = self.take('word')[1]; self.take(value='and'); b = self.take('word')[1]; self.take(value='composed')
@@ -158,10 +164,12 @@ class Parser:
             self.take(); return ('absent', p)
         if self.at('has', 'value'):
             self.words('has', 'value'); return ('hasValue', p, self.value())
+        if self.at('has', 'type'):                                                           # D90
+            self.words('has', 'type'); return ('hasType', p, self.take('curie')[1])
         if self.at('matches', 'pattern'):
             self.words('matches', 'pattern'); return ('matches', p, self.take('string')[1])
         t = self.peek()
-        raise GrammarError(f'expected present, absent, has value or matches pattern at {t[2]}, found {t[1] or "end of text"!r}')
+        raise GrammarError(f'expected present, absent, has value, has type or matches pattern at {t[2]}, found {t[1] or "end of text"!r}')
 
     def where(self):
         self.take(value='where'); self.take(value='('); c = self.condition(); self.take(value=')'); return c
@@ -185,7 +193,7 @@ class Parser:
             return ('values', p, filt, pred)
         if self.at('count', 'of'):
             self.words('count', 'of'); a = self.path(); self.words('equals', 'count', 'of'); return ('countEquals', a, self.path())
-        if self.at('not') or (self.at('(') and not self.at('(', 'inverse')) or self.at('profiles') or self.peek()[0] == 'atype' or self.at('is', 'a', 'literal'):
+        if self.at('not') or (self.at('(') and not self.at('(', 'inverse') and not self.at('(', 'one', 'or', 'more')) or self.at('profiles') or self.peek()[0] == 'atype' or self.at('is', 'a', 'literal'):
             return ('holds', self.cond_atom())
         paths = [self.path()]
         while self.at(','):
@@ -303,6 +311,8 @@ def symbols(node, out: dict | None = None) -> dict[str, set]:
             out['property'].add(node[1]); return out
         if tag == 'typeContains':
             out['class'].add(node[1]); return out
+        if tag == 'hasType':
+            symbols(node[1], out); out['class'].add(node[2]); return out
         if tag == 'restrictedTo':
             for p in node[1]:
                 symbols(p, out)

@@ -241,6 +241,10 @@ class PydanticWriter:
         return self.plan.class_rules(c)
 
     def rule_code(self, r, c) -> list[str]:
+        if r.kind == 'scope':
+            self.rule_report.append({'rule': r.id, 'class': c, 'how': 'scope (D90): narrows the SHACL targets of the class; nothing to check on the JSON node'})
+            self.graph_only.append(f'{r.id} on {c}: scope (D90): narrows the SHACL targets of the class; nothing to check on the JSON node')
+            return []
         t = PyRules(self.rm, c)
         try:
             parts = []
@@ -280,6 +284,8 @@ class PyRules:
     def steps(self, path, ctx):
         out, cur = [], ctx
         for st in path[1]:
+            if st[0] == 'oneOrMore':
+                raise NotExpressible('one or more of PATH (graph only)')
             if st[0] != 'prop':
                 raise NotExpressible('inverse path or this (graph only)')
             pr = self.rm.step_prop(cur, st[1])
@@ -333,6 +339,8 @@ class PyRules:
         if tag == 'composed':
             self.uses_composed = True
             return f'{{{c[1]!r}, {c[2]!r}}} <= COMPOSED'
+        if tag == 'hasType':
+            raise NotExpressible('PATH has type X (graph only)')
         if tag == 'present':
             return f'bool({self.values_expr(node, c[1], ctx, False)})'
         if tag == 'absent':

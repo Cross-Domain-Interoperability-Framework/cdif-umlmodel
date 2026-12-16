@@ -148,7 +148,7 @@ def write(rm, outdir: str, summary: str, records: bool = True):
     by = defaultdict(Counter)
     for r in rules:
         h = r['How']
-        k = {'JSON Schema': 'J+' if h == 'enforced' else 'J-', 'SHACL': 'S+' if h.startswith('enforced') else 'S-',
+        k = {'JSON Schema': 'J+' if h == 'enforced' else 'J-', 'SHACL': 'S+' if h.startswith(('enforced', 'scope')) else 'S-',
              'Pydantic': 'P+' if h.startswith('evaluated') else 'P-'}[r['Target']]
         by[r['Profile']][k] += 1
     for p, pr in rm.profiles.items():

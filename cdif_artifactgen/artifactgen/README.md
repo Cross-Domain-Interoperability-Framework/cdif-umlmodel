@@ -17,7 +17,7 @@ Needs `rdflib`, `docutils` (existing code), `jsonschema`, `pyshacl`, `pydantic` 
 | File | Content |
 | --- | --- |
 | `<profile>.schema.json` | JSON Schema 2020-12 profile artifact, open (D82 (3)) |
-| `<profile>.shacl.ttl` | SHACL shapes graph `<conformsTo>/shapes`, open; `schema:Dataset` shapes and rules skip catalog records and package parts (D59 (1), D89); a recursive property (`schema:hasPart` on the part types, `skos:broader` ...) checks only its values' types, each value having its own target shape (D89) |
+| `<profile>.shacl.ttl` | SHACL shapes graph `<conformsTo>/shapes`, open; `schema:Dataset` shapes and rules skip catalog records and package parts (D59 (1), D89); a recursive property (`schema:hasPart` on the part types, `skos:broader` ...) checks only its values' types, each value having its own target shape (D89), as does a value class with a target shape of its own (D90); a scope rule (R-MF-15) narrows the class's targets: files inside a download bundle are not dataset parts (D90) |
 | `models/<profile>.py`, `models/cdif_runtime.py` | Pydantic v2 modules; `validate(document, composed=...)` |
 | `<profile>.entry.*`, `entrypoints.json` | the D75 entry points, written by `generator/divergence/entrypoints.py` (unchanged), so the folder validates as is; open world (D88): the SHACL closed shapes report unselected properties as `sh:Info` |
 | `<profile>.unselected.schema.json` | the unselected-properties report (D88), from the same module: its errors list the properties no CDIF profile selects, for a reviewer; not a validity test |

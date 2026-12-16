@@ -180,7 +180,7 @@ class Checker:
         V = {'Kind': {'class', 'datatype', 'enumeration', 'union'}, 'Identity': {'', 'required', 'optional', 'forbidden'},
              'Embedding': {'n/a', 'embedded', 'reference', 'either'}, 'Included': {'yes', 'no'},
              'Requirement': {'', 'optional', 'required', 'recommended', 'conditional'}, 'Severity': {'violation', 'warning'},
-             'Kind (rule)': {'at-least-one-of', 'mutually-exclusive', 'conditional', 'consistency', 'restrict-values'}}
+             'Kind (rule)': {'at-least-one-of', 'mutually-exclusive', 'conditional', 'consistency', 'restrict-values', 'scope'}}
         dup = lambda lst, key, what: [self.err('C04', x, f'duplicate {what} {key(x)}') for x in lst
                                       if [key(y) for y in lst].count(key(x)) > 1 and lst.index(next(y for y in lst if key(y) == key(x))) != lst.index(x)]
         act = lambda l: [x for x in l if x.active]
@@ -454,7 +454,7 @@ class Checker:
                     if r.if_ or r.then: self.err('C14', r, f'{r.kind} uses Properties (group kinds) only, not If / Then')
                 elif r.kind == 'conditional':
                     if not (r.if_ and r.then): self.err('C14', r, 'conditional needs If and Then')
-                elif r.kind in ('consistency', 'restrict-values'):
+                elif r.kind in ('consistency', 'restrict-values', 'scope'):   # D90: scope narrows the class's target
                     if not r.then: self.err('C14', r, f'{r.kind} needs Then')
                     if r.if_: self.err('C14', r, f'{r.kind} has an If (use Kind conditional)')
                 if r.if_: asts.append(G.parse_condition(r.if_))

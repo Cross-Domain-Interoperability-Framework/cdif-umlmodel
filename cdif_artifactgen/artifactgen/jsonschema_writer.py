@@ -323,6 +323,8 @@ class JsonSchemaWriter:
 
     def rule_schema(self, r, c: str):
         """(schema, how) or (None, reason). Warnings are notes (no severities in JSON Schema)."""
+        if r.kind == 'scope':
+            return None, 'scope (D90): narrows the SHACL targets of the class; nothing to check on the JSON node'
         if r.warning:
             return None, 'warning'
         try:
@@ -350,6 +352,8 @@ class RuleTranslator:
         """[(key, RProperty)] for a path of plain property steps; NotExpressible for inverse and this."""
         out, cur = [], ctx
         for st in path[1]:
+            if st[0] == 'oneOrMore':
+                raise NotExpressible('one or more of PATH (graph only)')
             if st[0] != 'prop':
                 raise NotExpressible('inverse path or this (graph only)')
             pr = self.rm.step_prop(cur, st[1])
@@ -403,6 +407,8 @@ class RuleTranslator:
             return {'anyOf': [{'not': {'type': 'object'}}, {'type': 'object', 'required': ['@value']}]}
         if tag == 'composed':
             raise NotExpressible('profiles A and B composed: needs the entry point (A7)')
+        if tag == 'hasType':
+            raise NotExpressible('PATH has type X (graph only)')
         if tag == 'present':
             return self.present(c[1], ctx)
         if tag == 'absent':

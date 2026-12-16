@@ -7,6 +7,7 @@ route-only (no constraint of their own beyond leading to the class shapes).
 from __future__ import annotations
 
 import re
+from typing import Any
 
 from ..jsonschema.profile import effective, entry_classes, selected
 from ..model import Classifier, Model, Profile, Property, Rule
@@ -63,13 +64,35 @@ def exclusion_filter(m: Model, cond: tuple[str, str]) -> str:
     return f'FILTER NOT EXISTS {{ ?s0 <{m.expand(x)}> $this }} '
 
 
-def sparql_target(m: Model, c: Classifier) -> str:
-    """RT-08 (Q-24): the nodes reached through the properties whose resolved type is the class."""
+def scope(m: Model, c: Classifier, closure: list[str] | None = None) -> list[Any]:
+    """RT-13, D90: the conditions of the scope rules placed on the class (one per conjunct of `then`), from the profiles in
+    `closure` and the Universe (all profiles when `closure` is None). They narrow every target of the class's nodes."""
+    return [e[1] for r in m.rules.values() if r.kind == 'scope' and c.id in r.places
+            and (closure is None or r.profile is None or r.profile in closure) for e in r.effect[1]]
+
+
+def scope_filters(m: Model, c: Classifier, conds: list[Any]) -> str:
+    """D90: a scope as SPARQL filters on ?this (FILTER EXISTS, or FILTER NOT EXISTS for a `not`)."""
+    sr = ShaclRules(m)
+    return ''.join(sr.sparql_cond(x, [c.id]) + ' ' for x in conds)
+
+
+def scoped(m: Model, c: Classifier, conds: list[Any], body: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """D90: a sh:targetClass shape checks its body only on the nodes in scope: sh:or ( [ sh:not scope ] [ body ] )."""
+    if not conds:
+        return body
+    sr = ShaclRules(m)
+    inside = [pair for x in conds for pair in sr.cond(x, [c.id], False)]
+    return [('sh:or', t.lst([t.bnode([('sh:not', t.bnode(inside))]), t.bnode(body)]))]
+
+
+def sparql_target(m: Model, c: Classifier, filters: str = '') -> str:
+    """RT-08 (Q-24): the nodes reached through the properties whose resolved type is the class; `filters` narrow them (D90)."""
     keys = sorted({p.key for k in m.classifiers.values() if k.kind in NODE + ('abstract', 'datatype', 'profile-class') for p in k.properties
                    if any(a.type == c.id for a in p.alternatives) and p.iri})
     typed = f' ?this a <{m.expand(c.type_values[0])}> .' if c.type_values else ''
     vals = ' '.join(f'<{m.expand(k)}>' for k in keys)
-    sel = f'SELECT DISTINCT ?this WHERE {{ ?s ?p ?this . VALUES ?p {{ {vals} }}{typed} }}'
+    sel = f'SELECT DISTINCT ?this WHERE {{ ?s ?p ?this . VALUES ?p {{ {vals} }}{typed} {filters}}}'
     return t.bnode([('a', 'sh:SPARQLTarget'), ('sh:select', '"""' + sel + '"""')])
 
 
@@ -109,6 +132,12 @@ class ProfileShapes:
         self.entries = entry_classes(m, pr)
         self.coverage: list[tuple[str, str, str, str]] = []
         self.recursive = Recursive(m, pr, self.entries)
+        self.own_target = {cid for cid in self.entries if self.has_own_target(m.classifiers[cid])}
+
+    def has_own_target(self, c: Classifier) -> bool:
+        """SH-03, D89: a context class reached through a recursive property gets a `-target` shape of its own."""
+        return (not targeted(c) and c.kind in NODE and bool(c.type_values) and c.id in self.pr.selection
+                and c.id in self.recursive.values_reached)
 
     def shape(self, cid: str) -> str:
         return t.iri(f'{self.g}#{local(cid)}')
@@ -139,7 +168,8 @@ class ProfileShapes:
         raise ValueError(tid)
 
     def alternative(self, tid: str, embedding: str | None, flat: bool = False) -> list[tuple[str, str]]:
-        """`flat` (D89): a recursive property checks the value's type (sh:class), not its shape."""
+        """`flat` (D89): a recursive property checks the value's type (sh:class), not its shape; so does a value whose class
+        has a `-target` shape of its own (D90), so that a failing value is reported once, on the value."""
         m = self.m
         if tid.startswith('prim:'):
             return self.literal(tid)
@@ -147,7 +177,7 @@ class ProfileShapes:
         if c.kind == 'reference':
             return [('sh:nodeKind', 'sh:IRI')]
         if c.kind in NODE or c.kind == 'datatype':
-            if flat and c.type_values:
+            if (flat or tid in self.own_target) and c.type_values:
                 node = [('sh:class', c.type_values[0])]
             else:
                 node = [('sh:node', self.shape(tid))] if tid in self.entries else [('sh:nodeKind', 'sh:BlankNodeOrIRI')]
@@ -223,18 +253,18 @@ class ProfileShapes:
                 if r:
                     body.append(('sh:property', t.bnode([('sh:path', member_or_plain(p))] + r)))
         out = [t.subject(self.shape(cid), body)]
+        sc = scope(m, c, self.pr.closure)
         if targeted(c):
             ex = exclusion(m, c)
             tv = c.type_values[0]
             if ex:
-                out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'),
-                                     [('sh:targetClass', tv),
-                                      ('sh:or', t.lst([exclusion_shape(x) for x in ex] + [t.bnode([('sh:node', self.shape(cid))])]))]))
+                check = [('sh:or', t.lst([exclusion_shape(x) for x in ex] + [t.bnode([('sh:node', self.shape(cid))])]))]
             else:
-                out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'), [('sh:targetClass', tv), ('sh:node', self.shape(cid))]))
-        elif c.kind in NODE and c.type_values and cid in self.pr.selection and cid in self.recursive.values_reached:
-            out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'),          # SH-03, D89: checked here, not by sh:node
-                                 [('sh:target', sparql_target(m, c)), ('sh:node', self.shape(cid))]))
+                check = [('sh:node', self.shape(cid))]
+            out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'), [('sh:targetClass', tv)] + scoped(m, c, sc, check)))
+        elif cid in self.own_target:                   # SH-03, D89: checked here, not by sh:node; D90: in scope only
+            out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'),
+                                 [('sh:target', sparql_target(m, c, scope_filters(m, c, sc))), ('sh:node', self.shape(cid))]))
         return '\n'.join(out)
 
     # ------------------------------------------------------------------ rule shapes (RT-01 to RT-12)
@@ -243,7 +273,7 @@ class ProfileShapes:
         places = [p for p in (places if places is not None else r.places) if p in self.entries]
         for place in places:
             name = r.name if len(r.places) == 1 else f'{r.name}-{local(place)}'
-            out.append(rule_shape(self.m, r, place, f'{self.g}#{name}'))
+            out.append(rule_shape(self.m, r, place, f'{self.g}#{name}', self.pr.closure))
             self.coverage.append((r.name, place, 'emitted', ''))
         return out
 
@@ -255,6 +285,9 @@ class ProfileShapes:
             parts.append(self.class_shape(cid))
         for r in m.rules.values():
             if r.composed or not (r.profile == pr.id or r.profile is None):
+                continue
+            if r.kind == 'scope':                      # D90: narrows the class's targets (scope()), no shape of its own
+                self.coverage += [(r.name, place, 'note', 'scope') for place in r.places if place in self.entries]
                 continue
             parts += self.rule_shapes(r)
         return '\n'.join(parts)
@@ -269,8 +302,9 @@ def member_or_plain(p: Property) -> str:
     return f'( {p.key} [ sh:zeroOrMorePath rdf:rest ] rdf:first )' if p.ordered else p.key
 
 
-def rule_shape(m: Model, r: Rule, place: str, iri: str) -> str:
-    """One rule shape: target, severity, message, constraints (RT-03, RT-08), D59 exclusion where needed."""
+def rule_shape(m: Model, r: Rule, place: str, iri: str, closure: list[str] | None = None) -> str:
+    """One rule shape: target, severity, message, constraints (RT-03, RT-08), D59 exclusion where needed, narrowed to the
+    class's scope (D90; the scope rules of `closure`, see scope())."""
     c = m.classifiers[place]
     sr = ShaclRules(m)
     try:
@@ -280,10 +314,11 @@ def rule_shape(m: Model, r: Rule, place: str, iri: str) -> str:
     sev = 'sh:Warning' if r.severity == 'warning' else 'sh:Violation'
     head: list[tuple[str, str]] = []
     ex = exclusion(m, c)
+    sc = scope(m, c, closure)
     if targeted(c):
         head.append(('sh:targetClass', c.type_values[0]))
     else:
-        head.append(('sh:target', sparql_target(m, c)))
+        head.append(('sh:target', sparql_target(m, c, scope_filters(m, c, sc))))
     head += [('sh:severity', sev), ('sh:message', t.lit(r.message))]
     if ex:
         sparql = [b for b in body if b[0] == 'sh:sparql']
@@ -292,6 +327,11 @@ def rule_shape(m: Model, r: Rule, place: str, iri: str) -> str:
             body = [(p, o.replace(' WHERE { ', ' WHERE { ' + excl, 1)) for p, o in body]
         else:
             body = [('sh:or', t.lst([exclusion_shape(x) for x in ex] + [t.bnode(body)]))]
+    if sc and targeted(c):                             # D90: a SPARQL target is narrowed above
+        if any(b[0] == 'sh:sparql' for b in body):
+            body = [(p, o.replace(' WHERE { ', ' WHERE { ' + scope_filters(m, c, sc), 1)) for p, o in body]
+        else:
+            body = scoped(m, c, sc, body)
     return t.subject(t.iri(iri), head + body)
 
 

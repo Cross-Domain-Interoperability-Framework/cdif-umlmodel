@@ -1,5 +1,7 @@
 """D89: Core ignores schema:hasPart (SH-07, RT-08); recursive properties are checked by type, so that nested
-package parts validate with pyshacl's default max_validation_depth (SH-03, SH-04)."""
+package parts validate with pyshacl's default max_validation_depth (SH-03, SH-04). D90: files inside a download bundle
+are not dataset parts (scope rule R-MF-15, RT-13); a dataset or part with parts is typed schema:Collection (R-MF-16,
+R-MF-17); a failing part is reported once, on the part (SH-04)."""
 import json
 
 import pytest
@@ -103,3 +105,49 @@ def test_manifest_deep_parts(manifest):                              # SH-03, SH
     assert {f for f, _ in got} == {'L3'} and any(m.startswith('R-MF-05') for _, m in got)
     got = violations(manifest, tree(4, at=1, **{'schema:name': ''}))
     assert {f for f, _ in got} == {'L1'}
+
+
+def file(i, types, child=None):
+    d = {'@id': f'ex:A{i}', '@type': types, 'schema:name': f'file{i}', 'schema:encodingFormat': ['text/csv']}
+    if child:
+        d['schema:hasPart'] = [child]
+    return d
+
+
+def bundle(parts):
+    return {'@id': 'ex:bundle', '@type': [DD, CO], 'schema:name': 'bundle.zip', 'schema:contentUrl': 'https://example.org/bundle.zip',
+            'schema:encodingFormat': ['application/zip'], 'schema:hasPart': parts}
+
+
+@pytest.mark.parametrize('doc', [
+    root(**{'schema:distribution': [bundle([file(1, [MO, DS])])]}),                                       # B1
+    root(**{'schema:distribution': [bundle([file(1, [MO, DS], file(2, [MO, DS], file(3, [MO, DS])))])]}),  # B5
+    root((DS, CO), **{'schema:hasPart': [bundle([file(1, [MO, CO], file(2, [MO, DS]))])]}),               # B7
+], ids=['B1', 'B5', 'B7'])
+def test_manifest_bundle_files_not_parts(manifest, doc):             # RT-13 (D90): R-MF-15 narrows the DatasetPart targets
+    assert not violations(manifest, doc)
+
+
+def test_manifest_collection_type(manifest):                         # R-MF-16, R-MF-17 (D90)
+    got = violations(manifest, root(**{'schema:hasPart': [member(1)]}))
+    assert {f for f, _ in got} == {'root'} and all(m.startswith('R-MF-16') for _, m in got)
+    l1 = member(1, member(2))
+    l1['@type'] = [DS]
+    got = violations(manifest, root((DS, CO), **{'schema:hasPart': [l1]}))
+    assert {f for f, _ in got} == {'L1'} and all(m.startswith('R-MF-17') for _, m in got)
+
+
+def test_manifest_part_reported_once(manifest):                     # SH-04 (D90): on the part, not also on its holder
+    got = violations(manifest, root((DS, CO), **{'schema:hasPart': [member(1, drop=('@id',))]}))
+    assert len({f for f, _ in got}) == 1 and 'root' not in {f for f, _ in got}
+
+
+def test_scope_narrows_targets(model):                               # RT-13, SH-03 (D90)
+    ttl, cov = profile_shapes(model, model.profiles['cdifManifest'])
+    filters = ('FILTER NOT EXISTS { ?this ^(<http://schema.org/hasPart>)+/^<http://schema.org/distribution> ?v . } '
+               'FILTER NOT EXISTS { ?this ^(<http://schema.org/hasPart>)+ ?v . ?v a <http://schema.org/DataDownload> . }')
+    blocks = {b.split(' a sh:NodeShape')[0].rsplit('#', 1)[1].rstrip('>'): b for b in ttl.split('\n\n') if ' a sh:NodeShape' in b}
+    assert filters in blocks['cdif_DatasetPart-target'] and filters in blocks['ruleMF05'] and filters in blocks['ruleMF17']
+    assert 'ruleMF15' not in blocks and ('ruleMF15', 'cdif.DatasetPart', 'note', 'scope') in cov
+    has_part = next(x for x in ttl.split('#schema_Dataset> a sh:NodeShape')[1].splitlines() if 'sh:path schema:hasPart ;' in x)
+    assert '[ sh:or ( [ sh:class schema:Dataset ] [ sh:nodeKind sh:IRI ] ) ]' in has_part and 'cdif_DatasetPart>' not in has_part  # SH-04 (D90)

@@ -2,7 +2,8 @@
 
 Paths are resolved against the model at generation time, so the runtime needs no model: a path becomes
 ('path', this, ((key, ordered), ...)); CURIE and IRI values become all their forms (RT-05). Inverse paths and
-`is a value of` (valueOf) stay graph-only (RT-09): the construct raises GraphOnly.
+`is a value of` (valueOf), `one or more of` and `has type` (D90) stay graph-only (RT-09): the construct raises
+GraphOnly.
 """
 from __future__ import annotations
 
@@ -25,6 +26,8 @@ class Compiler:
         p, nxt = resolve_path(self.m, cls, ast)
         if any(s.inverse for s in p.steps):
             raise GraphOnly('inverse path')
+        if any(s.one_or_more for s in p.steps):
+            raise GraphOnly('one or more of')                           # D90
         return ('path', p.this, tuple((s.key, s.ordered) for s in p.steps)), nxt, p
 
     def tv_forms(self, curie: str) -> tuple[str, ...]:
@@ -64,6 +67,8 @@ class Compiler:
             return ('hasValue', path, self.value(ast[2], last.literal and not last.reference))
         if k == 'matches':
             return ('matches', path, _unq(ast[2]))
+        if k == 'hasType':
+            raise GraphOnly('has type')                                 # D90
         raise ValueError(k)
 
     def pred(self, ast: Any) -> tuple[Any, ...]:

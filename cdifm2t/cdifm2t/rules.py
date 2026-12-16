@@ -21,6 +21,7 @@ class Step:
     inverse: bool = False
     reference: bool = False          # the step's values may be {"@id"} references (RT-07)
     literal: bool = False            # the step's values are literals
+    one_or_more: bool = False        # ( one or more of P ): the transitive closure (D90)
 
 
 @dataclass
@@ -30,7 +31,7 @@ class Path:
 
     @property
     def simple(self) -> bool:
-        return not self.this and not any(s.inverse for s in self.steps)
+        return not self.this and not any(s.inverse or s.one_or_more for s in self.steps)
 
 
 class Untranslatable(Exception):
@@ -50,8 +51,15 @@ def resolve_path(m: Model, classes: list[str], ast: Any) -> tuple[Path, list[str
         if st[0] == 'inverse':
             inner, _ = resolve_path(m, [], st[1])
             for s in inner.steps:
-                steps.append(Step(s.key, inverse=True, reference=True))
+                steps.append(Step(s.key, inverse=True, reference=True, one_or_more=s.one_or_more))
             current = []
+            continue
+        if st[0] == 'oneOrMore':                       # D90: one step, repeated
+            inner, current = resolve_path(m, current, st[1])
+            if len(inner.steps) != 1 or inner.this:
+                raise Untranslatable('one or more of a path of several steps')
+            inner.steps[0].one_or_more = True
+            steps += inner.steps
             continue
         key = st[1]
         props = [p for c in current for p in m.classifiers[c].properties if p.key == key] if current else []
@@ -127,7 +135,7 @@ class JsonRules:
         """Apply a check at the end of a path: `some` (existential) or `each` (universal) at every step; non-final
         steps step into nodes and let references through (RT-07). `last='present'` checks presence of the last step."""
         if not path.simple:
-            raise Untranslatable('inverse path or this')
+            raise Untranslatable('inverse path, one or more of, or this')
         steps = path.steps
         if last == 'present':
             inner: dict[str, Any] = self.present(steps[-1])
@@ -187,7 +195,7 @@ class JsonRules:
             return self.along(path, self.value_eq(ast[2], path.steps[-1]), 'some')
         if k == 'matches':
             return self.along(path, self.on_value({'pattern': _unq(ast[2])}), 'each')
-        raise Untranslatable(k)
+        raise Untranslatable(k)                        # hasType: graph-only (D90)
 
     def pred(self, ast: Any) -> dict[str, Any]:
         k = ast[0]
@@ -324,12 +332,15 @@ class ShaclRules:
         """SHACL property path; an ordered step reaches the members; an inverse step is sh:inversePath."""
         parts = []
         for s in path.steps:
-            if s.inverse:
-                parts.append(t.bnode([('sh:inversePath', s.key)]))
-            elif s.ordered:                            # IS 5.3: list members or plain values
-                parts.append(t.bnode([('sh:alternativePath', t.lst([t.lst([s.key, '[ sh:zeroOrMorePath rdf:rest ]', 'rdf:first']), s.key]))]))
+            if s.ordered and not s.inverse:            # IS 5.3: list members or plain values
+                p = t.bnode([('sh:alternativePath', t.lst([t.lst([s.key, '[ sh:zeroOrMorePath rdf:rest ]', 'rdf:first']), s.key]))])
             else:
-                parts.append(s.key)
+                p = s.key
+            if s.one_or_more:                          # D90
+                p = t.bnode([('sh:oneOrMorePath', p)])
+            if s.inverse:
+                p = t.bnode([('sh:inversePath', p)])
+            parts.append(p)
         return parts[0] if len(parts) == 1 else t.lst(parts)
 
     def qpath(self, path: Path) -> str:
@@ -338,7 +349,10 @@ class ShaclRules:
         out = []
         for s in path.steps:
             k = f'<{self.m.expand(s.key)}>'
-            out.append(('^' if s.inverse else '') + (f'({k}{rest_first}|{k})' if s.ordered else k))
+            p = f'({k}{rest_first}|{k})' if s.ordered and not s.inverse else k
+            if s.one_or_more:                          # D90
+                p = f'({p})+'
+            out.append(('^' if s.inverse else '') + p)
         return '/'.join(out)
 
     def prop(self, path: Path, pairs: list[tuple[str, str]], top: bool) -> tuple[str, str]:
@@ -382,7 +396,27 @@ class ShaclRules:
             return [self.prop(path, [('sh:hasValue', self.term(ast[2], path.steps[-1].literal and not path.steps[-1].reference))], top)]
         if k == 'matches':
             return [self.prop(path, [('sh:pattern', t.lit(_unq(ast[2])))], top)]
+        if k == 'hasType':                             # D90: some value is typed X
+            return [self.prop(path, [('sh:qualifiedValueShape', t.bnode([('sh:class', ast[2])])), ('sh:qualifiedMinCount', '1')], top)]
         raise Untranslatable(k)
+
+    def sparql_cond(self, ast: Any, cls: list[str]) -> str:
+        """A condition as SPARQL filters on ?this (D90: a scope rule narrows a SPARQL target)."""
+        if ast[0] == 'and':
+            return self.sparql_cond(ast[1], cls) + ' ' + self.sparql_cond(ast[2], cls)
+        if ast[0] == 'not':
+            return f'FILTER NOT EXISTS {{ {self.sparql_pattern(ast[1], cls)} }}'
+        return f'FILTER EXISTS {{ {self.sparql_pattern(ast, cls)} }}'
+
+    def sparql_pattern(self, ast: Any, cls: list[str]) -> str:
+        k = ast[0]
+        if k == 'typeContains':
+            return f'?this a <{self.m.expand(ast[1])}> .'
+        if k in ('present', 'hasType'):
+            path, _ = resolve_path(self.m, cls, ast[1])
+            typed = f' ?v a <{self.m.expand(ast[2])}> .' if k == 'hasType' else ''
+            return f'?this {self.qpath(path)} ?v .{typed}'
+        raise Untranslatable(f'{k} in a scope')
 
     def pred(self, ast: Any) -> list[tuple[str, str]]:
         k = ast[0]

@@ -70,6 +70,7 @@ class ProfileModule:
         self.value_classes: list[str] = []            # LangString / TypedLiteral subclasses
         self.rules: dict[str, tuple[Any, ...]] = {}
         self.graph_only: list[str] = []
+        self.scope: list[str] = []                  # scope rules (D90): notes only
         self.warnings: list[str] = []                 # REP-07: profile::Class::rule
         self.coverage: list[tuple[str, str, str, str]] = []
         self.smart_unions: list[str] = []
@@ -333,6 +334,10 @@ class ProfileModule:
                 if cid in r.places and not r.composed and (r.profile == self.pr.id or r.profile is None)]
 
     def rule_key(self, r: Rule, cid: str) -> str | None:
+        if r.kind == 'scope':                       # RT-13, D90: narrows the SHACL target, not a constraint
+            self.scope.append(f'{r.name} on {self.m.classifiers[cid].name}: {r.message} ({r.line})')
+            self.coverage.append((r.name, cid, 'note', 'scope'))
+            return None
         try:
             data, dropped = self.compiler.rule(r, cid)
         except GraphOnly as g:
@@ -485,6 +490,8 @@ class ProfileModule:
                 f'module only.')
         if self.graph_only:
             head += '\n\nGraph-only rules, checked by SHACL only (RT-09):\n\n' + '\n'.join(f'- {g}' for g in self.graph_only)
+        if self.scope:
+            head += '\n\nScope rules, which narrow the SHACL targets of their class (D90):\n\n' + '\n'.join(f'- {g}' for g in self.scope)
         prefixes = {p: m.prefixes[p] for p in sorted(m.prefixes)}
         out = [docstring(head, ''),
                ('@@IMPORTS@@'

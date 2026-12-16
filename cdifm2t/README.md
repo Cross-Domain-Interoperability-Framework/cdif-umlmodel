@@ -16,7 +16,7 @@ Every requirement has an ID (for example `JS-07`). Each ID is cited in the code 
 [`spec/traceability.csv`](spec/traceability.csv) is generated and shows the state of each requirement. Changes start in the
 specification, not in the code (section *After a specification change* below).
 
-- Specification version: **0.15** (16 Dec 2026)
+- Specification version: **0.16** (16 Dec 2026)
 - Tool version: **0.1.0**
 - Model release covered: **CDIF 2.0** (toolkit branch `toolkit-align-2.0`, D87)
 
@@ -242,7 +242,7 @@ dataset.model_dump(by_alias=True, exclude_unset=True) == record   # round trip
 ## How it is checked
 
 ```bash
-pytest                                        # 436 tests; 3 skip without the toolkit
+pytest                                        # 452 tests; 3 skip without the toolkit
 CDIF_TOOLKIT=<toolkit release> pytest         # also: rule grammar parity, comparison with 1.1
 ruff check . && mypy cdifm2t
 python tools/traceability.py                  # regenerates spec/traceability.csv
@@ -252,7 +252,7 @@ python tools/traceability.py                  # regenerates spec/traceability.cs
 | --- | --- |
 | Input check, resolved model, profile reach equal to the reference | `tests/test_reader.py`, `test_resolve.py`, `test_profiles.py` |
 | Entry points and unselected properties reports equal / isomorphic to the reference set; unknown keys reported, not rejected (D88) | `tests/test_entry_points.py` |
-| Rule translation per construct; the 30 fixtures in all three targets | `tests/test_rules.py`, `test_rule_fixtures.py` |
+| Rule translation per construct; the 31 fixtures in all three targets | `tests/test_rules.py`, `test_rule_fixtures.py` |
 | Generated files: meta-schema, SHACL-for-SHACL, the 29 records in JSON Schema and SHACL, determinism | `tests/test_artifacts.py`, `test_determinism.py` |
 | Pydantic: mypy --strict, ruff, records, round trip, runtime behaviour | `tests/test_pydantic.py` |
 | Reports: run, unmapped, trace complete, previous-run diff, run time | `tests/test_reports.py` |

@@ -37,5 +37,6 @@ rule uses yet. Each instance carries the expected result for JSON Schema, SHACL 
 | `S06.json` | synthetic | `schema.Dataset` | some item of P where (C) through an ordered property | 2 |
 | `S07.json` | synthetic | `schema.Dataset` | P matches pattern "R" (condition) | 4 |
 | `S08.json` | synthetic | `cdi.TabularTextDataSet` | P has value true (boolean value, D87) | 5 |
+| `S09.json` | synthetic | `schema.DataDownload` | ( one or more of PATH ); PATH has type X (D90) | 3 |
 
 30 fixtures, 74 instances.

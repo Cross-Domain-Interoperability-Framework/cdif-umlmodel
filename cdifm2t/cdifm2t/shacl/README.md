@@ -14,9 +14,12 @@ deterministic text, not through an RDF serializer, so that two runs give identic
 `profile.py` builds:
 - class shapes, targeted where the Type value is the class's own CURIE, otherwise reached by `sh:node`;
 - property shapes, including lists for ordered properties; a recursive property (a cycle through embedded values,
-  D89) checks its values by `sh:class`, not `sh:node`, and gets no route;
+  D89) checks its values by `sh:class`, not `sh:node`, and gets no route; so does a value class with a `-target` shape of
+  its own (D90), so that a failing value is reported once;
 - the `-target` wrappers with the exclusion of catalog records and package parts (D59 (1), D89), and a SPARQL-targeted
   `-target` wrapper for a context class reached through a recursive property, where the profile selects it (D89);
+- the scope of a class (scope rules, D90): `FILTER`s in its SPARQL targets, `sh:or ( [ sh:not scope ] [ body ] )` with
+  `sh:targetClass`; a scope rule gets no shape of its own;
 - one rule shape per rule, with a SPARQL target for classes reached only by `sh:node`;
 - the rule coverage rows.
 

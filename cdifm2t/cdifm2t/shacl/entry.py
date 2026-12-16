@@ -112,5 +112,5 @@ def entry_shacl(m: Model, pr: Profile, at_least_one_root: bool = True, composed_
             if r.composed and all(x in pr.closure for x in r.composed):
                 for place in r.places:
                     name = r.name if len(r.places) == 1 else f'{r.name}-{local(place)}'
-                    out.append(rule_shape(m, r, place, f'{base}#{name}'))
+                    out.append(rule_shape(m, r, place, f'{base}#{name}', pr.closure))
     return '\n'.join(out)

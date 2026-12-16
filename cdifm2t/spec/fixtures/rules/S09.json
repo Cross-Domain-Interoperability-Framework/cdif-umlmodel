@@ -1,0 +1,184 @@
+{
+  "id": "S09",
+  "covers": [
+    "( one or more of PATH ) (D90)",
+    "PATH has type X (D90)"
+  ],
+  "source": "synthetic|appliesTo=schema:DataDownload; kind=consistency; severity=violation; then=not ((inverse of (one or more of schema:hasPart)) has type schema:DataDownload)",
+  "rule": "appliesTo=schema:DataDownload; kind=consistency; severity=violation; then=not ((inverse of (one or more of schema:hasPart)) has type schema:DataDownload)",
+  "appliesTo": "schema.DataDownload",
+  "modelFacts": {
+    "schema:hasPart": "[0..*] on schema:DataDownload (composite)"
+  },
+  "expected": {
+    "jsonSchema": {
+      "note": "S09 (graph-only for JSON Schema): one or more of, has type"
+    },
+    "shacl": "@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .\n@prefix cdif: <https://w3id.org/cdif/> .\n@prefix dcat: <http://www.w3.org/ns/dcat#> .\n@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix dqv: <http://www.w3.org/ns/dqv#> .\n@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n@prefix prov: <http://www.w3.org/ns/prov#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix schema: <http://schema.org/> .\n@prefix sf: <http://www.opengis.net/ont/sf#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix spdx: <http://spdx.org/rdf/terms#> .\n@prefix time: <http://www.w3.org/2006/time#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://w3id.org/cdif/fixtures/shapes#S09> a sh:NodeShape ;\n    sh:targetClass schema:DataDownload ;\n    sh:severity sh:Violation ;\n    sh:message \"a download is not inside another download\" ;\n    sh:not [ sh:property [ sh:path [ sh:inversePath [ sh:oneOrMorePath schema:hasPart ] ] ; sh:qualifiedValueShape [ sh:class schema:DataDownload ] ; sh:qualifiedMinCount 1 ] ] .\n",
+    "pydantic": "not checked (inverse path, one or more of, has type are graph-only)"
+  },
+  "instances": [
+    {
+      "name": "file-in-bundle",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@graph": [
+          {
+            "@id": "https://example.org/outer.zip",
+            "@type": [
+              "schema:DataDownload",
+              "schema:Collection"
+            ],
+            "schema:name": "outer.zip",
+            "schema:hasPart": [
+              {
+                "@id": "https://example.org/inner.zip",
+                "@type": [
+                  "schema:MediaObject"
+                ],
+                "schema:name": "inner.zip"
+              }
+            ]
+          }
+        ]
+      },
+      "focus": "/@graph/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "conforms",
+        "pydantic": "n/a"
+      },
+      "why": "the inner node is not a DataDownload"
+    },
+    {
+      "name": "download-in-download",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@graph": [
+          {
+            "@id": "https://example.org/outer.zip",
+            "@type": [
+              "schema:DataDownload",
+              "schema:Collection"
+            ],
+            "schema:name": "outer.zip",
+            "schema:hasPart": [
+              {
+                "@id": "https://example.org/inner.zip",
+                "@type": [
+                  "schema:DataDownload"
+                ],
+                "schema:name": "inner.zip"
+              }
+            ]
+          }
+        ]
+      },
+      "focus": "/@graph/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Violation",
+        "pydantic": "n/a"
+      },
+      "why": "one level below a DataDownload"
+    },
+    {
+      "name": "download-two-levels-down",
+      "document": {
+        "@context": {
+          "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+          "cdif": "https://w3id.org/cdif/",
+          "dcat": "http://www.w3.org/ns/dcat#",
+          "dcterms": "http://purl.org/dc/terms/",
+          "dqv": "http://www.w3.org/ns/dqv#",
+          "geosparql": "http://www.opengis.net/ont/geosparql#",
+          "prov": "http://www.w3.org/ns/prov#",
+          "schema": "http://schema.org/",
+          "sf": "http://www.opengis.net/ont/sf#",
+          "skos": "http://www.w3.org/2004/02/skos/core#",
+          "spdx": "http://spdx.org/rdf/terms#",
+          "time": "http://www.w3.org/2006/time#",
+          "xsd": "http://www.w3.org/2001/XMLSchema#"
+        },
+        "@graph": [
+          {
+            "@id": "https://example.org/outer.zip",
+            "@type": [
+              "schema:DataDownload",
+              "schema:Collection"
+            ],
+            "schema:name": "outer.zip",
+            "schema:hasPart": [
+              {
+                "@id": "https://example.org/dir",
+                "@type": [
+                  "schema:MediaObject",
+                  "schema:Collection"
+                ],
+                "schema:name": "dir",
+                "schema:hasPart": [
+                  {
+                    "@id": "https://example.org/inner.zip",
+                    "@type": [
+                      "schema:DataDownload"
+                    ],
+                    "schema:name": "inner.zip"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "focus": "/@graph/0",
+      "expect": {
+        "jsonSchema": "n/a",
+        "shacl": "Violation",
+        "pydantic": "n/a"
+      },
+      "why": "two levels below, through one or more of"
+    }
+  ],
+  "notes": "The rule grammar of D90 adds ( one or more of PATH ) and PATH has type X (R-MF-15 uses both). Graph-only in JSON Schema and Pydantic, like inverse paths. Expectations taken from the writers (cdifm2t 0.16) and checked against the instances.",
+  "helpers": {
+    "$defs": {
+      "reference": {
+        "type": "object",
+        "required": [
+          "@id"
+        ],
+        "propertyNames": {
+          "const": "@id"
+        }
+      }
+    }
+  }
+}

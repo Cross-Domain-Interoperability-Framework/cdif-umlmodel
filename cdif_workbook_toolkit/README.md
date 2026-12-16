@@ -193,7 +193,7 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   open, D85 settled by D87 (ordered = `@list` or plain array); D87 aligns the model with the CDIF 2.0 schemas (numbered D82 on this branch until 14 Dec; main's D82 is the
   interface for downstream generators) and settles D32 (TabularTextDataSet, review H3).
 - Aligned with CDIF 2.0 (D87, `align-2.0/`, inputs from the release `updates` branches of 15 Dec, which include
-  metadataBuildingBlocks #203–#208): the scripts `extract/apply_align20_a_names.py` … `apply_align20_n_part_discriminator.py`
+  metadataBuildingBlocks #203–#208): the scripts `extract/apply_align20_a_names.py` … `apply_align20_n_part_types_check.py`
   run on main's workbook (after `apply_review2.py`); group L (15 Dec) follows the DDI-CDI statistics model of mBB #203,
   group M (15 Dec) the optional link-target url (#205) and the optional cdifCore properties of a codelist or concept
   scheme (#207), group N (16 Dec) the differences found by validating the 2.0 examples and tests against the generated
@@ -212,6 +212,8 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   validity test: entry points are open, and `<profile>.unselected.schema.json` and SHACL sh:Info results list the
   properties no CDIF profile selects, for review. D89 (16 Dec): the SHACL `schema:Dataset` shapes skip package
   parts (values of `schema:hasPart`, R-MF-14) in every profile, so Core ignores them as in 2.0; recursive properties
-  check the value's type only.
+  check the value's type only. D90 (16 Dec): a file inside a download bundle is never a dataset part (a scope rule,
+  with the rule grammar's new `( one or more of PATH )` and `PATH has type X`), and a dataset or part with parts is
+  typed `schema:Collection`, as in 2.0.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.

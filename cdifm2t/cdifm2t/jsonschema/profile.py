@@ -218,6 +218,9 @@ class ProfileSchema:
     def rule(self, r: Rule, cid: str) -> tuple[dict[str, Any] | None, str]:
         """RT-03, RT-10: violations as subschemas; warnings and inexpressible constructs as notes."""
         note = f'{r.name} ({r.severity}): {r.message}'
+        if r.kind == 'scope':                          # RT-13, D90: narrows the SHACL target, not a constraint
+            self.coverage.append((r.name, cid, 'note', 'scope'))
+            return None, f'{r.name} (scope): {r.message} (narrows the SHACL target)'
         if r.severity == 'warning':
             self.coverage.append((r.name, cid, 'note', 'warning'))
             return None, note

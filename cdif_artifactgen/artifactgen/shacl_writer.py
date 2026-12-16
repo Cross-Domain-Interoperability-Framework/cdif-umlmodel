@@ -9,11 +9,15 @@ report the properties no CDIF profile selects with sh:severity sh:Info, not as v
   shp:<prefix>_<Local>-target     where a targeted class shares its Type value with a context class (D59 (1), D89): the
                                   target shape that excludes the context nodes (catalog records, package parts); for an
                                   untargeted class reached through a recursive property (D89): a SPARQL target of the
-                                  nodes of its Type values reached through the properties typed by it
+                                  nodes of its Type values reached through the properties typed by it, narrowed by the
+                                  class's scope rules (D90: one FILTER per conjunct); a property whose value class has
+                                  such a target shape checks only the value's type (D90)
   shp:<prefix>_<Local>-stub       a class a selected property reaches that the profile does not select (A3)
   shp:rule-<ID>-<prefix>_<Local>  one shape per rule and concrete class (D84 (3) copy-down), with sh:severity and
                                   sh:message (D83 (7)); targeted like the class, or by sh:targetObjectsOf the properties
-                                  that lead to an untargeted class, guarded by the class's Type values (A5)
+                                  that lead to an untargeted class, guarded by the class's Type values (A5) and narrowed
+                                  by its scope rules (D90: sh:or ( [ sh:not scope ] [ body ] ), or FILTERs in SPARQL);
+                                  a scope rule (R-MF-15) has no shape of its own
 """
 from __future__ import annotations
 import json, re
@@ -157,6 +161,22 @@ class ShaclWriter:
         return {(c, pr.curie) for c, s in self.selected.items() for pr in s.props.values()
                 if any(t == c or c in reach[t] for t in nodes(pr))}
 
+    @cached_property
+    def own_target(self) -> set:
+        """D89: the untargeted classes reached through a recursive property, which get a SPARQL target shape of their own."""
+        return {c for c in self.selected if not self.rm.classes[c].targeted and self.rm.classes[c].type_values
+                and any(a.type == c for c2, p2 in self.recursive for a in self.selected[c2].props[p2].alts)}
+
+    def scope(self, c: str):
+        """D90: (SHACL node constraint, [SPARQL FILTER]) of the scope rules on c (the nodes that belong to c), or None."""
+        rs = [r for r in self.class_rules(c) if r.kind == 'scope']
+        if not rs:
+            return None
+        t = RuleTranslator(self, c, False)
+        conds = [e[1] for r in rs for e in r.then_ast[1] if e[0] == 'holds']
+        node = t.cond(conds[0], [c]) if len(conds) == 1 else {'sh:and': Lst([t.cond(x, [c]) for x in conds])}
+        return node, [f for x in conds for f in t.filters(x, [c])]
+
     def class_shapes(self, c: str):
         rm, k, sel = self.rm, self.rm.classes[c], self.selected[c]
         d = {'a': I('sh:NodeShape'), 'rdfs:label': L(c)}
@@ -192,8 +212,7 @@ class ShaclWriter:
                  'sh:or': Lst([x for x, _ in excl] + [{'sh:node': self.shape(sname(c))}])}
             self.subjects.append((f'shp:{sname(c)}-target', t))
             self.trace.append((f'shp:{sname(c)}-target', 'D59 exclusion', 'D59 (1), D89'))
-        elif not k.targeted and k.type_values and any(
-                a.type == c for c2, p2 in self.recursive for a in self.selected[c2].props[p2].alts):
+        elif c in self.own_target:
             self.recursive_target(c)
 
     def recursive_target(self, c: str):
@@ -209,10 +228,15 @@ class ShaclWriter:
                     if x not in paths:
                         paths.append(x)
         typed = ' '.join(f'?this a <{self.rm.iri(t)}> .' for t in k.type_values)
-        q = f'SELECT ?this WHERE {{ ?s {"|".join(paths)} ?this . {typed} }}'
+        sc = self.scope(c)
+        flt = ''.join(' ' + f.replace('$this', '?this') for f in sc[1]) if sc else ''
+        q = f'SELECT ?this WHERE {{ ?s {"|".join(paths)} ?this . {typed}{flt} }}'
+        if sc:
+            self.trace.append((f'shp:{sname(c)}-target', 'scope', 'D90'))
         t = {'a': I('sh:NodeShape'), 'rdfs:label': L(f'{c} (target, D89)'),
              'sh:description': L(f'Applies the shape of {c} to the nodes of its Type values reached through the properties '
-                                 f'typed by it: a recursive property checks only the type of its values (D89).'),
+                                 f'typed by it: a recursive property checks only the type of its values (D89).'
+                                 + (f' Only the nodes within the scope rules of {c} (D90).' if sc else '')),
              'sh:target': {'a': I('sh:SPARQLTarget'), 'sh:select': L(q)},
              'sh:node': self.shape(sname(c))}
         self.subjects.append((f'shp:{sname(c)}-target', t))
@@ -255,6 +279,8 @@ class ShaclWriter:
         flat = (c, pr.curie) in self.recursive
         if flat:
             self.trace.append((f'shp:{sname(c)} {pr.key}', 'recursive: value types only', 'D89'))
+        elif any(a.type in self.own_target for a in pr.alts if a.form == 'class'):
+            self.trace.append((f'shp:{sname(c)} {pr.key}', 'value with own target shape: its type only', 'D90'))
         v = self.value_constraint(pr.alts, flat)
         path = self.path_iri(pr)
         if pr.ordered:                         # D35, D85 (B): a non-empty list, or the members as plain values
@@ -280,8 +306,8 @@ class ShaclWriter:
     def value_constraint(self, alts, flat: bool = False) -> dict:
         cs = []
         for a in alts:
-            x = self.type_constraint(a) if flat and a.form == 'class' and self.rm.classes[a.type].type_values \
-                else self.alt_constraint(a)
+            x = self.type_constraint(a) if a.form == 'class' and self.rm.classes[a.type].type_values \
+                and (flat or a.type in self.own_target) else self.alt_constraint(a)
             if x not in cs:
                 cs.append(x)
         return cs[0] if len(cs) == 1 else {'sh:or': Lst(cs)}       # never sh:xone (review 2 F26)
@@ -290,8 +316,8 @@ class ShaclWriter:
         return {'sh:or': Lst([{'sh:datatype': I(t)}, {'sh:datatype': I('xsd:string'), 'sh:pattern': L(self.rm.lexical(t))}])}
 
     def type_constraint(self, a: Alt) -> dict:
-        """D89: a value of a recursive property: its type only (the class's first Type value); its own target shape
-        validates it."""
+        """D89: a value of a recursive property, or (D90) of a class with a target shape of its own: its type only (the
+        class's first Type value); its own target shape validates it."""
         cl = {'sh:class': self.c(self.rm.classes[a.type].type_values[0])}
         if a.embedding == 'reference':
             return {'sh:nodeKind': I('sh:IRI')}
@@ -359,6 +385,10 @@ class ShaclWriter:
     def rule_shape(self, r, c: str):
         k = self.rm.classes[c]
         name = f'rule-{r.id}-{sname(c)}'
+        if r.kind == 'scope':                            # D90: not a constraint; it narrows the class's targets
+            self.rule_report.append({'rule': r.id, 'class': c, 'how': f'scope (D90): narrows the targets of {c}'})
+            self.trace.append((f'shp:{sname(c)}', f'scope rule {r.id}', r.row.where if hasattr(r.row, 'where') else r.id))
+            return
         d = {'a': I('sh:NodeShape'), 'rdfs:label': L(f'{r.id} on {c}')}
         msg = self.docs.rule_message(r)
         d['sh:message'] = L(msg)
@@ -382,7 +412,13 @@ class ShaclWriter:
         except NotExpressible as e:
             self.rule_report.append({'rule': r.id, 'class': c, 'how': f'not expressed: {e}'})
             return
-        g, excl = self.guard(c), self.exclusion(c)
+        g, excl, sc = self.guard(c), self.exclusion(c), self.scope(c)
+        if sc and set(body) == {'sh:sparql'}:            # D90: one FILTER per conjunct of the scope
+            q = body['sh:sparql']['sh:select'].v
+            i = q.rindex('}')
+            body = {'sh:sparql': {**body['sh:sparql'], 'sh:select': L(q[:i] + ' '.join(sc[1]) + ' ' + q[i:])}}
+        elif sc:
+            body = {'sh:or': Lst([{'sh:not': sc[0]}, body])}
         if excl and set(body) == {'sh:sparql'}:          # D59 (1), D89: one FILTER NOT EXISTS per condition
             q = body['sh:sparql']['sh:select'].v
             i = q.rindex('}')
@@ -442,6 +478,7 @@ class RuleTranslator:
 
     def __init__(self, w: ShaclWriter, cls: str, composed: bool):
         self.w, self.rm, self.cls, self.composed = w, w.rm, cls, composed
+        self.n = 0
 
     # paths --------------------------------------------------------------------
     def path(self, path, ctx):
@@ -465,6 +502,10 @@ class RuleTranslator:
                 ish, isp, ilast = self.path(st[1], cur)
                 sh.append({'sh:inversePath': ish}); sp.append(f'^({isp})')
                 last = ilast
+            elif st[0] == 'oneOrMore':                  # D90
+                osh, osp, olast = self.path(st[1], cur)
+                sh.append({'sh:oneOrMorePath': osh}); sp.append(f'({osp})+')
+                last = olast
             else:
                 raise NotExpressible('this as a path step')
         return (sh[0] if len(sh) == 1 else Lst(sh)), '/'.join(sp), last
@@ -509,7 +550,38 @@ class RuleTranslator:
             return self.prop(c[1], ctx, **{'sh:hasValue': self.w.value(c[2])})
         if tag == 'matches':
             return self.prop(c[1], ctx, **{'sh:pattern': L(unquote(c[2]))})
+        if tag == 'hasType':                            # D90: some value is typed X
+            return self.prop(c[1], ctx, **{'sh:qualifiedValueShape': self.classes(c[2]), 'sh:qualifiedMinCount': L(1)})
         raise NotExpressible(f'condition {tag}')
+
+    def classes(self, x: str) -> dict:
+        ts = self.rm.type_of(x)
+        cs = [{'sh:class': self.w.c(t)} for t in ts]
+        return cs[0] if len(cs) == 1 else {'sh:or': Lst(cs)}
+
+    def filters(self, c, ctx) -> list[str]:
+        """D90: a condition as SPARQL FILTERs on $this, one per conjunct (FILTER NOT EXISTS for a `not`)."""
+        if c[0] == 'and':
+            return self.filters(c[1], ctx) + self.filters(c[2], ctx)
+        if c[0] == 'not':
+            return [f'FILTER NOT EXISTS {{ {self.pattern(c[1], ctx)} }}']
+        return [f'FILTER EXISTS {{ {self.pattern(c, ctx)} }}']
+
+    def pattern(self, c, ctx) -> str:
+        """A condition as a SPARQL graph pattern on $this (present, has type, and)."""
+        if c[0] == 'and':
+            return self.pattern(c[1], ctx) + ' ' + self.pattern(c[2], ctx)
+        if c[0] in ('present', 'hasType'):
+            _, sp, _ = self.path(c[1], ctx)
+            self.n += 1
+            v = f'?scope{self.n}'
+            if c[0] == 'present':
+                return f'$this {sp} {v} .'
+            ts = [f'<{self.rm.iri(t)}>' for t in self.rm.type_of(c[2])]
+            if len(ts) == 1:
+                return f'$this {sp} {v} . {v} a {ts[0]} .'
+            return f'$this {sp} {v} . {v} a ?t{self.n} . FILTER (?t{self.n} IN ({", ".join(ts)}))'
+        raise NotExpressible(f'condition {c[0]} as a SPARQL pattern')
 
     def vpred(self, p) -> dict:
         tag = p[0]
