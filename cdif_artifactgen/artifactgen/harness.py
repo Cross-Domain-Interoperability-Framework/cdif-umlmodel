@@ -1,7 +1,9 @@
 """Validate one record through a profile's entry point with each target (conformance tests 3 to 5).
 
-  JSON Schema   <profile>.entry.schema.json with the profile schemas it references (referencing.Registry)
-  SHACL         <profile>.entry.shacl.ttl plus every shapes graph it owl:imports (mapped to <profile>.shacl.ttl)
+  JSON Schema   <profile>.entry.schema.json with the profile schemas it references (referencing.Registry); the
+                properties no CDIF profile selects are listed by <profile>.unselected.schema.json (D88: a report)
+  SHACL         <profile>.entry.shacl.ttl plus every shapes graph it owl:imports (mapped to <profile>.shacl.ttl);
+                conformance allows sh:Info, the severity of the closed shapes' report (D88)
   Pydantic      the profile module and the module of every profile it depends on (the conjunction of D57; there is no
                 Pydantic entry module, README assumption), with COMPOSED set to that closure (A7)
 """
@@ -20,14 +22,15 @@ def context(rm) -> dict:
 class Harness:
     def __init__(self, rm, outdir: str):
         self.rm, self.out = rm, outdir
-        self._js, self._sh = {}, {}
+        self._js, self._sh, self._un = {}, {}, {}
         md = os.path.join(outdir, 'models')
         if md not in sys.path:
             sys.path.insert(0, md)
 
     # ------------------------------------------------------------ JSON Schema
-    def json_validator(self, profile: str):
-        if profile not in self._js:
+    def json_validator(self, profile: str, kind: str = 'entry'):
+        cache = self._js if kind == 'entry' else self._un
+        if profile not in cache:
             import jsonschema
             from referencing import Registry, Resource
             res = []
@@ -36,15 +39,42 @@ class Harness:
                     with open(os.path.join(self.out, f), encoding='utf-8') as fh:
                         res.append((f, Resource.from_contents(json.load(fh))))
             reg = Registry().with_resources(res)
-            with open(os.path.join(self.out, f'{profile}.entry.schema.json'), encoding='utf-8') as fh:
+            with open(os.path.join(self.out, f'{profile}.{kind}.schema.json'), encoding='utf-8') as fh:
                 entry = json.load(fh)
-            self._js[profile] = jsonschema.Draft202012Validator(entry, registry=reg)
-        return self._js[profile]
+            cache[profile] = jsonschema.Draft202012Validator(entry, registry=reg)
+        return cache[profile]
 
     def json(self, profile: str, doc) -> tuple[bool, list[str]]:
         v = self.json_validator(profile)
         errs = [f'{"/".join(map(str, e.absolute_path))}: {e.message[:160]}' for e in v.iter_errors(doc)]
         return not errs, errs
+
+    def unselected(self, profile: str, doc) -> list[tuple[str, str]]:
+        """D88: (node path, key) of each property no CDIF profile selects, from <profile>.unselected.schema.json. A report
+        for review (a typo or an extension), not a validity test. An anyOf (several roots, value alternatives) fails
+        through every alternative: the one that needs the fewest keys removed, and nothing else, is taken. A JSON-LD
+        keyword (@list) is never a property, so an alternative that would remove one does not apply."""
+        def keys(errs):                  # the keys to remove for errs to pass; None if some other constraint fails
+            out = set()
+            for e in errs:
+                if e.validator == 'additionalProperties':
+                    extra = [k for k in e.instance if k not in e.schema.get('properties', {})]
+                    if any(k.startswith('@') for k in extra):
+                        return None
+                    out |= {('/'.join(map(str, e.absolute_path)), k) for k in extra}
+                elif e.validator == 'anyOf':
+                    alts = {}
+                    for c in e.context:
+                        alts.setdefault(c.relative_schema_path[0], []).append(c)
+                    ks = [k for k in map(keys, alts.values()) if k is not None]
+                    if not ks:
+                        return None
+                    out |= min(ks, key=lambda k: (len(k), sorted(k)))
+                else:
+                    return None
+            return out
+        errs = self.json_validator(profile, 'unselected').iter_errors(doc)
+        return sorted(set().union(*(keys([e]) or set() for e in errs)))
 
     # ------------------------------------------------------------ SHACL
     def shapes(self, profile: str):
@@ -65,12 +95,13 @@ class Harness:
             d = {'@context': context(self.rm), **{k: v for k, v in d.items() if k != '@context'}}
         return rdflib.Graph().parse(data=json.dumps(d), format='json-ld')
 
-    def shacl(self, profile: str, doc) -> tuple[bool, list[str], list[str]]:
-        """(conforms ignoring warnings, violation messages, warning messages)."""
+    def shacl(self, profile: str, doc, infos: list | None = None) -> tuple[bool, list[str], list[str]]:
+        """(conforms ignoring warnings and infos, violation messages, warning messages). The sh:Info results (D88: the
+        closed shapes' report of properties no CDIF profile selects) are appended to `infos` if given."""
         import pyshacl, rdflib
         SH = rdflib.Namespace('http://www.w3.org/ns/shacl#')
         data = self.rdf(doc)
-        _, rg, _ = pyshacl.validate(data, shacl_graph=self.shapes(profile), advanced=True, allow_warnings=True)
+        _, rg, _ = pyshacl.validate(data, shacl_graph=self.shapes(profile), advanced=True, allow_warnings=True, allow_infos=True)
         viol, warn = [], []
         for r in rg.subjects(rdflib.RDF.type, SH.ValidationResult):
             sev = rg.value(r, SH.resultSeverity)
@@ -78,7 +109,11 @@ class Harness:
             src = str(rg.value(r, SH.sourceShape) or '')
             path = rg.value(r, SH.resultPath)
             txt = f'{src.split("#")[-1] if "#" in src else "[bnode]"} {path or ""}: {msg[:160]}'
-            (warn if sev == SH.Warning else viol).append(txt)
+            if sev == SH.Info:
+                if infos is not None:
+                    infos.append(txt)
+            else:
+                (warn if sev == SH.Warning else viol).append(txt)
         return not viol, sorted(viol), sorted(warn)
 
     # ------------------------------------------------------------ Pydantic
@@ -103,7 +138,9 @@ class Harness:
     # ------------------------------------------------------------ all
     def check(self, profile: str, doc) -> dict:
         j = self.json(profile, doc)
-        s = self.shacl(profile, doc)
+        infos = []
+        s = self.shacl(profile, doc, infos)
         p = self.pydantic(profile, doc)
         return {'json': j[0], 'shacl': s[0], 'pydantic': p[0], 'json_errors': j[1], 'shacl_errors': s[1], 'shacl_warnings': s[2],
-                'pydantic_errors': p[1], 'pydantic_warnings': p[2]}
+                'pydantic_errors': p[1], 'pydantic_warnings': p[2], 'shacl_infos': sorted(infos),
+                'unselected': self.unselected(profile, doc)}

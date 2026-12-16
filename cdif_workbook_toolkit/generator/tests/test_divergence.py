@@ -11,7 +11,7 @@ from generator.divergence.common import KIND_RULES, aliases, property_aliases  #
 from generator.divergence.draft import read                            # noqa: E402
 from generator.divergence.model_diff import ModelDiff                  # noqa: E402
 from generator.divergence.report import run_all, DRAFT                 # noqa: E402
-from generator.divergence.entrypoints import schema_entry, shacl_entry  # noqa: E402
+from generator.divergence.entrypoints import schema_entry, shacl_entry, unselected_schema  # noqa: E402
 from generator.tools import compare_xmi                                # noqa: E402
 
 
@@ -87,22 +87,23 @@ class Divergence(unittest.TestCase):
         import rdflib
         for p in self.wb.profiles:
             js = json.load(open(os.path.join(self.tmp, 'entrypoints', f'{p}.entry.schema.json')))
-            self.assertEqual([x['$ref'] for x in js['allOf'][:-1]], [f'{x}.schema.json' for x in [p] + self.wb.deps(p)])
+            self.assertEqual([x['$ref'] for x in js['allOf']], [f'{x}.schema.json' for x in [p] + self.wb.deps(p)])   # D88: open
+            self.assertTrue(os.path.exists(os.path.join(self.tmp, 'entrypoints', f'{p}.unselected.schema.json')))
             g = rdflib.Graph(); g.parse(data=shacl_entry(self.wb, p), format='turtle')
             self.assertEqual(len(list(g.objects(None, rdflib.OWL.imports))), 1 + len(self.wb.deps(p)))
         self.assertEqual(schema_entry(self.wb, 'cdifCore')['allOf'][0], {'$ref': 'cdifCore.schema.json'})
 
 
 class ClosedEntryPoints(unittest.TestCase):
-    """D82 (3): open profile schemas, closed entry points."""
+    """D82 (3), D84 (2), amended by D88: open profile schemas and entry points; the closed check is a report of the
+    properties no CDIF profile selects (unselected.schema.json errors, SHACL sh:Info results), not a violation."""
     @classmethod
     def setUpClass(cls):
         cls.wb = load(os.path.join(ROOT, 'workbook_src'))
 
     def validator(self, p):
         import jsonschema
-        e = schema_entry(self.wb, p)
-        return jsonschema.Draft202012Validator({'$schema': e['$schema'], '$defs': e['$defs'], **e['allOf'][-1]})
+        return jsonschema.Draft202012Validator(unselected_schema(self.wb, p))
 
     RECORD = {'@context': {}, '@id': 'https://doi.org/x', '@type': 'schema:Dataset', 'schema:name': 'x', 'schema:url': 'https://e.org',
               'schema:variableMeasured': [{'@type': ['cdi:InstanceVariable', 'cdif:VariableMeasured'], 'schema:name': 'v'}],
@@ -122,8 +123,13 @@ class ClosedEntryPoints(unittest.TestCase):
         import pyshacl, rdflib
         sh = rdflib.Graph().parse(data=shacl_entry(self.wb, 'cdifDataStructure'), format='turtle')
         pre = '@prefix schema: <http://schema.org/> . <https://doi.org/x> a schema:Dataset ; schema:name "x"'
-        conforms, _, _ = pyshacl.validate(rdflib.Graph().parse(data=pre + ' ; schema:bogus 1 .', format='turtle'), shacl_graph=sh)
-        self.assertFalse(conforms)
+        data = rdflib.Graph().parse(data=pre + ' ; schema:bogus 1 .', format='turtle')
+        conforms, rg, _ = pyshacl.validate(data, shacl_graph=sh)
+        self.assertFalse(conforms)                       # D88: listed as an sh:Info result, never a violation
+        SH = rdflib.Namespace('http://www.w3.org/ns/shacl#')
+        self.assertEqual(set(rg.objects(None, SH.resultSeverity)), {SH.Info})
+        self.assertIn(rdflib.URIRef('http://schema.org/bogus'), set(rg.objects(None, SH.resultPath)))
+        self.assertTrue(pyshacl.validate(data, shacl_graph=sh, allow_infos=True)[0])
         conforms, _, _ = pyshacl.validate(rdflib.Graph().parse(data=pre + ' .', format='turtle'), shacl_graph=sh)
         self.assertTrue(conforms)
 
@@ -135,11 +141,12 @@ class ClosedEntryPoints(unittest.TestCase):
         return pyshacl.validate(rdflib.Graph().parse(data=pre + data, format='turtle'), shacl_graph=sh)[0]
 
     def test_shacl_shared_type_per_class(self):
-        """Review 2 N1: a schema:Dataset node is closed as a Dataset or as a CatalogRecord, not as their union."""
+        """D88: a schema:Dataset node is checked against the union of the classes typed schema:Dataset (Dataset,
+        CatalogRecord, DatasetPart), so a report names each property; review 2 N1's per-class sh:or is dropped."""
         self.assertTrue(self.shacl_ok('<https://a/r> a schema:Dataset ; schema:about <https://a/x> .'))
         self.assertTrue(self.shacl_ok('<https://a/x> a schema:Dataset ; schema:name "x" .'))
-        # D87: a Dataset may carry schema:about (2.0, H4); schema:sdDatePublished is a catalog record's only
-        self.assertFalse(self.shacl_ok('<https://a/x> a schema:Dataset ; schema:name "x" ; schema:sdDatePublished "2026-12-14" .'))
+        self.assertTrue(self.shacl_ok('<https://a/x> a schema:Dataset ; schema:name "x" ; schema:sdDatePublished "2026-12-14" .'))
+        self.assertFalse(self.shacl_ok('<https://a/x> a schema:Dataset ; schema:name "x" ; schema:bogus "1" .'))
 
     def test_shacl_datatype_list_members(self):
         """Review 2 F53 and N3: a cdi:Statistic list member (a DataType, untyped) is closed."""

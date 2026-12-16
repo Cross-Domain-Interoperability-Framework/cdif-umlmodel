@@ -53,7 +53,7 @@ def test_selection_resolved(model):                                 # IS 7.1
 
 @pytest.mark.parametrize('profile', PROFILES)
 def test_reach_equals_reference(model, profile):                    # RM-06 against the toolkit's reference entry points
-    ref = json.loads((REFERENCE / f'{profile}.entry.schema.json').read_text())
+    ref = json.loads((REFERENCE / f'{profile}.unselected.schema.json').read_text())     # D88: the closed entries
     expected = sorted(k[len('closed-'):] for k in ref['$defs'] if k.startswith('closed-'))
     assert reach(model, model.profiles[profile]) == expected
 

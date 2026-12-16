@@ -4,7 +4,7 @@ pytest suite of the tool. Each test module cites the requirement IDs it checks, 
 these citations.
 
 ```bash
-pytest                                   # 398 tests; 3 skip without the toolkit
+pytest                                   # 433 tests; 3 skip without the toolkit
 CDIF_TOOLKIT=<toolkit release> pytest    # adds the rule grammar parity test and the comparison with 1.1
 ```
 
@@ -25,10 +25,10 @@ Environment variables:
 | `test_rule_grammar.py` | the vendored grammar's hash; parity with the toolkit's file when `CDIF_TOOLKIT` is set | GEN-05 |
 | `test_independence.py` | the tool reads only the XMI and imports nothing of the model generator | GEN-01, GEN-04, RM-12 |
 | `test_determinism.py` | the same XMI gives byte-identical output | NF-03, RM-11 |
-| `test_entry_points.py` | generated entry points equal (JSON) or isomorphic (RDF) to the reference set; agreed additions | JS-10, SH-10, Q-27 |
+| `test_entry_points.py` | generated entry points and unselected properties reports equal (JSON) or isomorphic (RDF) to the reference set; agreed additions; an unknown key passes the entry schema, is reported by the unselected report and gives only `sh:Info` results (D88) | JS-10, JS-12, SH-10, Q-27 |
 | `test_rule_fixtures.py` | every instance of the 29 rule fixtures, through the generated JSON Schema subschema, SHACL rule shape and Pydantic rule data | RT-01 to RT-12, TST-08 |
 | `test_artifacts.py` | the files the command line writes: meta-schema and SHACL-for-SHACL validity, `entrypoints.json`, contexts, rule coverage, the 29 records in JSON Schema and SHACL, determinism | TST-03, TST-05 to TST-07, NF-03 |
-| `test_pydantic.py` | the generated package: layout, imports, `mypy --strict`, ruff, the 29 records through `validate_entry`, round trip, load/open models, rule errors, closed check, duplicate `@id`, helpers, descriptions, three-valued rule logic, naming | PY-01 to PY-19, TST-07, TST-10, Q-29 |
+| `test_pydantic.py` | the generated package: layout, imports, `mypy --strict`, ruff, the 29 records through `validate_entry`, round trip, load/open models, rule errors, unselected properties as `CdifUnselectedWarning` and `unselected_properties` (D88), duplicate `@id`, helpers, descriptions, three-valued rule logic, naming | PY-01 to PY-19, TST-07, TST-10, Q-29 |
 | `test_reports.py` | run report, unmapped elements, complete trace, previous-run diff, run time | REP-01, REP-02, REP-04, REP-06, REP-07, NF-04 |
 | `test_compare_1_1.py` | the comparison with 1.1 reproduces the toolkit's `divergence.csv` rows, and reads the generated side from the output (skipped without `CDIF_TOOLKIT`) | TST-04, CMP-01 to CMP-04, REP-05 |
 

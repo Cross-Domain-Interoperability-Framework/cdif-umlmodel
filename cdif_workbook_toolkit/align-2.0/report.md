@@ -22,15 +22,15 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 
 | Disposition | Meaning | Lines |
 |---|---|---|
-| KEEP | Keep the toolkit: the review row is DISCUSS or open | 20 |
+| KEEP | Keep the toolkit: the review row is DISCUSS or open | 21 |
 | 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 7 |
 | TOOLKIT-ONLY | No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 schemas are open) | 3 |
-| NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) | 39 |
+| NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) | 47 |
 | NO-CHANGE-TOOL | No toolkit change: a reading the comparison gets wrong | 84 |
 
 A line is one (kind, class, property); Profiles lists where it occurs. Kinds: schema.missing (the toolkit has it, 2.0 does not), schema.extra (2.0 has it, the toolkit does not), schema.multiplicity, schema.key, schema.class (a selected class with no node of its own in 2.0), shacl.*, and from stage 2 value.reference, value.object, value.literal, value.format, value.enum (see values.py; 2.0 and Toolkit list the value atoms, object @type values in brackets).
 
-## KEEP (20)
+## KEEP (21)
 
 Keep the toolkit: the review row is DISCUSS or open.
 
@@ -53,6 +53,7 @@ Keep the toolkit: the review row is DISCUSS or open.
 | cdif:CatalogRecord | schema:sdDatePublished | schema.missing |  | 0..1 | Codelist,ConceptScheme |  | Group N item 13 (maintainer, 16 Dec 2026): the catalog record of a codelist or concept scheme follows the Core pattern; 2.0 Codelist and ConceptScheme do not declare it |
 | cdif:TextMapping | cdif:displayLabel | schema.multiplicity | 0..* | 0..1 | DataDescription,DataStructure | C10 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern |
 | cdif:TextMapping | cdif:displayLabel | value.object | obj, string | string | DataDescription,DataStructure | C10 DISCUSS, S17 DISCUSS, S19 DISCUSS | DISCUSS: displayLabel / name pattern; 2.0 has a plain string here |
+| schema:CreativeWork | schema:url | shacl.extra | 0..* |  | Manifest |  | Open (16 Dec 2026): the part types select no properties of their own (2.0: name, description, url, identifier, licence, ...); since D88 a part's properties are not rejected but listed by the unselected-properties report; selecting 2.0's part properties awaits the maintainer |
 | schema:Dataset | schema:temporalCoverage | value.format | obj, string [time:ProperInterval] | date, obj, string~interval [time:Instant\|time:ProperInterval] | Discovery,DataStructure | C21 REJECT, S43 DISCUSS | DISCUSS (S43, bare time:Instant); C21 rejected the toolkit's restriction of the string |
 | time:Instant | time:inTimePosition | shacl.multiplicity | 0..* | 1..1 | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |
 | time:Instant | time:inXSDDate | schema.extra | 1..1 |  | Discovery,DataStructure | S40 DISCUSS | DISCUSS: calendar instant without a position |
@@ -81,7 +82,7 @@ No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 sc
 | schema:MediaObject | schema:size | schema.missing |  | 0..1 | Manifest | S52 REJECT | 2.0 has no schema:size; open schema |
 | time:ProperInterval | schema:description | schema.missing |  | 0..1 | Discovery,DataStructure |  | 2.0 declares no description on an interval; open schema |
 
-## NO-CHANGE-MODEL (39)
+## NO-CHANGE-MODEL (47)
 
 No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes).
 
@@ -98,11 +99,14 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | cdi:DescriptorVariable | schema:unitText | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:DescriptorVariable | schema:url | schema.extra | 0..1 |  | DataStructure |  | Inherited in 2.0 through the InstanceVariable node; the toolkit's DescriptorVariable gets them through the VariableMeasured co-type of InstanceVariable (check in stage 2) |
 | cdi:TabularTextDataSet | cdif:hasPhysicalMapping | shacl.extra | 1..* |  | DataDescription,DataStructure,Manifest | H3 DONE | Rule R-DD-13: a tabular text distribution has cdif:hasPhysicalMapping (declared on schema:DataDownload) |
+| cdif:DatasetPart |  | schema.class | no node | selected | Manifest |  | Group N item 7 (c): 2.0 describes a Dataset part in the schema:Dataset branch of resourcePartItem, not as a node of its own; the toolkit names it cdif:DatasetPart (lighter requirements, no catalog record) |
 | cdif:VariableMeasured |  | schema.class | no node | selected | DataDescription | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:AssessAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
+| schema:AudioObject |  | schema.class | no node | selected | Manifest |  | Group N item 7: a package part type; 2.0 checks every part with one node (resourcePartItem, any CreativeWork subtype); the toolkit names the eight part types (unions:PackagePart) |
 | schema:ConsumeAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:ControlAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:CreateAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
+| schema:CreativeWork |  | schema.class | no node | selected | Manifest |  | Group N item 7: a package part type; 2.0 checks every part with one node (resourcePartItem, any CreativeWork subtype); the toolkit names the eight part types (unions:PackagePart) |
 | schema:DataDownload | cdif:hasPhysicalMapping | schema.missing |  | 0..* | Manifest |  | Manifest does not select it in 2.0; it comes from Data Description |
 | schema:DataDownload | cdif:isDelimited | schema.missing |  | 0..1 | Manifest | H3 DONE | TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32) — Toolkit done (D87 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-14 (2.0: oneOf) |
 | schema:DataDownload | cdif:isDelimited | schema.multiplicity | 1..1 | 0..1 | DataDescription,DataStructure | H3 DONE | TabularTextDataSet: delimited or fixed width, cdif:hasPhysicalMapping required (settles D32) — Toolkit done (D87 group D): cdi:TabularTextDataSet properties, one of isDelimited / isFixedWidth true by rule R-DD-14 (2.0: oneOf) |
@@ -111,13 +115,18 @@ No toolkit change: the same constraint, modelled differently (inheritance, subcl
 | schema:DataDownload | schema:contentUrl | shacl.multiplicity | 1..* | 0..1 | Core,Discovery,DataDescription,DataStructure,Manifest |  | Rule R-CORE-15: a DataDownload that is not a collection and not the result of an action has schema:contentUrl, as the 2.0 SHACL target has it |
 | schema:Dataset | schema:creator | value.ordered | {object}, @id, $Person, $Organization | ordered (@list) | Core,Discovery,DataDescription,DataStructure,Manifest | C15 REJECT, S26 REJECT | C15, S26: the model keeps schema:creator ordered; an ordered property accepts an @list or a plain array, at least one value (D85 (B), built in D87 group N, 16 Dec 2026) |
 | schema:DeleteAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
+| schema:DigitalDocument |  | schema.class | no node | selected | Manifest |  | Group N item 7: a package part type; 2.0 checks every part with one node (resourcePartItem, any CreativeWork subtype); the toolkit names the eight part types (unions:PackagePart) |
 | schema:FindAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
+| schema:ImageObject |  | schema.class | no node | selected | Manifest |  | Group N item 7: a package part type; 2.0 checks every part with one node (resourcePartItem, any CreativeWork subtype); the toolkit names the eight part types (unions:PackagePart) |
 | schema:InteractAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
+| schema:Map |  | schema.class | no node | selected | Manifest |  | Group N item 7: a package part type; 2.0 checks every part with one node (resourcePartItem, any CreativeWork subtype); the toolkit names the eight part types (unions:PackagePart) |
 | schema:MoveAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:PlayAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:SearchAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
+| schema:SoftwareSourceCode |  | schema.class | no node | selected | Manifest |  | Group N item 7: a package part type; 2.0 checks every part with one node (resourcePartItem, any CreativeWork subtype); the toolkit names the eight part types (unions:PackagePart) |
 | schema:TransferAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | schema:UpdateAction |  | schema.class | no node | selected | Core,Discovery,DataDescription,DataStructure,Manifest | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
+| schema:VideoObject |  | schema.class | no node | selected | Manifest |  | Group N item 7: a package part type; 2.0 checks every part with one node (resourcePartItem, any CreativeWork subtype); the toolkit names the eight part types (unions:PackagePart) |
 | sf:GeometryCollection |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | sf:LineString |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |
 | sf:MultiLineString |  | schema.class | no node | selected | Discovery,DataStructure | S44 ACCEPT | 2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types) |

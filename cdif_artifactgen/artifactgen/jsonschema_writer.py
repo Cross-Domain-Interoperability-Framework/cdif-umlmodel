@@ -1,7 +1,8 @@
 """JSON Schema 2020-12 profile artifacts: <profile>.schema.json (artifact specification, sections 4 to 9).
 
-Open (D82 (3)): a property the profile does not select passes. Closure, the root check and the composition with the
-depended-on profiles are the entry point's (out/entrypoints/, D75 (1), D84 (2)).
+Open (D82 (3)): a property the profile does not select passes. The root check and the composition with the depended-on
+profiles are the entry point's (out/entrypoints/, D75 (1), D84 (2)); the properties no CDIF profile selects are listed by
+<profile>.unselected.schema.json, a report for review, not a validity test (D88).
 
 Layout of one file:
   $defs/<prefix>.<Local>     one entry per class the profile selects (flattened, D16), and a stub entry (Type values and
@@ -131,7 +132,8 @@ class JsonSchemaWriter:
         d = self.docs.text(self.docs.package(p.id), with_source=False)
         head = (f'Profile artifact of {p.id} ({p.conforms_to}). Open (D82 (3)): properties the profile does not select pass. '
                 f'Validate records through the entry point {p.id}.entry.schema.json, which adds the profiles this one depends on '
-                f'({", ".join(p.depends_on) or "none"}), the closed check and the root check (D75 (1), D84 (2)). '
+                f'({", ".join(p.depends_on) or "none"}) and the root check (D75 (1), D84 (2)); {p.id}.unselected.schema.json lists '
+                f'the properties no CDIF profile selects, for review, not as a validity test (D88). '
                 f'Repeated values: {p.repeated_value_form} (D66). Generated from the resolved workbook model; do not edit.')
         return head + ('\n\n' + d if d else '')
 

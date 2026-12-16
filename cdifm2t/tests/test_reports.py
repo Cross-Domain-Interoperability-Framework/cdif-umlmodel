@@ -54,8 +54,8 @@ def test_trace_complete(run):                                         # REP-04, 
     rs = rows(run[0] / 'reports' / 'trace.csv')
     assert rs and not [r for r in rs if r['source'] == UNTRACED]
     files = {r['artifact'] for r in rs}
-    for p in ('cdifCore.schema.json', 'cdifCore.entry.schema.json', 'cdifCore.shacl.ttl', 'cdifCore.entry.shacl.ttl',
-              'cdifCore.context.jsonld', 'cdif_models/cdifCore.py'):
+    for p in ('cdifCore.schema.json', 'cdifCore.entry.schema.json', 'cdifCore.unselected.schema.json', 'cdifCore.shacl.ttl',
+              'cdifCore.entry.shacl.ttl', 'cdifCore.context.jsonld', 'cdif_models/cdifCore.py'):
         assert p in files
     core = json.loads((run[0] / 'cdifCore.schema.json').read_text())
     traced = {r['element'] for r in rs if r['artifact'] == 'cdifCore.schema.json'}

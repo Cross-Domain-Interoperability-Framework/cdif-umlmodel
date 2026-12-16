@@ -100,14 +100,26 @@ def test_rule_violation_is_a_validation_error(cm):                    # PY-06
             core.load(doc)
 
 
-def test_closed_check_in_validate_entry_only(cm):                     # Q-29, PY-18, PY-10
+def test_unselected_property_warns(cm):                               # Q-29, PY-18, PY-10, D88
     dd = importlib.import_module('cdif_models.cdifDataDescription')
     doc = json.loads((SPEC / 'records' / 'X-unknown-nested.json').read_text())['document']
     with warnings.catch_warnings():
         warnings.simplefilter('ignore', cm.CdifRuleWarning)
         dd.load(doc)                                                   # the module is open
-        with pytest.raises(cm.EntryError, match='cdif:colour.*closed check'):
-            cm.validate_entry(doc, 'cdifDataDescription')
+        with pytest.warns(cm.CdifUnselectedWarning, match='cdif:colour: property not selected by any CDIF profile') as w:
+            cm.validate_entry(doc, 'cdifDataDescription')              # a report, not an EntryError
+    assert len([x for x in w if issubclass(x.category, cm.CdifUnselectedWarning)]) == 1
+    found = cm.unselected_properties(doc, 'cdifDataDescription')
+    assert found == [('/schema:variableMeasured/0/cdif:colour', found[0][1])]
+    assert 'D88' in found[0][1]
+    assert cm.unselected_properties(record('V-datadescription'), 'cdifDataDescription') == []
+
+
+def test_unselected_shared_type_value(cm):                            # PY-18, D88: as the SHACL entry graph
+    doc = record('V-core')
+    doc['schema:subjectOf']['schema:distribution'] = []                # selected on schema:Dataset, not on CatalogRecord
+    doc['schema:subjectOf']['ex:typo'] = 1
+    assert [loc for loc, _ in cm.unselected_properties(doc, 'cdifCore')] == ['/schema:subjectOf/ex:typo']
 
 
 def test_duplicate_id(cm):                                            # PY-15

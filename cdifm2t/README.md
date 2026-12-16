@@ -16,7 +16,7 @@ Every requirement has an ID (for example `JS-07`). Each ID is cited in the code 
 [`spec/traceability.csv`](spec/traceability.csv) is generated and shows the state of each requirement. Changes start in the
 specification, not in the code (section *After a specification change* below).
 
-- Specification version: **0.13** (15 Dec 2026)
+- Specification version: **0.14** (16 Dec 2026)
 - Tool version: **0.1.0**
 - Model release covered: **CDIF 2.0** (toolkit branch `toolkit-align-2.0`, D87)
 
@@ -52,8 +52,9 @@ Design principles:
 - **One input.** The tool reads exactly one file, `cdif-model.xmi` (GEN-01). It imports nothing from the model
   generator's code (GEN-04), except a vendored copy of the rule grammar that a test keeps identical (GEN-05). The XMI is
   therefore the only interface, and the toolkit and cdifm2t check each other.
-- **Same purpose as the published 1.1 files.** Each profile gets an open profile artifact and a closed entry point, in
-  JSON Schema and in SHACL, under the file names of the toolkit's reference set (`out/entrypoints/`).
+- **Same purpose as the published 1.1 files.** Each profile gets an open profile artifact and an entry point, in
+  JSON Schema and in SHACL, under the file names of the toolkit's reference set (`out/entrypoints/`). All schemas are
+  open world (D88): properties no CDIF profile selects are listed for review, not rejected.
 - **Nothing dropped without notice.** Every run writes reports:
   - elements not mapped;
   - rules a target cannot express;
@@ -87,9 +88,13 @@ Design principles:
     and patterns.
   - Rules as subschemas.
   - Route-only properties, so that nested checks are reached (JS-04a).
-- `<profile>.entry.schema.json`: closed entry point.
-  - `allOf` of the profile schemas of the `dependsOn` closure, plus the closed check of IS 7.3.
+- `<profile>.entry.schema.json`: entry point, open world (D88).
+  - `allOf` of the profile schemas of the `dependsOn` closure, plus the composed rules (RT-04).
   - Equal to the toolkit's reference entry points, except the additions agreed in the spec.
+- `<profile>.unselected.schema.json`: the unselected properties report (JS-12, D88).
+  - The closed check of IS 7.3: its errors list the properties no CDIF profile selects, for a reviewer to tell a typo
+    from an extension. Not a validity test.
+  - Equal to the toolkit's reference files.
 
 **SHACL (section 5, SH)**
 - `<profile>.shacl.ttl`: open shapes graph.
@@ -98,7 +103,8 @@ Design principles:
   - The D59 catalog-record exclusion.
   - One rule shape per rule (`sh:or`, `sh:xone`, `sh:not`, comparisons, SHACL-SPARQL), with severity and message.
 - `<profile>.entry.shacl.ttl`: entry graph.
-  - `owl:imports` of the shapes graphs, closed shapes, `singleRoot`, and the at-least-one-root shape (Q-27).
+  - `owl:imports` of the shapes graphs, closed shapes of severity `sh:Info` (the unselected properties report, D88;
+    validate with Info allowed, pyshacl `allow_infos=True`), `singleRoot`, and the at-least-one-root shape (Q-27).
   - Isomorphic to the reference set, except the agreed additions.
 - Deterministic Turtle.
 
@@ -114,7 +120,8 @@ Design principles:
   - Open models (`load`).
   - `validate_entry`:
     - the conjunction over the `dependsOn` closure;
-    - record-level checks (one tree, no duplicate `@id`) and the closed check (Q-29);
+    - record-level checks (one tree, no duplicate `@id`);
+    - properties no CDIF profile selects, as `CdifUnselectedWarning` (Q-29, D88; listed by `unselected_properties`);
     - the rules, run by an interpreter on the JSON form, with three-valued logic for references.
   - The round trip `model_validate` → `model_dump(by_alias=True, exclude_unset=True)` returns the input unchanged.
 - The generated package passes `mypy --strict` and ruff, and has its own `pyproject.toml` (version 1.1.0).
@@ -189,7 +196,8 @@ Per profile (`cdifCore`, `cdifDiscovery`, `cdifManifest`, `cdifDataDescription`,
 | File | Content | Requirements |
 | --- | --- | --- |
 | `<profile>.schema.json` | open JSON Schema of the profile | JS-01 to JS-09 |
-| `<profile>.entry.schema.json` | closed JSON Schema entry point | JS-10 |
+| `<profile>.entry.schema.json` | JSON Schema entry point (open world, D88) | JS-10 |
+| `<profile>.unselected.schema.json` | unselected properties report: errors name properties no CDIF profile selects (not a validity test, D88) | JS-12 |
 | `<profile>.shacl.ttl` | open SHACL shapes graph | SH-01 to SH-09 |
 | `<profile>.entry.shacl.ttl` | SHACL entry graph | SH-10 |
 | `<profile>.context.jsonld` | JSON-LD context (prefixes) | CTX-01 to CTX-03 |
@@ -217,14 +225,16 @@ pip install out/          # the generated package (pyproject.toml at the top of 
 ```
 
 ```python
-from cdif_models import validate_entry, EntryError, CdifRuleWarning
+from cdif_models import validate_entry, unselected_properties, EntryError, CdifRuleWarning, CdifUnselectedWarning
 from cdif_models import cdifCore
 
 dataset = validate_entry(record, 'cdifDataDescription')
-# the whole entry point: every profile in the dependsOn closure, record-level checks, closed check, composed rules;
-# raises EntryError with (profile, location, message) items; warnings are CdifRuleWarning
+# the whole entry point: every profile in the dependsOn closure, record-level checks, composed rules;
+# raises EntryError with (profile, location, message) items; warnings are CdifRuleWarning, and a
+# CdifUnselectedWarning per property no CDIF profile selects (a typo or an extension; the record stays valid, D88)
+unselected_properties(record, 'cdifDataDescription')   # the same findings as (location, message) pairs
 
-dataset = cdifCore.load(record)     # this module only: open, no closed check; raises pydantic.ValidationError
+dataset = cdifCore.load(record)     # this module only: open, no unselected properties report; raises pydantic.ValidationError
 dataset.name, dataset.model_extra   # snake_case fields, unknown keys kept
 dataset.model_dump(by_alias=True, exclude_unset=True) == record   # round trip
 ```
@@ -232,7 +242,7 @@ dataset.model_dump(by_alias=True, exclude_unset=True) == record   # round trip
 ## How it is checked
 
 ```bash
-pytest                                        # 398 tests; 3 skip without the toolkit
+pytest                                        # 433 tests; 3 skip without the toolkit
 CDIF_TOOLKIT=<toolkit release> pytest         # also: rule grammar parity, comparison with 1.1
 ruff check . && mypy cdifm2t
 python tools/traceability.py                  # regenerates spec/traceability.csv
@@ -241,7 +251,7 @@ python tools/traceability.py                  # regenerates spec/traceability.cs
 | Check | Where |
 | --- | --- |
 | Input check, resolved model, profile reach equal to the reference | `tests/test_reader.py`, `test_resolve.py`, `test_profiles.py` |
-| Entry points equal / isomorphic to the reference set | `tests/test_entry_points.py` |
+| Entry points and unselected properties reports equal / isomorphic to the reference set; unknown keys reported, not rejected (D88) | `tests/test_entry_points.py` |
 | Rule translation per construct; the 30 fixtures in all three targets | `tests/test_rules.py`, `test_rule_fixtures.py` |
 | Generated files: meta-schema, SHACL-for-SHACL, the 29 records in JSON Schema and SHACL, determinism | `tests/test_artifacts.py`, `test_determinism.py` |
 | Pydantic: mypy --strict, ruff, records, round trip, runtime behaviour | `tests/test_pydantic.py` |

@@ -99,6 +99,9 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
      `schema:ImageObject`, `schema:VideoObject`, `schema:AudioObject`, `schema:DigitalDocument`,
      `schema:SoftwareSourceCode` or `schema:Map` (other types beside one of these); not `schema:MediaObject` or
      `schema:DataDownload`.
+     `n_dataset_part`: a dataset part is a `cdif:DatasetPart` (typed `schema:Dataset`) with 2.0's lighter
+     requirements and no catalog record (R-MF-04 to R-MF-06).
+     `n_nested_parts`: every part type has `schema:hasPart`, so a part may have parts of its own at any depth.
    All checks and the workflow A build pass; `compare.py` reports no ALIGN, 2.0-FIX or UNMAPPED line. What remains is
    KEEP, SAME, 2.0-GAP, TOOLKIT-ONLY and no-change lines (`report.md`).
 4. **Record** (done): decision D87 in `../decisions/` (amends D02, D32, D51, D61; D32 settled by H3), the

@@ -1,20 +1,21 @@
 {
   "id": "X-unknown-nested",
-  "kind": "invalid",
+  "kind": "valid",
   "entryPoints": [
     "cdifDataDescription"
   ],
   "expect": {
     "cdifDataDescription": {
-      "jsonSchema": "fail",
-      "shacl": "Violation",
-      "pydantic": "error"
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
     }
   },
   "covers": [
-    "TST-05 (3)"
+    "TST-05 (3)",
+    "D88"
   ],
-  "why": "An unknown property on a nested InstanceVariable. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
+  "why": "An unknown property on a nested InstanceVariable. D88: accepted by every target (open world) and listed for review by the unselected properties report (JSON Schema), sh:Info results (SHACL) and CdifUnselectedWarning (Pydantic). CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",

@@ -152,9 +152,12 @@ class Tracer:
                 self.row(f, ptr, {'idRef': 'JS-02', 'typedLiteral': 'JS-02', 'context': 'CTX-03'}.get(name, UNTRACED))
 
     def json_entry(self, pr: Profile) -> None:
-        f = self.out / f'{pr.id}.entry.schema.json'
+        self.row(self.out / f'{pr.id}.entry.schema.json', '#', pr.id, 'entry point (JS-10, D88)')
+
+    def json_unselected(self, pr: Profile) -> None:
+        f = self.out / f'{pr.id}.unselected.schema.json'
         doc = json.loads(f.read_text())
-        self.row(f, '#', pr.id, 'entry point (JS-10, IS 7.3)')
+        self.row(f, '#', pr.id, 'unselected properties report (JS-12, IS 7.3, D88)')
         for name in doc['$defs']:
             cid = name[len('closed-'):] if name.startswith('closed-') else None
             self.row(f, f'#/$defs/{name}', cid if cid in self.m.classifiers else
@@ -185,6 +188,7 @@ class Tracer:
     def closed_classes(self, frag: str, cid: str) -> list[str]:
         tv = frag.split('-', 1)[1]
         shared = [c.id for c in self.m.classifiers.values() if any(t.replace(':', '_') == tv for t in c.type_values)]
+        shared += [c.id for c in self.m.classifiers.values() if set(c.co_types) & set(shared)]     # co-type clients (D88)
         return shared if frag.startswith('closed-') and shared else [cid]
 
     def closed_prop(self, cids: list[str], key: str) -> tuple[str, str]:
@@ -211,7 +215,7 @@ class Tracer:
             return 'IS 7.3', 'one root node'
         if frag == 'atLeastOneRoot':
             return 'Q-27', 'at least one root node'
-        base = re.sub(r'^(closed|closedClass)-', '', frag)
+        base = re.sub(r'^closed-', '', frag)
         base = re.sub(r'-target$', '', base)
         if base in self.by_local:
             return self.by_local[base][0], ('closed shape (IS 7.3)' if frag.startswith('closed') else
@@ -277,6 +281,7 @@ class Tracer:
             if 'jsonschema' in targets:
                 self.json_profile(pr)
                 self.json_entry(pr)
+                self.json_unselected(pr)
             if 'shacl' in targets:
                 self.shacl(self.out / f'{pr.id}.shacl.ttl', pr)
                 self.shacl(self.out / f'{pr.id}.entry.shacl.ttl', pr)
@@ -307,6 +312,7 @@ def write_trace(m: Model, out: Path, targets: list[str]) -> tuple[Path, int]:
 
 FAMILIES = [
     (r'\.entry\.schema\.json$', 'JS-10', 'JSON Schema entry points'),
+    (r'\.unselected\.schema\.json$', 'JS-12', 'JSON Schema unselected properties reports'),
     (r'\.schema\.json$', 'JS-01 to JS-09', 'JSON Schema profile schemas'),
     (r'\.entry\.shacl\.ttl$', 'SH-10', 'SHACL entry graphs'),
     (r'\.shacl\.ttl$', 'SH-01 to SH-09', 'SHACL profile shapes'),

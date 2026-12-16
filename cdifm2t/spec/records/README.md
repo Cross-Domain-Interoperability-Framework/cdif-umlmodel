@@ -9,7 +9,7 @@ The model has no complete example records: its 18 code blocks are fragments or t
 | Group | Instances | Purpose |
 | --- | --- | --- |
 | `V-*` valid | 7 minimal records (one per profile) + `V-combined-disc-dd` + `V-core-creator-array` (an ordered property as a plain array, D85) | must pass every entry point they declare (TST-06, TST-05 (2)) |
-| `X-*` entry-point cases | `X-dd-violates-core`, `X-unknown-root`, `X-unknown-nested`, `X-two-roots`, `X-empty-<profile>` (7) | the behavioural cases of TST-05 |
+| `X-*` entry-point cases | `X-dd-violates-core`, `X-unknown-root`, `X-unknown-nested`, `X-two-roots`, `X-empty-<profile>` (7) | the behavioural cases of TST-05; since D88 the two `X-unknown-*` records are accepted (unknown properties are reported for review, not rejected), the other 9 rejected |
 | `R-*` rule counter-examples | 10, each a valid record with one rule broken, + `R-core-creator-empty-list` (an ordered property with no value, D85) | must be rejected (TST-06) |
 
 Each file: `entryPoints` (where it is checked), `expect` per entry point (`jsonSchema` pass/fail, `shacl` conforms/Violation/Warning, `pydantic` ok/error/warning), `covers` (test cases, rules, decisions), `why`, `document` (the JSON-LD record with an inline prefix context, CTX-01).
@@ -31,12 +31,13 @@ reject it for DS04 only (a control with a MeasureComponent passes all three).
 
 ## Findings
 
-1. **Records are single trees.** The reference entry points accept one closed root node; a top-level `@graph` is rejected. Concept schemes therefore embed their top concepts. A record with two roots can only be written with `@graph`, so JSON Schema rejects it for that reason, SHACL through singleRoot. (Q-28)
+1. **Records are single trees.** The entry points accept one root node; a top-level `@graph` is rejected (since D88 by the required root properties of the profile schemas, before by the closed root). Concept schemes therefore embed their top concepts. A record with two roots can only be written with `@graph`, so JSON Schema rejects it for that reason, SHACL through singleRoot. (Q-28)
 2. **SHACL rejects `{}` through the at-least-one-root shape** (Q-27, decided): an empty record is an empty graph with no focus node, so the check sits on a fixed `sh:targetNode`. The expectations of `X-empty-*` were updated from `conforms` to `Violation` when Q-27 was decided; the toolkit's reference entry points do not carry the shape yet.
-3. **The closed JSON Schema entry alone accepts `{}`;** the rejection comes from the profile schemas in the entry point's `allOf` (required root properties). This is correct, but TST-05 (5) depends on the profile schemas.
+3. **The closed check alone accepts `{}`;** the rejection comes from the profile schemas in the entry point's `allOf` (required root properties). This is correct, but TST-05 (5) depends on the profile schemas.
 4. **Cascade of a plain-string `additionalType`.** Written as `"dcat:CatalogRecord"` (as in the 1.1 IG examples), the value is a literal in RDF; the D59 exclusion no longer recognises the catalog record, and every `schema:Dataset` rule fires on the record node as well (R-core-11-string). The model's own Core notes already mark the plain string as incorrect.
 5. **Self-broader breaks two rules.** A concept that is its own broader violates ruleCL05 and ruleCL02 (R-cl-05).
 6. **Discovery and Data Description narrow the same union in opposite directions** (Discovery keeps only the PropertyValue alternative of `schema:variableMeasured`, Data Description only the InstanceVariable alternative). A record declaring both must co-type its variables, which ruleDD09 also requires; V-combined-disc-dd and V-datastructure show it.
+7. **Unknown properties are reported, not rejected** (D88, 16 Dec 2026). The closed check of D82 (3) is a report in every target: `<profile>.unselected.schema.json` (JSON Schema), `sh:Info` results of the entry graph (SHACL) and `CdifUnselectedWarning` / `unselected_properties` (Pydantic). The expectations of `X-unknown-root` and `X-unknown-nested` changed from fail/Violation/error to pass/conforms/ok.
 
 ## Files
 
@@ -77,6 +78,6 @@ Expected result per entry point as JSON Schema / SHACL / Pydantic:
 | `X-empty-cdifDataStructure.json` | cdifDataStructure: fail/Violation/error | The empty record {} is rejected by JSON Schema (the profile schemas in the allOf require the root properties), by SHACL through the at-least-one-root shape of the entry graph (Q-27) and by Pydantic. |
 | `X-empty-cdifDiscovery.json` | cdifDiscovery: fail/Violation/error | The empty record {} is rejected by JSON Schema (the profile schemas in the allOf require the root properties), by SHACL through the at-least-one-root shape of the entry graph (Q-27) and by Pydantic. |
 | `X-empty-cdifManifest.json` | cdifManifest: fail/Violation/error | The empty record {} is rejected by JSON Schema (the profile schemas in the allOf require the root properties), by SHACL through the at-least-one-root shape of the entry graph (Q-27) and by Pydantic. |
-| `X-two-roots.json` | cdifDataDescription: fail/Violation/error | Two root Dataset nodes in one @graph: JSON Schema rejects the @graph form (the root is one closed node), the SHACL singleRoot constraint rejects two roots, Pydantic counts roots. |
-| `X-unknown-nested.json` | cdifDataDescription: fail/Violation/error | An unknown property on a nested InstanceVariable. |
-| `X-unknown-root.json` | cdifDataDescription: fail/Violation/error | An unknown property on the root node. |
+| `X-two-roots.json` | cdifDataDescription: fail/Violation/error | Two root Dataset nodes in one @graph: JSON Schema rejects the @graph form (the root lacks the required properties of the profile schemas; D88 removed the closed root), the SHACL singleRoot constraint rejects two roots, Pydantic counts roots. |
+| `X-unknown-nested.json` | cdifDataDescription: pass/conforms/ok | An unknown property on a nested InstanceVariable: accepted, and reported for review (D88). |
+| `X-unknown-root.json` | cdifDataDescription: pass/conforms/ok | An unknown property on the root node: accepted, and reported for review (D88). |

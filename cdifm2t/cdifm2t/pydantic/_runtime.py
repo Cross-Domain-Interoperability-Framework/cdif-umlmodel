@@ -1,8 +1,9 @@
 """Runtime of the generated CDIF Pydantic models (cdifm2t, specification section 6, PY-02).
 
 Hand-written and copied unchanged next to the generated profile modules. It holds the JSON-LD value types, the
-`@type` discriminator, the rule interpreter (PY-06, RT-09), the record-level checks (PY-15, Q-29), `load` (PY-14),
-`validate_entry` (PY-10), `as_list` (PY-12) and `resolve` (PY-13). It depends only on Pydantic and the standard library.
+`@type` discriminator, the rule interpreter (PY-06, RT-09), the record-level checks (PY-15), the unselected properties
+report (Q-29, PY-18, D88), `load` (PY-14), `validate_entry` (PY-10), `unselected_properties`, `as_list` (PY-12) and
+`resolve` (PY-13). It depends only on Pydantic and the standard library.
 """
 from __future__ import annotations
 
@@ -33,6 +34,7 @@ from pydantic_core import PydanticCustomError
 __all__ = [
     'Bool',
     'CdifRuleWarning',
+    'CdifUnselectedWarning',
     'EntryError',
     'Forbidden',
     'IdRef',
@@ -48,6 +50,7 @@ __all__ = [
     'load',
     'pattern',
     'resolve',
+    'unselected_properties',
     'validate_entry',
 ]
 
@@ -63,6 +66,10 @@ Number: TypeAlias = StrictInt | StrictFloat
 
 class CdifRuleWarning(UserWarning):
     """A rule of severity warning does not hold (PY-06)."""
+
+
+class CdifUnselectedWarning(UserWarning):
+    """A property no CDIF profile selects, for review: a typo or an extension (D88); the record stays valid."""
 
 
 class EntryError(ValueError):
@@ -617,15 +624,23 @@ def _entry_problems(x: dict[str, Any], cls: str, table: Closed, loc: str) -> lis
         if (k == '@id' and allow_id) or (k == '@type' and allow_type) or (k == '@context' and allow_ctx):
             continue
         if k not in props:
-            out.append((f'{loc}/{k}', f'property not allowed by any profile on {cls} (closed check)'))
+            out.append((f'{loc}/{k}', f'property not selected by any CDIF profile on {cls} (review: a typo or an extension; D88)'))
             continue
         out += _closed_problems(v, props[k], table, f'{loc}/{k}')
     return out
 
 
 def closed_check(record: Any, roots: tuple[str, ...], table: Closed) -> list[tuple[str, str]]:
-    """Q-29, PY-18: the closed check of the entry point (IS 7.3), from the same scope data as the JSON Schema entry."""
+    """Q-29, PY-18: the closed check (IS 7.3), from the same scope data as the unselected properties report of JSON
+    Schema; since D88 a report for review, not a rejection."""
     return _one_problems(record, (roots, False, False), table, '')
+
+
+def unselected_properties(data: str | bytes | Mapping[str, Any], profile: str) -> list[tuple[str, str]]:
+    """D88: (location, message) of each property of the record that no CDIF profile selects, for a human to review
+    (a typo or an extension). The record is still valid; `validate_entry` warns with `CdifUnselectedWarning`."""
+    own = importlib.import_module(f'{__name__.rsplit(".", 1)[0]}.{profile}')
+    return closed_check(_parse(data), own.ROOTS, own.CLOSED)
 
 
 def record_checks(record: Any) -> list[tuple[str, str]]:
@@ -696,14 +711,16 @@ def load(adapter: TypeAdapter[T], data: str | bytes | Mapping[str, Any], prefixe
 
 
 def validate_entry(data: str | bytes | Mapping[str, Any], profile: str) -> Any:
-    """PY-10 with Q-29: the record against every module of the profile's dependsOn closure, the record-level checks
-    and the closed check, once; returns the typed root from the profile's own module. Raises EntryError."""
+    """PY-10 with Q-29: the record against every module of the profile's dependsOn closure and the record-level checks,
+    once; returns the typed root from the profile's own module. Raises EntryError. Properties no CDIF profile selects
+    are not errors (D88): each is reported by a `CdifUnselectedWarning`."""
     record = _parse(data)
     package = __name__.rsplit('.', 1)[0]
     own = importlib.import_module(f'{package}.{profile}')
     errors: list[tuple[str, str, str]] = [(profile, loc, msg) for loc, msg in record_checks(record)]
     if not errors:
-        errors += [(profile, loc, msg) for loc, msg in closed_check(record, own.ROOTS, own.CLOSED)]
+        for loc, msg in closed_check(record, own.ROOTS, own.CLOSED):
+            warnings.warn(f'{loc or "/"}: {msg}', CdifUnselectedWarning, stacklevel=2)
     result: Any = None
     for pid in own.COMPOSITION:
         module = own if pid == profile else importlib.import_module(f'{package}.{pid}')

@@ -4,8 +4,8 @@ Writes, per profile, from the resolved workbook model (never from the XMI; D86 o
   <profile>.schema.json        JSON Schema 2020-12 profile artifact
   <profile>.shacl.ttl          SHACL shapes graph <conformsTo>/shapes
   models/<profile>.py          Pydantic v2 module (+ models/cdif_runtime.py)
-and, unchanged from generator/divergence/entrypoints.py, the D75 entry points, so that the folder can be validated
-against as is. Then the comparison with the 1.1 artifacts (compare.py) and the reports:
+and, unchanged from generator/divergence/entrypoints.py, the D75 entry points and the unselected-properties reports
+(<profile>.unselected.schema.json, D88), so that the folder can be validated against as is. Then the comparison with the 1.1 artifacts (compare.py) and the reports:
   artifact_report.md (assumptions, findings, rule and record matrices), artifact_divergence.md / .csv,
   artifact_trace.csv, rule_coverage.csv, coverage.json
 Deterministic: sorted keys, no dates.

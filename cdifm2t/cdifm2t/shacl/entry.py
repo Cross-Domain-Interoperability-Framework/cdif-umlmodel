@@ -1,5 +1,5 @@
-"""SHACL entry points (SH-10, IS 7.3): owl:imports of the composed shapes graphs, closed shapes, singleRoot, and the
-at-least-one-root check (Q-27)."""
+"""SHACL entry points (SH-10, IS 7.3): owl:imports of the composed shapes graphs, closed shapes of severity sh:Info
+(the unselected properties report, D88), singleRoot, and the at-least-one-root check (Q-27)."""
 from __future__ import annotations
 
 from ..model import Model, Profile, Property
@@ -29,30 +29,40 @@ def untyped(m: Model, cid: str) -> bool:
     return (c.kind == 'value' and not c.type_values) or c.kind == 'datatype'
 
 
-def member_path(m: Model, p: Property) -> str:
-    return f'( {p.key} [ sh:zeroOrMorePath rdf:rest ] rdf:first )' if p.ordered else p.key
+def member_path(key: str, ordered: bool) -> str:
+    return f'( {key} [ sh:zeroOrMorePath rdf:rest ] rdf:first )' if ordered else key
 
 
-def property_shapes(m: Model, cid: str, sel: dict[str, set[str]], base: str) -> list[tuple[str, str]]:
+INFO = ('sh:severity', 'sh:Info')                    # D88: a report for review, not a violation
+
+
+def property_shapes(m: Model, cids: list[str], sel: dict[str, set[str]], base: str) -> list[tuple[str, str]]:
+    """The keys allowed on any of the classes (D88: a Type value shared by several classes is closed over the union of
+    their properties); a key that reaches only untyped classes closes its values by sh:node, of severity sh:Info."""
+    by_key: dict[str, list[Property]] = {}
+    for cid in cids:
+        for p in allowed_properties(m, cid, sel):
+            if not p.key.startswith('@'):
+                by_key.setdefault(p.key, []).append(p)
     out = []
-    for p in allowed_properties(m, cid, sel):
-        if p.key.startswith('@'):
-            continue
-        alts = [a for a in universe_alternatives(m, p)]
+    for key, ps in by_key.items():
+        alts = list(dict.fromkeys(a for p in ps for a in universe_alternatives(m, p)))
         nodes = [a for a in alts if a in m.classifiers and untyped(m, a)]
         if nodes and len(nodes) == len(alts):
             targets = [t.iri(f'{base}#closed-{local(a)}') for a in nodes]
             node = ('sh:node', targets[0]) if len(targets) == 1 else ('sh:or', t.lst(t.bnode([('sh:node', x)]) for x in targets))
-            if p.ordered:                            # IS 5.3: a list head, or a member given as a plain value
-                out.append(('sh:property', t.bnode([('sh:path', p.key), ('sh:or', t.lst([list_head(), t.bnode([node])]))])))
-            out.append(('sh:property', t.bnode([('sh:path', member_path(m, p)), node])))
+            ordered = any(p.ordered for p in ps)
+            if ordered:                              # IS 5.3: a list head, or a member given as a plain value
+                out.append(('sh:property', t.bnode([('sh:path', key), INFO, ('sh:or', t.lst([list_head(), t.bnode([node])]))])))
+            out.append(('sh:property', t.bnode([('sh:path', member_path(key, ordered)), INFO, node])))
         else:
-            out.append(('sh:property', t.bnode([('sh:path', p.key)])))
+            out.append(('sh:property', t.bnode([('sh:path', key)])))
     return out
 
 
 def closed(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
-    return pairs + [('sh:closed', 'true'), ('sh:ignoredProperties', '( rdf:type )')]
+    return pairs + [INFO, ('sh:message', t.lit('Property not selected by any CDIF profile: review (a typo or an extension; D88).')),
+                    ('sh:closed', 'true'), ('sh:ignoredProperties', '( rdf:type )')]
 
 
 def entry_shacl(m: Model, pr: Profile, at_least_one_root: bool = True, composed_rules: bool = True) -> str:
@@ -75,17 +85,11 @@ def entry_shacl(m: Model, pr: Profile, at_least_one_root: bool = True, composed_
                 for tv in m.classifiers[sup].type_values:
                     by_tv.setdefault(tv, []).append(cid)
         else:
-            out.append(t.subject(t.iri(f'{base}#closed-{local(cid)}'), closed(property_shapes(m, cid, sel, base))))
-    for tv in sorted(by_tv):
-        classes = sorted(by_tv[tv])
-        target = ('sh:targetClass', tv)
-        if len(classes) == 1:
-            out.append(t.subject(t.iri(f'{base}#closed-{local(tv)}'), [target] + closed(property_shapes(m, classes[0], sel, base))))
-        else:
-            for cid in classes:
-                out.append(t.subject(t.iri(f'{base}#closedClass-{local(cid)}'), closed(property_shapes(m, cid, sel, base))))
-            out.append(t.subject(t.iri(f'{base}#closed-{local(tv)}'),
-                                 [target, ('sh:or', t.lst(t.iri(f'{base}#closedClass-{local(c)}') for c in classes))]))
+            out.append(t.subject(t.iri(f'{base}#closed-{local(cid)}'), closed(property_shapes(m, [cid], sel, base))))
+    for tv in sorted(by_tv):                         # D88: one closed shape per Type value, over its classes' union
+        classes = sorted(set(by_tv[tv]))
+        out.append(t.subject(t.iri(f'{base}#closed-{local(tv)}'),
+                             [('sh:targetClass', tv)] + closed(property_shapes(m, classes, sel, base))))
     root_tvs = sorted({m.expand(tv) for r in pr.roots for tv in m.classifiers[r].type_values})
     in_list = ', '.join(t.iri(x) for x in root_tvs)
     back = ', '.join(t.iri(x) for x in BACKLINKS)

@@ -4,7 +4,8 @@
                    every artifact element traces to a workbook row or a decision
   2 well-formed    JSON Schema meta-schema; SHACL parses and passes the SHACL-SHACL meta shapes; Pydantic imports
   3 entry points   dependency violated -> rejected; combined record outside one chain -> accepted; unknown property at
-                   the root and nested -> rejected; two roots -> rejected; empty record -> rejected (JSON Schema)
+                   the root and nested -> accepted and reported (D88: <profile>.unselected.schema.json, sh:Info); two
+                   roots -> rejected; empty record -> rejected (JSON Schema)
   4 instances      one valid record per profile passes all targets without warnings; the rule counter-examples give
                    the expected outcome per target (records.MUTATIONS)
   5 agreement      JSON Schema and SHACL agree on every test record except the listed exceptions
@@ -71,7 +72,7 @@ def test_1_every_rule_in_every_target(rm, out):
         for r in rm.rules_for(p):
             for t in ('JSON Schema', 'SHACL', 'Pydantic'):
                 assert (p, r.id, t) in got, (p, r.id, t)
-    assert len({r.id for r in rm.rules}) == 119                         # interface specification 7.4: 90 rules in 1.1, 119 in 2.0 (D87 group N)
+    assert len({r.id for r in rm.rules}) == 122                         # interface specification 7.4: 90 rules in 1.1, 122 in 2.0 (D87 group N)
 
 
 # ---------------------------------------------------------------- 2 well-formed
@@ -128,16 +129,40 @@ def test_3_combined_record_accepted(h, p):
 
 
 @pytest.mark.parametrize('p', PROFILES)
-def test_3_unknown_property_rejected(h, p):
-    doc = R.valid(p)
-    doc['schema:bogus'] = 'x'
-    assert not h.json(p, doc)[0]
-    assert not h.shacl(p, doc)[0]
-    nested = R.valid(p)
-    node = nested['schema:subjectOf']
-    node['schema:bogus'] = 'x'
-    assert not h.json(p, nested)[0]
-    assert not h.shacl(p, nested)[0]
+def test_3_unknown_property_reported(h, p):
+    """D88: a property no CDIF profile selects leaves the record valid; the unselected report lists it (JSON Schema) and
+    the closed shapes report it as sh:Info only (SHACL)."""
+    for doc, path in ((R.valid(p), ''), (R.valid(p), 'schema:subjectOf')):
+        (doc['schema:subjectOf'] if path else doc)['schema:bogus'] = 'x'
+        assert h.json(p, doc)[0], h.json(p, doc)[1]
+        assert h.unselected(p, doc) == [(path, 'schema:bogus')]
+        infos = []
+        ok, viol, warn = h.shacl(p, doc, infos)
+        assert ok and not viol and not warn, (viol, warn)
+        assert [x for x in infos if 'schema.org/bogus' in x] == infos and len(infos) == 1, infos
+        assert h.pydantic(p, doc)[0]
+
+
+def test_3_unselected_names_each_property(h):
+    """The report names each unselected property where it occurs: through anyOf alternatives (several roots, value
+    alternatives), arrays and {"@list"} members; SHACL gives one sh:Info per property."""
+    doc = R.valid('cdifDataStructure')
+    doc['schema:distribution'][0]['schema:bogus'] = 1
+    doc['schema:distribution'][0]['cdif:isStructuredBy']['cdif:typo'] = 'x'
+    doc['schema:creator']['@list'][0]['schema:nme'] = 'x'
+    assert h.unselected('cdifDataStructure', doc) == [('schema:creator/@list/0', 'schema:nme'), ('schema:distribution/0', 'schema:bogus'),
+                                                      ('schema:distribution/0/cdif:isStructuredBy', 'cdif:typo')]
+    res = h.check('cdifDataStructure', doc)
+    assert res['json'] and res['shacl'] and res['pydantic'], res
+    assert len(res['shacl_infos']) == 3, res['shacl_infos']
+
+
+@pytest.mark.parametrize('p', PROFILES)
+def test_3_valid_record_reports_nothing(h, p):
+    infos = []
+    assert h.unselected(p, R.valid(p)) == []
+    h.shacl(p, R.valid(p), infos)
+    assert not infos, infos
 
 
 @pytest.mark.parametrize('p', PROFILES)

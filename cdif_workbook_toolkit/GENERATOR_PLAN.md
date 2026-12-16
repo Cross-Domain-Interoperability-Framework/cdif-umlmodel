@@ -27,7 +27,8 @@ they consume the XMI.
 - `out/generator_report.md`: check results (errors stop the run, warnings listed), element counts per package,
   rules the generator could not place, unused Universe properties per profile (D12 (7)).
 - `out/divergence_report.md`, `out/divergence.csv` (stage 6): generated model vs `review-1.1/inputs/model/cdif-universe.xmi` (the draft model) and vs the 1.1 JSON Schemas and SHACL, classified against the decisions (D28).
-- `out/entrypoints/` (stage 6): per profile a JSON Schema and a SHACL entry point (D75 (1)) and `entrypoints.json`.
+- `out/entrypoints/` (stage 6): per profile a JSON Schema and a SHACL entry point (D75 (1)), the unselected-properties
+  report `<profile>.unselected.schema.json` (D88) and `entrypoints.json`.
 
 ## Stages
 

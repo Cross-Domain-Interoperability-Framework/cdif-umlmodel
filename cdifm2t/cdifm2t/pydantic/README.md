@@ -31,8 +31,9 @@ The generated code passes `mypy --strict` and ruff (PY-09); `tests/test_pydantic
 - the value types `IdRef`, `LangString`, `TypedLiteral`, `ListValue[T]` and `Route[T]`;
 - the callable `@type` discriminator;
 - the rule interpreter (three-valued logic, references followed through the record);
-- the record-level checks, the closed check and the `@context` check;
-- `load`, `validate_entry`, `as_list`, `resolve`, `EntryError` and `CdifRuleWarning`.
+- the record-level checks, the unselected properties report (D88: warnings, not errors) and the `@context` check;
+- `load`, `validate_entry`, `unselected_properties`, `as_list`, `resolve`, `EntryError`, `CdifRuleWarning` and
+  `CdifUnselectedWarning`.
 
 `_runtime.py` is part of the generated package, not of the tool's own logic. Change it only together with a
 specification change; it must stay free of imports other than Pydantic and the standard library.

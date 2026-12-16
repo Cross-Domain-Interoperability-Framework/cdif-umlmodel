@@ -28,9 +28,9 @@ def registry(out):
     return Registry().with_resources([(p.name, Resource.from_contents(json.loads(p.read_text()))) for p in out.glob('*.schema.json')])
 
 
-def test_json_schemas_valid(out):                                     # JS-01, TST-03
+def test_json_schemas_valid(out):                                     # JS-01, JS-12, TST-03
     files = list(out.glob('*.schema.json'))
-    assert len(files) == 14
+    assert len(files) == 21
     for p in files:
         Draft202012Validator.check_schema(json.loads(p.read_text()))
 
@@ -76,8 +76,8 @@ def test_records_shacl(out, path):                                    # TST-05, 
         shapes = Graph().parse(out / f'{ep}.entry.shacl.ttl', format='turtle')
         for p in json.loads((out / 'entrypoints.json').read_text())[ep]['jsonSchemas']:
             shapes.parse(out / p.replace('.schema.json', '.shacl.ttl'), format='turtle')
-        _, rg, _ = validate(data, shacl_graph=shapes, advanced=True, inference='none')
-        sev = {str(o).rsplit('#', 1)[1] for o in rg.objects(None, SH.resultSeverity)}
+        _, rg, _ = validate(data, shacl_graph=shapes, advanced=True, inference='none', allow_infos=True)
+        sev = {str(o).rsplit('#', 1)[1] for o in rg.objects(None, SH.resultSeverity)} - {'Info'}     # D88: a report
         got = 'conforms' if not sev or sev == {'Warning'} and r['expect'][ep]['shacl'] == 'conforms' else \
             ('Violation' if 'Violation' in sev else 'Warning')
         assert got == r['expect'][ep]['shacl'], ep

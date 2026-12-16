@@ -2,17 +2,15 @@
 
 Widest type and Max are derived from the class rows by extract/catalogue_widest.py.
 
-## Changed entries (1)
+## Changed entries (0)
 
 | Property | Before | After |
 |---|---|---|
-| schema:hasPart | unions:PackagePart 0..* | unions:MediaObjectOrPackagePart 0..* |
 
-## Unions created (1)
+## Unions created (0)
 
 | Union | For |
 |---|---|
-| unions:MediaObjectOrPackagePart | schema:hasPart |
 
 ## Generated unions removed (no longer referenced) (0)
 

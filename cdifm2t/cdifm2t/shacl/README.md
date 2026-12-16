@@ -9,7 +9,7 @@ deterministic text, not through an RDF serializer, so that two runs give identic
 | `__init__.py` | package marker | |
 | `turtle.py` | deterministic Turtle text: prefix block, IRIs and CURIEs, literals, nested blank nodes, RDF lists, subjects | NF-03 |
 | `profile.py` | `<profile>.shacl.ttl` (details below) | SH-01 to SH-09, RT-08 |
-| `entry.py` | `<profile>.entry.shacl.ttl`: `owl:imports` of the shapes graphs of the closure, closed shapes over the reach (with `sh:or` where classes share a Type value, co-type clients, list heads for ordered properties), `singleRoot`, the at-least-one-root shape on the conformance IRI (Q-27), and composed-rule shapes | SH-10 |
+| `entry.py` | `<profile>.entry.shacl.ttl`: `owl:imports` of the shapes graphs of the closure, closed shapes over the reach of severity `sh:Info` (the unselected properties report, D88; one per Type value over the union of the classes sharing it, co-type clients, list heads for ordered properties), `singleRoot`, the at-least-one-root shape on the conformance IRI (Q-27), and composed-rule shapes | SH-10 |
 
 `profile.py` builds:
 - class shapes, targeted where the Type value is the class's own CURIE, otherwise reached by `sh:node`;

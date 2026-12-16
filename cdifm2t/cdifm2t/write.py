@@ -7,7 +7,7 @@ from typing import Any
 
 from .context import context
 from .jsonschema.common import dump
-from .jsonschema.entry import entry_schema
+from .jsonschema.entry import entry_schema, unselected_schema
 from .jsonschema.profile import profile_schema
 from .model import Model
 from .pydantic.writer import write_package
@@ -26,7 +26,8 @@ def entrypoints_index(m: Model) -> dict[str, Any]:
                       'jsonSchemaEntry': f'{pr.id}.entry.schema.json', 'jsonSchemas': [f'{p}.schema.json' for p in pr.closure],
                       'roots': [m.classifiers[r].curie for r in pr.roots], 'shaclEntry': f'{pr.id}.entry.shacl.ttl',
                       'shapeGraphs': [f'{m.profiles[p].conforms_to}/shapes' for p in pr.closure],
-                      'title': pr.title, 'version': '.'.join(m.release)}
+                      'title': pr.title, 'unselectedReport': f'{pr.id}.unselected.schema.json',
+                      'version': '.'.join(m.release)}
     return dict(sorted(out.items()))
 
 
@@ -42,7 +43,8 @@ def write_all(m: Model, out: Path, targets: list[str]) -> tuple[list[Path], list
             s, cov = profile_schema(m, pr)
             dump(s, out / f'{pr.id}.schema.json')
             dump(entry_schema(m, pr), out / f'{pr.id}.entry.schema.json')
-            written += [out / f'{pr.id}.schema.json', out / f'{pr.id}.entry.schema.json']
+            dump(unselected_schema(m, pr), out / f'{pr.id}.unselected.schema.json')      # JS-12, D88
+            written += [out / f'{pr.id}.schema.json', out / f'{pr.id}.entry.schema.json', out / f'{pr.id}.unselected.schema.json']
             coverage += [[pr.id, 'jsonschema', *c] for c in cov]
         if 'shacl' in targets:
             ttl, cov = profile_shapes(m, pr)

@@ -2,15 +2,17 @@
 
 Per profile:
   <profile>.entry.schema.json   JSON Schema 2020-12: allOf of $refs to <p>.schema.json for the profile and every
-                                profile it depends on (transitively, D57 order), plus the closed check (D82 (3),
-                                D84 (2)): a closed $defs entry per class the record can reach, whose keys are the
-                                union of the selections of all profiles (unselected classes: their Universe
-                                properties; co-types added), so records combining any profiles pass.
-                                The profile schemas themselves are open; the referenced files are written by the
-                                downstream generators.
+                                profile it depends on (transitively, D57 order); open world, like the profile
+                                schemas. The referenced files are written by the downstream generators.
+  <profile>.unselected.schema.json  the unselected-properties report (D82 (3), D84 (2), amended by D88): a closed
+                                $defs entry per class the record can reach, whose keys are the union of the selections
+                                of all profiles (unselected classes: their Universe properties; co-types added). Each
+                                error names a property no CDIF profile selects, for a human to review (a typo or an
+                                extension); it is a report, not a validity test.
   <profile>.entry.shacl.ttl     an owl:Ontology <conformsTo>/shapes/entry that owl:imports <conformsTo>/shapes of the
                                 profile and of each dependency, plus closed shapes (sh:closed, sh:ignoredProperties
-                                rdf:type): one per Type value, targeted by sh:targetClass; a Type value shared by
+                                rdf:type; sh:severity sh:Info, D88: a report, not a violation): one per Type value,
+                                targeted by sh:targetClass; a Type value shared by
                                 several reached classes is the sh:or of a closed shape per class (review 2 N1);
                                 untyped value classes and DataTypes are closed through sh:node where a property
                                 reaches only them, on the list members for an ordered property (F53, N3).
@@ -141,11 +143,29 @@ def schema_entry(wb: Workbook, profile: str) -> dict:
         '$id': f'{profile}.entry.schema.json',
         'title': f'{pr.raw.get("Title", profile)} {pr.raw.get("Version", "")} - entry point'.replace('  ', ' '),
         'description': 'A record valid for this profile is valid for the profile and every profile it depends on '
-                       '(conjunction, D57, D75 (1)), and carries no property outside the union of their selections '
-                       '(closed check, D82 (3); the profile schemas are open). Generated reference; the referenced '
-                       'schemas come from the downstream generators.',
-        'allOf': [{'$ref': f'{p}.schema.json'} for p in closure(wb, profile)]
-                 + [{'anyOf': [{'$ref': f'#/$defs/closed-{c.replace(":", ".")}'} for c in roots]}],
+                       '(conjunction, D57, D75 (1)). Open world: properties no profile selects are allowed; '
+                       f'{profile}.unselected.schema.json lists them for review (D88). Generated reference; the '
+                       'referenced schemas come from the downstream generators.',
+        'allOf': [{'$ref': f'{p}.schema.json'} for p in closure(wb, profile)],
+    }
+
+
+def unselected_schema(wb: Workbook, profile: str) -> dict:
+    """D82 (3), D84 (2), amended by D88: the closed check as a report. Each validation error names a property that no
+    CDIF profile selects (additionalProperties), for a human to review; the record is still valid."""
+    pr = wb.profiles[profile]
+    cl = Closure(wb, profile)
+    roots = [c for r in pr.roots for c in cl.concrete(r)]
+    refs = [{'$ref': f'#/$defs/closed-{c.replace(":", ".")}'} for c in roots]
+    return {
+        '$schema': 'https://json-schema.org/draft/2020-12/schema',
+        '$id': f'{profile}.unselected.schema.json',
+        'title': f'{pr.raw.get("Title", profile)} {pr.raw.get("Version", "")} - unselected properties report'.replace('  ', ' '),
+        'description': 'Not a validity test (D88). Validating a record against this schema lists, as errors, each '
+                       'property that no CDIF profile selects (the union of all profiles\' selections, D84 (2)), for a '
+                       'human reviewer to tell a typo from an intended extension. Validity is decided by '
+                       f'{profile}.entry.schema.json.',
+        **({'anyOf': refs} if len(refs) > 1 else refs[0]),
         '$defs': closed_defs(wb, cl),
     }
 
@@ -190,10 +210,11 @@ def single_root(wb: Workbook, profile: str, base: str) -> str:
 
 
 def closed_shapes(wb: Workbook, cl: Closure, base: str) -> str:
-    """D82 (3): sh:closed shapes, one per Type value, targeted by sh:targetClass. A Type value of one reached class
-    holds that class's properties; a Type value shared by several (review 2 N1: such as cdif:CatalogRecord and
-    schema:Dataset, or a co-type client and its supplier) is the sh:or of a closed shape per class, so a node is
-    closed against one class, not the union. Untyped value classes and DataTypes (review 2 F53) get a closed shape
+    """D82 (3), amended by D88: sh:closed shapes with sh:severity sh:Info (a report of the properties no CDIF profile
+    selects, not a violation), one per Type value, targeted by sh:targetClass. A Type value shared by several reached
+    classes (such as cdif:CatalogRecord, cdif:DatasetPart and schema:Dataset, or a co-type client and its supplier) is
+    closed over the union of their properties, so every unreported property gets its own result (review 2 N1's
+    per-class sh:or reported only the node). Untyped value classes and DataTypes (review 2 F53) get a closed shape
     without target, reached by sh:node (sh:or for several) from a property that reaches only such classes; an ordered
     property (D23) constrains its list members through rdf:rest*/rdf:first (review 2 N3)."""
     groups: dict[str, set] = {}
@@ -209,7 +230,6 @@ def closed_shapes(wb: Workbook, cl: Closure, base: str) -> str:
     def term(curie):
         used.add(prefix(curie)); return json_key(wb, curie)
     sid = lambda k: f'<{base}/shapes/entry#closed-{k.replace(":", "_")}>'
-    cid = lambda c: f'<{base}/shapes/entry#closedClass-{c.replace(":", "_")}>'
     def ordered(classes, p):
         return any((u := cl.owner_row(c, p)) is not None and u.ordered for c in classes)
     def prop_lines(classes):
@@ -223,23 +243,19 @@ def closed_shapes(wb: Workbook, cl: Closure, base: str) -> str:
             if only_untyped:
                 node = f' ; sh:node {sid(tg[0])}' if len(tg) == 1 else f' ; sh:or ( {" ".join(sid(x) for x in tg)} )'
             if node and ordered(classes, p):             # D85 (B): a list head, or a member given as a plain value
-                out.append(f'    sh:property [ sh:path {term(p)} ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] '
+                out.append(f'    sh:property [ sh:path {term(p)} ; sh:severity sh:Info ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] '
                            f'[{node.lstrip(" ;")} ] ) ] ;')
-                out.append(f'    sh:property [ sh:path ( {term(p)} [ sh:zeroOrMorePath rdf:rest ] rdf:first ){node} ] ;')
+                out.append(f'    sh:property [ sh:path ( {term(p)} [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:severity sh:Info{node} ] ;')
             else:
-                out.append(f'    sh:property [ sh:path {term(p)}{node} ] ;')
+                out.append(f'    sh:property [ sh:path {term(p)}{(" ; sh:severity sh:Info" + node) if node else ""} ] ;')
         return out
-    closing = ['    sh:closed true ;', '    sh:ignoredProperties ( rdf:type ) .']
+    info = ['    sh:severity sh:Info ;',          # D88: a report for review, not a violation
+            '    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;']
+    closing = info + ['    sh:closed true ;', '    sh:ignoredProperties ( rdf:type ) .']
     body = []
-    for t in sorted(groups):
-        members = sorted(groups[t])
-        if len(members) == 1:
-            body += ['', f'{sid(t)} a sh:NodeShape ;', f'    sh:targetClass {term(t)} ;'] + prop_lines(members) + closing
-        else:
-            body += ['', f'{sid(t)} a sh:NodeShape ;', f'    sh:targetClass {term(t)} ;',
-                     f'    sh:or ( {" ".join(cid(c) for c in members)} ) .']
-    for c in sorted({c for m in groups.values() if len(m) > 1 for c in m}):
-        body += ['', f'{cid(c)} a sh:NodeShape ;'] + prop_lines([c]) + closing
+    for t in sorted(groups):                 # D88: a report per property, so a Type value shared by several classes
+        members = sorted(groups[t])          # is closed over the union of their properties (no sh:or, which names
+        body += ['', f'{sid(t)} a sh:NodeShape ;', f'    sh:targetClass {term(t)} ;'] + prop_lines(members) + closing
     for c in sorted(untyped):
         body += ['', f'{sid(c)} a sh:NodeShape ;'] + prop_lines([c]) + closing
     pre = ['', '@prefix sh: <http://www.w3.org/ns/shacl#> .']
@@ -256,17 +272,20 @@ def write_entrypoints(wb: Workbook, outdir: str) -> list[str]:
     os.makedirs(outdir, exist_ok=True)
     written, summary = [], {}
     for p, pr in wb.profiles.items():
-        js, ttl = f'{p}.entry.schema.json', f'{p}.entry.shacl.ttl'
+        js, ttl, un = f'{p}.entry.schema.json', f'{p}.entry.shacl.ttl', f'{p}.unselected.schema.json'
         with open(os.path.join(outdir, js), 'w', encoding='utf-8') as fh:
             json.dump(schema_entry(wb, p), fh, indent=2, sort_keys=True, ensure_ascii=False)
+            fh.write('\n')
+        with open(os.path.join(outdir, un), 'w', encoding='utf-8') as fh:
+            json.dump(unselected_schema(wb, p), fh, indent=2, sort_keys=True, ensure_ascii=False)
             fh.write('\n')
         with open(os.path.join(outdir, ttl), 'w', encoding='utf-8') as fh:
             fh.write(shacl_entry(wb, p))
         summary[p] = {'title': pr.raw.get('Title', ''), 'version': pr.raw.get('Version', ''), 'conformsTo': pr.raw.get('conformsTo', ''),
-                      'roots': pr.roots, 'dependsOn': closure(wb, p)[1:], 'jsonSchemaEntry': js, 'shaclEntry': ttl,
+                      'roots': pr.roots, 'dependsOn': closure(wb, p)[1:], 'jsonSchemaEntry': js, 'shaclEntry': ttl, 'unselectedReport': un,
                       'jsonSchemas': [f'{x}.schema.json' for x in closure(wb, p)],
                       'shapeGraphs': [wb.profiles[x].raw.get('conformsTo', '').rstrip('/') + '/shapes' for x in closure(wb, p)]}
-        written += [js, ttl]
+        written += [js, un, ttl]
     with open(os.path.join(outdir, 'entrypoints.json'), 'w', encoding='utf-8') as fh:
         json.dump(summary, fh, indent=2, sort_keys=True, ensure_ascii=False)
         fh.write('\n')

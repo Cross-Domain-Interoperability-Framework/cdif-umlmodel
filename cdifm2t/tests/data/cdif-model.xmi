@@ -197,6 +197,23 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="schema.AudioObject.hasPart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.AudioObject.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.AudioObject.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.AudioObject.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.AudioObject.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.AudioObject_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.Collection" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Collection" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.Collection.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Collection.ownedComment" xmi:type="uml:Comment">
@@ -350,6 +367,23 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             </upperValue>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="schema.CreativeWork.hasPart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.CreativeWork.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.CreativeWork.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.CreativeWork.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.CreativeWork.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.CreativeWork_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.DataCatalog" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DataCatalog" xmi:type="uml:Class">
@@ -1233,7 +1267,7 @@ Indicates an item or CreativeWork that is part of this item, or CreativeWork (in
 Explanatory notes
 =================
 
-The resources that make up the package, where each is **independently retrievable at its own address**. This is the networked case the profile exists for: a package is "not so much a physical assembly as a list of needed resources and the addresses which can be used to retrieve them". Type each part for what it is — ``schema:Dataset`` for data, ``schema:CreativeWork`` for a codebook, methods document or quality report, ``schema:ImageObject`` for a browse image; ``schema:VideoObject``, ``schema:AudioObject``, ``schema:DigitalDocument``, ``schema:SoftwareSourceCode`` and ``schema:Map`` are also accepted. A part's ``@type`` must include one of these eight; other types (a more specific schema.org type, a domain vocabulary type) may be added beside it (D87 group N item 7). A part may carry its own ``schema:distribution``. ``schema:MediaObject`` is for an archive part (``schema:hasPart`` of a distribution) and ``schema:DataDownload`` only for a distribution; neither is a package part type. Where parts are under separ</body>
+The resources that make up the package, where each is **independently retrievable at its own address**. This is the networked case the profile exists for: a package is "not so much a physical assembly as a list of needed resources and the addresses which can be used to retrieve them". Type each part for what it is — ``schema:Dataset`` for data (a ``cdif:DatasetPart``: ``@id``, name, identifier, licence or conditions of access, distribution or url, no catalog record), ``schema:CreativeWork`` for a codebook, methods document or quality report, ``schema:ImageObject`` for a browse image; ``schema:VideoObject``, ``schema:AudioObject``, ``schema:DigitalDocument``, ``schema:SoftwareSourceCode`` and ``schema:Map`` are also accepted. A part's ``@type`` must include ``schema:Dataset``, ``schema:CreativeWork`` or one of the six named subtypes; other types (a more specific schema.org type, a domain vocabulary type) may be added beside it (D87 group N item 7). A part may carry its own ``schema:distribution``, and may have parts of its own (``schema:hasPart`` with the same part types, at any depth; such a part is also typed ``schema:Collection``). ``schema:MediaObject`` is for an archive part (``schema:hasPart`` of a distribution) and ``schema:DataDownload`` only for a distribution; neither is a package part type. Where parts are under separ</body>
             </ownedComment>
             <lowerValue xmi:id="schema.Dataset.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Dataset.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="schema.Dataset.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Dataset.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
@@ -1522,6 +1556,23 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="schema.DigitalDocument.hasPart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.DigitalDocument.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.DigitalDocument.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.DigitalDocument.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.DigitalDocument.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.DigitalDocument_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.EntryPoint" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.EntryPoint" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.EntryPoint.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.EntryPoint.ownedComment" xmi:type="uml:Comment">
@@ -1729,6 +1780,23 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="schema.ImageObject.hasPart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.ImageObject.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.ImageObject.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.ImageObject.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.ImageObject.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.ImageObject_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.InteractAction" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.InteractAction" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.InteractAction.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.InteractAction.ownedComment" xmi:type="uml:Comment">
@@ -1844,6 +1912,23 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             </upperValue>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="schema.Map.hasPart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.Map.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.Map.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.Map.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.Map.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.Map_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.MediaObject" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.MediaObject" xmi:type="uml:Class">
@@ -4254,6 +4339,23 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="schema.SoftwareSourceCode.hasPart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.SoftwareSourceCode.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.SoftwareSourceCode.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.SoftwareSourceCode.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SoftwareSourceCode.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.SoftwareSourceCode_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.Thing" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Thing" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.Thing.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Thing.ownedComment" xmi:type="uml:Comment">
@@ -4329,6 +4431,23 @@ The node identifier, written as @id (D38, GQ-16); optional.</body>
             </upperValue>
             <name>id</name>
             <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="schema.VideoObject.hasPart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.VideoObject.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.VideoObject.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.VideoObject.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.VideoObject.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="schema.VideoObject_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.WebAPI" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI" xmi:type="uml:Class">
@@ -5067,6 +5186,32 @@ Every value of schema:longitude on schema:GeoCoordinates must be between -180 an
             <type xmi:idref="schema.Action"/>
           </ownedEnd>
         </packagedElement>
+        <packagedElement xmi:id="schema.AudioObject_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>AudioObject_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="schema.AudioObject.hasPart"/>
+          <memberEnd xmi:idref="schema.AudioObject_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.AudioObject_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.AudioObject_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.AudioObject_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.AudioObject_hasPart_PackagePart"/>
+            <type xmi:idref="schema.AudioObject"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="schema.CreativeWork_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>CreativeWork_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="schema.CreativeWork.hasPart"/>
+          <memberEnd xmi:idref="schema.CreativeWork_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.CreativeWork_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.CreativeWork_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.CreativeWork_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.CreativeWork_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.CreativeWork_hasPart_PackagePart"/>
+            <type xmi:idref="schema.CreativeWork"/>
+          </ownedEnd>
+        </packagedElement>
         <packagedElement xmi:id="schema.DataCatalog_identifier_IdentifierOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DataCatalog_identifier_IdentifierOrString" xmi:type="uml:Association">
           <name>DataCatalog_identifier_IdentifierOrString</name>
           <memberEnd xmi:idref="schema.DataCatalog.identifier"/>
@@ -5561,6 +5706,32 @@ Every value of schema:longitude on schema:GeoCoordinates must be between -180 an
             <type xmi:idref="schema.DefinedTerm"/>
           </ownedEnd>
         </packagedElement>
+        <packagedElement xmi:id="schema.DigitalDocument_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>DigitalDocument_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="schema.DigitalDocument.hasPart"/>
+          <memberEnd xmi:idref="schema.DigitalDocument_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.DigitalDocument_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.DigitalDocument_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.DigitalDocument_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.DigitalDocument_hasPart_PackagePart"/>
+            <type xmi:idref="schema.DigitalDocument"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="schema.ImageObject_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>ImageObject_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="schema.ImageObject.hasPart"/>
+          <memberEnd xmi:idref="schema.ImageObject_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.ImageObject_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.ImageObject_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.ImageObject_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.ImageObject_hasPart_PackagePart"/>
+            <type xmi:idref="schema.ImageObject"/>
+          </ownedEnd>
+        </packagedElement>
         <packagedElement xmi:id="schema.LinkRole_linkRelationship_ConceptOrTermOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.LinkRole_linkRelationship_ConceptOrTermOrString" xmi:type="uml:Association">
           <name>LinkRole_linkRelationship_ConceptOrTermOrString</name>
           <memberEnd xmi:idref="schema.LinkRole.linkRelationship"/>
@@ -5585,6 +5756,19 @@ Every value of schema:longitude on schema:GeoCoordinates must be between -180 an
             </upperValue>
             <association xmi:idref="schema.LinkRole_target_LinkEntryPoint"/>
             <type xmi:idref="schema.LinkRole"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="schema.Map_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>Map_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="schema.Map.hasPart"/>
+          <memberEnd xmi:idref="schema.Map_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.Map_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.Map_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.Map_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.Map_hasPart_PackagePart"/>
+            <type xmi:idref="schema.Map"/>
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:id="schema.MediaObject_about_Resource" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.MediaObject_about_Resource" xmi:type="uml:Association">
@@ -6521,6 +6705,32 @@ Every value of schema:longitude on schema:GeoCoordinates must be between -180 an
             </upperValue>
             <association xmi:idref="schema.SchemaProperties_width_QuantitativeValue"/>
             <type xmi:idref="schema.SchemaProperties"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="schema.SoftwareSourceCode_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>SoftwareSourceCode_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="schema.SoftwareSourceCode.hasPart"/>
+          <memberEnd xmi:idref="schema.SoftwareSourceCode_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.SoftwareSourceCode_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.SoftwareSourceCode_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SoftwareSourceCode_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.SoftwareSourceCode_hasPart_PackagePart"/>
+            <type xmi:idref="schema.SoftwareSourceCode"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="schema.VideoObject_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>VideoObject_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="schema.VideoObject.hasPart"/>
+          <memberEnd xmi:idref="schema.VideoObject_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.VideoObject_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.VideoObject_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.VideoObject_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="schema.VideoObject_hasPart_PackagePart"/>
+            <type xmi:idref="schema.VideoObject"/>
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:id="schema.WebAPI_documentation_LabeledLinkOrString" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI_documentation_LabeledLinkOrString" xmi:type="uml:Association">
@@ -20942,6 +21152,228 @@ Other co-agents that participated in the action indirectly. E.g. John wrote a bo
             <type xmi:idref="unions.Agent"/>
           </ownedAttribute>
         </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart" xmi:type="uml:Class">
+          <ownedComment xmi:id="cdif.DatasetPart.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="cdif.DatasetPart"/>
+            <body>Definition
+==========
+
+A dataset that is one part of a package (``schema:hasPart`` of a Manifest dataset), independently retrievable at its
+own address. It is typed ``schema:Dataset`` and needs an ``@id``, a name, an identifier, a licence or conditions of
+access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document
+describes, it carries no catalog record (``schema:subjectOf``). The description of a part inside another
+dataset may be lighter: the package's own description and catalog record supply the context. A part
+may have parts of its own (``schema:hasPart``, at any depth; it is then also typed ``schema:Collection``). A part
+described in a document of its own is given as a reference (``@id`` only). As in CDIF 2.0 (D87 group N item 7).
+
+Source definition
+=================
+
+A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]</body>
+          </ownedComment>
+          <name>DatasetPart</name>
+          <ownedAttribute xmi:id="cdif.DatasetPart.id" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.id.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); required.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.id.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.id.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.DatasetPart.id.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.name" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.name" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.name.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.name.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.name"/>
+              <body>Source definition
+=================
+
+The name of the item. [schema.org: https://schema.org/name]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.name.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.name.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.DatasetPart.name.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.name.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>name</name>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.description" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.description" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.description.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.description.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.description"/>
+              <body>Source definition
+=================
+
+A description of the item. [schema.org: https://schema.org/description]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.description.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.description.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.description.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.description.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>description</name>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.identifier" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.identifier" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.identifier.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.identifier.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.identifier"/>
+              <body>Source definition
+=================
+
+The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.identifier.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.identifier.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.DatasetPart.identifier.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.identifier.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>identifier</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DatasetPart_identifier_IdentifierOrString"/>
+            <type xmi:idref="unions.IdentifierOrString"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.license" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.license" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.license.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.license.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.license"/>
+              <body>Source definition
+=================
+
+A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.license.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.license.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.license.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.license.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>license</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DatasetPart_license_LabeledLinkOrString"/>
+            <type xmi:idref="unions.LabeledLinkOrString"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.conditionsOfAccess" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.conditionsOfAccess" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.conditionsOfAccess.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.conditionsOfAccess.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.conditionsOfAccess"/>
+              <body>Source definition
+=================
+
+Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.conditionsOfAccess.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.conditionsOfAccess.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.conditionsOfAccess.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.conditionsOfAccess.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>conditionsOfAccess</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString"/>
+            <type xmi:idref="unions.LabeledLinkOrString"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.url" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.url" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.url.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.url.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.url"/>
+              <body>Source definition
+=================
+
+URL of the item. [schema.org: https://schema.org/url]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.url.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.url.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.url.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.url.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>url</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.distribution" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.distribution" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.distribution.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.distribution.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.distribution"/>
+              <body>Source definition
+=================
+
+A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.distribution.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.distribution.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.distribution.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.distribution.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>distribution</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DatasetPart_distribution_Distribution"/>
+            <type xmi:idref="unions.Distribution"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.about" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.about" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.about.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.about.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.about"/>
+              <body>Source definition
+=================
+
+The subject matter of an object. [schema.org: https://schema.org/about]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.about.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.about.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.about.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.about.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>about</name>
+            <association xmi:idref="cdif.DatasetPart_about_Resource"/>
+            <type xmi:idref="common.Resource"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.provider" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.provider" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.provider.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.provider.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.provider"/>
+              <body>Source definition
+=================
+
+The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.provider.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.provider.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.provider.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.provider.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>provider</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DatasetPart_provider_Agent"/>
+            <type xmi:idref="unions.Agent"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.dateModified" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.dateModified" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.dateModified.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.dateModified.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.dateModified"/>
+              <body>Source definition
+=================
+
+The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.dateModified.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.dateModified.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.dateModified.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.dateModified.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>dateModified</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DatasetPart_dateModified_DateOrDateTime"/>
+            <type xmi:idref="unions.DateOrDateTime"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.DatasetPart.hasPart" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.hasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DatasetPart.hasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.hasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DatasetPart.hasPart"/>
+              <body>Source definition
+=================
+
+Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DatasetPart.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <name>hasPart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DatasetPart_hasPart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedAttribute>
+        </packagedElement>
         <packagedElement xmi:id="cdif.DescriptorValueEntry" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry" xmi:type="uml:Class">
           <ownedComment xmi:id="cdif.DescriptorValueEntry.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="cdif.DescriptorValueEntry"/>
@@ -23895,6 +24327,237 @@ Vocabulary of a class property: the property is schema:description on cdif:Enume
             </defaultValue>
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartName" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartName" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartName.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartName.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartName"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:name on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartName.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartName.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartName.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartName.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartName</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartName.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartName.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:name</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartDescription" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDescription" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartDescription.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDescription.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartDescription"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:description on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartDescription.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDescription.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartDescription.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDescription.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartDescription</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartDescription.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDescription.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:description</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartIdentifier" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartIdentifier" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartIdentifier.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartIdentifier.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartIdentifier"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:identifier on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartIdentifier.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartIdentifier.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartIdentifier.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartIdentifier.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartIdentifier</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartIdentifier.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartIdentifier.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:identifier</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartLicense" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartLicense" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartLicense.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartLicense.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartLicense"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:license on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartLicense.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartLicense.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartLicense.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartLicense.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartLicense</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartLicense.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartLicense.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:license</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartConditionsOfAccess" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartConditionsOfAccess" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartConditionsOfAccess.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartConditionsOfAccess.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartConditionsOfAccess"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:conditionsOfAccess on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartConditionsOfAccess.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartConditionsOfAccess.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartConditionsOfAccess.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartConditionsOfAccess.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartConditionsOfAccess</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartConditionsOfAccess.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartConditionsOfAccess.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:conditionsOfAccess</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartUrl" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartUrl" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartUrl.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartUrl.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartUrl"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:url on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartUrl.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartUrl.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartUrl.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartUrl.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartUrl</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartUrl.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartUrl.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:url</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartDistribution" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDistribution" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartDistribution.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDistribution.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartDistribution"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:distribution on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartDistribution.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDistribution.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartDistribution.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDistribution.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartDistribution</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartDistribution.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDistribution.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:distribution</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartAbout" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartAbout" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartAbout.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartAbout.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartAbout"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:about on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartAbout.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartAbout.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartAbout.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartAbout.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartAbout</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartAbout.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartAbout.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:about</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartProvider" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartProvider" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartProvider.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartProvider.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartProvider"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:provider on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartProvider.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartProvider.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartProvider.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartProvider.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartProvider</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartProvider.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartProvider.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:provider</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartDateModified" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDateModified" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartDateModified.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDateModified.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartDateModified"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:dateModified on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartDateModified.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDateModified.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartDateModified.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDateModified.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartDateModified</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartDateModified.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartDateModified.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:dateModified</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdif.PropertyInformation.datasetPartHasPart" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartHasPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.PropertyInformation.datasetPartHasPart.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartHasPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.PropertyInformation.datasetPartHasPart"/>
+              <body>Definition
+==========
+
+Vocabulary of a class property: the property is schema:hasPart on cdif:DatasetPart (D82 (1)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.PropertyInformation.datasetPartHasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartHasPart.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdif.PropertyInformation.datasetPartHasPart.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartHasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>datasetPartHasPart</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdif.PropertyInformation.datasetPartHasPart.defaultValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.PropertyInformation.datasetPartHasPart.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdif.RuleInformation" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.RuleInformation" xmi:type="uml:DataType">
           <ownedComment xmi:id="cdif.RuleInformation.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.RuleInformation.ownedComment" xmi:type="uml:Comment">
@@ -24917,6 +25580,110 @@ The XML Schema datatype names a value domain may recommend for its values (``cdi
             <type xmi:idref="cdif.Contributor"/>
           </ownedEnd>
         </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_about_Resource" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_about_Resource" xmi:type="uml:Association">
+          <name>DatasetPart_about_Resource</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.about"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_about_Resource.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_about_Resource.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_about_Resource.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_about_Resource.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_about_Resource.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_about_Resource.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_about_Resource.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_about_Resource"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString" xmi:type="uml:Association">
+          <name>DatasetPart_conditionsOfAccess_LabeledLinkOrString</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.conditionsOfAccess"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_conditionsOfAccess_LabeledLinkOrString"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_dateModified_DateOrDateTime" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_dateModified_DateOrDateTime" xmi:type="uml:Association">
+          <name>DatasetPart_dateModified_DateOrDateTime</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.dateModified"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_dateModified_DateOrDateTime.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_dateModified_DateOrDateTime.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_dateModified_DateOrDateTime.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_dateModified_DateOrDateTime.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_dateModified_DateOrDateTime.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_dateModified_DateOrDateTime.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_dateModified_DateOrDateTime.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_dateModified_DateOrDateTime"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_distribution_Distribution" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_distribution_Distribution" xmi:type="uml:Association">
+          <name>DatasetPart_distribution_Distribution</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.distribution"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_distribution_Distribution.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_distribution_Distribution.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_distribution_Distribution.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_distribution_Distribution.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_distribution_Distribution.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_distribution_Distribution.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_distribution_Distribution.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_distribution_Distribution"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_hasPart_PackagePart" xmi:type="uml:Association">
+          <name>DatasetPart_hasPart_PackagePart</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.hasPart"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_hasPart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_hasPart_PackagePart"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_identifier_IdentifierOrString" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_identifier_IdentifierOrString" xmi:type="uml:Association">
+          <name>DatasetPart_identifier_IdentifierOrString</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.identifier"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_identifier_IdentifierOrString.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_identifier_IdentifierOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_identifier_IdentifierOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_identifier_IdentifierOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_identifier_IdentifierOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_identifier_IdentifierOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_identifier_IdentifierOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_identifier_IdentifierOrString"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_license_LabeledLinkOrString" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_license_LabeledLinkOrString" xmi:type="uml:Association">
+          <name>DatasetPart_license_LabeledLinkOrString</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.license"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_license_LabeledLinkOrString.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_license_LabeledLinkOrString.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_license_LabeledLinkOrString.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_license_LabeledLinkOrString.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_license_LabeledLinkOrString.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_license_LabeledLinkOrString.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_license_LabeledLinkOrString.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_license_LabeledLinkOrString"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_provider_Agent" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_provider_Agent" xmi:type="uml:Association">
+          <name>DatasetPart_provider_Agent</name>
+          <memberEnd xmi:idref="cdif.DatasetPart.provider"/>
+          <memberEnd xmi:idref="cdif.DatasetPart_provider_Agent.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DatasetPart_provider_Agent.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_provider_Agent.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DatasetPart_provider_Agent.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_provider_Agent.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DatasetPart_provider_Agent.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_provider_Agent.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="cdif.DatasetPart_provider_Agent"/>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedEnd>
+        </packagedElement>
         <packagedElement xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable" xmi:type="uml:Association">
           <name>DescriptorValueEntry_isDefinedBy_RepresentedVariable</name>
           <memberEnd xmi:idref="cdif.DescriptorValueEntry.isDefinedBy"/>
@@ -25145,6 +25912,16 @@ The XML Schema datatype names a value domain may recommend for its values (``cdi
         <packagedElement xmi:id="cdif.Contributor_uses_SchemaProperties" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.Contributor_uses_SchemaProperties" xmi:type="uml:Dependency">
           <name>Contributor_uses_SchemaProperties</name>
           <client xmi:idref="cdif.Contributor"/>
+          <supplier xmi:idref="schema.SchemaProperties"/>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_rdfType_SchemaDataset" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_rdfType_SchemaDataset" xmi:type="uml:Dependency">
+          <name>DatasetPart_rdfType_SchemaDataset</name>
+          <client xmi:idref="cdif.DatasetPart"/>
+          <supplier xmi:idref="schema.Dataset"/>
+        </packagedElement>
+        <packagedElement xmi:id="cdif.DatasetPart_uses_SchemaProperties" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DatasetPart_uses_SchemaProperties" xmi:type="uml:Dependency">
+          <name>DatasetPart_uses_SchemaProperties</name>
+          <client xmi:idref="cdif.DatasetPart"/>
           <supplier xmi:idref="schema.SchemaProperties"/>
         </packagedElement>
         <packagedElement xmi:id="cdif.EnumerationDomain_uses_SchemaProperties" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.EnumerationDomain_uses_SchemaProperties" xmi:type="uml:Dependency">
@@ -26611,7 +27388,7 @@ Alternative: a value of type unions:PackagePart.</body>
             <body>Definition
 ==========
 
-Union (U1-U3, D73): a value is exactly one of dataset (schema:Dataset), creativeWork (schema:CreativeWork), imageObject (schema:ImageObject), videoObject (schema:VideoObject), audioObject (schema:AudioObject), digitalDocument (schema:DigitalDocument), softwareSourceCode (schema:SoftwareSourceCode), map (schema:Map). The union is transparent in instances: no wrapper object, no @type.</body>
+Union (U1-U3, D73): a value is exactly one of dataset (cdif:DatasetPart), creativeWork (schema:CreativeWork), imageObject (schema:ImageObject), videoObject (schema:VideoObject), audioObject (schema:AudioObject), digitalDocument (schema:DigitalDocument), softwareSourceCode (schema:SoftwareSourceCode), map (schema:Map). The union is transparent in instances: no wrapper object, no @type.</body>
           </ownedComment>
           <name>PackagePart</name>
           <ownedAttribute xmi:id="unions.PackagePart.dataset" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataset" xmi:type="uml:Property">
@@ -26620,7 +27397,7 @@ Union (U1-U3, D73): a value is exactly one of dataset (schema:Dataset), creative
               <body>Definition
 ==========
 
-Alternative: a value of type schema:Dataset, either.</body>
+Alternative: a value of type cdif:DatasetPart, either.</body>
             </ownedComment>
             <lowerValue xmi:id="unions.PackagePart.dataset.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataset.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="unions.PackagePart.dataset.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataset.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
@@ -26628,8 +27405,8 @@ Alternative: a value of type schema:Dataset, either.</body>
             </upperValue>
             <name>dataset</name>
             <aggregation>shared</aggregation>
-            <association xmi:idref="unions.PackagePart_dataset_Dataset"/>
-            <type xmi:idref="schema.Dataset"/>
+            <association xmi:idref="unions.PackagePart_dataset_DatasetPart"/>
+            <type xmi:idref="cdif.DatasetPart"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="unions.PackagePart.creativeWork" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork" xmi:type="uml:Property">
             <ownedComment xmi:id="unions.PackagePart.creativeWork.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork.ownedComment" xmi:type="uml:Comment">
@@ -28376,16 +29153,16 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             <type xmi:idref="unions.PackagePart"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="unions.PackagePart_dataset_Dataset" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_Dataset" xmi:type="uml:Association">
-          <name>PackagePart_dataset_Dataset</name>
+        <packagedElement xmi:id="unions.PackagePart_dataset_DatasetPart" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_DatasetPart" xmi:type="uml:Association">
+          <name>PackagePart_dataset_DatasetPart</name>
           <memberEnd xmi:idref="unions.PackagePart.dataset"/>
-          <memberEnd xmi:idref="unions.PackagePart_dataset_Dataset.ownedEnd"/>
-          <ownedEnd xmi:id="unions.PackagePart_dataset_Dataset.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_Dataset.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="unions.PackagePart_dataset_Dataset.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_Dataset.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.PackagePart_dataset_Dataset.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_Dataset.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="unions.PackagePart_dataset_DatasetPart.ownedEnd"/>
+          <ownedEnd xmi:id="unions.PackagePart_dataset_DatasetPart.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_DatasetPart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.PackagePart_dataset_DatasetPart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_DatasetPart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart_dataset_DatasetPart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataset_DatasetPart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>*</value>
             </upperValue>
-            <association xmi:idref="unions.PackagePart_dataset_Dataset"/>
+            <association xmi:idref="unions.PackagePart_dataset_DatasetPart"/>
             <type xmi:idref="unions.PackagePart"/>
           </ownedEnd>
         </packagedElement>
@@ -37234,6 +38011,69 @@ R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.RuleInformation.ruleMF04" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF04" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.RuleInformation.ruleMF04.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF04.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.RuleInformation.ruleMF04"/>
+              <body>Definition
+==========
+
+R-MF-04: A dataset part needs a landing page (url) or at least one distribution.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.RuleInformation.ruleMF04.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF04.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.RuleInformation.ruleMF04.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF04.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleMF04</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.RuleInformation.ruleMF04.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF04.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifManifest; appliesTo=cdif:DatasetPart; kind=at-least-one-of; severity=violation; properties=schema:url, schema:distribution</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.RuleInformation.ruleMF05" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF05" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.RuleInformation.ruleMF05.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF05.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.RuleInformation.ruleMF05"/>
+              <body>Definition
+==========
+
+R-MF-05: A dataset part needs a licence or conditions of access.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.RuleInformation.ruleMF05.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF05.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.RuleInformation.ruleMF05.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF05.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleMF05</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.RuleInformation.ruleMF05.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF05.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifManifest; appliesTo=cdif:DatasetPart; kind=at-least-one-of; severity=violation; properties=schema:license, schema:conditionsOfAccess</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.RuleInformation.ruleMF06" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF06" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.RuleInformation.ruleMF06.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF06.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.RuleInformation.ruleMF06"/>
+              <body>Definition
+==========
+
+R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.RuleInformation.ruleMF06.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF06.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.RuleInformation.ruleMF06.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF06.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleMF06</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.RuleInformation.ruleMF06.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF06.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifManifest; appliesTo=cdif:DatasetPart; kind=conditional; severity=violation; if=schema:url absent; then=every item of schema:distribution where (not (@type contains schema:Collection) or schema:contentUrl present)</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifManifest.RuleInformation.recMFDatasetDistribution" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.recMFDatasetDistribution" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifManifest.RuleInformation.recMFDatasetDistribution.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.recMFDatasetDistribution.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifManifest.RuleInformation.recMFDatasetDistribution"/>
@@ -37307,6 +38147,69 @@ TabularTextDataSet: the properties cdifManifest selects (D75 (2)).</body>
             </defaultValue>
             <type xmi:idref="cdi.TabularTextDataSet"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.cdifDatasetPart" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdifDatasetPart" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.cdifDatasetPart.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdifDatasetPart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.cdifDatasetPart"/>
+              <body>Definition
+==========
+
+DatasetPart: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.cdifDatasetPart.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdifDatasetPart.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.cdifDatasetPart.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdifDatasetPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>cdifDatasetPart</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.cdifDatasetPart.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdifDatasetPart.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:name schema:description schema:identifier schema:license schema:conditionsOfAccess schema:url schema:distribution schema:about schema:provider schema:dateModified schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="cdif.DatasetPart"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaAudioObject" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaAudioObject" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaAudioObject.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaAudioObject.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaAudioObject"/>
+              <body>Definition
+==========
+
+AudioObject: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.schemaAudioObject.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaAudioObject.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.schemaAudioObject.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaAudioObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaAudioObject</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.schemaAudioObject.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaAudioObject.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="schema.AudioObject"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaCreativeWork" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaCreativeWork" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaCreativeWork.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaCreativeWork.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaCreativeWork"/>
+              <body>Definition
+==========
+
+CreativeWork: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.schemaCreativeWork.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaCreativeWork.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.schemaCreativeWork.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaCreativeWork.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaCreativeWork</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.schemaCreativeWork.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaCreativeWork.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="schema.CreativeWork"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaDataDownload" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDataDownload" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaDataDownload.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDataDownload.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaDataDownload"/>
@@ -37358,6 +38261,69 @@ subjectOf
             </defaultValue>
             <type xmi:idref="schema.Dataset"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaDigitalDocument" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDigitalDocument" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaDigitalDocument.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDigitalDocument.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaDigitalDocument"/>
+              <body>Definition
+==========
+
+DigitalDocument: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.schemaDigitalDocument.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDigitalDocument.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.schemaDigitalDocument.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDigitalDocument.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaDigitalDocument</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.schemaDigitalDocument.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDigitalDocument.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="schema.DigitalDocument"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaImageObject" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaImageObject" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaImageObject.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaImageObject.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaImageObject"/>
+              <body>Definition
+==========
+
+ImageObject: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.schemaImageObject.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaImageObject.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.schemaImageObject.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaImageObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaImageObject</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.schemaImageObject.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaImageObject.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="schema.ImageObject"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaMap" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaMap" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaMap.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaMap.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaMap"/>
+              <body>Definition
+==========
+
+Map: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.schemaMap.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaMap.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.schemaMap.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaMap.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaMap</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.schemaMap.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaMap.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="schema.Map"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaMediaObject" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaMediaObject" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaMediaObject.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaMediaObject.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaMediaObject"/>
@@ -37399,6 +38365,48 @@ QuantitativeValue: the properties cdifManifest selects (D75 (2)).</body>
               <value>schema:value schema:unitText</value>
             </defaultValue>
             <type xmi:idref="schema.QuantitativeValue"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaSoftwareSourceCode" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaSoftwareSourceCode" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaSoftwareSourceCode.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaSoftwareSourceCode.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaSoftwareSourceCode"/>
+              <body>Definition
+==========
+
+SoftwareSourceCode: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.schemaSoftwareSourceCode.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaSoftwareSourceCode.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.schemaSoftwareSourceCode.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaSoftwareSourceCode.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaSoftwareSourceCode</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.schemaSoftwareSourceCode.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaSoftwareSourceCode.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="schema.SoftwareSourceCode"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaVideoObject" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaVideoObject" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaVideoObject.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaVideoObject.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaVideoObject"/>
+              <body>Definition
+==========
+
+VideoObject: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.schemaVideoObject.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaVideoObject.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.schemaVideoObject.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaVideoObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaVideoObject</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.schemaVideoObject.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaVideoObject.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:hasPart</value>
+            </defaultValue>
+            <type xmi:idref="schema.VideoObject"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdifManifest.SelectionInformation.spdxChecksum" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.spdxChecksum" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifManifest.SelectionInformation.spdxChecksum.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.spdxChecksum.ownedComment" xmi:type="uml:Comment">

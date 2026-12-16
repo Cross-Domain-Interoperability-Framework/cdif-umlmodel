@@ -72,7 +72,7 @@ FINDINGS = [
      'by the entry point through Core; SHACL accepts it (nothing targeted rejects it), so the targets disagree. Either the '
      'extra roots go, or Core\'s root check needs a decision for records of other profiles.', 'cdifDataStructure'),
     ('F6', '`profiles A and B composed` needs the entry point', 'The existing entry points (generator/divergence/entrypoints.py) '
-     'carry only the closed check and the root check, so R-DD-09 has no target that evaluates it in JSON Schema and SHACL. '
+     'carry only the root check and the report of unselected properties (D88), so R-DD-09 has no target that evaluates it in JSON Schema and SHACL. '
      'Options: write such rules into the entry points, or read the condition as "the record declares conformance to both" '
      '(schema:subjectOf/dcterms:conformsTo), which a profile artifact can check.', 'R-DD-09 (A7)'),
     ('F7', 'Test 6 is only as fine as out/divergence.csv', 'The divergence list records classes, keys, requirement and counts. '
@@ -200,7 +200,8 @@ def write(rm, outdir: str, summary: str, records: bool = True):
           '| `<profile>.schema.json` | JSON Schema 2020-12 profile artifact (open) |',
           '| `<profile>.shacl.ttl` | SHACL shapes graph `<conformsTo>/shapes` (open) |',
           '| `models/<profile>.py`, `models/cdif_runtime.py` | Pydantic v2 modules |',
-          '| `<profile>.entry.schema.json`, `<profile>.entry.shacl.ttl`, `entrypoints.json` | the D75 entry points, unchanged from `generator/divergence/entrypoints.py` |',
+          '| `<profile>.entry.schema.json`, `<profile>.entry.shacl.ttl`, `entrypoints.json` | the D75 entry points, unchanged from `generator/divergence/entrypoints.py`; open world (D88): the SHACL closed shapes report unselected properties as sh:Info |',
+          '| `<profile>.unselected.schema.json` | the unselected-properties report (D88), from the same module: its errors list the properties no CDIF profile selects, for review; not a validity test |',
           '| `artifact_divergence.md`, `artifact_divergence.csv` | the comparison with 1.1, each difference with its decision refs |',
           '| `rule_coverage.csv` | every rule copy per target and how it is expressed |',
           '| `artifact_trace.csv` | every artifact element and its origin |',

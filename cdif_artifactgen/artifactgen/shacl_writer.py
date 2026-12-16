@@ -1,6 +1,7 @@
 """SHACL profile artifacts: the shapes graph <conformsTo>/shapes, written as <profile>.shacl.ttl (sections 4 to 9).
 
-Open (D82 (3)): the closed shapes and the root check are the entry point's (D75 (1), D83 (8), D84 (2)).
+Open (D82 (3)): the closed shapes and the root check are the entry point's (D75 (1), D83 (8), D84 (2)); the closed shapes
+report the properties no CDIF profile selects with sh:severity sh:Info, not as violations (D88).
 
   shp:<prefix>_<Local>            one node shape per selected class (flattened, D16); sh:targetClass only for an ordinary
                                   class (own CURIE as Type value, D30, D33, D40); a context, value or datatype class is
@@ -71,8 +72,9 @@ class ShaclWriter:
         onto = {'a': I('owl:Ontology'), 'rdfs:label': L(f'{p.title} {p.version} - profile shapes'.strip()),
                 'rdfs:comment': L(f'Shapes graph of {p.id} ({p.conforms_to}). Open (D82 (3)): properties the profile does not '
                                   f'select are not constrained here; the entry point {p.shapes_iri}/entry imports this graph '
-                                  f'and those of the profiles it depends on, and adds the closed shapes and the root check '
-                                  f'(D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit.')}
+                                  f'and those of the profiles it depends on, and adds the root check and the closed shapes, which '
+                                  f'report the properties no CDIF profile selects as sh:Info, not as violations '
+                                  f'(D75 (1), D83 (8), D84 (2), D88). Generated from the resolved workbook model; do not edit.')}
         self.subjects.append((f'<{p.shapes_iri}>', onto))
         self.trace.append((f'<{p.shapes_iri}>', 'ontology', p.row.where))
         for c in sorted(self.selected):
