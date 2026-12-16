@@ -8,9 +8,9 @@ The model has no complete example records: its 18 code blocks are fragments or t
 
 | Group | Instances | Purpose |
 | --- | --- | --- |
-| `V-*` valid | 7 minimal records (one per profile) + `V-combined-disc-dd` | must pass every entry point they declare (TST-06, TST-05 (2)) |
+| `V-*` valid | 7 minimal records (one per profile) + `V-combined-disc-dd` + `V-core-creator-array` (an ordered property as a plain array, D85) | must pass every entry point they declare (TST-06, TST-05 (2)) |
 | `X-*` entry-point cases | `X-dd-violates-core`, `X-unknown-root`, `X-unknown-nested`, `X-two-roots`, `X-empty-<profile>` (7) | the behavioural cases of TST-05 |
-| `R-*` rule counter-examples | 10, each a valid record with one rule broken | must be rejected (TST-06) |
+| `R-*` rule counter-examples | 10, each a valid record with one rule broken, + `R-core-creator-empty-list` (an ordered property with no value, D85) | must be rejected (TST-06) |
 
 Each file: `entryPoints` (where it is checked), `expect` per entry point (`jsonSchema` pass/fail, `shacl` conforms/Violation/Warning, `pydantic` ok/error/warning), `covers` (test cases, rules, decisions), `why`, `document` (the JSON-LD record with an inline prefix context, CTX-01).
 
@@ -20,7 +20,7 @@ Each file: `entryPoints` (where it is checked), `expect` per entry point (`jsonS
 | --- | --- | --- |
 | Against the toolkit's reference entry points: closed JSON Schema entries and root, closed SHACL shapes, singleRoot | design time, before the writers existed (`records_check.md`) | 30 checks, 0 mismatches; 17 then pending on the profile artifacts |
 | Against the fixture rule shapes of every rule in each entry point's composition | design time (`records_rules_check.md`) | 220 checks, 0 mismatches |
-| Against the files cdifm2t generates: JSON Schema entry points with the profile schemas, SHACL entry graphs with the profile shapes, Pydantic `validate_entry` | every test run (`tests/test_artifacts.py`, `tests/test_pydantic.py`) | 30 checks per target, 0 mismatches; each valid record round-trips through Pydantic unchanged (TST-10) |
+| Against the files cdifm2t generates: JSON Schema entry points with the profile schemas, SHACL entry graphs with the profile shapes, Pydantic `validate_entry` | every test run (`tests/test_artifacts.py`, `tests/test_pydantic.py`) | 32 checks per target, 0 mismatches; each valid record round-trips through Pydantic unchanged (TST-10) |
 
 The two design-time reports are kept as the record of how the expectations were established; the live checks are the
 tests.

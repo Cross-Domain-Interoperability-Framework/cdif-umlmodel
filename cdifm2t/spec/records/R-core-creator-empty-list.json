@@ -1,0 +1,65 @@
+{
+  "id": "R-core-creator-empty-list",
+  "kind": "invalid",
+  "entryPoints": [
+    "cdifCore"
+  ],
+  "expect": {
+    "cdifCore": {
+      "jsonSchema": "fail",
+      "shacl": "Violation",
+      "pydantic": "error"
+    }
+  },
+  "covers": [
+    "IS 5.3",
+    "D85"
+  ],
+  "why": "Core record whose ordered schema:creator is an empty @list: an ordered property holds at least one value in either form. CDIF 2.0 (D87 group N, D85 (B), 16 Dec 2026).",
+  "document": {
+    "@context": {
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+      "cdif": "https://w3id.org/cdif/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "dqv": "http://www.w3.org/ns/dqv#",
+      "geosparql": "http://www.opengis.net/ont/geosparql#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "http://schema.org/",
+      "sf": "http://www.opengis.net/ont/sf#",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "spdx": "http://spdx.org/rdf/terms#",
+      "time": "http://www.w3.org/2006/time#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
+    },
+    "@id": "https://example.org/dataset/42",
+    "@type": "schema:Dataset",
+    "schema:name": "Sea surface temperature, Baltic Sea, 2020",
+    "schema:identifier": "https://doi.org/10.5555/example.42",
+    "schema:dateModified": "2026-11-30",
+    "schema:url": "https://example.org/dataset/42.html",
+    "schema:license": [
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "schema:subjectOf": {
+      "@id": "https://example.org/dataset/42/record",
+      "@type": "schema:Dataset",
+      "schema:additionalType": [
+        {
+          "@id": "dcat:CatalogRecord"
+        }
+      ],
+      "schema:about": {
+        "@id": "https://example.org/dataset/42"
+      },
+      "dcterms:conformsTo": [
+        {
+          "@id": "https://w3id.org/cdif/core/2.0"
+        }
+      ]
+    },
+    "schema:creator": {
+      "@list": []
+    }
+  }
+}

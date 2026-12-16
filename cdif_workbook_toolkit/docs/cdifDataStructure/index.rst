@@ -42,7 +42,7 @@ An instance document that includes this profile must declare conformance in its 
      ]
    }
 
-and must include at least one ``schema:distribution`` of type ``schema:DataDownload`` whose ``cdif:isStructuredBy`` references a concrete ``cdi:DataStructure``.
+and must include at least one ``schema:distribution`` of type ``schema:DataDownload`` whose ``cdif:isStructuredBy`` references a concrete ``cdi:DataStructure``. The structure is typed with its layout (``cdi:WideDataStructure``, ``cdi:LongDataStructure`` or ``cdi:DimensionalDataStructure``), not with the abstract ``cdi:DataStructure`` (rule R-DS-14, as CDIF 2.0).
 
 Other properties in this profile are optional; conformance requires that the record satisfies the entry point of the profile (see Validation).
 

@@ -59,7 +59,7 @@ Explanatory notes
 
 .. bootstrap: class-specific text from the cdifCore IG; merge into the catalogue definition or keep as a note
 
-Author or orginator of intellectual content of dataset. Use the JSON-LD @list construct to preserve author order. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.
+Author or orginator of intellectual content of dataset. Use the JSON-LD @list construct to preserve author order; when the order is unknown (a harvested record), a plain array is accepted (D85, group N). Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.
 
 dateModified
 ~~~~~~~~~~~~

@@ -49,11 +49,11 @@ ASSUMPTIONS = [
 ]
 
 FINDINGS = [
-    ('F1', 'The SHACL list head does not check the list form', 'Section 6 gives an ordered property two property shapes: the '
-     'plain path with sh:maxCount 1 and the member path. A plain array (`"schema:creator": [ … ]`) yields one non-list value: '
-     'the head passes and the member path finds no members, so SHACL accepts what JSON Schema rejects (D35). Adding '
-     '`sh:or ( [ sh:hasValue rdf:nil ] [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] )` to the head would close it. '
-     'D85 (open) touches the same shapes.', 'record "creator without @list"'),
+    ('F1', 'The SHACL list head did not check the list form (closed by D85 (B))', 'Section 6 gave an ordered property two '
+     'property shapes: the plain path with sh:maxCount 1 and the member path, so SHACL accepted a plain array that JSON '
+     'Schema rejected (D35). D85 (B, 16 Dec 2026): an ordered property accepts `{"@list"}` or a plain array, at least one '
+     'value; the plain path now takes a non-empty list head (`sh:property [ sh:path rdf:first ; sh:minCount 1 ]`) or a '
+     'member, and the three artifacts agree.', 'records "creator without @list", "creator: empty @list"'),
     ('F2', 'SHACL cannot reject an empty or untargeted record', 'An empty graph conforms (no node is targeted). Test 3 '
      '("the empty record is rejected") holds for JSON Schema and Pydantic only; the specification states it for every entry '
      'point. Section 8 already leaves "at least one root" to JSON Schema and the conformance rule.', 'test_3_empty_record_rejected'),
@@ -188,8 +188,8 @@ def write(rm, outdir: str, summary: str, records: bool = True):
 
     L += ['## Assumptions (no decision covers them)', '']
     L += md([{'ID': a, 'Point': b, 'Assumption': c, 'Where': d} for a, b, c, d in ASSUMPTIONS], ['ID', 'Point', 'Assumption', 'Where'])
-    L += ['', 'The README assumptions hold as given: D85 kept (`{"@list"}` for every ordered property, the two creator '
-          'properties included); CDIF 1.1 throughout, conformsTo IRIs `…/1.1` (D80 (5)); no XMI round-trip reader.', '']
+    L += ['', 'The README assumptions hold as given, except D85, now decided (B): an ordered property accepts '
+          '`{"@list"}` or a plain array, at least one value; CDIF 1.1 throughout, conformsTo IRIs `…/1.1` (D80 (5)); no XMI round-trip reader.', '']
     L += ['## Findings', '']
     L += md([{'ID': a, 'Finding': b, 'Detail': c, 'Where': d} for a, b, c, d in FINDINGS], ['ID', 'Finding', 'Detail', 'Where'])
     L += ['', '## Coverage (test 1)', '',

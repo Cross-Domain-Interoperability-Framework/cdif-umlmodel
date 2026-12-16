@@ -6465,6 +6465,11 @@ Every value of schema:longitude on schema:GeoCoordinates must be between -180 an
           <client xmi:idref="schema.Dataset"/>
           <supplier xmi:idref="prov.ProvProperties"/>
         </packagedElement>
+        <packagedElement xmi:id="schema.MediaObject_coType_CdiTabularTextDataSet" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.MediaObject_coType_CdiTabularTextDataSet" xmi:type="uml:Dependency">
+          <name>MediaObject_coType_CdiTabularTextDataSet</name>
+          <client xmi:idref="schema.MediaObject"/>
+          <supplier xmi:idref="cdi.TabularTextDataSet"/>
+        </packagedElement>
         <packagedElement xmi:id="schema.MediaObject_uses_SpdxProperties" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.MediaObject_uses_SpdxProperties" xmi:type="uml:Dependency">
           <name>MediaObject_uses_SpdxProperties</name>
           <client xmi:idref="schema.MediaObject"/>
@@ -21012,6 +21017,21 @@ Source definition
 A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]</body>
           </ownedComment>
           <name>Identifier</name>
+          <ownedAttribute xmi:id="cdif.Identifier.id" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.Identifier.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.Identifier.id.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.Identifier.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.Identifier.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.Identifier.id.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.Identifier.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.Identifier.id.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.Identifier.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdif.Identifier.propertyID" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.Identifier.propertyID" xmi:type="uml:Property">
             <ownedComment xmi:id="cdif.Identifier.propertyID.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.Identifier.propertyID.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdif.Identifier.propertyID"/>
@@ -34246,6 +34266,27 @@ R-DS-13: A dimensional data structure should have at least one cdi:DimensionComp
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifDataStructure.RuleInformation.ruleDS14" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS14" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.RuleInformation.ruleDS14.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS14.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.RuleInformation.ruleDS14"/>
+              <body>Definition
+==========
+
+R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifDataStructure.RuleInformation.ruleDS14.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS14.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifDataStructure.RuleInformation.ruleDS14.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS14.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleDS14</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifDataStructure.RuleInformation.ruleDS14.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS14.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifDataStructure; appliesTo=cdi:DataStructure; kind=consistency; severity=violation; then=not (@type contains cdi:DataStructure)</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifDataStructure.RuleInformation.recDSIdentifierPropertyID" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSIdentifierPropertyID" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifDataStructure.RuleInformation.recDSIdentifierPropertyID.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.recDSIdentifierPropertyID.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifDataStructure.RuleInformation.recDSIdentifierPropertyID"/>
@@ -35354,6 +35395,27 @@ R-CL-05: A concept is not its own broader concept.</body>
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifCodelist.RuleInformation.ruleCL06" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.ruleCL06" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifCodelist.RuleInformation.ruleCL06.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.ruleCL06.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifCodelist.RuleInformation.ruleCL06"/>
+              <body>Definition
+==========
+
+R-CL-06: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI), as R-CORE-11.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifCodelist.RuleInformation.ruleCL06.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.ruleCL06.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifCodelist.RuleInformation.ruleCL06.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.ruleCL06.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleCL06</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifCodelist.RuleInformation.ruleCL06.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.ruleCL06.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifCodelist; appliesTo=cdif:CatalogRecord; kind=restrict-values; severity=violation; then=schema:additionalType has value dcat:CatalogRecord</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifCodelist.RuleInformation.recCLConceptSchemeIdentifier" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.recCLConceptSchemeIdentifier" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifCodelist.RuleInformation.recCLConceptSchemeIdentifier.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.RuleInformation.recCLConceptSchemeIdentifier.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifCodelist.RuleInformation.recCLConceptSchemeIdentifier"/>
@@ -35490,6 +35552,27 @@ schema:name is recommended on skos:ConceptScheme in cdifCodelist: a record witho
 The classes and properties the profile selects (D75 (2)): one attribute per class, typed by the Universe class, its default value the selected property CURIEs.</body>
           </ownedComment>
           <name>SelectionInformation</name>
+          <ownedAttribute xmi:id="cdifCodelist.SelectionInformation.cdifCatalogRecord" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.cdifCatalogRecord" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifCodelist.SelectionInformation.cdifCatalogRecord.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.cdifCatalogRecord.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifCodelist.SelectionInformation.cdifCatalogRecord"/>
+              <body>Definition
+==========
+
+CatalogRecord: the properties cdifCodelist selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifCodelist.SelectionInformation.cdifCatalogRecord.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.cdifCatalogRecord.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifCodelist.SelectionInformation.cdifCatalogRecord.upperValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.cdifCatalogRecord.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>cdifCatalogRecord</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifCodelist.SelectionInformation.cdifCatalogRecord.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.cdifCatalogRecord.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:additionalType schema:about dcterms:conformsTo schema:description schema:maintainer schema:sdDatePublished schema:includedInDataCatalog</value>
+            </defaultValue>
+            <type xmi:idref="cdif.CatalogRecord"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifCodelist.SelectionInformation.skosConcept" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.skosConcept" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifCodelist.SelectionInformation.skosConcept.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist.SelectionInformation.skosConcept.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifCodelist.SelectionInformation.skosConcept"/>
@@ -36134,6 +36217,27 @@ R-CS-05: At most one prefLabel per language on the concept scheme.</body>
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifConceptScheme.RuleInformation.ruleCS06" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.RuleInformation.ruleCS06" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifConceptScheme.RuleInformation.ruleCS06.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.RuleInformation.ruleCS06.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifConceptScheme.RuleInformation.ruleCS06"/>
+              <body>Definition
+==========
+
+R-CS-06: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI), as R-CORE-11.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifConceptScheme.RuleInformation.ruleCS06.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.RuleInformation.ruleCS06.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifConceptScheme.RuleInformation.ruleCS06.upperValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.RuleInformation.ruleCS06.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleCS06</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifConceptScheme.RuleInformation.ruleCS06.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.RuleInformation.ruleCS06.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifConceptScheme; appliesTo=cdif:CatalogRecord; kind=restrict-values; severity=violation; then=schema:additionalType has value dcat:CatalogRecord</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifConceptScheme.RuleInformation.recCSConceptSchemeIdentifier" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.RuleInformation.recCSConceptSchemeIdentifier" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifConceptScheme.RuleInformation.recCSConceptSchemeIdentifier.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.RuleInformation.recCSConceptSchemeIdentifier.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifConceptScheme.RuleInformation.recCSConceptSchemeIdentifier"/>
@@ -36249,6 +36353,27 @@ schema:name is recommended on skos:ConceptScheme in cdifConceptScheme: a record 
 The classes and properties the profile selects (D75 (2)): one attribute per class, typed by the Universe class, its default value the selected property CURIEs.</body>
           </ownedComment>
           <name>SelectionInformation</name>
+          <ownedAttribute xmi:id="cdifConceptScheme.SelectionInformation.cdifCatalogRecord" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.SelectionInformation.cdifCatalogRecord" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifConceptScheme.SelectionInformation.cdifCatalogRecord.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.SelectionInformation.cdifCatalogRecord.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifConceptScheme.SelectionInformation.cdifCatalogRecord"/>
+              <body>Definition
+==========
+
+CatalogRecord: the properties cdifConceptScheme selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifConceptScheme.SelectionInformation.cdifCatalogRecord.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.SelectionInformation.cdifCatalogRecord.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifConceptScheme.SelectionInformation.cdifCatalogRecord.upperValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.SelectionInformation.cdifCatalogRecord.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>cdifCatalogRecord</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifConceptScheme.SelectionInformation.cdifCatalogRecord.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.SelectionInformation.cdifCatalogRecord.defaultValue" xmi:type="uml:LiteralString">
+              <value>schema:additionalType schema:about dcterms:conformsTo schema:description schema:maintainer schema:sdDatePublished schema:includedInDataCatalog</value>
+            </defaultValue>
+            <type xmi:idref="cdif.CatalogRecord"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifConceptScheme.SelectionInformation.skosConcept" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.SelectionInformation.skosConcept" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifConceptScheme.SelectionInformation.skosConcept.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifConceptScheme/xmi/#cdifConceptScheme.SelectionInformation.skosConcept.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifConceptScheme.SelectionInformation.skosConcept"/>
@@ -36744,6 +36869,27 @@ R-MF-02: A file inside an archive is a MediaObject and not independently retriev
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifManifest.RuleInformation.ruleMF03" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF03" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.RuleInformation.ruleMF03.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF03.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.RuleInformation.ruleMF03"/>
+              <body>Definition
+==========
+
+R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD-14.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.RuleInformation.ruleMF03.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF03.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.RuleInformation.ruleMF03.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF03.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleMF03</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.RuleInformation.ruleMF03.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.ruleMF03.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifManifest; appliesTo=cdi:TabularTextDataSet; kind=consistency; severity=violation; then=((cdif:isDelimited has value true and not (cdif:isFixedWidth has value true)) or (cdif:isFixedWidth has value true and not (cdif:isDelimited has value true)))</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifManifest.RuleInformation.recMFDatasetDistribution" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.recMFDatasetDistribution" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifManifest.RuleInformation.recMFDatasetDistribution.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.RuleInformation.recMFDatasetDistribution.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifManifest.RuleInformation.recMFDatasetDistribution"/>
@@ -36796,6 +36942,27 @@ cdif:hasPhysicalMapping is recommended on schema:DataDownload in cdifManifest: a
 The classes and properties the profile selects (D75 (2)): one attribute per class, typed by the Universe class, its default value the selected property CURIEs.</body>
           </ownedComment>
           <name>SelectionInformation</name>
+          <ownedAttribute xmi:id="cdifManifest.SelectionInformation.cdiTabularTextDataSet" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdiTabularTextDataSet" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifManifest.SelectionInformation.cdiTabularTextDataSet.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdiTabularTextDataSet.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifManifest.SelectionInformation.cdiTabularTextDataSet"/>
+              <body>Definition
+==========
+
+TabularTextDataSet: the properties cdifManifest selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifManifest.SelectionInformation.cdiTabularTextDataSet.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdiTabularTextDataSet.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifManifest.SelectionInformation.cdiTabularTextDataSet.upperValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdiTabularTextDataSet.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>cdiTabularTextDataSet</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifManifest.SelectionInformation.cdiTabularTextDataSet.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.cdiTabularTextDataSet.defaultValue" xmi:type="uml:LiteralString">
+              <value>cdif:arrayBase cdif:commentPrefix cdif:delimiter cdif:escapeCharacter cdif:hasHeader cdif:headerIsCaseSensitive cdif:headerRowCount cdif:isDelimited cdif:isFixedWidth cdif:lineTerminator cdif:nullSequence cdif:quoteCharacter cdif:skipBlankRows cdif:skipDataColumns cdif:skipInitialSpace cdif:skipRows cdif:tableDirection cdif:textDirection cdif:treatConsecutiveDelimitersAsOne cdif:trim</value>
+            </defaultValue>
+            <type xmi:idref="cdi.TabularTextDataSet"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdifManifest.SelectionInformation.schemaDataDownload" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDataDownload" xmi:type="uml:Property">
             <ownedComment xmi:id="cdifManifest.SelectionInformation.schemaDataDownload.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.SelectionInformation.schemaDataDownload.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="cdifManifest.SelectionInformation.schemaDataDownload"/>

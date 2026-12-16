@@ -222,8 +222,9 @@ def closed_shapes(wb: Workbook, cl: Closure, base: str) -> str:
             node = ''
             if only_untyped:
                 node = f' ; sh:node {sid(tg[0])}' if len(tg) == 1 else f' ; sh:or ( {" ".join(sid(x) for x in tg)} )'
-            if node and ordered(classes, p):
-                out.append(f'    sh:property [ sh:path {term(p)} ] ;')
+            if node and ordered(classes, p):             # D85 (B): a list head, or a member given as a plain value
+                out.append(f'    sh:property [ sh:path {term(p)} ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] '
+                           f'[{node.lstrip(" ;")} ] ) ] ;')
                 out.append(f'    sh:property [ sh:path ( {term(p)} [ sh:zeroOrMorePath rdf:rest ] rdf:first ){node} ] ;')
             else:
                 out.append(f'    sh:property [ sh:path {term(p)}{node} ] ;')

@@ -90,6 +90,11 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
      the cdifCore properties of a codelist or concept scheme are recommended, not required (2.0's Info advisories
      become warnings). #204 (UML browser), #206 (temporalCoverage SHACL target) and #208 (conformance-rule targets)
      need no toolkit change.
+   - 16 Dec (2.0 examples and tests validated against the generated artifacts): `n_records`, a `schema:identifier`
+     object may carry an `@id`; the catalog record of a codelist or concept scheme follows the Core pattern
+     (R-CL-06, R-CS-06); no abstract `cdi:DataStructure` in `@type` (R-DS-14); a Manifest archive part may be a
+     tabular text dataset, delimited or fixed width (R-MF-03); ordered properties accept `@list` or a plain array
+     (D85 (B), in the generators and interface specification 5.3).
    All checks and the workflow A build pass; `compare.py` reports no ALIGN, 2.0-FIX or UNMAPPED line. What remains is
    KEEP, SAME, 2.0-GAP, TOOLKIT-ONLY and no-change lines (`report.md`).
 4. **Record** (done): decision D87 in `../decisions/` (amends D02, D32, D51, D61; D32 settled by H3), the

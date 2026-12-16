@@ -51,8 +51,8 @@ def json_facts(rm: ResolvedModel, path: str) -> dict:
                 arr = next(x for x in s['anyOf'] if isinstance(x, dict) and x.get('type') == 'array')
             elif s.get('type') == 'object' and s.get('required') == ['@list']:
                 arr = s['properties']['@list']
-            if arr is not None:
-                lo = arr.get('minItems', 1 if k in req else 0)
+            if arr is not None:                      # an optional ordered property has minItems 1 when given (D85)
+                lo = arr.get('minItems', 1) if k in req else 0
                 hi = arr.get('maxItems', INF)
             else:
                 lo, hi = (1 if k in req else 0), 1
@@ -79,13 +79,12 @@ def shacl_facts(rm: ResolvedModel, path: str) -> dict:
                 if p == rdflib.RDF.type:
                     continue
                 k = key_of.get(str(p), str(p))
-                if k in f:                                   # an ordered property: the members' shape decides
-                    continue
-                f[k] = (int(mn) if mn is not None else 0, int(mx) if mx is not None else INF)
+                f[k] = (int(mn) if mn is not None else 0, int(mx) if mx is not None else INF)   # D85 (B): decides
             else:                                            # list members ( P [ sh:zeroOrMorePath rdf:rest ] rdf:first )
                 first = g.value(p, rdflib.RDF.first)
                 k = key_of.get(str(first), str(first))
-                f[k] = (int(mn) if mn is not None else 0, int(mx) if mx is not None else INF)
+                if k not in f:                               # D85 (B): the plain path carries the multiplicity
+                    f[k] = (int(mn) if mn is not None else 0, int(mx) if mx is not None else INF)
         out[lab] = f
     return out
 

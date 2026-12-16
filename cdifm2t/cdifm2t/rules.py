@@ -106,18 +106,21 @@ class JsonRules:
         return {'anyOf': [{'$ref': f'#/$defs/{REFERENCE_DEF}'}, s]} if step.reference else s
 
     def each(self, step: Step, s: dict[str, Any]) -> dict[str, Any]:
-        if step.ordered:
-            return {'properties': {step.key: {'properties': {'@list': {'items': s}}}}}
+        if step.ordered:                               # IS 5.3: {"@list"} or a plain array
+            return {'properties': {step.key: {'if': {'type': 'array'}, 'then': {'items': s},
+                                              'else': {'properties': {'@list': {'items': s}}}}}}
         return {'properties': {step.key: {'if': {'type': 'array'}, 'then': {'items': s}, 'else': s}}}
 
     def some(self, step: Step, s: dict[str, Any]) -> dict[str, Any]:
         if step.ordered:
-            return {'required': [step.key], 'properties': {step.key: {'required': ['@list'], 'properties': {'@list': {'contains': s}}}}}
+            return {'required': [step.key], 'properties': {step.key: {'if': {'type': 'array'}, 'then': {'contains': s},
+                                                                      'else': {'required': ['@list'], 'properties': {'@list': {'contains': s}}}}}}
         return {'required': [step.key], 'properties': {step.key: {'if': {'type': 'array'}, 'then': {'contains': s}, 'else': s}}}
 
     def present(self, step: Step) -> dict[str, Any]:
         if step.ordered:
-            return {'required': [step.key], 'properties': {step.key: {'properties': {'@list': {'minItems': 1}}}}}
+            return {'required': [step.key], 'properties': {step.key: {'if': {'type': 'array'}, 'then': {'minItems': 1},
+                                                                      'else': {'properties': {'@list': {'minItems': 1}}}}}}
         return {'required': [step.key], 'properties': {step.key: {'if': {'type': 'array'}, 'then': {'minItems': 1}}}}
 
     def along(self, path: Path, final: dict[str, Any] | None, quant: str, last: str = 'value') -> dict[str, Any]:
@@ -253,7 +256,7 @@ class JsonRules:
             st, n, c = path.steps[0], ast[2], self.cond(ast[3], nxt)
             arr = {'contains': c, 'minContains': n, 'maxContains': n}
             if st.ordered:
-                body: dict[str, Any] = {'properties': {'@list': arr}}
+                body: dict[str, Any] = {'if': {'type': 'array'}, 'then': arr, 'else': {'properties': {'@list': arr}}}
             else:
                 body = {'if': {'type': 'array'}, 'then': arr, 'else': c if n == 1 else ({'not': c} if n == 0 else False)}
             out: dict[str, Any] = {'properties': {st.key: body}}
@@ -323,8 +326,8 @@ class ShaclRules:
         for s in path.steps:
             if s.inverse:
                 parts.append(t.bnode([('sh:inversePath', s.key)]))
-            elif s.ordered:
-                parts += [s.key, '[ sh:zeroOrMorePath rdf:rest ]', 'rdf:first']
+            elif s.ordered:                            # IS 5.3: list members or plain values
+                parts.append(t.bnode([('sh:alternativePath', t.lst([t.lst([s.key, '[ sh:zeroOrMorePath rdf:rest ]', 'rdf:first']), s.key]))]))
             else:
                 parts.append(s.key)
         return parts[0] if len(parts) == 1 else t.lst(parts)
@@ -334,7 +337,8 @@ class ShaclRules:
         rest_first = f'/<{RDF}rest>*/<{RDF}first>'
         out = []
         for s in path.steps:
-            out.append(('^' if s.inverse else '') + f'<{self.m.expand(s.key)}>' + (rest_first if s.ordered else ''))
+            k = f'<{self.m.expand(s.key)}>'
+            out.append(('^' if s.inverse else '') + (f'({k}{rest_first}|{k})' if s.ordered else k))
         return '/'.join(out)
 
     def prop(self, path: Path, pairs: list[tuple[str, str]], top: bool) -> tuple[str, str]:

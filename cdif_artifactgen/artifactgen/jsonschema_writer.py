@@ -230,13 +230,12 @@ class JsonSchemaWriter:
     # ------------------------------------------------------------ properties
     def prop_schema(self, c: str, pr: RProperty) -> dict:
         v = self.value_schema(pr.alts)
-        if pr.ordered:                                       # D35 (D85 open: kept for every ordered property)
-            lst = {'type': 'array', 'items': v}
-            if pr.lower >= 1:
-                lst['minItems'] = pr.lower
+        if pr.ordered:                                       # D35, D85 (B): {"@list"} or a plain array, at least one value
+            lst = {'type': 'array', 'items': v, 'minItems': max(pr.lower, 1)}
             if pr.upper != INF:
                 lst['maxItems'] = int(pr.upper)
-            s = {'type': 'object', 'properties': {'@list': lst}, 'required': ['@list']}
+            s = {'anyOf': [{'type': 'object', 'properties': {'@list': lst}, 'required': ['@list']},
+                           dict(lst, uniqueItems=True)]}                          # D83 (4) for the plain array
         elif pr.upper > 1:
             arr = {'type': 'array', 'items': v, 'uniqueItems': True}          # D83 (4)
             if pr.lower >= 1:

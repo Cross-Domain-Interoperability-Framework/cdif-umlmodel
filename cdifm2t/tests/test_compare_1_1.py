@@ -34,7 +34,7 @@ def test_reproduces_divergence_csv(out):                              # TST-04, 
     cmp = compare_module()
     assert cmp.main(['--toolkit', TOOLKIT, '--out', str(out)]) == 0
     text = (out / 'reports' / 'divergence_vs_1.1.md').read_text()
-    assert '| profile | 194 | 194 |' in text                           # CDIF 2.0 (D87) and 'not matched: 0 generated, 0 in divergence.csv' in text
+    assert '| profile | 197 | 197 |' in text                           # CDIF 2.0 (D87 group N) and 'not matched: 0 generated, 0 in divergence.csv' in text
 
 
 def test_generated_side_is_read_from_the_output(out, tmp_path):       # CMP-02: a changed artifact shows up

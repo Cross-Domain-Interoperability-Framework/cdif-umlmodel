@@ -7,8 +7,8 @@ from cdifm2t.resolve import parse_fields
 
 
 def test_all_rules_parsed(model):
-    assert len(model.rules) == 115                                    # CDIF 2.0 (D87; group M adds R-CORE-16 and 10 recommended rows)
-    assert collections.Counter(r.severity for r in model.rules.values()) == {'violation': 71, 'warning': 44}
+    assert len(model.rules) == 119                                    # CDIF 2.0 (D87; group N adds R-CL-06, R-CS-06, R-DS-14, R-MF-03)
+    assert collections.Counter(r.severity for r in model.rules.values()) == {'violation': 75, 'warning': 44}
     assert all(r.message for r in model.rules.values())               # D83 (7)
 
 

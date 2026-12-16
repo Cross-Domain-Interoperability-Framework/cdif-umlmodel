@@ -31,6 +31,8 @@ A resource conforms to the CDIF Manifest profile when its catalog record declare
 
 Other properties added in this profile are optional; conformance requires only that the constraints in the JSON Schema and SHACL rules are satisfied.
 
+An archive part (``schema:MediaObject``) that is a delimited or fixed-width text file may also be typed ``cdi:TabularTextDataSet`` and carry its layout properties (delimiter, header, quoting, skips and so on); it is then either delimited or fixed width, not both (rule R-MF-03, as R-DD-14). Per-field physical mappings on an archive part are not selected (group N, 16 Dec 2026).
+
 Validation
 ~~~~~~~~~~
 

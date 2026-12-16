@@ -132,11 +132,11 @@ class ProfileShapes:
             info.append(('sh:description', t.lit(p.comment.description())))
         if p.upper == 0:
             return [('sh:property', t.bnode([('sh:path', up.key), ('sh:maxCount', '0')]))]
-        if p.ordered:
-            head = [('sh:path', up.key), ('sh:maxCount', '1')] + ([('sh:minCount', '1')] if p.lower else [])
+        if p.ordered:                                  # IS 5.3: a non-empty list, or the members as plain values
+            head = [('sh:path', up.key), ('sh:or', t.lst([list_head(), t.bnode(self.values(p))])),
+                    ('sh:not', t.bnode([('sh:hasValue', 'rdf:nil')]))]        # an empty @list is rdf:nil
+            head += ([('sh:minCount', '1')] if p.lower else []) + ([('sh:maxCount', str(p.upper))] if p.upper is not None else [])
             member = [('sh:path', f'( {up.key} [ sh:zeroOrMorePath rdf:rest ] rdf:first )')] + info + self.values(p)
-            if p.lower:
-                member.append(('sh:minCount', str(p.lower)))
             if p.upper is not None:
                 member.append(('sh:maxCount', str(p.upper)))
             return [('sh:property', t.bnode(head)), ('sh:property', t.bnode(member))]
@@ -198,6 +198,11 @@ class ProfileShapes:
                 continue
             parts += self.rule_shapes(r)
         return '\n'.join(parts)
+
+
+def list_head() -> str:
+    """IS 5.3: a value that is a non-empty RDF list (an empty @list is rdf:nil and has no rdf:first)."""
+    return t.bnode([('sh:property', t.bnode([('sh:path', 'rdf:first'), ('sh:minCount', '1')]))])
 
 
 def member_or_plain(p: Property) -> str:

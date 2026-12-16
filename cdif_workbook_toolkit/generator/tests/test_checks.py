@@ -161,7 +161,7 @@ class Negative(unittest.TestCase):
         self.expect('C12', 'no Universe property')
 
     def test_c13_forbidden_reference(self):
-        self.fx.edit('Unions', {'Union': 'unions:ConceptOrTerm', 'Alternative': 'definedTerm'}, Alternative_type='cdif:Identifier', Embedding='either')
+        self.fx.edit('Unions', {'Union': 'unions:ConceptOrTerm', 'Alternative': 'definedTerm'}, Alternative_type='cdi:Statistic', Embedding='either')
         self.expect('C13', 'Identity forbidden')
 
     def test_c14_parse(self):

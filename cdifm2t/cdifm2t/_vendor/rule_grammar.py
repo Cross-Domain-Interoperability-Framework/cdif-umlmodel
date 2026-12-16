@@ -19,8 +19,8 @@ Paths: STEP ( / STEP )* with STEP = CURIE | this | ( inverse of PATH ).
 Semantics (D84 (3)):
     · appliesTo is the UML class: the rule goes into that class's schema entry and shape and is copied into every
       subclass's (D16 copy-down); a context class's shape is reached by sh:node, so its rules fire where its nodes occur.
-    · each step is resolved against the model; a step through an ordered property reaches the list members (@list
-      items; SHACL P/rdf:rest*/rdf:first).
+    · each step is resolved against the model; a step through an ordered property reaches the list members or the plain
+      values (D85 (B): @list items or array items; SHACL P/rdf:rest*/rdf:first | P).
     · `every value of PATH where ( C )` without a value predicate asserts C for every value; with a value predicate the
       where clause is a filter and the predicate is asserted for the values it keeps.
     · the kind is informative; the meaning comes from If / Then / Properties (at-least-one-of = anyOf required,

@@ -89,8 +89,11 @@ class PydanticWriter:
     def field_type(self, pr: RProperty) -> str:
         v = self.value_type(pr.alts)
         hi = None if pr.upper == INF else int(pr.upper)
-        if pr.ordered:
-            return f'Annotated[rt.ListOf[{v}], AfterValidator(rt.list_len({pr.lower}, {hi}))]'
+        if pr.ordered:                                 # D35, D85 (B): {"@list"} or a plain array, at least one value
+            lo = max(pr.lower, 1)
+            lens = ', '.join([f'min_length={lo}'] + ([f'max_length={hi}'] if hi else []))
+            return (f'Union[Annotated[rt.ListOf[{v}], AfterValidator(rt.list_len({lo}, {hi}))], '
+                    f'Annotated[List[{v}], Field({lens}), AfterValidator(rt.unique)]]')
         if pr.upper > 1:
             lens = ', '.join(x for x in (f'min_length={pr.lower}' if pr.lower else '', f'max_length={hi}' if hi else '') if x)
             arr = f'Annotated[List[{v}], Field({lens}), AfterValidator(rt.unique)]' if lens else f'Annotated[List[{v}], AfterValidator(rt.unique)]'

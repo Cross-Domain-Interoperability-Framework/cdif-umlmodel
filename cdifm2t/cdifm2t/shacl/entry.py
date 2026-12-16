@@ -5,6 +5,7 @@ from __future__ import annotations
 from ..model import Model, Profile, Property
 from ..scope import allowed_properties, reach, selected_anywhere, universe_alternatives
 from . import turtle as t
+from .profile import list_head
 
 BACKLINKS = ('http://schema.org/about', 'http://www.w3.org/2004/02/skos/core#inScheme',
              'http://www.w3.org/2004/02/skos/core#topConceptOf')        # IS 7.3
@@ -42,8 +43,8 @@ def property_shapes(m: Model, cid: str, sel: dict[str, set[str]], base: str) -> 
         if nodes and len(nodes) == len(alts):
             targets = [t.iri(f'{base}#closed-{local(a)}') for a in nodes]
             node = ('sh:node', targets[0]) if len(targets) == 1 else ('sh:or', t.lst(t.bnode([('sh:node', x)]) for x in targets))
-            if p.ordered:                            # the list head must be allowed by sh:closed too
-                out.append(('sh:property', t.bnode([('sh:path', p.key)])))
+            if p.ordered:                            # IS 5.3: a list head, or a member given as a plain value
+                out.append(('sh:property', t.bnode([('sh:path', p.key), ('sh:or', t.lst([list_head(), t.bnode([node])]))])))
             out.append(('sh:property', t.bnode([('sh:path', member_path(m, p)), node])))
         else:
             out.append(('sh:property', t.bnode([('sh:path', p.key)])))

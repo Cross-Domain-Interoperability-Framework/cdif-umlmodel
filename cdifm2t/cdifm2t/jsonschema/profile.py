@@ -125,13 +125,13 @@ class ProfileSchema:
             if a not in uniq:
                 uniq.append(a)
         one = uniq[0] if len(uniq) == 1 else {'anyOf': uniq}
-        if p.ordered:                                   # IS 5.3: {"@list"} required, even for one value
-            lst: dict[str, Any] = {'type': 'array', 'items': one}
-            if p.lower:
-                lst['minItems'] = p.lower
+        if p.ordered:                                   # IS 5.3: {"@list"} or a plain array, at least one value
+            lst: dict[str, Any] = {'type': 'array', 'items': one, 'minItems': max(p.lower, 1)}
             if p.upper is not None:
                 lst['maxItems'] = p.upper
-            s: dict[str, Any] = {'type': 'object', 'additionalProperties': False, 'required': ['@list'], 'properties': {'@list': lst}}
+            s: dict[str, Any] = {'anyOf': [
+                {'type': 'object', 'additionalProperties': False, 'required': ['@list'], 'properties': {'@list': lst}},
+                dict(lst, uniqueItems=True)]}                                                   # D83 (4) for the plain array
         elif not p.repeatable:
             s = dict(one) if '$ref' not in one else {'allOf': [one]}
         else:

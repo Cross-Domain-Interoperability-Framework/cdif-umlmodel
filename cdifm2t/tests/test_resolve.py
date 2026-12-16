@@ -17,7 +17,7 @@ def test_prefixes_from_package_information(model):                  # CTX-01 inp
 def test_kinds(model):                                              # RM-02
     k = collections.Counter(c.kind for c in model.classifiers.values())
     assert k['union'] == 36 and k['profile-union'] == 2 and k['profile-class'] == 14                 # CDIF 2.0 (D87; group L adds unions:StatisticsOrCategoryStatistics; group M drops the Codelist ConceptScheme profile class)
-    assert k['value'] == 2 and k['reference'] == 1 and k['langstring'] == 1 and k['enumeration'] == 8
+    assert k['value'] == 1 and k['reference'] == 1 and k['langstring'] == 1 and k['enumeration'] == 8
     assert k['catalogue'] + k['abstract'] == 15
     assert k['info'] > 0
 
@@ -25,7 +25,7 @@ def test_kinds(model):                                              # RM-02
 @pytest.mark.parametrize('cid,kind,identity,type_values', [
     ('schema.Dataset', 'ordinary', 'required', ['schema:Dataset']),
     ('cdif.CatalogRecord', 'ordinary', 'required', ['schema:Dataset']),          # context class, rdfType (IS 4.2 (1))
-    ('cdif.Identifier', 'value', 'forbidden', ['schema:PropertyValue']),
+    ('cdif.Identifier', 'ordinary', 'optional', ['schema:PropertyValue']),      # D87 group N: may carry an @id
     ('cdif.DescriptorValueEntry', 'value', 'forbidden', []),                     # untyped value class (IS 4.2 (2))
     ('cdif.VariableMeasured', 'ordinary', 'optional', ['schema:PropertyValue']),
     ('cdi.DataStructure', 'abstract', 'optional', []),

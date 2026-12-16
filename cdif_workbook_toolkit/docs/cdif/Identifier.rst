@@ -8,6 +8,8 @@ Definition
 
 Identifier of a component or variable in a global context.
 
+The identifier node may carry an ``@id`` (Identity optional, as in CDIF 2.0; group N, 16 Dec 2026).
+
 Properties
 ----------
 

@@ -182,15 +182,16 @@ class ShaclWriter:
             meta['sh:description'] = L(desc)
         v = self.value_constraint(pr.alts)
         path = self.path_iri(pr)
-        if pr.ordered:                                              # D35, section 6: list head and members
-            head = {'sh:path': path, **meta, 'sh:maxCount': L(1)}
+        if pr.ordered:                         # D35, D85 (B): a non-empty list, or the members as plain values
+            head = {'sh:path': path, **meta,
+                    'sh:or': Lst([{'sh:property': {'sh:path': I('rdf:first'), 'sh:minCount': L(1)}}, v]),
+                    'sh:not': {'sh:hasValue': I('rdf:nil')}}                 # an empty @list is rdf:nil
             if pr.required:
                 head['sh:minCount'] = L(1)
             mem = {'sh:path': Lst([path, {'sh:zeroOrMorePath': I('rdf:rest')}, I('rdf:first')]),
                    'sh:name': L(f'{pr.key} (list members)'), **v}
-            if pr.lower >= 1:
-                mem['sh:minCount'] = L(pr.lower)
             if pr.upper != INF:
+                head['sh:maxCount'] = L(int(pr.upper))
                 mem['sh:maxCount'] = L(int(pr.upper))
             return [head, mem]
         s = {'sh:path': path, **meta}
@@ -361,12 +362,13 @@ class RuleTranslator:
                 if pr is None:
                     raise NotExpressible(f'path step {st[1]} not resolved')
                 iri = self.w.path_iri(pr)
-                sh.append(iri); sp.append(f'<{self.rm.iri(pr.curie)}>')
-                if pr.ordered:                                          # D84 (3): list members
-                    sh += [{'sh:zeroOrMorePath': I('rdf:rest')}, I('rdf:first')]
-                    sp.append(f'<{self.rm.expand("rdf:rest")}>*/<{self.rm.expand("rdf:first")}>'
-                              if 'rdf' in self.rm.ns else '<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/'
-                              '<http://www.w3.org/1999/02/22-rdf-syntax-ns#first>')
+                k = f'<{self.rm.iri(pr.curie)}>'
+                if pr.ordered:                          # D84 (3), D85 (B): list members or plain values
+                    sh.append({'sh:alternativePath': Lst([Lst([iri, {'sh:zeroOrMorePath': I('rdf:rest')}, I('rdf:first')]), iri])})
+                    rf = '<http://www.w3.org/1999/02/22-rdf-syntax-ns#rest>*/<http://www.w3.org/1999/02/22-rdf-syntax-ns#first>'
+                    sp.append(f'({k}/{rf}|{k})')
+                else:
+                    sh.append(iri); sp.append(k)
                 cur, last = self.rm.step_targets(pr) or cur, pr
             elif st[0] == 'inverse':
                 ish, isp, ilast = self.path(st[1], cur)

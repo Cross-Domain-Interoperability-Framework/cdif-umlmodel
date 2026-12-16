@@ -235,11 +235,11 @@ class ProfileModule:
 
     def annotation(self, p: Property, where: str) -> str:
         e = self.element(self.alternatives(p), where)
-        if p.ordered:
-            lv = f'rt.ListValue[{e}]'
-            if p.lower or p.upper is not None:
-                return f'Annotated[{lv}, AfterValidator(rt.list_len({p.lower}, {p.upper}))]'
-            return lv
+        if p.ordered:                                  # IS 5.3: {"@list"} or a plain array, at least one value
+            lo = max(p.lower, 1)
+            lv = f'Annotated[rt.ListValue[{e}], AfterValidator(rt.list_len({lo}, {p.upper}))]'
+            cons = [f'min_length={lo}'] + ([f'max_length={p.upper}'] if p.upper is not None else [])
+            return f'{lv} | Annotated[list[{e}], Field({", ".join(cons)}), AfterValidator(rt.unique)]'
         if not p.repeatable:
             return e
         cons = [f'min_length={p.lower}'] if p.lower else []
