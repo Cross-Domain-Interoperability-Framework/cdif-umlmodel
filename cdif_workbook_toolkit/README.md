@@ -193,11 +193,11 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   open, D85 settled by D87 (ordered = `@list` or plain array); D87 aligns the model with the CDIF 2.0 schemas (numbered D82 on this branch until 14 Dec; main's D82 is the
   interface for downstream generators) and settles D32 (TabularTextDataSet, review H3).
 - Aligned with CDIF 2.0 (D87, `align-2.0/`, inputs from the release `updates` branches of 15 Dec, which include
-  metadataBuildingBlocks #203–#208): the scripts `extract/apply_align20_a_names.py` … `apply_align20_n_records.py`
+  metadataBuildingBlocks #203–#208): the scripts `extract/apply_align20_a_names.py` … `apply_align20_n_parts.py`
   run on main's workbook (after `apply_review2.py`); group L (15 Dec) follows the DDI-CDI statistics model of mBB #203,
   group M (15 Dec) the optional link-target url (#205) and the optional cdifCore properties of a codelist or concept
   scheme (#207), group N (16 Dec) the differences found by validating the 2.0 examples and tests against the generated
-  artifacts (identifier `@id`, Core-pattern catalog record on a codelist or concept scheme, R-DS-14, R-MF-03, D85);
+  artifacts (identifier `@id`, Core-pattern catalog record on a codelist or concept scheme, R-DS-14, R-MF-03, D85, the package part types);
   #204, #206 and #208 need no toolkit change. `align-2.0/compare.py` reports no ALIGN, 2.0-FIX or
   UNMAPPED difference; what remains is KEEP (review DISCUSS), 2.0-GAP, TOOLKIT-ONLY and no-change lines
   (`align-2.0/report.md`).

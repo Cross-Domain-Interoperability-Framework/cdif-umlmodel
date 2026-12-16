@@ -16,7 +16,7 @@ def test_prefixes_from_package_information(model):                  # CTX-01 inp
 
 def test_kinds(model):                                              # RM-02
     k = collections.Counter(c.kind for c in model.classifiers.values())
-    assert k['union'] == 36 and k['profile-union'] == 2 and k['profile-class'] == 14                 # CDIF 2.0 (D87; group L adds unions:StatisticsOrCategoryStatistics; group M drops the Codelist ConceptScheme profile class)
+    assert k['union'] == 37 and k['profile-union'] == 2 and k['profile-class'] == 14                 # CDIF 2.0 (D87; group L adds unions:StatisticsOrCategoryStatistics; group M drops the Codelist ConceptScheme profile class; group N item 7 adds unions:MediaObjectOrPackagePart)
     assert k['value'] == 1 and k['reference'] == 1 and k['langstring'] == 1 and k['enumeration'] == 8
     assert k['catalogue'] + k['abstract'] == 15
     assert k['info'] > 0

@@ -173,6 +173,31 @@ The act of forming one's opinion, reaction or sentiment. [schema.org: https://sc
             <general xmi:idref="schema.Action"/>
           </generalization>
         </packagedElement>
+        <packagedElement xmi:id="schema.AudioObject" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject" xmi:type="uml:Class">
+          <ownedComment xmi:id="schema.AudioObject.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="schema.AudioObject"/>
+            <body>Source definition
+=================
+
+An audio file. [schema.org: https://schema.org/AudioObject]</body>
+          </ownedComment>
+          <name>AudioObject</name>
+          <ownedAttribute xmi:id="schema.AudioObject.id" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.AudioObject.id.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.AudioObject.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.AudioObject.id.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.AudioObject.id.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.AudioObject.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
         <packagedElement xmi:id="schema.Collection" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Collection" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.Collection.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Collection.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="schema.Collection"/>
@@ -992,7 +1017,7 @@ The creator/author of this CreativeWork. This is the same as the Author property
 Explanatory notes
 =================
 
-Author or orginator of intellectual content of dataset. Use the JSON-LD @list construct to preserve author order. Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.</body>
+Author or orginator of intellectual content of dataset. Use the JSON-LD @list construct to preserve author order; when the order is unknown (a harvested record), a plain array is accepted (D85, group N). Use contributor with the Role property to specify other roles related to creation or stewardship of the resource.</body>
             </ownedComment>
             <lowerValue xmi:id="schema.Dataset.creator.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Dataset.creator.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="schema.Dataset.creator.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Dataset.creator.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
@@ -1208,7 +1233,7 @@ Indicates an item or CreativeWork that is part of this item, or CreativeWork (in
 Explanatory notes
 =================
 
-The resources that make up the package, where each is **independently retrievable at its own address**. This is the networked case the profile exists for: a package is "not so much a physical assembly as a list of needed resources and the addresses which can be used to retrieve them". Type each part for what it is — ``schema:Dataset`` for data, ``schema:CreativeWork`` for a codebook, methods document or quality report, ``schema:MediaObject`` for a browse image. A part may carry its own ``schema:distribution``, and may be typed ``schema:DataDownload``; an archive part may not. Where parts are under separ</body>
+The resources that make up the package, where each is **independently retrievable at its own address**. This is the networked case the profile exists for: a package is "not so much a physical assembly as a list of needed resources and the addresses which can be used to retrieve them". Type each part for what it is — ``schema:Dataset`` for data, ``schema:CreativeWork`` for a codebook, methods document or quality report, ``schema:ImageObject`` for a browse image; ``schema:VideoObject``, ``schema:AudioObject``, ``schema:DigitalDocument``, ``schema:SoftwareSourceCode`` and ``schema:Map`` are also accepted. A part's ``@type`` must include one of these eight; other types (a more specific schema.org type, a domain vocabulary type) may be added beside it (D87 group N item 7). A part may carry its own ``schema:distribution``. ``schema:MediaObject`` is for an archive part (``schema:hasPart`` of a distribution) and ``schema:DataDownload`` only for a distribution; neither is a package part type. Where parts are under separ</body>
             </ownedComment>
             <lowerValue xmi:id="schema.Dataset.hasPart.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Dataset.hasPart.lowerValue" xmi:type="uml:LiteralInteger"/>
             <upperValue xmi:id="schema.Dataset.hasPart.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Dataset.hasPart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
@@ -1473,6 +1498,31 @@ The act of editing a recipient by removing one of its objects. [schema.org: http
             <general xmi:idref="schema.UpdateAction"/>
           </generalization>
         </packagedElement>
+        <packagedElement xmi:id="schema.DigitalDocument" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument" xmi:type="uml:Class">
+          <ownedComment xmi:id="schema.DigitalDocument.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="schema.DigitalDocument"/>
+            <body>Source definition
+=================
+
+An electronic file or document. [schema.org: https://schema.org/DigitalDocument]</body>
+          </ownedComment>
+          <name>DigitalDocument</name>
+          <ownedAttribute xmi:id="schema.DigitalDocument.id" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.DigitalDocument.id.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.DigitalDocument.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.DigitalDocument.id.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.DigitalDocument.id.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.DigitalDocument.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
         <packagedElement xmi:id="schema.EntryPoint" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.EntryPoint" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.EntryPoint.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.EntryPoint.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="schema.EntryPoint"/>
@@ -1655,6 +1705,31 @@ a series of two or more points. Use for extents like a ship track, flight path, 
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
+        <packagedElement xmi:id="schema.ImageObject" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject" xmi:type="uml:Class">
+          <ownedComment xmi:id="schema.ImageObject.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="schema.ImageObject"/>
+            <body>Source definition
+=================
+
+An image file. [schema.org: https://schema.org/ImageObject]</body>
+          </ownedComment>
+          <name>ImageObject</name>
+          <ownedAttribute xmi:id="schema.ImageObject.id" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.ImageObject.id.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.ImageObject.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.ImageObject.id.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.ImageObject.id.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.ImageObject.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
         <packagedElement xmi:id="schema.InteractAction" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.InteractAction" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.InteractAction.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.InteractAction.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="schema.InteractAction"/>
@@ -1744,6 +1819,31 @@ URL for link target, along with a label and encoding format for the target resou
             <aggregation>composite</aggregation>
             <association xmi:idref="schema.LinkRole_target_LinkEntryPoint"/>
             <type xmi:idref="cdif.LinkEntryPoint"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:id="schema.Map" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map" xmi:type="uml:Class">
+          <ownedComment xmi:id="schema.Map.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="schema.Map"/>
+            <body>Source definition
+=================
+
+A map. [schema.org: https://schema.org/Map]</body>
+          </ownedComment>
+          <name>Map</name>
+          <ownedAttribute xmi:id="schema.Map.id" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.Map.id.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.Map.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.Map.id.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.Map.id.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Map.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.MediaObject" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.MediaObject" xmi:type="uml:Class">
@@ -3818,8 +3918,8 @@ Indicates an item or CreativeWork that is part of this item, or CreativeWork (in
             </upperValue>
             <name>hasPart</name>
             <aggregation>composite</aggregation>
-            <association xmi:idref="schema.SchemaProperties_hasPart_PackagePart"/>
-            <type xmi:idref="unions.PackagePart"/>
+            <association xmi:idref="schema.SchemaProperties_hasPart_MediaObjectOrPackagePart"/>
+            <type xmi:idref="unions.MediaObjectOrPackagePart"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="schema.SchemaProperties.size" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.size" xmi:type="uml:Property">
             <ownedComment xmi:id="schema.SchemaProperties.size.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties.size.ownedComment" xmi:type="uml:Comment">
@@ -4130,6 +4230,31 @@ The act of searching for an object. Related actions: \* FindAction: SearchAction
             <general xmi:idref="schema.Action"/>
           </generalization>
         </packagedElement>
+        <packagedElement xmi:id="schema.SoftwareSourceCode" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode" xmi:type="uml:Class">
+          <ownedComment xmi:id="schema.SoftwareSourceCode.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="schema.SoftwareSourceCode"/>
+            <body>Source definition
+=================
+
+Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]</body>
+          </ownedComment>
+          <name>SoftwareSourceCode</name>
+          <ownedAttribute xmi:id="schema.SoftwareSourceCode.id" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.SoftwareSourceCode.id.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.SoftwareSourceCode.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.SoftwareSourceCode.id.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SoftwareSourceCode.id.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SoftwareSourceCode.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
         <packagedElement xmi:id="schema.Thing" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Thing" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.Thing.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.Thing.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="schema.Thing"/>
@@ -4180,6 +4305,31 @@ The act of managing by changing/editing the state of the object. [schema.org: ht
           <generalization xmi:id="schema.UpdateAction.generalization" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.UpdateAction.generalization" xmi:type="uml:Generalization">
             <general xmi:idref="schema.Action"/>
           </generalization>
+        </packagedElement>
+        <packagedElement xmi:id="schema.VideoObject" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject" xmi:type="uml:Class">
+          <ownedComment xmi:id="schema.VideoObject.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="schema.VideoObject"/>
+            <body>Source definition
+=================
+
+A video file. [schema.org: https://schema.org/VideoObject]</body>
+          </ownedComment>
+          <name>VideoObject</name>
+          <ownedAttribute xmi:id="schema.VideoObject.id" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="schema.VideoObject.id.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="schema.VideoObject.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="schema.VideoObject.id.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.VideoObject.id.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.VideoObject.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="schema.WebAPI" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI" xmi:type="uml:Class">
           <ownedComment xmi:id="schema.WebAPI.ownedComment" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.WebAPI.ownedComment" xmi:type="uml:Comment">
@@ -5905,16 +6055,16 @@ Every value of schema:longitude on schema:GeoCoordinates must be between -180 an
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="schema.SchemaProperties_hasPart_PackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_PackagePart" xmi:type="uml:Association">
-          <name>SchemaProperties_hasPart_PackagePart</name>
+        <packagedElement xmi:id="schema.SchemaProperties_hasPart_MediaObjectOrPackagePart" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_MediaObjectOrPackagePart" xmi:type="uml:Association">
+          <name>SchemaProperties_hasPart_MediaObjectOrPackagePart</name>
           <memberEnd xmi:idref="schema.SchemaProperties.hasPart"/>
-          <memberEnd xmi:idref="schema.SchemaProperties_hasPart_PackagePart.ownedEnd"/>
-          <ownedEnd xmi:id="schema.SchemaProperties_hasPart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_PackagePart.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="schema.SchemaProperties_hasPart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="schema.SchemaProperties_hasPart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+          <memberEnd xmi:idref="schema.SchemaProperties_hasPart_MediaObjectOrPackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="schema.SchemaProperties_hasPart_MediaObjectOrPackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_MediaObjectOrPackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="schema.SchemaProperties_hasPart_MediaObjectOrPackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_MediaObjectOrPackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="schema.SchemaProperties_hasPart_MediaObjectOrPackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/schema/xmi/#schema.SchemaProperties_hasPart_MediaObjectOrPackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <association xmi:idref="schema.SchemaProperties_hasPart_PackagePart"/>
+            <association xmi:idref="schema.SchemaProperties_hasPart_MediaObjectOrPackagePart"/>
             <type xmi:idref="schema.SchemaProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -21011,6 +21161,8 @@ a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values
 
 Identifier of a component or variable in a global context.
 
+The identifier node may carry an ``@id`` (Identity optional, as in CDIF 2.0; group N, 16 Dec 2026).
+
 Source definition
 =================
 
@@ -26409,49 +26561,59 @@ Alternative: a value of type String.</body>
             <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
           </ownedAttribute>
         </packagedElement>
+        <packagedElement xmi:id="unions.MediaObjectOrPackagePart" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart" xmi:type="uml:Class">
+          <ownedComment xmi:id="unions.MediaObjectOrPackagePart.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="unions.MediaObjectOrPackagePart"/>
+            <body>Definition
+==========
+
+Union (U1-U3, D73): a value is exactly one of mediaObject (schema:MediaObject), packagePart (unions:PackagePart). The union is transparent in instances: no wrapper object, no @type.</body>
+          </ownedComment>
+          <name>MediaObjectOrPackagePart</name>
+          <ownedAttribute xmi:id="unions.MediaObjectOrPackagePart.mediaObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.mediaObject" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.MediaObjectOrPackagePart.mediaObject.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.mediaObject.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.MediaObjectOrPackagePart.mediaObject"/>
+              <body>Definition
+==========
+
+Alternative: a value of type schema:MediaObject, embedded.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.MediaObjectOrPackagePart.mediaObject.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.mediaObject.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.MediaObjectOrPackagePart.mediaObject.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.mediaObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>mediaObject</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="unions.MediaObjectOrPackagePart_mediaObject_MediaObject"/>
+            <type xmi:idref="schema.MediaObject"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="unions.MediaObjectOrPackagePart.packagePart" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.packagePart" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.MediaObjectOrPackagePart.packagePart.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.packagePart.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.MediaObjectOrPackagePart.packagePart"/>
+              <body>Definition
+==========
+
+Alternative: a value of type unions:PackagePart.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.MediaObjectOrPackagePart.packagePart.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.packagePart.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.MediaObjectOrPackagePart.packagePart.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart.packagePart.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>packagePart</name>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="unions.MediaObjectOrPackagePart_packagePart_PackagePart"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedAttribute>
+        </packagedElement>
         <packagedElement xmi:id="unions.PackagePart" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart" xmi:type="uml:Class">
           <ownedComment xmi:id="unions.PackagePart.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.ownedComment" xmi:type="uml:Comment">
             <annotatedElement xmi:idref="unions.PackagePart"/>
             <body>Definition
 ==========
 
-Union (U1-U3, D73): a value is exactly one of creativeWork (schema:CreativeWork), dataDownload (schema:DataDownload), dataset (schema:Dataset), mediaObject (schema:MediaObject). The union is transparent in instances: no wrapper object, no @type.</body>
+Union (U1-U3, D73): a value is exactly one of dataset (schema:Dataset), creativeWork (schema:CreativeWork), imageObject (schema:ImageObject), videoObject (schema:VideoObject), audioObject (schema:AudioObject), digitalDocument (schema:DigitalDocument), softwareSourceCode (schema:SoftwareSourceCode), map (schema:Map). The union is transparent in instances: no wrapper object, no @type.</body>
           </ownedComment>
           <name>PackagePart</name>
-          <ownedAttribute xmi:id="unions.PackagePart.creativeWork" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork" xmi:type="uml:Property">
-            <ownedComment xmi:id="unions.PackagePart.creativeWork.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="unions.PackagePart.creativeWork"/>
-              <body>Definition
-==========
-
-Alternative: a value of type schema:CreativeWork, either.</body>
-            </ownedComment>
-            <lowerValue xmi:id="unions.PackagePart.creativeWork.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.PackagePart.creativeWork.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>creativeWork</name>
-            <aggregation>shared</aggregation>
-            <association xmi:idref="unions.PackagePart_creativeWork_CreativeWork"/>
-            <type xmi:idref="schema.CreativeWork"/>
-          </ownedAttribute>
-          <ownedAttribute xmi:id="unions.PackagePart.dataDownload" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataDownload" xmi:type="uml:Property">
-            <ownedComment xmi:id="unions.PackagePart.dataDownload.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataDownload.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="unions.PackagePart.dataDownload"/>
-              <body>Definition
-==========
-
-Alternative: a value of type schema:DataDownload, either.</body>
-            </ownedComment>
-            <lowerValue xmi:id="unions.PackagePart.dataDownload.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataDownload.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.PackagePart.dataDownload.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataDownload.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>1</value>
-            </upperValue>
-            <name>dataDownload</name>
-            <aggregation>shared</aggregation>
-            <association xmi:idref="unions.PackagePart_dataDownload_DataDownload"/>
-            <type xmi:idref="schema.DataDownload"/>
-          </ownedAttribute>
           <ownedAttribute xmi:id="unions.PackagePart.dataset" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataset" xmi:type="uml:Property">
             <ownedComment xmi:id="unions.PackagePart.dataset.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.dataset.ownedComment" xmi:type="uml:Comment">
               <annotatedElement xmi:idref="unions.PackagePart.dataset"/>
@@ -26469,22 +26631,124 @@ Alternative: a value of type schema:Dataset, either.</body>
             <association xmi:idref="unions.PackagePart_dataset_Dataset"/>
             <type xmi:idref="schema.Dataset"/>
           </ownedAttribute>
-          <ownedAttribute xmi:id="unions.PackagePart.mediaObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.mediaObject" xmi:type="uml:Property">
-            <ownedComment xmi:id="unions.PackagePart.mediaObject.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.mediaObject.ownedComment" xmi:type="uml:Comment">
-              <annotatedElement xmi:idref="unions.PackagePart.mediaObject"/>
+          <ownedAttribute xmi:id="unions.PackagePart.creativeWork" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.PackagePart.creativeWork.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.PackagePart.creativeWork"/>
               <body>Definition
 ==========
 
-Alternative: a value of type schema:MediaObject, either.</body>
+Alternative: a value of type schema:CreativeWork, either.</body>
             </ownedComment>
-            <lowerValue xmi:id="unions.PackagePart.mediaObject.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.mediaObject.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.PackagePart.mediaObject.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.mediaObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+            <lowerValue xmi:id="unions.PackagePart.creativeWork.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart.creativeWork.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.creativeWork.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>1</value>
             </upperValue>
-            <name>mediaObject</name>
+            <name>creativeWork</name>
             <aggregation>shared</aggregation>
-            <association xmi:idref="unions.PackagePart_mediaObject_MediaObject"/>
-            <type xmi:idref="schema.MediaObject"/>
+            <association xmi:idref="unions.PackagePart_creativeWork_CreativeWork"/>
+            <type xmi:idref="schema.CreativeWork"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="unions.PackagePart.imageObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.imageObject" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.PackagePart.imageObject.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.imageObject.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.PackagePart.imageObject"/>
+              <body>Definition
+==========
+
+Alternative: a value of type schema:ImageObject, either.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.PackagePart.imageObject.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.imageObject.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart.imageObject.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.imageObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>imageObject</name>
+            <aggregation>shared</aggregation>
+            <association xmi:idref="unions.PackagePart_imageObject_ImageObject"/>
+            <type xmi:idref="schema.ImageObject"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="unions.PackagePart.videoObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.videoObject" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.PackagePart.videoObject.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.videoObject.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.PackagePart.videoObject"/>
+              <body>Definition
+==========
+
+Alternative: a value of type schema:VideoObject, either.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.PackagePart.videoObject.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.videoObject.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart.videoObject.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.videoObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>videoObject</name>
+            <aggregation>shared</aggregation>
+            <association xmi:idref="unions.PackagePart_videoObject_VideoObject"/>
+            <type xmi:idref="schema.VideoObject"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="unions.PackagePart.audioObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.audioObject" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.PackagePart.audioObject.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.audioObject.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.PackagePart.audioObject"/>
+              <body>Definition
+==========
+
+Alternative: a value of type schema:AudioObject, either.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.PackagePart.audioObject.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.audioObject.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart.audioObject.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.audioObject.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>audioObject</name>
+            <aggregation>shared</aggregation>
+            <association xmi:idref="unions.PackagePart_audioObject_AudioObject"/>
+            <type xmi:idref="schema.AudioObject"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="unions.PackagePart.digitalDocument" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.digitalDocument" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.PackagePart.digitalDocument.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.digitalDocument.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.PackagePart.digitalDocument"/>
+              <body>Definition
+==========
+
+Alternative: a value of type schema:DigitalDocument, either.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.PackagePart.digitalDocument.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.digitalDocument.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart.digitalDocument.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.digitalDocument.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>digitalDocument</name>
+            <aggregation>shared</aggregation>
+            <association xmi:idref="unions.PackagePart_digitalDocument_DigitalDocument"/>
+            <type xmi:idref="schema.DigitalDocument"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="unions.PackagePart.softwareSourceCode" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.softwareSourceCode" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.PackagePart.softwareSourceCode.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.softwareSourceCode.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.PackagePart.softwareSourceCode"/>
+              <body>Definition
+==========
+
+Alternative: a value of type schema:SoftwareSourceCode, either.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.PackagePart.softwareSourceCode.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.softwareSourceCode.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart.softwareSourceCode.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.softwareSourceCode.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>softwareSourceCode</name>
+            <aggregation>shared</aggregation>
+            <association xmi:idref="unions.PackagePart_softwareSourceCode_SoftwareSourceCode"/>
+            <type xmi:idref="schema.SoftwareSourceCode"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="unions.PackagePart.map" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.map" xmi:type="uml:Property">
+            <ownedComment xmi:id="unions.PackagePart.map.ownedComment" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.map.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="unions.PackagePart.map"/>
+              <body>Definition
+==========
+
+Alternative: a value of type schema:Map, either.</body>
+            </ownedComment>
+            <lowerValue xmi:id="unions.PackagePart.map.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.map.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart.map.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart.map.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>map</name>
+            <aggregation>shared</aggregation>
+            <association xmi:idref="unions.PackagePart_map_Map"/>
+            <type xmi:idref="schema.Map"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="unions.PhysicalMappingOrTextMappingOrLocatorMapping" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PhysicalMappingOrTextMappingOrLocatorMapping" xmi:type="uml:Class">
@@ -28060,6 +28324,45 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             <type xmi:idref="unions.LabeledLinkOrURI"/>
           </ownedEnd>
         </packagedElement>
+        <packagedElement xmi:id="unions.MediaObjectOrPackagePart_mediaObject_MediaObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_mediaObject_MediaObject" xmi:type="uml:Association">
+          <name>MediaObjectOrPackagePart_mediaObject_MediaObject</name>
+          <memberEnd xmi:idref="unions.MediaObjectOrPackagePart.mediaObject"/>
+          <memberEnd xmi:idref="unions.MediaObjectOrPackagePart_mediaObject_MediaObject.ownedEnd"/>
+          <ownedEnd xmi:id="unions.MediaObjectOrPackagePart_mediaObject_MediaObject.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_mediaObject_MediaObject.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.MediaObjectOrPackagePart_mediaObject_MediaObject.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_mediaObject_MediaObject.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.MediaObjectOrPackagePart_mediaObject_MediaObject.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_mediaObject_MediaObject.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="unions.MediaObjectOrPackagePart_mediaObject_MediaObject"/>
+            <type xmi:idref="unions.MediaObjectOrPackagePart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="unions.MediaObjectOrPackagePart_packagePart_PackagePart" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_packagePart_PackagePart" xmi:type="uml:Association">
+          <name>MediaObjectOrPackagePart_packagePart_PackagePart</name>
+          <memberEnd xmi:idref="unions.MediaObjectOrPackagePart.packagePart"/>
+          <memberEnd xmi:idref="unions.MediaObjectOrPackagePart_packagePart_PackagePart.ownedEnd"/>
+          <ownedEnd xmi:id="unions.MediaObjectOrPackagePart_packagePart_PackagePart.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_packagePart_PackagePart.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.MediaObjectOrPackagePart_packagePart_PackagePart.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_packagePart_PackagePart.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.MediaObjectOrPackagePart_packagePart_PackagePart.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.MediaObjectOrPackagePart_packagePart_PackagePart.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <association xmi:idref="unions.MediaObjectOrPackagePart_packagePart_PackagePart"/>
+            <type xmi:idref="unions.MediaObjectOrPackagePart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="unions.PackagePart_audioObject_AudioObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_audioObject_AudioObject" xmi:type="uml:Association">
+          <name>PackagePart_audioObject_AudioObject</name>
+          <memberEnd xmi:idref="unions.PackagePart.audioObject"/>
+          <memberEnd xmi:idref="unions.PackagePart_audioObject_AudioObject.ownedEnd"/>
+          <ownedEnd xmi:id="unions.PackagePart_audioObject_AudioObject.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_audioObject_AudioObject.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.PackagePart_audioObject_AudioObject.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_audioObject_AudioObject.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart_audioObject_AudioObject.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_audioObject_AudioObject.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <association xmi:idref="unions.PackagePart_audioObject_AudioObject"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedEnd>
+        </packagedElement>
         <packagedElement xmi:id="unions.PackagePart_creativeWork_CreativeWork" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_creativeWork_CreativeWork" xmi:type="uml:Association">
           <name>PackagePart_creativeWork_CreativeWork</name>
           <memberEnd xmi:idref="unions.PackagePart.creativeWork"/>
@@ -28070,19 +28373,6 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
               <value>*</value>
             </upperValue>
             <association xmi:idref="unions.PackagePart_creativeWork_CreativeWork"/>
-            <type xmi:idref="unions.PackagePart"/>
-          </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="unions.PackagePart_dataDownload_DataDownload" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataDownload_DataDownload" xmi:type="uml:Association">
-          <name>PackagePart_dataDownload_DataDownload</name>
-          <memberEnd xmi:idref="unions.PackagePart.dataDownload"/>
-          <memberEnd xmi:idref="unions.PackagePart_dataDownload_DataDownload.ownedEnd"/>
-          <ownedEnd xmi:id="unions.PackagePart_dataDownload_DataDownload.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataDownload_DataDownload.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="unions.PackagePart_dataDownload_DataDownload.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataDownload_DataDownload.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.PackagePart_dataDownload_DataDownload.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_dataDownload_DataDownload.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
-            </upperValue>
-            <association xmi:idref="unions.PackagePart_dataDownload_DataDownload"/>
             <type xmi:idref="unions.PackagePart"/>
           </ownedEnd>
         </packagedElement>
@@ -28099,16 +28389,68 @@ XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
             <type xmi:idref="unions.PackagePart"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="unions.PackagePart_mediaObject_MediaObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_mediaObject_MediaObject" xmi:type="uml:Association">
-          <name>PackagePart_mediaObject_MediaObject</name>
-          <memberEnd xmi:idref="unions.PackagePart.mediaObject"/>
-          <memberEnd xmi:idref="unions.PackagePart_mediaObject_MediaObject.ownedEnd"/>
-          <ownedEnd xmi:id="unions.PackagePart_mediaObject_MediaObject.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_mediaObject_MediaObject.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="unions.PackagePart_mediaObject_MediaObject.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_mediaObject_MediaObject.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="unions.PackagePart_mediaObject_MediaObject.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_mediaObject_MediaObject.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+        <packagedElement xmi:id="unions.PackagePart_digitalDocument_DigitalDocument" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_digitalDocument_DigitalDocument" xmi:type="uml:Association">
+          <name>PackagePart_digitalDocument_DigitalDocument</name>
+          <memberEnd xmi:idref="unions.PackagePart.digitalDocument"/>
+          <memberEnd xmi:idref="unions.PackagePart_digitalDocument_DigitalDocument.ownedEnd"/>
+          <ownedEnd xmi:id="unions.PackagePart_digitalDocument_DigitalDocument.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_digitalDocument_DigitalDocument.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.PackagePart_digitalDocument_DigitalDocument.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_digitalDocument_DigitalDocument.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart_digitalDocument_DigitalDocument.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_digitalDocument_DigitalDocument.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
               <value>*</value>
             </upperValue>
-            <association xmi:idref="unions.PackagePart_mediaObject_MediaObject"/>
+            <association xmi:idref="unions.PackagePart_digitalDocument_DigitalDocument"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="unions.PackagePart_imageObject_ImageObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_imageObject_ImageObject" xmi:type="uml:Association">
+          <name>PackagePart_imageObject_ImageObject</name>
+          <memberEnd xmi:idref="unions.PackagePart.imageObject"/>
+          <memberEnd xmi:idref="unions.PackagePart_imageObject_ImageObject.ownedEnd"/>
+          <ownedEnd xmi:id="unions.PackagePart_imageObject_ImageObject.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_imageObject_ImageObject.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.PackagePart_imageObject_ImageObject.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_imageObject_ImageObject.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart_imageObject_ImageObject.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_imageObject_ImageObject.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <association xmi:idref="unions.PackagePart_imageObject_ImageObject"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="unions.PackagePart_map_Map" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_map_Map" xmi:type="uml:Association">
+          <name>PackagePart_map_Map</name>
+          <memberEnd xmi:idref="unions.PackagePart.map"/>
+          <memberEnd xmi:idref="unions.PackagePart_map_Map.ownedEnd"/>
+          <ownedEnd xmi:id="unions.PackagePart_map_Map.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_map_Map.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.PackagePart_map_Map.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_map_Map.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart_map_Map.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_map_Map.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <association xmi:idref="unions.PackagePart_map_Map"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="unions.PackagePart_softwareSourceCode_SoftwareSourceCode" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_softwareSourceCode_SoftwareSourceCode" xmi:type="uml:Association">
+          <name>PackagePart_softwareSourceCode_SoftwareSourceCode</name>
+          <memberEnd xmi:idref="unions.PackagePart.softwareSourceCode"/>
+          <memberEnd xmi:idref="unions.PackagePart_softwareSourceCode_SoftwareSourceCode.ownedEnd"/>
+          <ownedEnd xmi:id="unions.PackagePart_softwareSourceCode_SoftwareSourceCode.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_softwareSourceCode_SoftwareSourceCode.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.PackagePart_softwareSourceCode_SoftwareSourceCode.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_softwareSourceCode_SoftwareSourceCode.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart_softwareSourceCode_SoftwareSourceCode.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_softwareSourceCode_SoftwareSourceCode.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <association xmi:idref="unions.PackagePart_softwareSourceCode_SoftwareSourceCode"/>
+            <type xmi:idref="unions.PackagePart"/>
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:id="unions.PackagePart_videoObject_VideoObject" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_videoObject_VideoObject" xmi:type="uml:Association">
+          <name>PackagePart_videoObject_VideoObject</name>
+          <memberEnd xmi:idref="unions.PackagePart.videoObject"/>
+          <memberEnd xmi:idref="unions.PackagePart_videoObject_VideoObject.ownedEnd"/>
+          <ownedEnd xmi:id="unions.PackagePart_videoObject_VideoObject.ownedEnd" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_videoObject_VideoObject.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="unions.PackagePart_videoObject_VideoObject.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_videoObject_VideoObject.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="unions.PackagePart_videoObject_VideoObject.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/unions/xmi/#unions.PackagePart_videoObject_VideoObject.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>*</value>
+            </upperValue>
+            <association xmi:idref="unions.PackagePart_videoObject_VideoObject"/>
             <type xmi:idref="unions.PackagePart"/>
           </ownedEnd>
         </packagedElement>
@@ -33569,7 +33911,7 @@ An instance document that includes this profile must declare conformance in its 
      ]
    }
 
-and must include at least one ``schema:distribution`` of type ``schema:DataDownload`` whose ``cdif:isStructuredBy`` references a concrete ``cdi:DataStructure``.
+and must include at least one ``schema:distribution`` of type ``schema:DataDownload`` whose ``cdif:isStructuredBy`` references a concrete ``cdi:DataStructure``. The structure is typed with its layout (``cdi:WideDataStructure``, ``cdi:LongDataStructure`` or ``cdi:DimensionalDataStructure``), not with the abstract ``cdi:DataStructure`` (rule R-DS-14, as CDIF 2.0).
 
 Other properties in this profile are optional; conformance requires that the record satisfies the entry point of the profile (see Validation).
 
@@ -34953,7 +35295,7 @@ Consumers of CDIF codelist documents should test whether a value is a string or 
 Validation
 ----------
 
--  **JSON Schema** validates structure: codelist required properties (``@id``, ``skos:prefLabel``, ``skos:hasTopConcept``; since mBB #207 the cdifCore properties ``schema:name``, ``schema:identifier``, ``schema:dateModified``, ``schema:url``, ``schema:subjectOf`` and a licence or conditions of access are recommended, with a warning when absent), concept requirements (``@id``, ``skos:notation``, ``skos:prefLabel``), and bidirectional hierarchy (inline narrower concepts must have ``skos:broader``)
+-  **JSON Schema** validates structure: codelist required properties (``@id``, ``skos:prefLabel``, ``skos:hasTopConcept``; since mBB #207 the cdifCore properties ``schema:name``, ``schema:identifier``, ``schema:dateModified``, ``schema:url``, ``schema:subjectOf`` and a licence or conditions of access are recommended, with a warning when absent; a catalog record, when given, follows the Core pattern: ``@id``, ``schema:additionalType`` ``dcat:CatalogRecord``, ``schema:about``, ``dcterms:conformsTo``), concept requirements (``@id``, ``skos:notation``, ``skos:prefLabel``), and bidirectional hierarchy (inline narrower concepts must have ``skos:broader``)
 -  **SHACL** validates RDF constraints: ``sh:uniqueLang`` on ``skos:prefLabel``, ``sh:class skos:ConceptScheme`` on ``skos:inScheme``, ``sh:class skos:Concept`` on ``skos:broader``, and the ``narrowerImpliesBroaderShape`` SPARQL-targeted rule</body>
         </ownedComment>
         <name>cdifCodelist</name>
@@ -35654,7 +35996,7 @@ Required elements for the Concept Scheme:
 -  **``skos:definition``** — what the scheme is for;
 -  **``skos:hasTopConcept``** — at least one top-level concept, defining the vocabulary's entry points.
 
-The cdifCore properties ``schema:name``, ``schema:identifier``, ``schema:dateModified``, ``schema:url``, ``schema:subjectOf`` (the catalog record) and a licence or conditions of access are recommended: a stand-alone concept scheme should give them, and a missing one is a warning, not an error (mBB #207). A document that is also a CDIF resource composes the Concept Scheme profile with CDIF Core, which requires them.
+The cdifCore properties ``schema:name``, ``schema:identifier``, ``schema:dateModified``, ``schema:url``, ``schema:subjectOf`` (the catalog record) and a licence or conditions of access are recommended: a stand-alone concept scheme should give them, and a missing one is a warning, not an error (mBB #207). A document that is also a CDIF resource composes the Concept Scheme profile with CDIF Core, which requires them. When the catalog record is given, it follows the Core pattern (group N, 16 Dec 2026): an ``@id`` (required), ``schema:additionalType`` holding ``dcat:CatalogRecord`` as an IRI reference, ``schema:about`` and ``dcterms:conformsTo``; optional description, maintainer, sdDatePublished and includedInDataCatalog.
 
 Concepts
 --------
@@ -36482,6 +36824,8 @@ A resource conforms to the CDIF Manifest profile when its catalog record declare
    }
 
 Other properties added in this profile are optional; conformance requires only that the constraints in the JSON Schema and SHACL rules are satisfied.
+
+An archive part (``schema:MediaObject``) that is a delimited or fixed-width text file may also be typed ``cdi:TabularTextDataSet`` and carry its layout properties (delimiter, header, quoting, skips and so on); it is then either delimited or fixed width, not both (rule R-MF-03, as R-DD-14). Per-field physical mappings on an archive part are not selected (group N, 16 Dec 2026).
 
 Validation
 ----------

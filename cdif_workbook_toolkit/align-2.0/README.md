@@ -95,6 +95,10 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
      (R-CL-06, R-CS-06); no abstract `cdi:DataStructure` in `@type` (R-DS-14); a Manifest archive part may be a
      tabular text dataset, delimited or fixed width (R-MF-03); ordered properties accept `@list` or a plain array
      (D85 (B), in the generators and interface specification 5.3).
+   - 16 Dec (group N item 7): `n_parts`, a package part is typed `schema:Dataset`, `schema:CreativeWork`,
+     `schema:ImageObject`, `schema:VideoObject`, `schema:AudioObject`, `schema:DigitalDocument`,
+     `schema:SoftwareSourceCode` or `schema:Map` (other types beside one of these); not `schema:MediaObject` or
+     `schema:DataDownload`.
    All checks and the workflow A build pass; `compare.py` reports no ALIGN, 2.0-FIX or UNMAPPED line. What remains is
    KEEP, SAME, 2.0-GAP, TOOLKIT-ONLY and no-change lines (`report.md`).
 4. **Record** (done): decision D87 in `../decisions/` (amends D02, D32, D51, D61; D32 settled by H3), the
