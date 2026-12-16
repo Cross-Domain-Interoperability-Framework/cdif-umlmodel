@@ -6,7 +6,7 @@ Changes to the tool start here (see *After a specification change* in the [main 
 | Path | Purpose |
 | --- | --- |
 | `SPECIFICATION.md` | the specification (details below) |
-| `CHANGELOG.md` | version history of the specification (0.1 to 0.14) and what each version changed |
+| `CHANGELOG.md` | version history of the specification (0.1 to 0.15) and what each version changed |
 | `traceability.csv` | **generated** by `tools/traceability.py` (details below); do not edit by hand |
 | [`fixtures/`](fixtures/) | rule construct fixtures (RT-11, TST-08): format, findings and the 30 fixtures in `fixtures/rules/` |
 | [`records/`](records/) | the test instance set (Q-15, TST-05 to TST-07): valid records, entry-point cases, rule counter-examples |

@@ -13,10 +13,13 @@ deterministic text, not through an RDF serializer, so that two runs give identic
 
 `profile.py` builds:
 - class shapes, targeted where the Type value is the class's own CURIE, otherwise reached by `sh:node`;
-- property shapes, including lists for ordered properties;
-- the `-target` wrappers with the D59 catalog-record exclusion;
+- property shapes, including lists for ordered properties; a recursive property (a cycle through embedded values,
+  D89) checks its values by `sh:class`, not `sh:node`, and gets no route;
+- the `-target` wrappers with the exclusion of catalog records and package parts (D59 (1), D89), and a SPARQL-targeted
+  `-target` wrapper for a context class reached through a recursive property, where the profile selects it (D89);
 - one rule shape per rule, with a SPARQL target for classes reached only by `sh:node`;
 - the rule coverage rows.
 
 The tests check the entry graphs for isomorphism with the reference set and run SHACL-for-SHACL on every graph. They
-validate the test records with pyshacl on the full composition (`tests/test_entry_points.py`, `tests/test_artifacts.py`).
+validate the test records with pyshacl on the full composition (`tests/test_entry_points.py`, `tests/test_artifacts.py`),
+and nested package parts with pyshacl's default depth (`tests/test_recursive_parts.py`).

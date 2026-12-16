@@ -104,6 +104,8 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
      `n_nested_parts`: every part type has `schema:hasPart`, so a part may have parts of its own at any depth.
      `n_part_properties`: the other part types have 2.0's part properties, all optional, and need a url or a
      distribution (R-MF-07 to R-MF-13).
+     `n_part_discriminator` (D89): a dataset part is the value of a `schema:hasPart` (R-MF-14), so the
+     `schema:Dataset` shapes skip parts in every profile: Core ignores package parts, as in 2.0 (mBB #209).
    All checks and the workflow A build pass; `compare.py` reports no ALIGN, 2.0-FIX or UNMAPPED line. What remains is
    KEEP, SAME, 2.0-GAP, TOOLKIT-ONLY and no-change lines (`report.md`).
 4. **Record** (done): decision D87 in `../decisions/` (amends D02, D32, D51, D61; D32 settled by H3), the

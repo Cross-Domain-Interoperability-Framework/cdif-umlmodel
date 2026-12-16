@@ -29,19 +29,38 @@ def targeted(c: Classifier) -> bool:
     return c.kind == 'ordinary' and c.type_values == [c.curie]
 
 
-def exclusion(m: Model, c: Classifier) -> str | None:
-    """D59 (1): a class whose Type value is also a context class's excludes that class's nodes; the condition is the
-    context class's `schema:additionalType has value X` rule (ruleCORE11)."""
+def exclusion(m: Model, c: Classifier) -> list[tuple[str, str]]:
+    """SH-07, D59 (1), D89: a class whose Type value is also a context class's excludes that class's nodes. The conditions are
+    every context class's `schema:additionalType has value X` rule (ruleCORE11), as ('additionalType', X), and its
+    `(inverse of P) present` rule (ruleMF14), as ('inverse', P); in every profile."""
     if not targeted(c):
-        return None
+        return []
+    out: list[tuple[str, str]] = []
     for o in m.classifiers.values():
         if o.id != c.id and o.kind in NODE and c.type_values[0] in o.type_values and not targeted(o):
             for r in m.rules.values():
                 if r.applies_to == o.id:
                     mm = re.search(r'then=schema:additionalType has value (\S+)$', r.line)
-                    if mm:
-                        return t.bnode([('sh:property', t.bnode([('sh:path', 'schema:additionalType'), ('sh:hasValue', mm.group(1))]))])
-    return None
+                    mi = re.search(r'then=\(inverse of (\S+)\) present$', r.line)
+                    cond = ('additionalType', mm.group(1)) if mm else ('inverse', mi.group(1)) if mi else None
+                    if cond and cond not in out:
+                        out.append(cond)
+    return out
+
+
+def exclusion_shape(cond: tuple[str, str]) -> str:
+    """The SHACL condition of an exclusion: the node is a context node."""
+    kind, x = cond
+    path = 'schema:additionalType' if kind == 'additionalType' else t.bnode([('sh:inversePath', x)])
+    return t.bnode([('sh:property', t.bnode([('sh:path', path)] + ([('sh:hasValue', x)] if kind == 'additionalType' else [('sh:minCount', '1')])))])
+
+
+def exclusion_filter(m: Model, cond: tuple[str, str]) -> str:
+    """The SPARQL form of an exclusion condition (a filter in the rule's query)."""
+    kind, x = cond
+    if kind == 'additionalType':
+        return f'FILTER NOT EXISTS {{ $this <{m.expand("schema:additionalType")}> <{m.expand(x)}> }} '
+    return f'FILTER NOT EXISTS {{ ?s0 <{m.expand(x)}> $this }} '
 
 
 def sparql_target(m: Model, c: Classifier) -> str:
@@ -54,12 +73,42 @@ def sparql_target(m: Model, c: Classifier) -> str:
     return t.bnode([('a', 'sh:SPARQLTarget'), ('sh:select', '"""' + sel + '"""')])
 
 
+class Recursive:
+    """SH-04, D89: the properties whose values can reach the property's own class again through embedded values (a cycle);
+    `(class, key) in r`. Edges: the alternatives in the profile's classes that a class shape could check by sh:node."""
+
+    def __init__(self, m: Model, pr: Profile, entries: list[str]):
+        ents = set(entries)
+        edges: dict[str, set[tuple[str, str]]] = {}
+        for cid in entries:
+            sel = {p.key for p in selected(m, pr, cid)}
+            edges[cid] = {(p.key, a.type) for p in m.classifiers[cid].properties if not p.key.startswith('@')
+                          for a in (effective(m, pr, p.id, cid) if p.key in sel else p).alternatives
+                          if a.type in ents and a.embedding != 'none' and m.classifiers[a.type].kind in NODE + ('datatype',)}
+        reach: dict[str, set[str]] = {}
+        for cid in entries:
+            seen = {cid}
+            todo = [cid]
+            while todo:
+                for _, v in edges[todo.pop()]:
+                    if v not in seen:
+                        seen.add(v)
+                        todo.append(v)
+            reach[cid] = seen
+        self.pairs = {(cid, k) for cid in entries for k, v in edges[cid] if cid in reach[v]}
+        self.values_reached = {v for cid in entries for k, v in edges[cid] if (cid, k) in self.pairs}
+
+    def __contains__(self, x: object) -> bool:
+        return x in self.pairs
+
+
 class ProfileShapes:
     def __init__(self, m: Model, pr: Profile):
         self.m, self.pr = m, pr
         self.g = graph_iri(pr)
         self.entries = entry_classes(m, pr)
         self.coverage: list[tuple[str, str, str, str]] = []
+        self.recursive = Recursive(m, pr, self.entries)
 
     def shape(self, cid: str) -> str:
         return t.iri(f'{self.g}#{local(cid)}')
@@ -89,7 +138,8 @@ class ProfileShapes:
             return [('sh:datatype', c.curie or '')]
         raise ValueError(tid)
 
-    def alternative(self, tid: str, embedding: str | None) -> list[tuple[str, str]]:
+    def alternative(self, tid: str, embedding: str | None, flat: bool = False) -> list[tuple[str, str]]:
+        """`flat` (D89): a recursive property checks the value's type (sh:class), not its shape."""
         m = self.m
         if tid.startswith('prim:'):
             return self.literal(tid)
@@ -97,7 +147,10 @@ class ProfileShapes:
         if c.kind == 'reference':
             return [('sh:nodeKind', 'sh:IRI')]
         if c.kind in NODE or c.kind == 'datatype':
-            node = [('sh:node', self.shape(tid))] if tid in self.entries else [('sh:nodeKind', 'sh:BlankNodeOrIRI')]
+            if flat and c.type_values:
+                node = [('sh:class', c.type_values[0])]
+            else:
+                node = [('sh:node', self.shape(tid))] if tid in self.entries else [('sh:nodeKind', 'sh:BlankNodeOrIRI')]
             if embedding == 'none':
                 return [('sh:nodeKind', 'sh:IRI')]
             if embedding == 'shared':
@@ -105,17 +158,20 @@ class ProfileShapes:
             return node
         return self.literal(tid)
 
-    def values(self, p: Property) -> list[tuple[str, str]]:
+    def values(self, p: Property, flat: bool = False) -> list[tuple[str, str]]:
         alts: list[list[tuple[str, str]]] = []
         for a in p.alternatives:
-            x = self.alternative(a.type, a.embedding)
+            x = self.alternative(a.type, a.embedding, flat)
             if x not in alts:
                 alts.append(x)
         return alts[0] if len(alts) == 1 else [('sh:or', t.lst(t.bnode(a) for a in alts))]
 
-    def route(self, p: Property) -> list[tuple[str, str]] | None:
-        """Route-only: values of untargeted classes are checked by sh:node; any other value passes."""
+    def route(self, cid: str, p: Property) -> list[tuple[str, str]] | None:
+        """Route-only: values of untargeted classes are checked by sh:node; any other value passes. A recursive
+        property gets no route (D89)."""
         m = self.m
+        if (cid, p.key) in self.recursive:
+            return None
         inner = [a.type for a in p.alternatives if a.type in self.entries and not targeted(m.classifiers[a.type])]
         if not inner:
             return None
@@ -125,7 +181,7 @@ class ProfileShapes:
             alts.append(t.bnode([('sh:not', t.bnode([('sh:or', t.lst(t.bnode([('sh:node', self.shape(x))]) for x in inner))]))]))
         return [('sh:or', t.lst(alts))] if len(alts) > 1 else [('sh:node', self.shape(inner[0]))]
 
-    def property_shapes(self, up: Property, p: Property) -> list[tuple[str, str]]:
+    def property_shapes(self, up: Property, p: Property, flat: bool = False) -> list[tuple[str, str]]:
         """SH-04, IS 5.2/5.3: one property shape; an ordered property gets the list head and the member shape."""
         info = [('sh:name', t.lit(up.key))]
         if p.comment and p.comment.description():
@@ -133,10 +189,10 @@ class ProfileShapes:
         if p.upper == 0:
             return [('sh:property', t.bnode([('sh:path', up.key), ('sh:maxCount', '0')]))]
         if p.ordered:                                  # IS 5.3: a non-empty list, or the members as plain values
-            head = [('sh:path', up.key), ('sh:or', t.lst([list_head(), t.bnode(self.values(p))])),
+            head = [('sh:path', up.key), ('sh:or', t.lst([list_head(), t.bnode(self.values(p, flat))])),
                     ('sh:not', t.bnode([('sh:hasValue', 'rdf:nil')]))]        # an empty @list is rdf:nil
             head += ([('sh:minCount', '1')] if p.lower else []) + ([('sh:maxCount', str(p.upper))] if p.upper is not None else [])
-            member = [('sh:path', f'( {up.key} [ sh:zeroOrMorePath rdf:rest ] rdf:first )')] + info + self.values(p)
+            member = [('sh:path', f'( {up.key} [ sh:zeroOrMorePath rdf:rest ] rdf:first )')] + info + self.values(p, flat)
             if p.upper is not None:
                 member.append(('sh:maxCount', str(p.upper)))
             return [('sh:property', t.bnode(head)), ('sh:property', t.bnode(member))]
@@ -145,7 +201,7 @@ class ProfileShapes:
             pairs.append(('sh:minCount', str(p.lower)))
         if p.upper is not None:
             pairs.append(('sh:maxCount', str(p.upper)))
-        return [('sh:property', t.bnode(pairs + self.values(p)))]
+        return [('sh:property', t.bnode(pairs + self.values(p, flat)))]
 
     # ------------------------------------------------------------------ class shapes (SH-02, SH-03, SH-05, SH-07, SH-08)
     def class_shape(self, cid: str) -> str:
@@ -159,11 +215,11 @@ class ProfileShapes:
                 body.append(('sh:property', t.bnode([('sh:path', 'rdf:type'), ('sh:hasValue', tv)])))
         sel = selected(m, self.pr, cid)
         for up in sel:
-            body += self.property_shapes(up, effective(m, self.pr, up.id, cid))
+            body += self.property_shapes(up, effective(m, self.pr, up.id, cid), (cid, up.key) in self.recursive)
         keys = {p.key for p in sel}
         for p in c.properties:
             if p.key not in keys and not p.key.startswith('@'):
-                r = self.route(p)
+                r = self.route(cid, p)
                 if r:
                     body.append(('sh:property', t.bnode([('sh:path', member_or_plain(p))] + r)))
         out = [t.subject(self.shape(cid), body)]
@@ -172,9 +228,13 @@ class ProfileShapes:
             tv = c.type_values[0]
             if ex:
                 out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'),
-                                     [('sh:targetClass', tv), ('sh:or', t.lst([ex, t.bnode([('sh:node', self.shape(cid))])]))]))
+                                     [('sh:targetClass', tv),
+                                      ('sh:or', t.lst([exclusion_shape(x) for x in ex] + [t.bnode([('sh:node', self.shape(cid))])]))]))
             else:
                 out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'), [('sh:targetClass', tv), ('sh:node', self.shape(cid))]))
+        elif c.kind in NODE and c.type_values and cid in self.pr.selection and cid in self.recursive.values_reached:
+            out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'),          # SH-03, D89: checked here, not by sh:node
+                                 [('sh:target', sparql_target(m, c)), ('sh:node', self.shape(cid))]))
         return '\n'.join(out)
 
     # ------------------------------------------------------------------ rule shapes (RT-01 to RT-12)
@@ -225,14 +285,13 @@ def rule_shape(m: Model, r: Rule, place: str, iri: str) -> str:
     else:
         head.append(('sh:target', sparql_target(m, c)))
     head += [('sh:severity', sev), ('sh:message', t.lit(r.message))]
-    if ex is not None:
+    if ex:
         sparql = [b for b in body if b[0] == 'sh:sparql']
-        if sparql:                                     # SPARQL rules: the exclusion is a filter in the query
-            cond = re.search(r'sh:hasValue (\S+) \] \] \]$', ex)
-            excl = f'FILTER NOT EXISTS {{ $this <{m.expand("schema:additionalType")}> <{m.expand(cond.group(1)) if cond else ""}> }} '
+        if sparql:                                     # SPARQL rules: one filter per exclusion condition in the query
+            excl = ''.join(exclusion_filter(m, x) for x in ex)
             body = [(p, o.replace(' WHERE { ', ' WHERE { ' + excl, 1)) for p, o in body]
         else:
-            body = [('sh:or', t.lst([ex, t.bnode(body)]))]
+            body = [('sh:or', t.lst([exclusion_shape(x) for x in ex] + [t.bnode(body)]))]
     return t.subject(t.iri(iri), head + body)
 
 

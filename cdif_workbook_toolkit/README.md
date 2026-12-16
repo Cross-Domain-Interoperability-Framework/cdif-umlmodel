@@ -193,7 +193,7 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   open, D85 settled by D87 (ordered = `@list` or plain array); D87 aligns the model with the CDIF 2.0 schemas (numbered D82 on this branch until 14 Dec; main's D82 is the
   interface for downstream generators) and settles D32 (TabularTextDataSet, review H3).
 - Aligned with CDIF 2.0 (D87, `align-2.0/`, inputs from the release `updates` branches of 15 Dec, which include
-  metadataBuildingBlocks #203–#208): the scripts `extract/apply_align20_a_names.py` … `apply_align20_n_part_properties.py`
+  metadataBuildingBlocks #203–#208): the scripts `extract/apply_align20_a_names.py` … `apply_align20_n_part_discriminator.py`
   run on main's workbook (after `apply_review2.py`); group L (15 Dec) follows the DDI-CDI statistics model of mBB #203,
   group M (15 Dec) the optional link-target url (#205) and the optional cdifCore properties of a codelist or concept
   scheme (#207), group N (16 Dec) the differences found by validating the 2.0 examples and tests against the generated
@@ -210,6 +210,8 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   D81 (LiteralInformation, value classes), D82 (PropertyInformation, closed entry points) and D83 (lexical patterns,
   comparison and namespace predicates) are implemented as on main. D88 (16 Dec): the closed check is a report, not a
   validity test: entry points are open, and `<profile>.unselected.schema.json` and SHACL sh:Info results list the
-  properties no CDIF profile selects, for review.
+  properties no CDIF profile selects, for review. D89 (16 Dec): the SHACL `schema:Dataset` shapes skip package
+  parts (values of `schema:hasPart`, R-MF-14) in every profile, so Core ignores them as in 2.0; recursive properties
+  check the value's type only.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.

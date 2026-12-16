@@ -10,7 +10,8 @@
                    the expected outcome per target (records.MUTATIONS)
   5 agreement      JSON Schema and SHACL agree on every test record except the listed exceptions
   6 divergence     every difference from 1.1 is a line of out/divergence.csv; the artifacts equal the composed workbook
-Plus: deterministic output; the entry points written next to the artifacts equal out/entrypoints/.
+Plus: deterministic output; the entry points written next to the artifacts equal out/entrypoints/; package parts (D89):
+Core skips them, Manifest validates a deep part tree with pyshacl's default depth limit.
 
 Run: python3 -m pytest -q artifactgen/tests
 """
@@ -72,7 +73,7 @@ def test_1_every_rule_in_every_target(rm, out):
         for r in rm.rules_for(p):
             for t in ('JSON Schema', 'SHACL', 'Pydantic'):
                 assert (p, r.id, t) in got, (p, r.id, t)
-    assert len({r.id for r in rm.rules}) == 129                         # interface specification 7.4: 90 rules in 1.1, 129 in 2.0 (D87 group N)
+    assert len({r.id for r in rm.rules}) == 130                         # interface specification 7.4: 90 rules in 1.1, 130 in 2.0 (D87 group N, D89)
 
 
 # ---------------------------------------------------------------- 2 well-formed
@@ -316,3 +317,66 @@ def test_4_shacl_graph_rules(out, g):
         return {str(s).split('#')[-1] for s in rg.objects(None, SHN.sourceShape) if '#' in str(s)}
     assert any(x.startswith(shape) for x in fired(bad)), fired(bad)
     assert not any(x.startswith(shape) for x in fired(good)), fired(good)
+
+
+# ---------------------------------------------------------------- package parts (D89)
+
+EX = 'https://example.org/'
+
+
+def _member(n: int, child=None, **kw) -> dict:
+    d = {'@id': f'{EX}L{n}', '@type': ['schema:Dataset'] + (['schema:Collection'] if child else []),
+         'schema:name': f'Level {n} member', 'schema:identifier': f'{EX}id/L{n}',
+         'schema:license': ['https://creativecommons.org/licenses/by/4.0/'], 'schema:url': f'{EX}datasets/L{n}'}
+    if child:
+        d['schema:hasPart'] = [child]
+    d.update(kw)
+    return {k: v for k, v in d.items() if v is not None}
+
+
+def _tree(profile: str, depth: int, at: dict | None = None) -> dict:
+    """A collection whose members are nested `depth` levels deep; `at` = {level: overrides} (None removes a key)."""
+    child = None
+    for n in range(depth, 0, -1):
+        child = _member(n, child, **(at or {}).get(n, {}))
+    r = R.core(['cdifCore'] + ([profile] if profile != 'cdifCore' else []))
+    r['@type'] = ['schema:Dataset', 'schema:Collection']
+    r['schema:hasPart'] = [child]
+    return r
+
+
+def test_d89_core_skips_members(h):
+    ok, viol, _ = h.shacl('cdifCore', _tree('cdifCore', 3))
+    assert ok, viol
+
+
+def test_d89_core_skips_dataset_file_in_bundle(h):
+    r = R.core()
+    r['schema:distribution'] = [{'@id': EX + 'bundle', '@type': ['schema:DataDownload', 'schema:Collection'],
+                                 'schema:name': 'bundle.zip', 'schema:contentUrl': EX + 'bundle.zip',
+                                 'schema:hasPart': [{'@id': EX + 'A1', '@type': ['schema:MediaObject', 'schema:Dataset'],
+                                                     'schema:name': 'data.csv'}]}]
+    ok, viol, _ = h.shacl('cdifCore', r)
+    assert ok, viol
+
+
+def test_d89_manifest_deep_parts(h):
+    """Four levels of package parts stay within pyshacl's default depth (hasPart checks only the value types, D89);
+    a member's own constraints are still checked at every level."""
+    ok, viol, _ = h.shacl('cdifManifest', _tree('cdifManifest', 4))
+    assert ok, viol
+    ok, viol, _ = h.shacl('cdifManifest', _tree('cdifManifest', 4, {3: {'schema:license': None}}))
+    assert not ok and any('R-MF-05' in e for e in viol), viol
+    ok, viol, _ = h.shacl('cdifManifest', _tree('cdifManifest', 4, {2: {'schema:name': ''}}))
+    assert not ok and any('cdif_DatasetPart' in e for e in viol), viol
+
+
+def test_d89_recursive_properties(rm):
+    """The properties that reach their own class again check only the value types (D89)."""
+    from artifactgen.shacl_writer import ShaclWriter
+    got = {p: sorted(ShaclWriter(rm, p).recursive) for p in PROFILES}
+    parts = ['cdif:DatasetPart', 'schema:AudioObject', 'schema:CreativeWork', 'schema:DigitalDocument', 'schema:ImageObject',
+             'schema:Map', 'schema:SoftwareSourceCode', 'schema:VideoObject']
+    assert got['cdifManifest'] == [(c, 'schema:hasPart') for c in parts]
+    assert got['cdifCodelist'] == [('skos:Concept', x) for x in ('skos:broader', 'skos:narrower', 'skos:related')]
+    assert got['cdifCore'] == []
