@@ -7,8 +7,8 @@ regenerate them (see below).
 
 - Run: 16 Dec 2026
 - cdifm2t: 0.1.0
-- Specification: 0.15
-- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `504d4aa3…6b7efafe`
+- Specification: 0.16
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `9d4d119f…2cc8277c`
 - Toolkit: branch `toolkit-align-2.0` (D87), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
@@ -16,9 +16,9 @@ regenerate them (see below).
 | Check | Result |
 | --- | --- |
 | Generator | 66 files written; no errors; 14 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous output (CDIF 2.0, groups A–N with item 7 (e), 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D89, Core ignores `schema:hasPart`: the `schema:Dataset` exclusion also skips package parts (`(inverse of schema:hasPart) present`, R-MF-14) in every profile; recursive properties (`schema:hasPart` on `cdif:DatasetPart` and the part types, `skos:broader`/`narrower`/`related`, `cdif:qualifies`) are checked by `sh:class`, not `sh:node`, and lose their route; `cdif:DatasetPart` gets a SPARQL-targeted shape in Manifest. JSON Schema and Pydantic change only by R-MF-14 (a description, a graph-only rule) |
+| Differences from the previous output (CDIF 2.0, groups A–N with D89, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D90, Manifest only. The scope rule R-MF-15 narrows the SPARQL targets of `cdif:DatasetPart` (its `-target` shape and the rule shapes R-MF-04 to R-MF-06, R-MF-14, R-MF-17) to nodes not below a distribution or a `schema:DataDownload` through `schema:hasPart` at any depth, so files inside a download bundle are no longer checked as dataset parts; `schema:Dataset` `schema:hasPart` checks a `cdif:DatasetPart` value by `sh:class schema:Dataset`, so a failing part is reported once; new rule shapes R-MF-16 to R-MF-24 (a dataset or part with `schema:hasPart` is typed `schema:Collection`), also in JSON Schema and Pydantic; R-MF-15 is a note in JSON Schema and Pydantic |
 | Comparison with CDIF 1.1 | 922 rows, all matched in the toolkit's `divergence.csv`. Schema 678/678, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
-| Test suite (with the toolkit) | 436 passed, 0 failed, 0 skipped |
+| Test suite (with the toolkit) | 452 passed, 0 failed, 0 skipped |
 | ruff, mypy on the tool | clean |
 | Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 32 of 32 record checks as expected |
 

@@ -15,6 +15,10 @@ Graph-only rules, checked by SHACL only (RT-09):
 - ruleMF13 on Map: inverse path (profile=cdifManifest; appliesTo=schema:Map; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
 - ruleMF12 on SoftwareSourceCode: inverse path (profile=cdifManifest; appliesTo=schema:SoftwareSourceCode; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
 - ruleMF09 on VideoObject: inverse path (profile=cdifManifest; appliesTo=schema:VideoObject; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
+
+Scope rules, which narrow the SHACL targets of their class (D90):
+
+- ruleMF15 on DatasetPart: R-MF-15: A dataset part is not a file inside a download bundle: a node below a distribution or a DataDownload through schema:hasPart, at any depth, is a file. (profile=cdifManifest; appliesTo=cdif:DatasetPart; kind=scope; severity=violation; then=not ((inverse of (one or more of schema:hasPart)) / (inverse of schema:distribution) present) and not ((inverse of (one or more of schema:hasPart)) has type schema:DataDownload))
 """
 
 from __future__ import annotations
@@ -587,6 +591,12 @@ class DatasetPart(rt.Node):
         rt.check(self, info, RULES['ruleMF06@DatasetPart'])
         return self
 
+    @model_validator(mode='after')
+    def _rule_mf17(self, info: ValidationInfo) -> Self:
+        """ruleMF17 (violation): profile=cdifManifest; appliesTo=cdif:DatasetPart; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF17@DatasetPart'])
+        return self
+
 class DescriptorValueEntry(rt.Node):
     """cdif:DescriptorValueEntry
 
@@ -866,6 +876,12 @@ class AudioObject(rt.Node):
     distribution: Annotated[list[_V29], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
+    @model_validator(mode='after')
+    def _rule_mf21(self, info: ValidationInfo) -> Self:
+        """ruleMF21 (violation): profile=cdifManifest; appliesTo=schema:AudioObject; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF21@AudioObject'])
+        return self
+
 class ConsumeAction(rt.Node):
     """schema:ConsumeAction (Type values: schema:ConsumeAction)
 
@@ -936,6 +952,12 @@ class CreativeWork(rt.Node):
     date_modified: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     distribution: Annotated[list[_V29], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+
+    @model_validator(mode='after')
+    def _rule_mf18(self, info: ValidationInfo) -> Self:
+        """ruleMF18 (violation): profile=cdifManifest; appliesTo=schema:CreativeWork; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF18@CreativeWork'])
+        return self
 
 class DataCatalog(rt.Node):
     """schema:DataCatalog (Type values: schema:DataCatalog)
@@ -1044,6 +1066,12 @@ class Dataset(rt.Node):
         return self
 
     @model_validator(mode='after')
+    def _rule_mf16(self, info: ValidationInfo) -> Self:
+        """ruleMF16 (violation): profile=cdifManifest; appliesTo=schema:Dataset; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF16@Dataset'])
+        return self
+
+    @model_validator(mode='after')
     def _rule_mf_conformance(self, info: ValidationInfo) -> Self:
         """ruleMFConformance (violation): profile=cdifManifest; appliesTo=schema:Dataset; kind=consistency; severity=violation; then=schema:subjectOf/dcterms:conformsTo has value <https://w3id.org/cdif/manifest/2.0>"""
         rt.check(self, info, RULES['ruleMFConformance@Dataset'])
@@ -1094,6 +1122,12 @@ class DigitalDocument(rt.Node):
     date_modified: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     distribution: Annotated[list[_V29], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+
+    @model_validator(mode='after')
+    def _rule_mf22(self, info: ValidationInfo) -> Self:
+        """ruleMF22 (violation): profile=cdifManifest; appliesTo=schema:DigitalDocument; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF22@DigitalDocument'])
+        return self
 
 class FindAction(rt.Node):
     """schema:FindAction (Type values: schema:FindAction)
@@ -1163,6 +1197,12 @@ class ImageObject(rt.Node):
     distribution: Annotated[list[_V29], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
+    @model_validator(mode='after')
+    def _rule_mf19(self, info: ValidationInfo) -> Self:
+        """ruleMF19 (violation): profile=cdifManifest; appliesTo=schema:ImageObject; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF19@ImageObject'])
+        return self
+
 class InteractAction(rt.Node):
     """schema:InteractAction (Type values: schema:InteractAction)
 
@@ -1209,6 +1249,12 @@ class Map(rt.Node):
     date_modified: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     distribution: Annotated[list[_V29], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+
+    @model_validator(mode='after')
+    def _rule_mf24(self, info: ValidationInfo) -> Self:
+        """ruleMF24 (violation): profile=cdifManifest; appliesTo=schema:Map; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF24@Map'])
+        return self
 
 class MediaObject(rt.Node):
     """schema:MediaObject (Type values: schema:MediaObject)
@@ -1369,6 +1415,12 @@ class SoftwareSourceCode(rt.Node):
     distribution: Annotated[list[_V29], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
+    @model_validator(mode='after')
+    def _rule_mf23(self, info: ValidationInfo) -> Self:
+        """ruleMF23 (violation): profile=cdifManifest; appliesTo=schema:SoftwareSourceCode; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF23@SoftwareSourceCode'])
+        return self
+
 class Thing(rt.Node):
     """schema:Thing (Type values: schema:Thing)
 
@@ -1424,6 +1476,12 @@ class VideoObject(rt.Node):
     date_modified: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     distribution: Annotated[list[_V29], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+
+    @model_validator(mode='after')
+    def _rule_mf20(self, info: ValidationInfo) -> Self:
+        """ruleMF20 (violation): profile=cdifManifest; appliesTo=schema:VideoObject; kind=conditional; severity=violation; if=schema:hasPart present; then=@type contains schema:Collection"""
+        rt.check(self, info, RULES['ruleMF20@VideoObject'])
+        return self
 
 class WebAPI(rt.Node):
     """schema:WebAPI (Type values: schema:WebAPI)
@@ -1681,6 +1739,15 @@ RULES: dict[str, tuple[Any, ...]] = {
     'ruleMF04@DatasetPart': ('rule', 'ruleMF04', 'violation', 'R-MF-04: A dataset part needs a landing page (url) or at least one distribution.', None, ('group', 'at-least-one-of', (('schema:url',), ('schema:distribution',)))),
     'ruleMF05@DatasetPart': ('rule', 'ruleMF05', 'violation', 'R-MF-05: A dataset part needs a licence or conditions of access.', None, ('group', 'at-least-one-of', (('schema:license',), ('schema:conditionsOfAccess',)))),
     'ruleMF06@DatasetPart': ('rule', 'ruleMF06', 'violation', 'R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url).', ('absent', ('path', False, (('schema:url', False),))), ('items', 'every', ('path', False, (('schema:distribution', False),)), ('or', ('not', ('type', ('schema:Collection', 'http://schema.org/Collection'))), ('present', ('path', False, (('schema:contentUrl', False),)))))),
+    'ruleMF16@Dataset': ('rule', 'ruleMF16', 'violation', 'R-MF-16: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF17@DatasetPart': ('rule', 'ruleMF17', 'violation', 'R-MF-17: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF18@CreativeWork': ('rule', 'ruleMF18', 'violation', 'R-MF-18: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF19@ImageObject': ('rule', 'ruleMF19', 'violation', 'R-MF-19: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF20@VideoObject': ('rule', 'ruleMF20', 'violation', 'R-MF-20: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF21@AudioObject': ('rule', 'ruleMF21', 'violation', 'R-MF-21: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF22@DigitalDocument': ('rule', 'ruleMF22', 'violation', 'R-MF-22: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF23@SoftwareSourceCode': ('rule', 'ruleMF23', 'violation', 'R-MF-23: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
+    'ruleMF24@Map': ('rule', 'ruleMF24', 'violation', 'R-MF-24: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.', ('present', ('path', False, (('schema:hasPart', False),))), ('holds', ('type', ('schema:Collection', 'http://schema.org/Collection')))),
     'ruleMFConformance@Dataset': ('rule', 'ruleMFConformance', 'violation', 'A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).', None, ('holds', ('hasValue', ('path', False, (('schema:subjectOf', False), ('dcterms:conformsTo', False))), ('id', ('https://w3id.org/cdif/manifest/2.0', 'cdif:manifest/2.0'))))),
 }
 """The rules placed on the classes of this module, as data for the runtime interpreter (PY-06)."""

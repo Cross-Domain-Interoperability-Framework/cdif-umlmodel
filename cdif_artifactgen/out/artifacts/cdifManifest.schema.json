@@ -782,7 +782,7 @@
     "cdif.DatasetPart": {
       "$comment": "class cdif:DatasetPart (Classes row 155)",
       "type": "object",
-      "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its\nown address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of\naccess (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document\ndescribes, it carries no catalog record (schema:subjectOf). The description of a part inside another\ndataset may be lighter: the package's own description and catalog record supply the context. A part\nmay have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part\ndescribed in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- R-MF-04: A dataset part needs a landing page (url) or at least one distribution. [violation, enforced]\n- R-MF-05: A dataset part needs a licence or conditions of access. [violation, enforced]\n- R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url). [violation, enforced]\n- R-MF-14: A dataset part is the value of a schema:hasPart, not a documented dataset. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its\nown address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of\naccess (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document\ndescribes, it carries no catalog record (schema:subjectOf). The description of a part inside another\ndataset may be lighter: the package's own description and catalog record supply the context. A part\nmay have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part\ndescribed in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- R-MF-04: A dataset part needs a landing page (url) or at least one distribution. [violation, enforced]\n- R-MF-05: A dataset part needs a licence or conditions of access. [violation, enforced]\n- R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url). [violation, enforced]\n- R-MF-14: A dataset part is the value of a schema:hasPart, not a documented dataset. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-15: A dataset part is not a file inside a download bundle: a node below a distribution or a DataDownload through schema:hasPart, at any depth, is a file. [violation, not checked by JSON Schema: scope (D90): narrows the SHACL targets of the class; nothing to check on the JSON node]\n- R-MF-17: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -1482,13 +1482,77 @@
             }
           },
           "description": "R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url). [violation]"
+        },
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-17: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
         }
       ]
     },
     "schema.AudioObject": {
       "$comment": "class schema:AudioObject (Classes row 150)",
       "type": "object",
-      "description": "Source definition: An audio file. [schema.org: https://schema.org/AudioObject]\n\nRules (D84 (3)):\n- R-MF-10: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "Source definition: An audio file. [schema.org: https://schema.org/AudioObject]\n\nRules (D84 (3)):\n- R-MF-10: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-21: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -1767,12 +1831,78 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-21: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
+        }
       ]
     },
     "schema.CreativeWork": {
       "$comment": "class schema:CreativeWork (Classes row 92)",
       "type": "object",
-      "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]\n\nRules (D84 (3)):\n- R-MF-07: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]\n\nRules (D84 (3)):\n- R-MF-07: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-18: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -2051,6 +2181,72 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-18: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
+        }
       ]
     },
     "schema.DataDownload": {
@@ -2500,7 +2696,7 @@
     "schema.Dataset": {
       "$comment": "class schema:Dataset (Classes row 19)",
       "type": "object",
-      "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nProfile notes (cdifManifest): Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/1.1) and declares schema:hasPart in the two places a package needs it — on the schema:Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)\n\nRules (D84 (3)):\n- A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
+      "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nProfile notes (cdifManifest): Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/1.1) and declares schema:hasPart in the two places a package needs it — on the schema:Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)\n\nRules (D84 (3)):\n- A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- R-MF-16: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]\n- schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -2979,13 +3175,77 @@
             "schema:subjectOf"
           ],
           "description": "A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation]"
+        },
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-16: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
         }
       ]
     },
     "schema.DigitalDocument": {
       "$comment": "class schema:DigitalDocument (Classes row 151)",
       "type": "object",
-      "description": "Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]\n\nRules (D84 (3)):\n- R-MF-11: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]\n\nRules (D84 (3)):\n- R-MF-11: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-22: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -3264,12 +3524,78 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-22: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
+        }
       ]
     },
     "schema.ImageObject": {
       "$comment": "class schema:ImageObject (Classes row 148)",
       "type": "object",
-      "description": "Source definition: An image file. [schema.org: https://schema.org/ImageObject]\n\nRules (D84 (3)):\n- R-MF-08: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "Source definition: An image file. [schema.org: https://schema.org/ImageObject]\n\nRules (D84 (3)):\n- R-MF-08: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-19: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -3548,12 +3874,78 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-19: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
+        }
       ]
     },
     "schema.Map": {
       "$comment": "class schema:Map (Classes row 153)",
       "type": "object",
-      "description": "Source definition: A map. [schema.org: https://schema.org/Map]\n\nRules (D84 (3)):\n- R-MF-13: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "Source definition: A map. [schema.org: https://schema.org/Map]\n\nRules (D84 (3)):\n- R-MF-13: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-24: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -3832,6 +4224,72 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-24: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
+        }
       ]
     },
     "schema.MediaObject": {
@@ -4017,7 +4475,7 @@
     "schema.SoftwareSourceCode": {
       "$comment": "class schema:SoftwareSourceCode (Classes row 152)",
       "type": "object",
-      "description": "Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]\n\nRules (D84 (3)):\n- R-MF-12: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]\n\nRules (D84 (3)):\n- R-MF-12: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-23: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -4296,12 +4754,78 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-23: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
+        }
       ]
     },
     "schema.VideoObject": {
       "$comment": "class schema:VideoObject (Classes row 149)",
       "type": "object",
-      "description": "Source definition: A video file. [schema.org: https://schema.org/VideoObject]\n\nRules (D84 (3)):\n- R-MF-09: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
+      "description": "Source definition: A video file. [schema.org: https://schema.org/VideoObject]\n\nRules (D84 (3)):\n- R-MF-09: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-20: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -4580,6 +5104,72 @@
       },
       "required": [
         "@type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "schema:hasPart"
+            ],
+            "properties": {
+              "schema:hasPart": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "array",
+                      "maxItems": 0
+                    },
+                    {
+                      "allOf": [
+                        {
+                          "type": "object",
+                          "required": [
+                            "@list"
+                          ]
+                        },
+                        {
+                          "properties": {
+                            "@list": {
+                              "maxItems": 0
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "@type"
+            ],
+            "properties": {
+              "@type": {
+                "allOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "const": "schema:Collection"
+                      },
+                      {
+                        "type": "array",
+                        "contains": {
+                          "const": "schema:Collection"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "description": "R-MF-20: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation]"
+        }
       ]
     },
     "spdx.Checksum": {

@@ -8231,9 +8231,52 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
-      "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document describes, it carries no catalog record (schema:subjectOf). The description of a part inside another dataset may be lighter: the package's own description and catalog record supply the context. A part may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nA body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nruleMF14 (violation): R-MF-14: A dataset part is the value of a schema:hasPart, not a documented dataset. (checked in SHACL only)",
+      "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document describes, it carries no catalog record (schema:subjectOf). The description of a part inside another dataset may be lighter: the package's own description and catalog record supply the context. A part may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nA body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nruleMF14 (violation): R-MF-14: A dataset part is the value of a schema:hasPart, not a documented dataset. (checked in SHACL only)\nruleMF15 (scope): R-MF-15: A dataset part is not a file inside a download bundle: a node below a distribution or a DataDownload through schema:hasPart, at any depth, is a file. (narrows the SHACL target)",
       "properties": {
         "@context": {},
         "@id": {
@@ -11600,6 +11643,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "An audio file. [schema.org: https://schema.org/AudioObject]\n\nruleMF10 (violation): R-MF-10: A package part that is not a dataset gives a url or a distribution, as in 2.0. (checked in SHACL only)",
@@ -12640,6 +12726,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]\n\nruleMF07 (violation): R-MF-07: A package part that is not a dataset gives a url or a distribution, as in 2.0. (checked in SHACL only)",
@@ -13533,6 +13662,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         },
         {
           "properties": {
@@ -15655,6 +15827,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "An electronic file or document. [schema.org: https://schema.org/DigitalDocument]\n\nruleMF11 (violation): R-MF-11: A package part that is not a dataset gives a url or a distribution, as in 2.0. (checked in SHACL only)",
@@ -16358,6 +16573,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "An image file. [schema.org: https://schema.org/ImageObject]\n\nruleMF08 (violation): R-MF-08: A package part that is not a dataset gives a url or a distribution, as in 2.0. (checked in SHACL only)",
@@ -17066,6 +17324,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "A map. [schema.org: https://schema.org/Map]\n\nruleMF13 (violation): R-MF-13: A package part that is not a dataset gives a url or a distribution, as in 2.0. (checked in SHACL only)",
@@ -19377,6 +19678,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]\n\nruleMF12 (violation): R-MF-12: A package part that is not a dataset gives a url or a distribution, as in 2.0. (checked in SHACL only)",
@@ -20182,6 +20526,49 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "schema:hasPart": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "minItems": 1
+                }
+              }
+            },
+            "required": [
+              "schema:hasPart"
+            ]
+          },
+          "then": {
+            "properties": {
+              "@type": {
+                "else": {
+                  "enum": [
+                    "schema:Collection",
+                    "http://schema.org/Collection"
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "contains": {
+                    "enum": [
+                      "schema:Collection",
+                      "http://schema.org/Collection"
+                    ]
+                  }
+                }
+              }
+            },
+            "required": [
+              "@type"
+            ]
+          }
         }
       ],
       "description": "A video file. [schema.org: https://schema.org/VideoObject]\n\nruleMF09 (violation): R-MF-09: A package part that is not a dataset gives a url or a distribution, as in 2.0. (checked in SHACL only)",

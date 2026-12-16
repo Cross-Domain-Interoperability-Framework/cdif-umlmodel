@@ -396,10 +396,10 @@ Source definition: A body of structured information describing some topic(s) of 
 shp:cdif_DatasetPart-target
     a sh:NodeShape ;
     rdfs:label "cdif:DatasetPart (target, D89)" ;
-    sh:description "Applies the shape of cdif:DatasetPart to the nodes of its Type values reached through the properties typed by it: a recursive property checks only the type of its values (D89)." ;
+    sh:description "Applies the shape of cdif:DatasetPart to the nodes of its Type values reached through the properties typed by it: a recursive property checks only the type of its values (D89). Only the nodes within the scope rules of cdif:DatasetPart (D90)." ;
     sh:target [
         a sh:SPARQLTarget ;
-        sh:select "SELECT ?this WHERE { ?s <http://schema.org/hasPart> ?this . ?this a <http://schema.org/Dataset> . }"
+        sh:select "SELECT ?this WHERE { ?s <http://schema.org/hasPart> ?this . ?this a <http://schema.org/Dataset> . FILTER NOT EXISTS { ?this ^((<http://schema.org/hasPart>)+)/^(<http://schema.org/distribution>) ?scope1 . } FILTER NOT EXISTS { ?this ^((<http://schema.org/hasPart>)+) ?scope2 . ?scope2 a <http://schema.org/DataDownload> . } }"
     ] ;
     sh:node shp:cdif_DatasetPart .
 
@@ -977,7 +977,7 @@ Profile note (cdifManifest): (required) conformance statement in the subjectOf/d
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -2365,6 +2365,40 @@ shp:rule-ruleMFConformance-schema_Dataset
             ]
         ] ) .
 
+shp:rule-R-MF-16-schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "R-MF-16 on schema:Dataset" ;
+    sh:message "R-MF-16: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:or ( [
+                    sh:not [
+                        sh:property [
+                            sh:path schema:hasPart ;
+                            sh:minCount 1
+                        ]
+                    ]
+                ] [
+                    sh:property [
+                        sh:path rdf:type ;
+                        sh:hasValue schema:Collection
+                    ]
+                ] )
+        ] ) .
+
 shp:rule-recMFDatasetDistribution-schema_Dataset
     a sh:NodeShape ;
     rdfs:label "recMFDatasetDistribution on schema:Dataset" ;
@@ -2553,15 +2587,48 @@ shp:rule-R-MF-04-cdif_DatasetPart
             ]
         ] [
             sh:or ( [
-                    sh:property [
-                        sh:path schema:url ;
-                        sh:minCount 1
+                    sh:not [
+                        sh:and ( [
+                                sh:not [
+                                    sh:property [
+                                        sh:path ( [
+                                                sh:inversePath [
+                                                    sh:oneOrMorePath schema:hasPart
+                                                ]
+                                            ] [
+                                                sh:inversePath schema:distribution
+                                            ] ) ;
+                                        sh:minCount 1
+                                    ]
+                                ]
+                            ] [
+                                sh:not [
+                                    sh:property [
+                                        sh:path [
+                                            sh:inversePath [
+                                                sh:oneOrMorePath schema:hasPart
+                                            ]
+                                        ] ;
+                                        sh:qualifiedValueShape [
+                                            sh:class schema:DataDownload
+                                        ] ;
+                                        sh:qualifiedMinCount 1
+                                    ]
+                                ]
+                            ] )
                     ]
                 ] [
-                    sh:property [
-                        sh:path schema:distribution ;
-                        sh:minCount 1
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:url ;
+                                sh:minCount 1
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:distribution ;
+                                sh:minCount 1
+                            ]
+                        ] )
                 ] )
         ] ) .
 
@@ -2580,15 +2647,48 @@ shp:rule-R-MF-05-cdif_DatasetPart
             ]
         ] [
             sh:or ( [
-                    sh:property [
-                        sh:path schema:license ;
-                        sh:minCount 1
+                    sh:not [
+                        sh:and ( [
+                                sh:not [
+                                    sh:property [
+                                        sh:path ( [
+                                                sh:inversePath [
+                                                    sh:oneOrMorePath schema:hasPart
+                                                ]
+                                            ] [
+                                                sh:inversePath schema:distribution
+                                            ] ) ;
+                                        sh:minCount 1
+                                    ]
+                                ]
+                            ] [
+                                sh:not [
+                                    sh:property [
+                                        sh:path [
+                                            sh:inversePath [
+                                                sh:oneOrMorePath schema:hasPart
+                                            ]
+                                        ] ;
+                                        sh:qualifiedValueShape [
+                                            sh:class schema:DataDownload
+                                        ] ;
+                                        sh:qualifiedMinCount 1
+                                    ]
+                                ]
+                            ] )
                     ]
                 ] [
-                    sh:property [
-                        sh:path schema:conditionsOfAccess ;
-                        sh:minCount 1
-                    ]
+                    sh:or ( [
+                            sh:property [
+                                sh:path schema:license ;
+                                sh:minCount 1
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:conditionsOfAccess ;
+                                sh:minCount 1
+                            ]
+                        ] )
                 ] )
         ] ) .
 
@@ -2608,30 +2708,63 @@ shp:rule-R-MF-06-cdif_DatasetPart
         ] [
             sh:or ( [
                     sh:not [
-                        sh:property [
-                            sh:path schema:url ;
-                            sh:maxCount 0
-                        ]
-                    ]
-                ] [
-                    sh:property [
-                        sh:path schema:distribution ;
-                        sh:node [
-                            sh:or ( [
-                                    sh:not [
-                                        sh:property [
-                                            sh:path rdf:type ;
-                                            sh:hasValue schema:Collection
-                                        ]
-                                    ]
-                                ] [
+                        sh:and ( [
+                                sh:not [
                                     sh:property [
-                                        sh:path schema:contentUrl ;
+                                        sh:path ( [
+                                                sh:inversePath [
+                                                    sh:oneOrMorePath schema:hasPart
+                                                ]
+                                            ] [
+                                                sh:inversePath schema:distribution
+                                            ] ) ;
                                         sh:minCount 1
                                     ]
-                                ] )
-                        ]
+                                ]
+                            ] [
+                                sh:not [
+                                    sh:property [
+                                        sh:path [
+                                            sh:inversePath [
+                                                sh:oneOrMorePath schema:hasPart
+                                            ]
+                                        ] ;
+                                        sh:qualifiedValueShape [
+                                            sh:class schema:DataDownload
+                                        ] ;
+                                        sh:qualifiedMinCount 1
+                                    ]
+                                ]
+                            ] )
                     ]
+                ] [
+                    sh:or ( [
+                            sh:not [
+                                sh:property [
+                                    sh:path schema:url ;
+                                    sh:maxCount 0
+                                ]
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path schema:distribution ;
+                                sh:node [
+                                    sh:or ( [
+                                            sh:not [
+                                                sh:property [
+                                                    sh:path rdf:type ;
+                                                    sh:hasValue schema:Collection
+                                                ]
+                                            ]
+                                        ] [
+                                            sh:property [
+                                                sh:path schema:contentUrl ;
+                                                sh:minCount 1
+                                            ]
+                                        ] )
+                                ]
+                            ]
+                        ] )
                 ] )
         ] ) .
 
@@ -2649,12 +2782,107 @@ shp:rule-R-MF-14-cdif_DatasetPart
                 ]
             ]
         ] [
-            sh:property [
-                sh:path [
-                    sh:inversePath schema:hasPart
-                ] ;
-                sh:minCount 1
+            sh:or ( [
+                    sh:not [
+                        sh:and ( [
+                                sh:not [
+                                    sh:property [
+                                        sh:path ( [
+                                                sh:inversePath [
+                                                    sh:oneOrMorePath schema:hasPart
+                                                ]
+                                            ] [
+                                                sh:inversePath schema:distribution
+                                            ] ) ;
+                                        sh:minCount 1
+                                    ]
+                                ]
+                            ] [
+                                sh:not [
+                                    sh:property [
+                                        sh:path [
+                                            sh:inversePath [
+                                                sh:oneOrMorePath schema:hasPart
+                                            ]
+                                        ] ;
+                                        sh:qualifiedValueShape [
+                                            sh:class schema:DataDownload
+                                        ] ;
+                                        sh:qualifiedMinCount 1
+                                    ]
+                                ]
+                            ] )
+                    ]
+                ] [
+                    sh:property [
+                        sh:path [
+                            sh:inversePath schema:hasPart
+                        ] ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-17-cdif_DatasetPart
+    a sh:NodeShape ;
+    rdfs:label "R-MF-17 on cdif:DatasetPart" ;
+    sh:message "R-MF-17: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:hasPart ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Dataset
+                ]
             ]
+        ] [
+            sh:or ( [
+                    sh:not [
+                        sh:and ( [
+                                sh:not [
+                                    sh:property [
+                                        sh:path ( [
+                                                sh:inversePath [
+                                                    sh:oneOrMorePath schema:hasPart
+                                                ]
+                                            ] [
+                                                sh:inversePath schema:distribution
+                                            ] ) ;
+                                        sh:minCount 1
+                                    ]
+                                ]
+                            ] [
+                                sh:not [
+                                    sh:property [
+                                        sh:path [
+                                            sh:inversePath [
+                                                sh:oneOrMorePath schema:hasPart
+                                            ]
+                                        ] ;
+                                        sh:qualifiedValueShape [
+                                            sh:class schema:DataDownload
+                                        ] ;
+                                        sh:qualifiedMinCount 1
+                                    ]
+                                ]
+                            ] )
+                    ]
+                ] [
+                    sh:or ( [
+                            sh:not [
+                                sh:property [
+                                    sh:path schema:hasPart ;
+                                    sh:minCount 1
+                                ]
+                            ]
+                        ] [
+                            sh:property [
+                                sh:path rdf:type ;
+                                sh:hasValue schema:Collection
+                            ]
+                        ] )
+                ] )
         ] ) .
 
 shp:rule-R-MF-07-schema_CreativeWork
@@ -2686,6 +2914,26 @@ shp:rule-R-MF-07-schema_CreativeWork
                 ] )
         ] ) .
 
+shp:rule-R-MF-18-schema_CreativeWork
+    a sh:NodeShape ;
+    rdfs:label "R-MF-18 on schema:CreativeWork" ;
+    sh:message "R-MF-18: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:CreativeWork ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path schema:hasPart ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path rdf:type ;
+                sh:hasValue schema:Collection
+            ]
+        ] ) .
+
 shp:rule-R-MF-08-schema_ImageObject
     a sh:NodeShape ;
     rdfs:label "R-MF-08 on schema:ImageObject" ;
@@ -2713,6 +2961,26 @@ shp:rule-R-MF-08-schema_ImageObject
                         sh:minCount 1
                     ]
                 ] )
+        ] ) .
+
+shp:rule-R-MF-19-schema_ImageObject
+    a sh:NodeShape ;
+    rdfs:label "R-MF-19 on schema:ImageObject" ;
+    sh:message "R-MF-19: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:ImageObject ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path schema:hasPart ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path rdf:type ;
+                sh:hasValue schema:Collection
+            ]
         ] ) .
 
 shp:rule-R-MF-09-schema_VideoObject
@@ -2744,6 +3012,26 @@ shp:rule-R-MF-09-schema_VideoObject
                 ] )
         ] ) .
 
+shp:rule-R-MF-20-schema_VideoObject
+    a sh:NodeShape ;
+    rdfs:label "R-MF-20 on schema:VideoObject" ;
+    sh:message "R-MF-20: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:VideoObject ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path schema:hasPart ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path rdf:type ;
+                sh:hasValue schema:Collection
+            ]
+        ] ) .
+
 shp:rule-R-MF-10-schema_AudioObject
     a sh:NodeShape ;
     rdfs:label "R-MF-10 on schema:AudioObject" ;
@@ -2771,6 +3059,26 @@ shp:rule-R-MF-10-schema_AudioObject
                         sh:minCount 1
                     ]
                 ] )
+        ] ) .
+
+shp:rule-R-MF-21-schema_AudioObject
+    a sh:NodeShape ;
+    rdfs:label "R-MF-21 on schema:AudioObject" ;
+    sh:message "R-MF-21: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:AudioObject ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path schema:hasPart ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path rdf:type ;
+                sh:hasValue schema:Collection
+            ]
         ] ) .
 
 shp:rule-R-MF-11-schema_DigitalDocument
@@ -2802,6 +3110,26 @@ shp:rule-R-MF-11-schema_DigitalDocument
                 ] )
         ] ) .
 
+shp:rule-R-MF-22-schema_DigitalDocument
+    a sh:NodeShape ;
+    rdfs:label "R-MF-22 on schema:DigitalDocument" ;
+    sh:message "R-MF-22: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:DigitalDocument ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path schema:hasPart ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path rdf:type ;
+                sh:hasValue schema:Collection
+            ]
+        ] ) .
+
 shp:rule-R-MF-12-schema_SoftwareSourceCode
     a sh:NodeShape ;
     rdfs:label "R-MF-12 on schema:SoftwareSourceCode" ;
@@ -2831,6 +3159,26 @@ shp:rule-R-MF-12-schema_SoftwareSourceCode
                 ] )
         ] ) .
 
+shp:rule-R-MF-23-schema_SoftwareSourceCode
+    a sh:NodeShape ;
+    rdfs:label "R-MF-23 on schema:SoftwareSourceCode" ;
+    sh:message "R-MF-23: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:SoftwareSourceCode ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path schema:hasPart ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path rdf:type ;
+                sh:hasValue schema:Collection
+            ]
+        ] ) .
+
 shp:rule-R-MF-13-schema_Map
     a sh:NodeShape ;
     rdfs:label "R-MF-13 on schema:Map" ;
@@ -2858,6 +3206,26 @@ shp:rule-R-MF-13-schema_Map
                         sh:minCount 1
                     ]
                 ] )
+        ] ) .
+
+shp:rule-R-MF-24-schema_Map
+    a sh:NodeShape ;
+    rdfs:label "R-MF-24 on schema:Map" ;
+    sh:message "R-MF-24: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0." ;
+    sh:severity sh:Violation ;
+    sh:targetClass schema:Map ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path schema:hasPart ;
+                    sh:minCount 1
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path rdf:type ;
+                sh:hasValue schema:Collection
+            ]
         ] ) .
 
 shp:cdif_CatalogRecord-stub

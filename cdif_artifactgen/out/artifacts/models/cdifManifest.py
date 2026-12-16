@@ -14,6 +14,7 @@ Rules not evaluated on the JSON document (graph only, or needing the entry point
   R-MF-12 on schema:SoftwareSourceCode: inverse path or this (graph only)
   R-MF-13 on schema:Map: inverse path or this (graph only)
   R-MF-14 on cdif:DatasetPart: inverse path or this (graph only)
+  R-MF-15 on cdif:DatasetPart: scope (D90): narrows the SHACL targets of the class; nothing to check on the JSON node
 """
 from __future__ import annotations
 import warnings
@@ -162,6 +163,14 @@ class CdifDatasetPart(rt.CdifNode):
             rt.report('R-MF-06', 'violation', 'R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url).')
         return self
 
+    @model_validator(mode='after')
+    def _rule_R_MF_17(self):
+        """[violation] R-MF-17: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-17', 'violation', 'R-MF-17: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
+
 
 class SchemaAudioObject(rt.CdifNode):
     """Source definition: An audio file. [schema.org: https://schema.org/AudioObject]"""
@@ -184,6 +193,14 @@ class SchemaAudioObject(rt.CdifNode):
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
+    @model_validator(mode='after')
+    def _rule_R_MF_21(self):
+        """[violation] R-MF-21: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-21', 'violation', 'R-MF-21: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
+
 
 class SchemaCreativeWork(rt.CdifNode):
     """Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]"""
@@ -205,6 +222,14 @@ class SchemaCreativeWork(rt.CdifNode):
     dateModified: Optional[Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime]] = Field(None, alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+
+    @model_validator(mode='after')
+    def _rule_R_MF_18(self):
+        """[violation] R-MF-18: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-18', 'violation', 'R-MF-18: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
 
 
 class SchemaDataDownload(rt.CdifNode):
@@ -291,6 +316,14 @@ class SchemaDataset(rt.CdifNode):
         return self
 
     @model_validator(mode='after')
+    def _rule_R_MF_16(self):
+        """[violation] R-MF-16: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-16', 'violation', 'R-MF-16: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
+
+    @model_validator(mode='after')
     def _rule_recMFDatasetDistribution(self):
         """[warning] schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56)."""
         n = rt.raw(self)
@@ -320,6 +353,14 @@ class SchemaDigitalDocument(rt.CdifNode):
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
+    @model_validator(mode='after')
+    def _rule_R_MF_22(self):
+        """[violation] R-MF-22: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-22', 'violation', 'R-MF-22: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
+
 
 class SchemaImageObject(rt.CdifNode):
     """Source definition: An image file. [schema.org: https://schema.org/ImageObject]"""
@@ -342,6 +383,14 @@ class SchemaImageObject(rt.CdifNode):
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
+    @model_validator(mode='after')
+    def _rule_R_MF_19(self):
+        """[violation] R-MF-19: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-19', 'violation', 'R-MF-19: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
+
 
 class SchemaMap(rt.CdifNode):
     """Source definition: A map. [schema.org: https://schema.org/Map]"""
@@ -363,6 +412,14 @@ class SchemaMap(rt.CdifNode):
     dateModified: Optional[Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime]] = Field(None, alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+
+    @model_validator(mode='after')
+    def _rule_R_MF_24(self):
+        """[violation] R-MF-24: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-24', 'violation', 'R-MF-24: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
 
 
 class SchemaMediaObject(rt.CdifNode):
@@ -429,6 +486,14 @@ class SchemaSoftwareSourceCode(rt.CdifNode):
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
+    @model_validator(mode='after')
+    def _rule_R_MF_23(self):
+        """[violation] R-MF-23: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-23', 'violation', 'R-MF-23: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
+
 
 class SchemaVideoObject(rt.CdifNode):
     """Source definition: A video file. [schema.org: https://schema.org/VideoObject]"""
@@ -450,6 +515,14 @@ class SchemaVideoObject(rt.CdifNode):
     dateModified: Optional[Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime]] = Field(None, alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
+
+    @model_validator(mode='after')
+    def _rule_R_MF_20(self):
+        """[violation] R-MF-20: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0."""
+        n = rt.raw(self)
+        if not ((not (bool(rt.get(n, 'schema:hasPart')))) or (rt.type_contains(n, ('schema:Collection',)))):
+            rt.report('R-MF-20', 'violation', 'R-MF-20: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0.')
+        return self
 
 
 class SpdxChecksum(rt.CdifNode):
