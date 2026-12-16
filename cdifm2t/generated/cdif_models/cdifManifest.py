@@ -7,6 +7,7 @@ Validate a record with `validate_entry(record)`, which also checks the profiles 
 
 Graph-only rules, checked by SHACL only (RT-09):
 
+- ruleMF14 on DatasetPart: inverse path (profile=cdifManifest; appliesTo=cdif:DatasetPart; kind=consistency; severity=violation; then=(inverse of schema:hasPart) present)
 - ruleMF10 on AudioObject: inverse path (profile=cdifManifest; appliesTo=schema:AudioObject; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
 - ruleMF07 on CreativeWork: inverse path (profile=cdifManifest; appliesTo=schema:CreativeWork; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))
 - ruleMF11 on DigitalDocument: inverse path (profile=cdifManifest; appliesTo=schema:DigitalDocument; kind=conditional; severity=violation; if=(inverse of schema:hasPart) present; then=(schema:url present or schema:distribution present))

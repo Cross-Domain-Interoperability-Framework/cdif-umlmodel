@@ -352,8 +352,7 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
+    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#cdif_DescriptorValueEntry> a sh:NodeShape ;
     sh:name "DescriptorValueEntry" ;
@@ -533,7 +532,6 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:description "An audio file. [schema.org: https://schema.org/AudioObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:AudioObject ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -606,7 +604,6 @@ A contact point&#x2014;for example, a Customer Complaints department. [schema.or
     sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -698,7 +695,7 @@ A derivation is a transformation of an entity into another, an update of an enti
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_Dataset-target> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Dataset> ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Dataset> ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> a sh:NodeShape ;
     sh:name "DefinedTerm" ;
@@ -737,7 +734,6 @@ A word, name, acronym, phrase, etc. with a formal definition. Often used in the 
     sh:description "An electronic file or document. [schema.org: https://schema.org/DigitalDocument]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:DigitalDocument ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -790,7 +786,6 @@ The geographic shape of a place. A GeoShape can be described using several prope
     sh:description "An image file. [schema.org: https://schema.org/ImageObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:ImageObject ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -833,7 +828,6 @@ A Role that represents a Web link, e.g. as expressed via the 'url' property. Its
     sh:description "A map. [schema.org: https://schema.org/Map]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Map ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -990,7 +984,6 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:description "Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:SoftwareSourceCode ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -1044,7 +1037,6 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:description "A video file. [schema.org: https://schema.org/VideoObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:VideoObject ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -1309,19 +1301,19 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:targetClass schema:Dataset ;
     sh:severity sh:Warning ;
     sh:message "schema:creator is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:severity sh:Warning ; sh:message "schema:creator is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ; sh:path [ sh:alternativePath ( ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) schema:creator ) ] ; sh:minCount 1 ] ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Warning ; sh:message "schema:creator is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ; sh:path [ sh:alternativePath ( ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) schema:creator ) ] ; sh:minCount 1 ] ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#recCOREDatasetDescription> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:severity sh:Warning ;
     sh:message "schema:description is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:severity sh:Warning ; sh:message "schema:description is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ; sh:path schema:description ; sh:minCount 1 ] ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Warning ; sh:message "schema:description is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ; sh:path schema:description ; sh:minCount 1 ] ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#recCOREDatasetKeywords> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:severity sh:Warning ;
     sh:message "schema:keywords is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:severity sh:Warning ; sh:message "schema:keywords is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ; sh:path schema:keywords ; sh:minCount 1 ] ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Warning ; sh:message "schema:keywords is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56)." ; sh:path schema:keywords ; sh:minCount 1 ] ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#recCOREIdentifierPropertyID> a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """SELECT DISTINCT ?this WHERE { ?s ?p ?this . VALUES ?p { <http://schema.org/identifier> <http://schema.org/sameAs> } ?this a <http://schema.org/PropertyValue> . }""" ] ;
@@ -1339,13 +1331,13 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message "R-CORE-01: A dataset needs a landing page (url) or at least one distribution." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:or ( [ sh:property [ sh:path schema:url ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:distribution ; sh:minCount 1 ] ] ) ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:or ( [ sh:property [ sh:path schema:url ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:distribution ; sh:minCount 1 ] ] ) ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#ruleCORE02> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message "R-CORE-02: A dataset needs a licence or conditions of access." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:or ( [ sh:property [ sh:path schema:license ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:conditionsOfAccess ; sh:minCount 1 ] ] ) ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:or ( [ sh:property [ sh:path schema:license ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:conditionsOfAccess ; sh:minCount 1 ] ] ) ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#ruleCORE03> a sh:NodeShape ;
     sh:targetClass schema:Person ;
@@ -1381,13 +1373,13 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message "R-CORE-08: The catalog record declares conformance to CDIF Core." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:severity sh:Violation ; sh:message "R-CORE-08: The catalog record declares conformance to CDIF Core." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/core/2.0> ] ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Violation ; sh:message "R-CORE-08: The catalog record declares conformance to CDIF Core." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/core/2.0> ] ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#ruleCORE09> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message "R-CORE-09: schema:subjectOf sits only on the documented resource, never on a catalog record." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:severity sh:Violation ; sh:message "R-CORE-09: schema:subjectOf sits only on the documented resource, never on a catalog record." ; sh:path schema:subjectOf ; sh:node [ sh:or ( [ sh:not [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] ] [ sh:property [ sh:path schema:about ; sh:minCount 1 ] ] ) ] ] ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Violation ; sh:message "R-CORE-09: schema:subjectOf sits only on the documented resource, never on a catalog record." ; sh:path schema:subjectOf ; sh:node [ sh:or ( [ sh:not [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] ] [ sh:property [ sh:path schema:about ; sh:minCount 1 ] ] ) ] ] ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#ruleCORE10a> a sh:NodeShape ;
     sh:target [ a sh:SPARQLTarget ; sh:select """SELECT DISTINCT ?this WHERE { ?s ?p ?this . VALUES ?p { <http://schema.org/identifier> <http://schema.org/sameAs> } ?this a <http://schema.org/PropertyValue> . }""" ] ;
@@ -1399,7 +1391,7 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message """R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string.""" ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:severity sh:Violation ; sh:message """R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string.""" ; sh:path schema:additionalType ; sh:node [ sh:or ( [ sh:not [ sh:nodeKind sh:Literal ] ] [ sh:not [ sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$" ] ] ) ] ] ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Violation ; sh:message """R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {"@id": ...}, not as a string.""" ; sh:path schema:additionalType ; sh:node [ sh:or ( [ sh:not [ sh:nodeKind sh:Literal ] ] [ sh:not [ sh:pattern "^[A-Za-z][A-Za-z0-9+.-]*:\\S+$" ] ] ) ] ] ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#ruleCORE10d> a sh:NodeShape ;
     sh:targetClass schema:Organization ;
@@ -1429,7 +1421,7 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message "R-CORE-14: A bundle distribution without schema:contentUrl needs a dataset landing page (schema:url)." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:or ( [ sh:not [ sh:property [ sh:path schema:url ; sh:maxCount 0 ] ] ] [ sh:property [ sh:path schema:distribution ; sh:node [ sh:or ( [ sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue schema:Collection ] ] ] [ sh:property [ sh:path schema:contentUrl ; sh:minCount 1 ] ] ) ] ] ] ) ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:or ( [ sh:not [ sh:property [ sh:path schema:url ; sh:maxCount 0 ] ] ] [ sh:property [ sh:path schema:distribution ; sh:node [ sh:or ( [ sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue schema:Collection ] ] ] [ sh:property [ sh:path schema:contentUrl ; sh:minCount 1 ] ] ) ] ] ] ) ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#ruleCORE15> a sh:NodeShape ;
     sh:targetClass schema:DataDownload ;

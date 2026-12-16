@@ -1822,25 +1822,20 @@ Profile notes (cdifDataDescription): A Data Description record adds the followin
 shp:schema_Dataset-target
     a sh:NodeShape ;
     rdfs:label "schema:Dataset (target, D59 (1))" ;
-    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
+    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1), D89)." ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:or ( [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
-                ] [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
-                ] [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
-                ] )
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
+            ]
         ] [
             sh:node shp:schema_Dataset
         ] ) .
@@ -1852,25 +1847,16 @@ shp:rule-ruleDDConformance-schema_Dataset
     sh:severity sh:Violation ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:property [
@@ -1886,25 +1872,16 @@ shp:rule-R-DD-01-schema_Dataset
     sh:severity sh:Violation ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:or ( [
@@ -1928,33 +1905,10 @@ shp:rule-R-DD-05-schema_Dataset
     sh:message "R-DD-05: A qualified variable is one of the same dataset's variables." ;
     sh:severity sh:Warning ;
     sh:targetClass schema:Dataset ;
-    sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
-            ]
-        ] [
-            sh:sparql [
-                a sh:SPARQLConstraint ;
-                sh:select "SELECT $this ?value WHERE { $this <http://schema.org/variableMeasured>/<https://w3id.org/cdif/qualifies> ?value . FILTER NOT EXISTS { $this <http://schema.org/variableMeasured> ?value } }"
-            ]
-        ] ) .
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:select "SELECT $this ?value WHERE { $this <http://schema.org/variableMeasured>/<https://w3id.org/cdif/qualifies> ?value . FILTER NOT EXISTS { $this <http://schema.org/variableMeasured> ?value } FILTER NOT EXISTS { $this <http://schema.org/additionalType> <http://www.w3.org/ns/dcat#CatalogRecord> } FILTER NOT EXISTS { $this ^(<http://schema.org/hasPart>) ?ctx1 } }"
+    ] .
 
 shp:rule-R-DD-08-schema_Dataset
     a sh:NodeShape ;
@@ -1963,25 +1917,16 @@ shp:rule-R-DD-08-schema_Dataset
     sh:severity sh:Violation ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:property [
@@ -2010,25 +1955,16 @@ shp:rule-R-DD-09-schema_Dataset
     sh:targetClass schema:Dataset ;
     sh:deactivated true ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:or ( [
@@ -2065,25 +2001,16 @@ shp:rule-R-DD-10-schema_Dataset
     sh:severity sh:Violation ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:property [

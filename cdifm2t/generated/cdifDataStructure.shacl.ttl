@@ -31,7 +31,7 @@ Role given to a represented variable in the context of a data structure to quali
     sh:property [ sh:path cdif:isDefinedByRepresentedVariable ; sh:name "cdif:isDefinedByRepresentedVariable" ; sh:description "Data structure component is defined by zero to one represented variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent_isDefinedBy_RepresentedVariable]" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_RepresentedVariable> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_InstanceVariable> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path cdif:qualifies ; sh:name "cdif:qualifies" ; sh:description """Other components that this attribute qualifies.
 
-(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent_qualifies_DataStructureComponent]""" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_AttributeComponent> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_DimensionComponent> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_IdentifierComponent> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_MeasureComponent> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_VariableDescriptorComponent> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_VariableValueComponent> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
+(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent_qualifies_DataStructureComponent]""" ; sh:or ( [ sh:or ( [ sh:class cdi:AttributeComponent ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:class cdi:DimensionComponent ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:class cdi:IdentifierComponent ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:class cdi:MeasureComponent ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:class cdi:VariableDescriptorComponent ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:class cdi:VariableValueComponent ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path cdif:semantic ; sh:name "cdif:semantic" ; sh:description """Qualifies the purpose or use of the component via an external controlled vocabulary.
 
 Qualifies the purpose or use expressed as a paired external controlled vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataStructureComponent-semantic]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] .
@@ -481,8 +481,7 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
+    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry> a sh:NodeShape ;
     sh:name "DescriptorValueEntry" ;
@@ -650,7 +649,6 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:description "An audio file. [schema.org: https://schema.org/AudioObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:AudioObject ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -709,7 +707,6 @@ A contact point&#x2014;for example, a Customer Complaints department. [schema.or
     sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -764,7 +761,7 @@ A body of structured information describing some topic(s) of interest. [schema.o
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#schema_Dataset-target> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#schema_Dataset> ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#schema_Dataset> ] ) .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#schema_DefinedTerm> a sh:NodeShape ;
     sh:name "DefinedTerm" ;
@@ -795,7 +792,6 @@ A word, name, acronym, phrase, etc. with a formal definition. Often used in the 
     sh:description "An electronic file or document. [schema.org: https://schema.org/DigitalDocument]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:DigitalDocument ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -844,7 +840,6 @@ The geographic shape of a place. A GeoShape can be described using several prope
     sh:description "An image file. [schema.org: https://schema.org/ImageObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:ImageObject ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -882,7 +877,6 @@ A Role that represents a Web link, e.g. as expressed via the 'url' property. Its
     sh:description "A map. [schema.org: https://schema.org/Map]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Map ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -1009,7 +1003,6 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:description "Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:SoftwareSourceCode ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -1055,7 +1048,6 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:description "A video file. [schema.org: https://schema.org/VideoObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:VideoObject ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
@@ -1330,7 +1322,7 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message "R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:or ( [ sh:not [ sh:property [ sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_structure/2.0> ] ] ] [ sh:property [ sh:path schema:distribution ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:and ( [ sh:property [ sh:path rdf:type ; sh:hasValue schema:DataDownload ] ] [ sh:property [ sh:path cdif:isStructuredBy ; sh:minCount 1 ] ] ) ] ] ] ) ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:or ( [ sh:not [ sh:property [ sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_structure/2.0> ] ] ] [ sh:property [ sh:path schema:distribution ; sh:qualifiedMinCount 1 ; sh:qualifiedValueShape [ sh:and ( [ sh:property [ sh:path rdf:type ; sh:hasValue schema:DataDownload ] ] [ sh:property [ sh:path cdif:isStructuredBy ; sh:minCount 1 ] ] ) ] ] ] ) ] ) .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS02> a sh:NodeShape ;
     sh:targetClass cdi:DimensionalDataStructure ;
@@ -1449,7 +1441,7 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:targetClass schema:Dataset ;
     sh:severity sh:Violation ;
     sh:message "A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
-    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:severity sh:Violation ; sh:message "A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_structure/2.0> ] ] ) .
+    sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Violation ; sh:message "A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_structure/2.0> ] ] ) .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#rangeGeoCoordinatesLatitude> a sh:NodeShape ;
     sh:targetClass schema:GeoCoordinates ;

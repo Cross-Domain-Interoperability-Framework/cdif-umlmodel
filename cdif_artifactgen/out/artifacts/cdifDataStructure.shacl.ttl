@@ -36,37 +36,37 @@ Source definition: Role given to a represented variable in the context of a data
 Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent_qualifies_DataStructureComponent]""" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdi_AttributeComponent
+                        sh:class cdi:AttributeComponent
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:cdi_DimensionComponent
+                        sh:class cdi:DimensionComponent
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:cdi_IdentifierComponent
+                        sh:class cdi:IdentifierComponent
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:cdi_MeasureComponent
+                        sh:class cdi:MeasureComponent
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:cdi_VariableDescriptorComponent
+                        sh:class cdi:VariableDescriptorComponent
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:cdi_VariableValueComponent
+                        sh:class cdi:VariableValueComponent
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -1602,25 +1602,16 @@ shp:rule-ruleDSConformance-schema_Dataset
     sh:severity sh:Violation ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:property [
@@ -1636,25 +1627,16 @@ shp:rule-R-DS-01-schema_Dataset
     sh:severity sh:Violation ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:or ( [

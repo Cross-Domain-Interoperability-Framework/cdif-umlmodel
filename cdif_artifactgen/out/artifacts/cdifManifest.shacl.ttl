@@ -344,54 +344,64 @@ Source definition: A body of structured information describing some topic(s) of 
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] )
     ] .
+
+shp:cdif_DatasetPart-target
+    a sh:NodeShape ;
+    rdfs:label "cdif:DatasetPart (target, D89)" ;
+    sh:description "Applies the shape of cdif:DatasetPart to the nodes of its Type values reached through the properties typed by it: a recursive property checks only the type of its values (D89)." ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select "SELECT ?this WHERE { ?s <http://schema.org/hasPart> ?this . ?this a <http://schema.org/Dataset> . }"
+    ] ;
+    sh:node shp:cdif_DatasetPart .
 
 shp:schema_AudioObject
     a sh:NodeShape ;
@@ -409,49 +419,49 @@ shp:schema_AudioObject
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -625,49 +635,49 @@ shp:schema_CreativeWork
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -1057,25 +1067,20 @@ Profile note (cdifManifest): A bundle distribution is marked positively, by incl
 shp:schema_Dataset-target
     a sh:NodeShape ;
     rdfs:label "schema:Dataset (target, D59 (1))" ;
-    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1))." ;
+    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1), D89)." ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:or ( [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
-                ] [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
-                ] [
-                    sh:property [
-                        sh:path schema:additionalType ;
-                        sh:hasValue dcat:CatalogRecord
-                    ]
-                ] )
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
+            ]
         ] [
             sh:node shp:schema_Dataset
         ] ) .
@@ -1096,49 +1101,49 @@ shp:schema_DigitalDocument
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -1312,49 +1317,49 @@ shp:schema_ImageObject
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -1528,49 +1533,49 @@ shp:schema_Map
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -1871,49 +1876,49 @@ shp:schema_SoftwareSourceCode
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -2087,49 +2092,49 @@ shp:schema_VideoObject
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:cdif_DatasetPart
+                        sh:class schema:Dataset
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork
+                        sh:class schema:CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject
+                        sh:class schema:ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject
+                        sh:class schema:VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject
+                        sh:class schema:AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument
+                        sh:class schema:DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode
+                        sh:class schema:SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map
+                        sh:class schema:Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -2342,25 +2347,16 @@ shp:rule-ruleMFConformance-schema_Dataset
     sh:severity sh:Violation ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:property [
@@ -2376,25 +2372,16 @@ shp:rule-recMFDatasetDistribution-schema_Dataset
     sh:severity sh:Warning ;
     sh:targetClass schema:Dataset ;
     sh:or ( [
-            sh:not [
-                sh:not [
-                    sh:or ( [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] [
-                            sh:property [
-                                sh:path schema:additionalType ;
-                                sh:hasValue dcat:CatalogRecord
-                            ]
-                        ] )
-                ]
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
             ]
         ] [
             sh:property [
@@ -2646,6 +2633,28 @@ shp:rule-R-MF-06-cdif_DatasetPart
                         ]
                     ]
                 ] )
+        ] ) .
+
+shp:rule-R-MF-14-cdif_DatasetPart
+    a sh:NodeShape ;
+    rdfs:label "R-MF-14 on cdif:DatasetPart" ;
+    sh:message "R-MF-14: A dataset part is the value of a schema:hasPart, not a documented dataset." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:hasPart ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Dataset
+                ]
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
+            ]
         ] ) .
 
 shp:rule-R-MF-07-schema_CreativeWork

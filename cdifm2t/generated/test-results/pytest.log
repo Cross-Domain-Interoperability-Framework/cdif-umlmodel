@@ -3,7 +3,7 @@ platform win32 -- Python 3.12.2, pytest-8.3.4, pluggy-1.5.0
 rootdir: C:\GithubC\CDIF\cdif-umlmodel\cdifm2t
 configfile: pyproject.toml
 testpaths: tests
-collected 433 items
+collected 436 items
 
 tests\test_artifacts.py ................................................ [ 11%]
 ....................                                                     [ 15%]
@@ -13,16 +13,34 @@ tests\test_entry_points.py .........................                     [ 22%]
 tests\test_independence.py ..                                            [ 22%]
 tests\test_profiles.py ...............                                   [ 26%]
 tests\test_pydantic.py .............................................     [ 36%]
-tests\test_reader.py ......                                              [ 38%]
-tests\test_reports.py .......                                            [ 39%]
+tests\test_reader.py ......                                              [ 37%]
+tests\test_recursive_parts.py ...                                        [ 38%]
+tests\test_reports.py .......                                            [ 40%]
 tests\test_resolve.py ........................                           [ 45%]
 tests\test_rule_fixtures.py ............................................ [ 55%]
 ........................................................................ [ 72%]
 ........................................................................ [ 88%]
 ..................................                                       [ 96%]
-tests\test_rule_grammar.py ..                                            [ 96%]
+tests\test_rule_grammar.py ..                                            [ 97%]
 tests\test_rules.py ........                                             [ 98%]
 tests\test_text.py .....                                                 [100%]
 
+============================== warnings summary ===============================
+tests/test_artifacts.py: 24 warnings
+tests/test_entry_points.py: 3 warnings
+tests/test_recursive_parts.py: 5 warnings
+tests/test_rule_fixtures.py: 74 warnings
+  C:\Users\smrTu\AppData\Roaming\Python\Python312\site-packages\rdflib\plugins\parsers\jsonld.py:159: DeprecationWarning: ConjunctiveGraph is deprecated, use Dataset instead.
+    conj_sink = ConjunctiveGraph(store=sink.store, identifier=sink.identifier)
+
+tests/test_pydantic.py::test_records[X-unknown-nested]
+  C:\GithubC\CDIF\cdif-umlmodel\cdifm2t\tests\test_pydantic.py:69: CdifUnselectedWarning: /schema:variableMeasured/0/cdif:colour: property not selected by any CDIF profile on cdif.VariableMeasured (review: a typo or an extension; D88)
+    obj = cm.validate_entry(r['document'], ep)
+
+tests/test_pydantic.py::test_records[X-unknown-root]
+  C:\GithubC\CDIF\cdif-umlmodel\cdifm2t\tests\test_pydantic.py:69: CdifUnselectedWarning: /schema:colour: property not selected by any CDIF profile on schema.Dataset (review: a typo or an extension; D88)
+    obj = cm.validate_entry(r['document'], ep)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 - generated xml file: C:\GithubC\CDIF\cdif-umlmodel\cdifm2t\generated\test-results\pytest-junit.xml -
-======================= 433 passed in 311.20s (0:05:11) =======================
+================ 436 passed, 108 warnings in 303.03s (0:05:03) ================

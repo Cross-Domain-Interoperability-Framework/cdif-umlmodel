@@ -13,6 +13,7 @@ Rules not evaluated on the JSON document (graph only, or needing the entry point
   R-MF-11 on schema:DigitalDocument: inverse path or this (graph only)
   R-MF-12 on schema:SoftwareSourceCode: inverse path or this (graph only)
   R-MF-13 on schema:Map: inverse path or this (graph only)
+  R-MF-14 on cdif:DatasetPart: inverse path or this (graph only)
 """
 from __future__ import annotations
 import warnings
