@@ -1831,40 +1831,6 @@
           ]
         },
         {
-          "anyOf": [
-            {
-              "properties": {
-                "schema:license": {
-                  "if": {
-                    "type": "array"
-                  },
-                  "then": {
-                    "minItems": 1
-                  }
-                }
-              },
-              "required": [
-                "schema:license"
-              ]
-            },
-            {
-              "properties": {
-                "schema:conditionsOfAccess": {
-                  "if": {
-                    "type": "array"
-                  },
-                  "then": {
-                    "minItems": 1
-                  }
-                }
-              },
-              "required": [
-                "schema:conditionsOfAccess"
-              ]
-            }
-          ]
-        },
-        {
           "properties": {
             "schema:subjectOf": {
               "else": {
@@ -1963,7 +1929,7 @@
           ]
         }
       ],
-      "description": "The root object representing the concept scheme.\n\nA set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]\n\nruleCS05 (violation): R-CS-05: At most one prefLabel per language on the concept scheme. (checked in SHACL only)",
+      "description": "The root object representing the concept scheme.\n\nA set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]\n\nrecCSConceptSchemeDateModified (warning): schema:dateModified is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).\nrecCSConceptSchemeIdentifier (warning): schema:identifier is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).\nrecCSConceptSchemeName (warning): schema:name is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).\nrecCSConceptSchemeSubjectOf (warning): schema:subjectOf is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).\nrecCSConceptSchemeUrl (warning): schema:url is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).\nruleCS01 (warning): R-CS-01: A concept scheme should have a licence or conditions of access.\nruleCS05 (violation): R-CS-05: At most one prefLabel per language on the concept scheme. (checked in SHACL only)",
       "properties": {
         "@context": {},
         "@id": {
@@ -2134,13 +2100,18 @@
           ],
           "description": "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]"
         },
+        "schema:name": {
+          "description": "The name of the item. [schema.org: https://schema.org/name]",
+          "minLength": 1,
+          "type": "string"
+        },
         "schema:subjectOf": {
           "allOf": [
             {
               "$ref": "#/$defs/cdif.CatalogRecord"
             }
           ],
-          "description": "Narrowed in cdifConceptScheme: [1..1] CatalogRecord (Universe: [0..1] CatalogRecord)."
+          "description": "A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]"
         },
         "schema:url": {
           "description": "URL of the item. [schema.org: https://schema.org/url]",
@@ -2325,10 +2296,7 @@
         "@type",
         "skos:prefLabel",
         "skos:hasTopConcept",
-        "schema:identifier",
-        "schema:dateModified",
-        "skos:definition",
-        "schema:subjectOf"
+        "skos:definition"
       ],
       "title": "ConceptScheme",
       "type": "object"

@@ -111,7 +111,7 @@ class AttributeComponent(DataStructureComponent):
 class CategoryStatistics(rt.Node):
     """cdi:CategoryStatistics (Type values: cdi:CategoryStatistics)
 
-    Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+    Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
 
     Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]
     """
@@ -119,10 +119,9 @@ class CategoryStatistics(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:CategoryStatistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     type_of_statistic: _V5 | None = Field(default=None, alias='cdif:typeOfStatistic', description='Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference\n\nType of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]')
-    statistic: Statistic = Field(alias='cdif:statistic', description='Narrowed in cdifDataDescription: [1..1] Statistic (Universe: [0..1] Statistic).')
+    statistic: Annotated[list[Statistic], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:statistic', description='Narrowed in cdifDataDescription: [1..*] Statistic (Universe: [0..*] Statistic).')
     has_weight: rt.IdRef | None = Field(default=None, alias='cdif:hasWeight', description='The InstanceVariable whose values were used as weights (an @id-reference).\n\n(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]')
     applies_to: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:appliesTo', description='CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable.')
-    has_category_statistics: Annotated[list[CategoryStatistics], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:hasCategoryStatistics', description='value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle.')
     for_: _V5 = Field(alias='cdif:for', description='The Category this CategoryStatistics is for (inline CDIF Concept or an object reference).\n\n(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics_for_Category]')
 
 class ComponentPosition(rt.Node):
@@ -438,7 +437,6 @@ class Statistics(rt.Node):
     statistic: Annotated[list[Statistic], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:statistic', description='Narrowed in cdifDataDescription: [1..*] Statistic (Universe: [0..*] Statistic).')
     has_weight: rt.IdRef | None = Field(default=None, alias='cdif:hasWeight', description='The InstanceVariable whose values were used as weights (an @id-reference).\n\n(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]')
     applies_to: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:appliesTo', description='CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable.')
-    has_category_statistics: Annotated[list[CategoryStatistics], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:hasCategoryStatistics', description='value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle.')
 
 class StatisticsCollection(rt.Node):
     """cdi:StatisticsCollection (Type values: cdi:StatisticsCollection)
@@ -450,7 +448,7 @@ class StatisticsCollection(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:StatisticsCollection', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    has_statistics: Annotated[list[_V21], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:hasStatistics', description='Array of Statistic value objects carried by this collection (inline or @id-ref).')
+    has_statistics: Annotated[list[_V21], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:hasStatistics', description='Statistics and CategoryStatistics nodes carried by this collection, each inline or an @id reference (mBB #203).')
     has_weight: rt.IdRef | None = Field(default=None, alias='cdif:hasWeight', description='The InstanceVariable whose values were used as weights (an @id-reference).\n\n(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection_hasWeight_InstanceVariable]')
     indexed_by: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:indexedBy', description='CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) the contained Statistics index— the collection-level coordinate space. Array of object references.')
 
@@ -728,6 +726,8 @@ class LinkEntryPoint(rt.Node):
     """cdif:LinkEntryPoint (Type values: schema:EntryPoint)
 
     Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
+
+    A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
 
     An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]
     """
@@ -1610,7 +1610,7 @@ _V17 = Annotated[Annotated[ForeignKey, Tag('ForeignKey')] | Annotated[rt.IdRef, 
 _V18 = Annotated[Annotated[DimensionGroup, Tag('DimensionGroup')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionGroup', 'node', ('cdi:DimensionGroup', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup')), ('IdRef', 'idref', ()))))]
 _V19 = Annotated[Annotated[EnumerationDomain, Tag('EnumerationDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('EnumerationDomain', 'node', ('cdif:EnumerationDomain', 'https://w3id.org/cdif/EnumerationDomain')), ('IdRef', 'idref', ()))))]
 _V20 = Annotated[Annotated[ValueAndConceptDescription, Tag('ValueAndConceptDescription')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ValueAndConceptDescription', 'node', ('cdi:ValueAndConceptDescription', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription')), ('IdRef', 'idref', ()))))]
-_V21 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Statistics', 'node', ('cdi:Statistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics')), ('IdRef', 'idref', ()))))]
+_V21 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[CategoryStatistics, Tag('CategoryStatistics')], Discriminator(rt.pick((('Statistics', 'node', ('cdi:Statistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics')), ('IdRef', 'idref', ()), ('CategoryStatistics', 'node', ('cdi:CategoryStatistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics')))))]
 _V22 = Annotated[Annotated[DescriptorVariable, Tag('DescriptorVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DescriptorVariable', 'node', ('cdi:DescriptorVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable')), ('IdRef', 'idref', ()))))]
 _V23 = Annotated[Annotated[VariableValueComponent, Tag('VariableValueComponent')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('VariableValueComponent', 'node', ('cdi:VariableValueComponent', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent')), ('IdRef', 'idref', ()))))]
 _V24 = Annotated[Annotated[Person, Tag('Person')] | Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
@@ -1732,7 +1732,6 @@ CLOSED: rt.Closed = {
             'cdif:statistic': (('cdi.Statistic',), False, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
-            'cdif:hasCategoryStatistics': (('cdi.CategoryStatistics',), True, False),
             'cdif:for': (('schema.DefinedTerm', 'skos.Concept'), True, True),
         },
     ),
@@ -1934,7 +1933,6 @@ CLOSED: rt.Closed = {
             'cdif:statistic': (('cdi.Statistic',), False, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
-            'cdif:hasCategoryStatistics': (('cdi.CategoryStatistics',), True, False),
         },
     ),
     'cdi.StatisticsCollection': (
@@ -1942,7 +1940,7 @@ CLOSED: rt.Closed = {
         True,
         True,
         {
-            'cdif:hasStatistics': (('cdi.Statistics',), True, False),
+            'cdif:hasStatistics': (('cdi.Statistics', 'cdi.CategoryStatistics'), True, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:indexedBy': (('cdi.InstanceVariable',), True, False),
         },
@@ -2752,6 +2750,7 @@ CLOSED: rt.Closed = {
             'schema:subjectOf': (('cdif.CatalogRecord',), True, False),
             'schema:version': ((), False, True),
             'skos:notation': ((), False, True),
+            'schema:name': ((), False, True),
         },
     ),
     'spdx.Checksum': (

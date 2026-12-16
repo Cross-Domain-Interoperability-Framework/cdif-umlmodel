@@ -999,7 +999,7 @@
     "cdif.LinkEntryPoint": {
       "$comment": "class cdif:LinkEntryPoint (Classes row 46)",
       "type": "object",
-      "description": "Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.\n\nSource definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]",
+      "description": "Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.\n\nA link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).\n\nSource definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]\n\nRules (D84 (3)):\n- R-CORE-16: A link target needs a url or a name. [violation, enforced]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -1048,8 +1048,88 @@
         }
       },
       "required": [
-        "@type",
-        "schema:url"
+        "@type"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:url"
+              ],
+              "properties": {
+                "schema:url": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:name"
+              ],
+              "properties": {
+                "schema:name": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-CORE-16: A link target needs a url or a name. [violation]"
+        }
       ]
     },
     "prov.Activity": {

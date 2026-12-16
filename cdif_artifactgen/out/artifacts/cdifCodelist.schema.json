@@ -614,7 +614,7 @@
     "skos.ConceptScheme": {
       "$comment": "class skos:ConceptScheme (Classes row 73)",
       "type": "object",
-      "description": "The root object representing the concept scheme.\n\nSource definition: A set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]\n\nProfile notes (cdifCodelist): The root object representing the codelist or classification scheme.\n\nRules (D84 (3)):\n- A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- R-CL-01: A codelist needs a licence or conditions of access (schema anyOf required license | conditionsOfAccess). [violation, enforced]\n- R-CL-04: At most one prefLabel per language on the codelist. [violation, not checked by JSON Schema: unique per language (no JSON Schema form)]",
+      "description": "The root object representing the concept scheme.\n\nSource definition: A set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]\n\nProfile notes (cdifCodelist): The root object representing the codelist or classification scheme.\n\nRules (D84 (3)):\n- A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- R-CL-01: A codelist should have a licence or conditions of access. [warning, not checked by JSON Schema: warning]\n- R-CL-04: At most one prefLabel per language on the codelist. [violation, not checked by JSON Schema: unique per language (no JSON Schema form)]\n- schema:identifier is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:dateModified is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:url is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:subjectOf is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:name is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -954,16 +954,18 @@
         "schema:subjectOf": {
           "description": "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]",
           "$ref": "#/$defs/cdif.CatalogRecord"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
         }
       },
       "required": [
         "@type",
         "@id",
         "skos:prefLabel",
-        "skos:hasTopConcept",
-        "schema:identifier",
-        "schema:dateModified",
-        "schema:subjectOf"
+        "skos:hasTopConcept"
       ],
       "allOf": [
         {
@@ -1280,85 +1282,6 @@
             "schema:subjectOf"
           ],
           "description": "A record of cdifCodelist declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation]"
-        },
-        {
-          "anyOf": [
-            {
-              "required": [
-                "schema:license"
-              ],
-              "properties": {
-                "schema:license": {
-                  "not": {
-                    "anyOf": [
-                      {
-                        "type": "null"
-                      },
-                      {
-                        "type": "array",
-                        "maxItems": 0
-                      },
-                      {
-                        "allOf": [
-                          {
-                            "type": "object",
-                            "required": [
-                              "@list"
-                            ]
-                          },
-                          {
-                            "properties": {
-                              "@list": {
-                                "maxItems": 0
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-              }
-            },
-            {
-              "required": [
-                "schema:conditionsOfAccess"
-              ],
-              "properties": {
-                "schema:conditionsOfAccess": {
-                  "not": {
-                    "anyOf": [
-                      {
-                        "type": "null"
-                      },
-                      {
-                        "type": "array",
-                        "maxItems": 0
-                      },
-                      {
-                        "allOf": [
-                          {
-                            "type": "object",
-                            "required": [
-                              "@list"
-                            ]
-                          },
-                          {
-                            "properties": {
-                              "@list": {
-                                "maxItems": 0
-                              }
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                }
-              }
-            }
-          ],
-          "description": "R-CL-01: A codelist needs a licence or conditions of access (schema anyOf required license | conditionsOfAccess). [violation]"
         }
       ]
     },

@@ -19,7 +19,7 @@
 shp:cdi_CategoryStatistics
     a sh:NodeShape ;
     rdfs:label "cdi:CategoryStatistics" ;
-    sh:description """Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+    sh:description """Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
 
 Source definition: Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]""" ;
     sh:targetClass cdi:CategoryStatistics ;
@@ -70,14 +70,6 @@ Source definition: Type of summary statistics (e.g. count, mean, mode, median, e
             ] )
     ] ,
         [
-        sh:path cdif:statistic ;
-        sh:name "cdif:statistic" ;
-        sh:description "Per-category Statistic value objects, embedded (D60 (3))." ;
-        sh:minCount 1 ;
-        sh:maxCount 1 ;
-        sh:node shp:cdi_Statistic
-    ] ,
-        [
         sh:path cdif:hasWeight ;
         sh:name "cdif:hasWeight" ;
         sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
@@ -87,16 +79,19 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
         sh:nodeKind sh:IRI
     ] ,
         [
+        sh:path cdif:statistic ;
+        sh:name "cdif:statistic" ;
+        sh:description """The Statistic value objects of a Statistics or CategoryStatistics bundle, embedded (D60 (3)); one or more, a plain array (mBB #203).
+
+Source definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]""" ;
+        sh:minCount 1 ;
+        sh:node shp:cdi_Statistic
+    ] ,
+        [
         sh:path cdif:appliesTo ;
         sh:name "cdif:appliesTo" ;
         sh:description "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable." ;
         sh:nodeKind sh:IRI
-    ] ,
-        [
-        sh:path cdif:hasCategoryStatistics ;
-        sh:name "cdif:hasCategoryStatistics" ;
-        sh:description "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle." ;
-        sh:node shp:cdi_CategoryStatistics
     ] .
 
 shp:cdi_ComponentPosition
@@ -684,7 +679,7 @@ Source definition: Type of summary statistics (e.g. count, mean, mode, median, e
         [
         sh:path cdif:statistic ;
         sh:name "cdif:statistic" ;
-        sh:description """Per-category Statistic value objects, embedded (D60 (3)).
+        sh:description """The Statistic value objects of a Statistics or CategoryStatistics bundle, embedded (D60 (3)); one or more, a plain array (mBB #203).
 
 Source definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]""" ;
         sh:minCount 1 ;
@@ -704,12 +699,6 @@ Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped 
         sh:name "cdif:appliesTo" ;
         sh:description "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable." ;
         sh:nodeKind sh:IRI
-    ] ,
-        [
-        sh:path cdif:hasCategoryStatistics ;
-        sh:name "cdif:hasCategoryStatistics" ;
-        sh:description "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle." ;
-        sh:node shp:cdi_CategoryStatistics
     ] .
 
 shp:cdi_StatisticsCollection
@@ -727,12 +716,20 @@ Source definition: Collection of summary and category statistics for an instance
         [
         sh:path cdif:hasStatistics ;
         sh:name "cdif:hasStatistics" ;
-        sh:description "Array of Statistic value objects carried by this collection (inline or @id-ref)." ;
+        sh:description "Statistics and CategoryStatistics nodes carried by this collection, each inline or an @id reference (mBB #203)." ;
         sh:minCount 1 ;
         sh:or ( [
-                sh:node shp:cdi_Statistics
+                sh:or ( [
+                        sh:node shp:cdi_Statistics
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
             ] [
-                sh:nodeKind sh:IRI
+                sh:or ( [
+                        sh:node shp:cdi_CategoryStatistics
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
             ] )
     ] ,
         [

@@ -4229,6 +4229,70 @@
             }
           ]
         },
+        "schema:name": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "not": {
+                    "type": [
+                      "object",
+                      "array"
+                    ]
+                  }
+                },
+                {
+                  "$ref": "#/$defs/typedLiteral"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "not": {
+                      "type": [
+                        "object",
+                        "array"
+                      ]
+                    }
+                  },
+                  {
+                    "$ref": "#/$defs/typedLiteral"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "type": [
+                            "object",
+                            "array"
+                          ]
+                        }
+                      },
+                      {
+                        "$ref": "#/$defs/typedLiteral"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
         "schema:subjectOf": {
           "anyOf": [
             {

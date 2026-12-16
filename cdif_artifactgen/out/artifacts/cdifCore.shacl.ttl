@@ -355,6 +355,8 @@ shp:cdif_LinkEntryPoint
     rdfs:label "cdif:LinkEntryPoint" ;
     sh:description """Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
 
+A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
+
 Source definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
@@ -380,7 +382,6 @@ Source definition: An entry point, within some Web-based protocol. [schema.org: 
         sh:path schema:url ;
         sh:name "schema:url" ;
         sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:datatype xsd:anyURI
@@ -2694,6 +2695,33 @@ shp:rule-R-CORE-15-schema_DataDownload
                 sh:path schema:contentUrl ;
                 sh:minCount 1
             ]
+        ] ) .
+
+shp:rule-R-CORE-16-cdif_LinkEntryPoint
+    a sh:NodeShape ;
+    rdfs:label "R-CORE-16 on cdif:LinkEntryPoint" ;
+    sh:message "R-CORE-16: A link target needs a url or a name." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:target ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:EntryPoint
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:name ;
+                        sh:minCount 1
+                    ]
+                ] )
         ] ) .
 
 shp:rule-recCOREActivityUsed-prov_Activity

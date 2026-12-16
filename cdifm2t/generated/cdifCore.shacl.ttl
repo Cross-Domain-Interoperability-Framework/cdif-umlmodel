@@ -35,7 +35,7 @@ Role given to a represented variable in the context of a data structure to quali
 
 <https://w3id.org/cdif/core/2.0/shapes#cdi_CategoryStatistics> a sh:NodeShape ;
     sh:name "CategoryStatistics" ;
-    sh:description """Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+    sh:description """Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
 
 Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
@@ -395,12 +395,14 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:name "LinkEntryPoint" ;
     sh:description """Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
 
+A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
+
 An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:EntryPoint ] ;
     sh:property [ sh:path schema:encodingFormat ; sh:name "schema:encodingFormat" ; sh:description "Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
-    sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] .
+    sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#cdif_LocatorMapping> a sh:NodeShape ;
     sh:name "LocatorMapping" ;
@@ -1331,6 +1333,12 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:severity sh:Violation ;
     sh:message "R-CORE-15: A download that is not a collection, and not the result of an action, gives its schema:contentUrl." ;
     sh:or ( [ sh:not [ sh:and ( [ sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue schema:Collection ] ] ] [ sh:property [ sh:path [ sh:inversePath schema:result ] ; sh:maxCount 0 ] ] ) ] ] [ sh:property [ sh:path schema:contentUrl ; sh:minCount 1 ] ] ) .
+
+<https://w3id.org/cdif/core/2.0/shapes#ruleCORE16> a sh:NodeShape ;
+    sh:target [ a sh:SPARQLTarget ; sh:select """SELECT DISTINCT ?this WHERE { ?s ?p ?this . VALUES ?p { <http://schema.org/target> } ?this a <http://schema.org/EntryPoint> . }""" ] ;
+    sh:severity sh:Violation ;
+    sh:message "R-CORE-16: A link target needs a url or a name." ;
+    sh:or ( [ sh:property [ sh:path schema:url ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:name ; sh:minCount 1 ] ] ) .
 
 <https://w3id.org/cdif/core/2.0/shapes#rangeGeoCoordinatesLatitude> a sh:NodeShape ;
     sh:targetClass schema:GeoCoordinates ;

@@ -293,7 +293,6 @@ Source definition: Relates, by convention, a concept scheme to a concept which i
         sh:description """Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]
 
 Profile note (cdifConceptScheme): Primary identifier for the concept scheme. CDIF core metadata property; takes precedence over dcterms:identifier.""" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:cdif_Identifier-stub
@@ -308,7 +307,6 @@ Profile note (cdifConceptScheme): Primary identifier for the concept scheme. CDI
         sh:description """Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]
 
 Profile note (cdifConceptScheme): Date when the concept scheme was last modified. Takes precedence over dcterms:modified.""" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:or ( [
@@ -460,7 +458,6 @@ Source definition: A general note, for any purpose. [SKOS 2009: http://www.w3.or
         sh:path schema:subjectOf ;
         sh:name "schema:subjectOf" ;
         sh:description "Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]" ;
-        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:node shp:cdif_CatalogRecord-stub
     ] ,
@@ -490,6 +487,14 @@ Source definition: A general note, for any purpose. [SKOS 2009: http://www.w3.or
 Source definition: A notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme. [SKOS 2009: http://www.w3.org/2004/02/skos/core#notation]""" ;
         sh:datatype xsd:string ;
         sh:minLength 1
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
     ] .
 
 shp:rule-ruleCSConformance-skos_ConceptScheme
@@ -508,8 +513,8 @@ shp:rule-ruleCSConformance-skos_ConceptScheme
 shp:rule-R-CS-01-skos_ConceptScheme
     a sh:NodeShape ;
     rdfs:label "R-CS-01 on skos:ConceptScheme" ;
-    sh:message "R-CS-01: A concept scheme needs a licence or conditions of access." ;
-    sh:severity sh:Violation ;
+    sh:message "R-CS-01: A concept scheme should have a licence or conditions of access." ;
+    sh:severity sh:Warning ;
     sh:targetClass skos:ConceptScheme ;
     sh:or ( [
             sh:property [
@@ -533,6 +538,71 @@ shp:rule-R-CS-05-skos_ConceptScheme
             sh:property [
                 sh:path skos:prefLabel ;
                 sh:uniqueLang true
+            ]
+        ] ) .
+
+shp:rule-recCSConceptSchemeIdentifier-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "recCSConceptSchemeIdentifier on skos:ConceptScheme" ;
+    sh:message "schema:identifier is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:identifier ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recCSConceptSchemeDateModified-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "recCSConceptSchemeDateModified on skos:ConceptScheme" ;
+    sh:message "schema:dateModified is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:dateModified ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recCSConceptSchemeUrl-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "recCSConceptSchemeUrl on skos:ConceptScheme" ;
+    sh:message "schema:url is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:url ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recCSConceptSchemeSubjectOf-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "recCSConceptSchemeSubjectOf on skos:ConceptScheme" ;
+    sh:message "schema:subjectOf is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:subjectOf ;
+                sh:minCount 1
+            ]
+        ] ) .
+
+shp:rule-recCSConceptSchemeName-skos_ConceptScheme
+    a sh:NodeShape ;
+    rdfs:label "recCSConceptSchemeName on skos:ConceptScheme" ;
+    sh:message "schema:name is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56)." ;
+    sh:severity sh:Warning ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:and ( [
+            sh:property [
+                sh:path schema:name ;
+                sh:minCount 1
             ]
         ] ) .
 

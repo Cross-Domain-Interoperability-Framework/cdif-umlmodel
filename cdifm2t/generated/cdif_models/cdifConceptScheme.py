@@ -224,8 +224,8 @@ class ConceptScheme(rt.Node):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
     pref_label: _V8 | Annotated[list[_V8], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:prefLabel', description='Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nThe preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]')
     has_top_concept: Concept | Annotated[list[Concept], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:hasTopConcept', description='Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.\n\nRelates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]')
-    identifier: _V10 = Field(alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
-    date_modified: gYear | gYearMonth | date | dateTime = Field(alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
+    identifier: _V10 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    date_modified: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     license: _V11 | Annotated[list[_V11], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: _V11 | Annotated[list[_V11], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
     url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
@@ -233,13 +233,44 @@ class ConceptScheme(rt.Node):
     definition: _V8 | Annotated[list[_V8], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:definition', description='Narrowed in cdifConceptScheme: [1..*] LangStringOrString (Universe: [0..*] LangStringOrString).')
     alt_label: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:altLabel', description='Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')
     note: _V8 | Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:note', description='General note.\n\nA general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]')
-    subject_of: CatalogRecord = Field(alias='schema:subjectOf', description='Narrowed in cdifConceptScheme: [1..1] CatalogRecord (Universe: [0..1] CatalogRecord).')
+    subject_of: CatalogRecord | None = Field(default=None, alias='schema:subjectOf', description='A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
     version: rt.Str | decimal | None = Field(default=None, alias='schema:version', description='The version of the CreativeWork embodied by a specified resource. [schema.org: https://schema.org/version]')
     notation: rt.Str | Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:notation', description='Classification codes. Should be unique within the scheme.\n\nA notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme. [SKOS 2009: http://www.w3.org/2004/02/skos/core#notation]')
+    name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
+
+    @model_validator(mode='after')
+    def _rec_cs_concept_scheme_date_modified(self, info: ValidationInfo) -> Self:
+        """recCSConceptSchemeDateModified (warning): profile=cdifConceptScheme; appliesTo=skos:ConceptScheme; kind=consistency; severity=warning; then=schema:dateModified present"""
+        rt.check(self, info, RULES['recCSConceptSchemeDateModified@ConceptScheme'])
+        return self
+
+    @model_validator(mode='after')
+    def _rec_cs_concept_scheme_identifier(self, info: ValidationInfo) -> Self:
+        """recCSConceptSchemeIdentifier (warning): profile=cdifConceptScheme; appliesTo=skos:ConceptScheme; kind=consistency; severity=warning; then=schema:identifier present"""
+        rt.check(self, info, RULES['recCSConceptSchemeIdentifier@ConceptScheme'])
+        return self
+
+    @model_validator(mode='after')
+    def _rec_cs_concept_scheme_name(self, info: ValidationInfo) -> Self:
+        """recCSConceptSchemeName (warning): profile=cdifConceptScheme; appliesTo=skos:ConceptScheme; kind=consistency; severity=warning; then=schema:name present"""
+        rt.check(self, info, RULES['recCSConceptSchemeName@ConceptScheme'])
+        return self
+
+    @model_validator(mode='after')
+    def _rec_cs_concept_scheme_subject_of(self, info: ValidationInfo) -> Self:
+        """recCSConceptSchemeSubjectOf (warning): profile=cdifConceptScheme; appliesTo=skos:ConceptScheme; kind=consistency; severity=warning; then=schema:subjectOf present"""
+        rt.check(self, info, RULES['recCSConceptSchemeSubjectOf@ConceptScheme'])
+        return self
+
+    @model_validator(mode='after')
+    def _rec_cs_concept_scheme_url(self, info: ValidationInfo) -> Self:
+        """recCSConceptSchemeUrl (warning): profile=cdifConceptScheme; appliesTo=skos:ConceptScheme; kind=consistency; severity=warning; then=schema:url present"""
+        rt.check(self, info, RULES['recCSConceptSchemeUrl@ConceptScheme'])
+        return self
 
     @model_validator(mode='after')
     def _rule_cs01(self, info: ValidationInfo) -> Self:
-        """ruleCS01 (violation): profile=cdifConceptScheme; appliesTo=skos:ConceptScheme; kind=at-least-one-of; severity=violation; properties=schema:license, schema:conditionsOfAccess"""
+        """ruleCS01 (warning): profile=cdifConceptScheme; appliesTo=skos:ConceptScheme; kind=at-least-one-of; severity=warning; properties=schema:license, schema:conditionsOfAccess"""
         rt.check(self, info, RULES['ruleCS01@ConceptScheme'])
         return self
 
@@ -273,7 +304,12 @@ Root = ConceptScheme
 _ROOT: TypeAdapter[Root] = TypeAdapter(Root)
 
 RULES: dict[str, tuple[Any, ...]] = {
-    'ruleCS01@ConceptScheme': ('rule', 'ruleCS01', 'violation', 'R-CS-01: A concept scheme needs a licence or conditions of access.', None, ('group', 'at-least-one-of', (('schema:license',), ('schema:conditionsOfAccess',)))),
+    'recCSConceptSchemeDateModified@ConceptScheme': ('rule', 'recCSConceptSchemeDateModified', 'warning', 'schema:dateModified is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).', None, ('holds', ('present', ('path', False, (('schema:dateModified', False),))))),
+    'recCSConceptSchemeIdentifier@ConceptScheme': ('rule', 'recCSConceptSchemeIdentifier', 'warning', 'schema:identifier is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).', None, ('holds', ('present', ('path', False, (('schema:identifier', False),))))),
+    'recCSConceptSchemeName@ConceptScheme': ('rule', 'recCSConceptSchemeName', 'warning', 'schema:name is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).', None, ('holds', ('present', ('path', False, (('schema:name', False),))))),
+    'recCSConceptSchemeSubjectOf@ConceptScheme': ('rule', 'recCSConceptSchemeSubjectOf', 'warning', 'schema:subjectOf is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).', None, ('holds', ('present', ('path', False, (('schema:subjectOf', False),))))),
+    'recCSConceptSchemeUrl@ConceptScheme': ('rule', 'recCSConceptSchemeUrl', 'warning', 'schema:url is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56).', None, ('holds', ('present', ('path', False, (('schema:url', False),))))),
+    'ruleCS01@ConceptScheme': ('rule', 'ruleCS01', 'warning', 'R-CS-01: A concept scheme should have a licence or conditions of access.', None, ('group', 'at-least-one-of', (('schema:license',), ('schema:conditionsOfAccess',)))),
     'ruleCS03@Concept': ('rule', 'ruleCS03', 'violation', 'R-CS-03: A concept is not its own broader concept.', None, ('compare', 'disjoint', ('path', False, (('skos:broader', False),)), ('path', True, ()))),
     'ruleCS04@Concept': ('rule', 'ruleCS04', 'violation', 'R-CS-04: At most one prefLabel per language (SKOS integrity condition S14).', None, ('uniqueLang', ('path', False, (('skos:prefLabel', False),)))),
     'ruleCS05@ConceptScheme': ('rule', 'ruleCS05', 'violation', 'R-CS-05: At most one prefLabel per language on the concept scheme.', None, ('uniqueLang', ('path', False, (('skos:prefLabel', False),)))),
@@ -441,6 +477,7 @@ CLOSED: rt.Closed = {
             'schema:subjectOf': (('cdif.CatalogRecord',), True, False),
             'schema:version': ((), False, True),
             'skos:notation': ((), False, True),
+            'schema:name': ((), False, True),
         },
     ),
 }

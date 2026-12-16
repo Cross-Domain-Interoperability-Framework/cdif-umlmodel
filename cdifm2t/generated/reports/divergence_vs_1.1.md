@@ -4,11 +4,11 @@ Generated side: this output (scope manifests, profile JSON Schemas, profile shap
 
 | Area | Rows | Matched |
 | --- | --- | --- |
-| schema | 593 | 593 |
-| shacl | 36 | 36 |
+| schema | 586 | 586 |
+| shacl | 37 | 37 |
 | profile | 194 | 194 |
 
-Rows of divergence.csv (these areas): 828; generated: 823; not matched: 0 generated, 0 in divergence.csv; 5 rows of divergence.csv explained as toolkit findings.
+Rows of divergence.csv (these areas): 822; generated: 817; not matched: 0 generated, 0 in divergence.csv; 5 rows of divergence.csv explained as toolkit findings.
 
 ## Rows of divergence.csv explained as toolkit findings
 

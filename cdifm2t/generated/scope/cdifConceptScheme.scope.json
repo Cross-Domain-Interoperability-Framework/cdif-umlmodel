@@ -195,7 +195,7 @@
         {
           "key": "schema:identifier",
           "property": "skos.ConceptScheme.identifier",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "type": "unions.IdentifierOrString",
           "propertyNote": "Primary identifier for the concept scheme. CDIF core metadata property; takes precedence over dcterms:identifier."
@@ -203,7 +203,7 @@
         {
           "key": "schema:dateModified",
           "property": "skos.ConceptScheme.dateModified",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "type": "unions.DateOrDateTime",
           "propertyNote": "Date when the concept scheme was last modified. Takes precedence over dcterms:modified."
@@ -263,10 +263,9 @@
         {
           "key": "schema:subjectOf",
           "property": "skos.ConceptScheme.subjectOf",
-          "min": 1,
+          "min": 0,
           "max": 1,
-          "type": "cdif.CatalogRecord",
-          "narrowedBy": "cdifConceptScheme.ConceptScheme.subjectOf"
+          "type": "cdif.CatalogRecord"
         },
         {
           "key": "schema:version",
@@ -281,6 +280,13 @@
           "min": 0,
           "max": "*",
           "type": "prim:String"
+        },
+        {
+          "key": "schema:name",
+          "property": "skos.ConceptScheme.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
         }
       ]
     }
@@ -291,6 +297,11 @@
   },
   "profileUnions": {},
   "rules": [
+    "recCSConceptSchemeDateModified",
+    "recCSConceptSchemeIdentifier",
+    "recCSConceptSchemeName",
+    "recCSConceptSchemeSubjectOf",
+    "recCSConceptSchemeUrl",
     "ruleCS01",
     "ruleCS02",
     "ruleCS03",

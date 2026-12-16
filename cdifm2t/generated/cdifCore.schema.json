@@ -393,7 +393,7 @@
           ]
         }
       ],
-      "description": "Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.\n\nStatistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]",
+      "description": "Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).\n\nStatistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]",
       "properties": {
         "@context": {},
         "@id": {
@@ -525,54 +525,6 @@
                           "@value"
                         ],
                         "type": "object"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
-        "cdif:hasCategoryStatistics": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdi.CategoryStatistics"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdi.CategoryStatistics"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdi.CategoryStatistics"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
                       }
                     ]
                   },
@@ -5367,54 +5319,6 @@
             }
           ]
         },
-        "cdif:hasCategoryStatistics": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/cdi.CategoryStatistics"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/cdi.CategoryStatistics"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/cdi.CategoryStatistics"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:hasWeight": {
           "anyOf": [
             {
@@ -5652,6 +5556,9 @@
                   "$ref": "#/$defs/cdi.Statistics"
                 },
                 {
+                  "$ref": "#/$defs/cdi.CategoryStatistics"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 }
               ]
@@ -5661,6 +5568,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/cdi.Statistics"
+                  },
+                  {
+                    "$ref": "#/$defs/cdi.CategoryStatistics"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -5676,6 +5586,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/cdi.Statistics"
+                      },
+                      {
+                        "$ref": "#/$defs/cdi.CategoryStatistics"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -8175,9 +8088,43 @@
           "required": [
             "@type"
           ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "schema:url": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:url"
+              ]
+            },
+            {
+              "properties": {
+                "schema:name": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:name"
+              ]
+            }
+          ]
         }
       ],
-      "description": "Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.\n\nAn entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]",
+      "description": "Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.\n\nA link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).\n\nAn entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]",
       "properties": {
         "@context": {},
         "@id": {
@@ -8206,8 +8153,7 @@
         }
       },
       "required": [
-        "@type",
-        "schema:url"
+        "@type"
       ],
       "title": "LinkEntryPoint",
       "type": "object"

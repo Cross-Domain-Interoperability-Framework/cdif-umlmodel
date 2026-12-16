@@ -5,7 +5,6 @@ schema,schema.multiplicity,cdifCore cdif:Contributor schema:contributor,1..1,0..
 schema,schema.missing,cdifCore cdif:Contributor schema:participant,,0..1,D87,row,Properties row 290,,yes
 schema,schema.multiplicity,cdifCore cdif:LabeledLink schema:url,1..1,0..1,"D46, D36, D87",row,Properties row 148,,yes
 schema,schema.multiplicity,cdifCore cdif:LinkEntryPoint schema:encodingFormat,0..1,0..*,"D24, D33, D87",row,Properties row 145,array vs single value only,yes
-schema,schema.multiplicity,cdifCore cdif:LinkEntryPoint schema:url,0..1,1..1,"D46, D36, D33, D87",row,Properties row 147,,yes
 schema,schema.class,cdifCore schema:AssessAction,no node,selected,"D17, D64",row,Classes row 119,"subclass of schema:Action, whose node the 1.1 schema has (GQ-29)",yes
 schema,schema.class,cdifCore schema:ConsumeAction,no node,selected,"D17, D64",row,Classes row 120,"subclass of schema:Action, whose node the 1.1 schema has (GQ-29)",yes
 schema,schema.multiplicity,cdifCore schema:ContactPoint schema:email,1..1,0..1,"D36, D87",row,Properties row 131,,yes
@@ -41,7 +40,6 @@ schema,schema.multiplicity,cdifDiscovery cdif:Contributor schema:contributor,1..
 schema,schema.missing,cdifDiscovery cdif:Contributor schema:participant,,0..1,D87,row,Properties row 290,,yes
 schema,schema.multiplicity,cdifDiscovery cdif:LabeledLink schema:url,1..1,0..1,"D46, D36, D87",row,Properties row 148,,yes
 schema,schema.multiplicity,cdifDiscovery cdif:LinkEntryPoint schema:encodingFormat,0..1,0..*,"D24, D33, D87",row,Properties row 145,array vs single value only,yes
-schema,schema.multiplicity,cdifDiscovery cdif:LinkEntryPoint schema:url,0..1,1..1,"D46, D36, D33, D87",row,Properties row 147,,yes
 schema,schema.multiplicity,cdifDiscovery dqv:QualityMeasurement dqv:isMeasurementOf,1..1,1..*,D87,row,Properties row 207,array vs single value only,yes
 schema,schema.class,cdifDiscovery schema:AssessAction,no node,selected,"D17, D64",row,Classes row 119,"subclass of schema:Action, whose node the 1.1 schema has (GQ-29)",yes
 schema,schema.class,cdifDiscovery schema:ConsumeAction,no node,selected,"D17, D64",row,Classes row 120,"subclass of schema:Action, whose node the 1.1 schema has (GQ-29)",yes
@@ -86,10 +84,8 @@ schema,schema.multiplicity,cdifDiscovery spdx:Checksum spdx:checksumValue,0..1,1
 schema,schema.multiplicity,cdifDiscovery time:Instant time:inTimePosition,0..1,1..1,D05,row,Properties row 236,,yes
 schema,schema.missing,cdifDataDescription cdi:CategoryStatistics cdif:appliesTo,,0..*,D01,rule,Properties row 183,,yes
 schema,schema.key,cdifDataDescription cdi:CategoryStatistics cdif:for,cdi:for,cdif:for,"D01, D87",row,Properties row 185,,yes
-schema,schema.missing,cdifDataDescription cdi:CategoryStatistics cdif:hasCategoryStatistics,,0..*,D01,rule,Properties row 184,,yes
 schema,schema.key,cdifDataDescription cdi:CategoryStatistics cdif:hasWeight,cdi:hasWeight,cdif:hasWeight,D52,row,Properties row 182,,yes
-schema,schema.key,cdifDataDescription cdi:CategoryStatistics cdif:statistic,cdi:statistic,cdif:statistic,"D52, D84",row,Properties row 186,,yes
-schema,schema.multiplicity,cdifDataDescription cdi:CategoryStatistics cdif:statistic,1..*,1..1,"D52, D84",row,Properties row 186,array vs single value only,yes
+schema,schema.key,cdifDataDescription cdi:CategoryStatistics cdif:statistic,cdi:statistic,cdif:statistic,"D60, D01, D52, D84, D87",row,Properties row 181,,yes
 schema,schema.key,cdifDataDescription cdi:CategoryStatistics cdif:typeOfStatistic,cdi:typeOfStatistic,cdif:typeOfStatistic,"D52, D69, D87",row,Properties row 180,,yes
 schema,schema.key,cdifDataDescription cdi:ComponentPosition cdif:indexes,cdi:indexes,cdif:indexes,D87,row,Properties row 303,,yes
 schema,schema.key,cdifDataDescription cdi:ComponentPosition cdif:value,cdi:value,cdif:value,D87,row,Properties row 304,,yes
@@ -107,11 +103,11 @@ schema,schema.key,cdifDataDescription cdi:InstanceVariable cdif:takesSubstantive
 schema,schema.missing,cdifDataDescription cdi:InstanceVariable cdif:usesConcept,,0..*,D41,row,Properties row 42,,yes
 schema,schema.extra,cdifDataDescription cdi:InstanceVariable cdif:uses,0..*,,"D62, D69, D87",row,Properties row 161,dropped (Properties row 161),yes
 schema,schema.key,cdifDataDescription cdi:SentinelValueDomain cdif:isDescribedBy,cdi:isDescribedBy,cdif:isDescribedBy,D52,row,Properties row 261,,yes
-schema,schema.key,cdifDataDescription cdi:Statistics cdif:hasCategoryStatistics,cdif:has_CategoryStatistics,cdif:hasCategoryStatistics,"D29, D41",rule,Properties row 184,,yes
 schema,schema.key,cdifDataDescription cdi:Statistics cdif:hasWeight,cdi:hasWeight,cdif:hasWeight,D52,row,Properties row 182,,yes
 schema,schema.key,cdifDataDescription cdi:Statistics cdif:statistic,cdi:statistic,cdif:statistic,"D60, D01, D52, D84, D87",row,Properties row 181,,yes
 schema,schema.key,cdifDataDescription cdi:Statistics cdif:typeOfStatistic,cdi:typeOfStatistic,cdif:typeOfStatistic,"D52, D69, D87",row,Properties row 180,,yes
-schema,schema.key,cdifDataDescription cdi:StatisticsCollection cdif:hasStatistics,cdif:has_Statistics,cdif:hasStatistics,D01,row,Properties row 187,,yes
+schema,schema.extra,cdifDataDescription cdi:Statistics cdif:has_CategoryStatistics,0..*,,D87,row,Properties row 184,dropped (Properties row 184),yes
+schema,schema.key,cdifDataDescription cdi:StatisticsCollection cdif:hasStatistics,cdif:has_Statistics,cdif:hasStatistics,"D01, D87",row,Properties row 187,,yes
 schema,schema.key,cdifDataDescription cdi:StatisticsCollection cdif:hasWeight,cdi:hasWeight,cdif:hasWeight,"D29, D41",rule,Properties row 188,,yes
 schema,schema.key,cdifDataDescription cdi:SubstantiveValueDomain cdif:isDescribedBy,cdi:isDescribedBy,cdif:isDescribedBy,D52,row,Properties row 261,,yes
 schema,schema.key,cdifDataDescription cdi:TabularTextDataSet cdif:arrayBase,cdi:arrayBase,cdif:arrayBase,D87,row,Properties row 305,,yes
@@ -153,7 +149,6 @@ schema,schema.missing,cdifDataDescription cdif:EnumerationDomain schema:identifi
 schema,schema.extra,cdifDataDescription cdif:EnumerationDomain cdif:identifier,0..1,,"D59, D87",row,Properties row 167,dropped (Properties row 167),yes
 schema,schema.multiplicity,cdifDataDescription cdif:LabeledLink schema:url,1..1,0..1,"D46, D36, D87",row,Properties row 148,,yes
 schema,schema.multiplicity,cdifDataDescription cdif:LinkEntryPoint schema:encodingFormat,0..1,0..*,"D24, D33, D87",row,Properties row 145,array vs single value only,yes
-schema,schema.multiplicity,cdifDataDescription cdif:LinkEntryPoint schema:url,0..1,1..1,"D46, D36, D33, D87",row,Properties row 147,,yes
 schema,schema.missing,cdifDataDescription cdif:LocatorMapping cdif:decimalPositions,,0..1,D83,row,Properties row 197,,yes
 schema,schema.missing,cdifDataDescription cdif:LocatorMapping cdif:defaultValue,,0..1,D01,rule,Properties row 195,,yes
 schema,schema.missing,cdifDataDescription cdif:LocatorMapping cdif:format,,0..1,D01,rule,Properties row 191,,yes
@@ -251,10 +246,8 @@ schema,schema.key,cdifDataStructure cdi:AttributeComponent cdif:semantic,cdi:sem
 schema,schema.key,cdifDataStructure cdi:AttributeComponent schema:identifier,cdi:identifier,schema:identifier,D87,row,Properties row 283,,yes
 schema,schema.missing,cdifDataStructure cdi:CategoryStatistics cdif:appliesTo,,0..*,D01,rule,Properties row 183,,yes
 schema,schema.key,cdifDataStructure cdi:CategoryStatistics cdif:for,cdi:for,cdif:for,"D01, D87",row,Properties row 185,,yes
-schema,schema.missing,cdifDataStructure cdi:CategoryStatistics cdif:hasCategoryStatistics,,0..*,D01,rule,Properties row 184,,yes
 schema,schema.key,cdifDataStructure cdi:CategoryStatistics cdif:hasWeight,cdi:hasWeight,cdif:hasWeight,D52,row,Properties row 182,,yes
-schema,schema.key,cdifDataStructure cdi:CategoryStatistics cdif:statistic,cdi:statistic,cdif:statistic,"D52, D84",row,Properties row 186,,yes
-schema,schema.multiplicity,cdifDataStructure cdi:CategoryStatistics cdif:statistic,1..*,1..1,"D52, D84",row,Properties row 186,array vs single value only,yes
+schema,schema.key,cdifDataStructure cdi:CategoryStatistics cdif:statistic,cdi:statistic,cdif:statistic,"D60, D01, D52, D84, D87",row,Properties row 181,,yes
 schema,schema.key,cdifDataStructure cdi:CategoryStatistics cdif:typeOfStatistic,cdi:typeOfStatistic,cdif:typeOfStatistic,"D52, D69, D87",row,Properties row 180,,yes
 schema,schema.key,cdifDataStructure cdi:ComponentPosition cdif:indexes,cdi:indexes,cdif:indexes,D87,row,Properties row 303,,yes
 schema,schema.key,cdifDataStructure cdi:ComponentPosition cdif:value,cdi:value,cdif:value,D87,row,Properties row 304,,yes
@@ -338,11 +331,11 @@ schema,schema.key,cdifDataStructure cdi:RepresentedVariable schema:identifier,cd
 schema,schema.key,cdifDataStructure cdi:RepresentedVariable schema:name,cdif:name,schema:name,D87,row,Properties row 337,,yes
 schema,schema.multiplicity,cdifDataStructure cdi:RepresentedVariable schema:name,0..*,0..1,D87,row,Properties row 337,array vs single value only,yes
 schema,schema.key,cdifDataStructure cdi:SentinelValueDomain cdif:isDescribedBy,cdi:isDescribedBy,cdif:isDescribedBy,D52,row,Properties row 261,,yes
-schema,schema.key,cdifDataStructure cdi:Statistics cdif:hasCategoryStatistics,cdif:has_CategoryStatistics,cdif:hasCategoryStatistics,"D29, D41",rule,Properties row 184,,yes
 schema,schema.key,cdifDataStructure cdi:Statistics cdif:hasWeight,cdi:hasWeight,cdif:hasWeight,D52,row,Properties row 182,,yes
 schema,schema.key,cdifDataStructure cdi:Statistics cdif:statistic,cdi:statistic,cdif:statistic,"D60, D01, D52, D84, D87",row,Properties row 181,,yes
 schema,schema.key,cdifDataStructure cdi:Statistics cdif:typeOfStatistic,cdi:typeOfStatistic,cdif:typeOfStatistic,"D52, D69, D87",row,Properties row 180,,yes
-schema,schema.key,cdifDataStructure cdi:StatisticsCollection cdif:hasStatistics,cdif:has_Statistics,cdif:hasStatistics,D01,row,Properties row 187,,yes
+schema,schema.extra,cdifDataStructure cdi:Statistics cdif:has_CategoryStatistics,0..*,,D87,row,Properties row 184,dropped (Properties row 184),yes
+schema,schema.key,cdifDataStructure cdi:StatisticsCollection cdif:hasStatistics,cdif:has_Statistics,cdif:hasStatistics,"D01, D87",row,Properties row 187,,yes
 schema,schema.key,cdifDataStructure cdi:StatisticsCollection cdif:hasWeight,cdi:hasWeight,cdif:hasWeight,"D29, D41",rule,Properties row 188,,yes
 schema,schema.key,cdifDataStructure cdi:SubstantiveValueDomain cdif:isDescribedBy,cdi:isDescribedBy,cdif:isDescribedBy,D52,row,Properties row 261,,yes
 schema,schema.key,cdifDataStructure cdi:TabularTextDataSet cdif:arrayBase,cdi:arrayBase,cdif:arrayBase,D87,row,Properties row 305,,yes
@@ -403,7 +396,6 @@ schema,schema.extra,cdifDataStructure cdif:EnumerationDomain cdif:identifier,0..
 schema,schema.multiplicity,cdifDataStructure cdif:ForeignKey cdif:references,0..1,1..1,"D04, D01, D71",row,Properties row 26,,yes
 schema,schema.multiplicity,cdifDataStructure cdif:LabeledLink schema:url,1..1,0..1,"D46, D36, D87",row,Properties row 148,,yes
 schema,schema.multiplicity,cdifDataStructure cdif:LinkEntryPoint schema:encodingFormat,0..1,0..*,"D24, D33, D87",row,Properties row 145,array vs single value only,yes
-schema,schema.multiplicity,cdifDataStructure cdif:LinkEntryPoint schema:url,0..1,1..1,"D46, D36, D33, D87",row,Properties row 147,,yes
 schema,schema.missing,cdifDataStructure cdif:LocatorMapping cdif:decimalPositions,,0..1,D83,row,Properties row 197,,yes
 schema,schema.missing,cdifDataStructure cdif:LocatorMapping cdif:defaultValue,,0..1,D01,rule,Properties row 195,,yes
 schema,schema.missing,cdifDataStructure cdif:LocatorMapping cdif:format,,0..1,D01,rule,Properties row 191,,yes
@@ -510,7 +502,9 @@ schema,schema.multiplicity,cdifDataStructure spdx:Checksum spdx:checksumValue,0.
 schema,schema.multiplicity,cdifDataStructure time:Instant time:inTimePosition,0..1,1..1,D05,row,Properties row 236,,yes
 schema,schema.class,cdifCodelist skos:Concept,no node,selected,D01,rule,Classes row 22,,yes
 schema,schema.missing,cdifCodelist skos:ConceptScheme schema:creator,,0..*,"D35, D01, D87",row,Properties row 54,,yes
-schema,schema.multiplicity,cdifCodelist skos:ConceptScheme schema:subjectOf,0..1,1..1,"D70, D87",row,Properties row 280,,yes
+schema,schema.multiplicity,cdifCodelist skos:ConceptScheme schema:dateModified,1..1,0..1,"D46, D01, D87",row,Properties row 50,,yes
+schema,schema.multiplicity,cdifCodelist skos:ConceptScheme schema:identifier,1..1,0..1,"D01, D87",row,Properties row 49,,yes
+schema,schema.missing,cdifCodelist skos:ConceptScheme schema:name,,0..1,D87,row,Properties row 342,,yes
 schema,schema.missing,cdifCodelist skos:ConceptScheme skos:altLabel,,0..*,"D25, D01",row,Properties row 56,,yes
 schema,schema.multiplicity,cdifCodelist skos:ConceptScheme skos:definition,0..1,0..*,"D25, D61",row,Properties row 55,array vs single value only,yes
 schema,schema.multiplicity,cdifCodelist skos:ConceptScheme skos:note,0..1,0..*,"D25, D01",row,Properties row 57,array vs single value only,yes
@@ -536,10 +530,10 @@ schema,schema.missing,cdifConceptScheme skos:Concept skos:scopeNote,,0..*,"D25, 
 schema,schema.missing,cdifConceptScheme skos:Concept skos:topConceptOf,,0..*,"D21, D01",row,Properties row 64,,yes
 schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:conditionsOfAccess,,0..*,"D01, D87",row,Properties row 52,,yes
 schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:creator,,0..*,"D35, D01, D87",row,Properties row 54,,yes
-schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:dateModified,,1..1,"D46, D01",row,Properties row 50,,yes
-schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:identifier,,1..1,D01,row,Properties row 49,,yes
+schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:dateModified,,0..1,"D46, D01, D87",row,Properties row 50,,yes
+schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:identifier,,0..1,"D01, D87",row,Properties row 49,,yes
 schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:license,,0..*,"D01, D87",row,Properties row 51,,yes
-schema,schema.multiplicity,cdifConceptScheme skos:ConceptScheme schema:subjectOf,0..1,1..1,"D70, D87",row,Properties row 280,,yes
+schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:name,,0..1,D87,row,Properties row 342,,yes
 schema,schema.missing,cdifConceptScheme skos:ConceptScheme schema:url,,0..1,"D46, D01",row,Properties row 53,,yes
 schema,schema.multiplicity,cdifConceptScheme skos:ConceptScheme skos:altLabel,0..1,0..*,"D25, D01",row,Properties row 56,array vs single value only,yes
 schema,schema.multiplicity,cdifConceptScheme skos:ConceptScheme skos:definition,1..1,1..*,"D25, D61",row,Properties row 55,array vs single value only,yes
@@ -551,7 +545,6 @@ schema,schema.multiplicity,cdifManifest cdif:Contributor schema:contributor,1..1
 schema,schema.missing,cdifManifest cdif:Contributor schema:participant,,0..1,D87,row,Properties row 290,,yes
 schema,schema.multiplicity,cdifManifest cdif:LabeledLink schema:url,1..1,0..1,"D46, D36, D87",row,Properties row 148,,yes
 schema,schema.multiplicity,cdifManifest cdif:LinkEntryPoint schema:encodingFormat,0..1,0..*,"D24, D33, D87",row,Properties row 145,array vs single value only,yes
-schema,schema.multiplicity,cdifManifest cdif:LinkEntryPoint schema:url,0..1,1..1,"D46, D36, D33, D87",row,Properties row 147,,yes
 schema,schema.class,cdifManifest schema:AssessAction,no node,selected,"D17, D64",row,Classes row 119,"subclass of schema:Action, whose node the 1.1 schema has (GQ-29)",yes
 schema,schema.class,cdifManifest schema:ConsumeAction,no node,selected,"D17, D64",row,Classes row 120,"subclass of schema:Action, whose node the 1.1 schema has (GQ-29)",yes
 schema,schema.multiplicity,cdifManifest schema:ContactPoint schema:email,1..1,0..1,"D36, D87",row,Properties row 131,,yes
@@ -623,7 +616,8 @@ shacl,shacl.multiplicity,cdifDataStructure time:ProperInterval time:hasEnd,1..*,
 shacl,shacl.multiplicity,cdifDataStructure time:TimePosition time:hasTRS,0..*,1..1,"D05, D87",row,Properties row 220,,yes
 shacl,shacl.multiplicity,cdifDataStructure time:TimePosition time:numericPosition,0..*,1..1,D46,row,Properties row 221,,yes
 shacl,shacl.multiplicity,cdifCodelist skos:Concept skos:inScheme,1..1,1..*,"D21, D01",row,Properties row 58,,yes
-shacl,shacl.missing,cdifCodelist skos:ConceptScheme schema:subjectOf,,1..1,"D70, D87",row,Properties row 280,"required, but no property shape",yes
+shacl,shacl.multiplicity,cdifCodelist skos:ConceptScheme schema:dateModified,1..1,0..1,"D46, D01, D87",row,Properties row 50,,yes
+shacl,shacl.multiplicity,cdifCodelist skos:ConceptScheme schema:identifier,1..*,0..1,"D01, D87",row,Properties row 49,,yes
 shacl,shacl.missing,cdifCodelist skos:ConceptScheme skos:prefLabel,,1..*,"D25, D61",row,Properties row 47,"required, but no property shape",yes
 shacl,shacl.missing,cdifManifest schema:Action schema:name,,1..1,D01,rule,Properties row 79,"required, but no property shape",yes
 shacl,shacl.multiplicity,cdifManifest schema:DataDownload schema:contentUrl,1..*,0..1,"D46, D87",row,Properties row 100,,yes
@@ -634,7 +628,7 @@ profile,profile.class.removed,cdifCodelist common:LanguageTaggedValue,common.Lan
 profile,profile.class.removed,cdifConceptScheme common.ObjectReference,common.ObjectReference,,D21,alias,,draft class has no successor,yes
 profile,profile.class.removed,cdifConceptScheme cdif:Identifier,schema.Identifier,,"D09, D40, D58, D59, D81",row,Classes row 18,not listed in SelectionInformation; reachable as the value type of a selected property,yes
 profile,profile.class.removed,cdifConceptScheme common:LanguageTaggedValue,common.LanguageTaggedValue,,"D25, D60",row,Classes row 31,not listed in SelectionInformation; reachable as the value type of a selected property,yes
-profile,profile.property,cdifConceptScheme skos:ConceptScheme,"schema:conditionsOfAccess, schema:dateModified, schema:identifier, schema:license, skos:prefLabel","schema:conditionsOfAccess, schema:creator, schema:dateModified, schema:identifier, schema:license, schema:subjectOf, schema:url, schema:version, skos:altLabel, skos:definition, skos:hasTopConcept, skos:notation, skos:note, skos:prefLabel","D12, D75",rule,,all draft attributes selected,yes
+profile,profile.property,cdifConceptScheme skos:ConceptScheme,"schema:conditionsOfAccess, schema:dateModified, schema:identifier, schema:license, skos:prefLabel","schema:conditionsOfAccess, schema:creator, schema:dateModified, schema:identifier, schema:license, schema:name, schema:subjectOf, schema:url, schema:version, skos:altLabel, skos:definition, skos:hasTopConcept, skos:notation, skos:note, skos:prefLabel","D12, D75",rule,,all draft attributes selected,yes
 profile,profile.class.removed,cdifCore common.ObjectReference,common.ObjectReference,,D21,alias,,draft class has no successor,yes
 profile,profile.class.removed,cdifCore schema:EntryPoint,schema.EntryPoint,,"D40, D65",row,Classes row 134,not reachable from the profile,yes
 profile,profile.class.removed,cdifCore unions:Agent,cdif.Agent,,"D14, D17, D54",row,Classes row 50,not listed in SelectionInformation; reachable as the value type of a selected property,yes

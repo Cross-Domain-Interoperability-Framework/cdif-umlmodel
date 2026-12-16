@@ -38,6 +38,7 @@ cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/cdif.LabeledLink,class,Classes
 cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/cdif.LinkEntryPoint/properties/schema:encodingFormat,property,Properties row 145
 cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/cdif.LinkEntryPoint/properties/schema:name,property,Properties row 146
 cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/cdif.LinkEntryPoint/properties/schema:url,property,Properties row 147
+cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/cdif.LinkEntryPoint,rule R-CORE-16,Rules row 72
 cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/cdif.LinkEntryPoint,class,Classes row 46
 cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/prov.Activity/properties/prov:used,property,Properties row 235
 cdifCore,JSON Schema,cdifCore.schema.json,#/$defs/prov.Activity,rule recCOREActivityUsed,Profile selection row 361
@@ -449,6 +450,7 @@ cdifCore,SHACL,cdifCore.shacl.ttl,shp:rule-R-CORE-11-cdif_CatalogRecord,rule R-C
 cdifCore,SHACL,cdifCore.shacl.ttl,shp:rule-R-CORE-12-cdif_Contributor,rule R-CORE-12,Rules row 64
 cdifCore,SHACL,cdifCore.shacl.ttl,shp:rule-R-CORE-13-schema_ContactPoint,rule R-CORE-13,Rules row 65
 cdifCore,SHACL,cdifCore.shacl.ttl,shp:rule-R-CORE-15-schema_DataDownload,rule R-CORE-15,Rules row 70
+cdifCore,SHACL,cdifCore.shacl.ttl,shp:rule-R-CORE-16-cdif_LinkEntryPoint,rule R-CORE-16,Rules row 72
 cdifCore,SHACL,cdifCore.shacl.ttl,shp:rule-recCOREActivityUsed-prov_Activity,rule recCOREActivityUsed,Profile selection row 361
 cdifCore,SHACL,cdifCore.shacl.ttl,shp:dcat_Role-stub,stub,Classes row 141
 cdifCore,SHACL,cdifCore.shacl.ttl,shp:schema_QuantitativeValue-stub,stub,Classes row 75
@@ -490,6 +492,7 @@ cdifCore,Pydantic,models/cdifCore.py,CdifLabeledLink,class,Classes row 24
 cdifCore,Pydantic,models/cdifCore.py,CdifLinkEntryPoint.encodingFormat,field,Properties row 145
 cdifCore,Pydantic,models/cdifCore.py,CdifLinkEntryPoint.name,field,Properties row 146
 cdifCore,Pydantic,models/cdifCore.py,CdifLinkEntryPoint.url,field,Properties row 147
+cdifCore,Pydantic,models/cdifCore.py,CdifLinkEntryPoint._rule_R_CORE_16,rule R-CORE-16,Rules row 72
 cdifCore,Pydantic,models/cdifCore.py,CdifLinkEntryPoint,class,Classes row 46
 cdifCore,Pydantic,models/cdifCore.py,ProvActivity.used,field,Properties row 235
 cdifCore,Pydantic,models/cdifCore.py,ProvActivity._rule_recCOREActivityUsed,rule recCOREActivityUsed,Profile selection row 361
@@ -956,10 +959,9 @@ cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/langStri
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/wktLiteral,helper,artifact specification section 4 (helper)
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics/properties/cdif:for,property,Properties row 185
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics/properties/cdif:typeOfStatistic,property,Properties row 180
-cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics/properties/cdif:statistic,property,Profile selection row 274 (narrowing)
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics/properties/cdif:hasWeight,property,Properties row 182
+cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics/properties/cdif:statistic,property,Profile selection row 602 (narrowing)
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics/properties/cdif:appliesTo,property,Properties row 183
-cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics/properties/cdif:hasCategoryStatistics,property,Properties row 184
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.CategoryStatistics,class,Classes row 62
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.ComponentPosition/properties/cdif:indexes,property,Properties row 303
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.ComponentPosition/properties/cdif:value,property,Properties row 304
@@ -1021,7 +1023,6 @@ cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.Stat
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.Statistics/properties/cdif:statistic,property,Profile selection row 267 (narrowing)
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.Statistics/properties/cdif:hasWeight,property,Properties row 182
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.Statistics/properties/cdif:appliesTo,property,Properties row 183
-cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.Statistics/properties/cdif:hasCategoryStatistics,property,Properties row 184
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.Statistics,class,Classes row 61
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.StatisticsCollection/properties/cdif:hasStatistics,property,Properties row 187
 cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/cdi.StatisticsCollection/properties/cdif:hasWeight,property,Properties row 188
@@ -1180,10 +1181,9 @@ cdifDataDescription,JSON Schema,cdifDataDescription.schema.json,#/$defs/walk,wal
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,<https://w3id.org/cdif/data_description/2.0/shapes>,ontology,Profiles row 4
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics cdif:for,property,Properties row 185
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics cdif:typeOfStatistic,property,Properties row 180
-cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics cdif:statistic,property,Profile selection row 274 (narrowing)
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics cdif:hasWeight,property,Properties row 182
+cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics cdif:statistic,property,Profile selection row 602 (narrowing)
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics cdif:appliesTo,property,Properties row 183
-cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics cdif:hasCategoryStatistics,property,Properties row 184
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_CategoryStatistics,class,Classes row 62
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_ComponentPosition cdif:indexes,property,Properties row 303
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_ComponentPosition cdif:value,property,Properties row 304
@@ -1234,7 +1234,6 @@ cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_Statistics cdif:
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_Statistics cdif:statistic,property,Profile selection row 267 (narrowing)
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_Statistics cdif:hasWeight,property,Properties row 182
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_Statistics cdif:appliesTo,property,Properties row 183
-cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_Statistics cdif:hasCategoryStatistics,property,Properties row 184
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_Statistics,class,Classes row 61
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_StatisticsCollection cdif:hasStatistics,property,Properties row 187
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:cdi_StatisticsCollection cdif:hasWeight,property,Properties row 188
@@ -1402,10 +1401,9 @@ cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:skos_Concept-stub,st
 cdifDataDescription,SHACL,cdifDataDescription.shacl.ttl,shp:skos_ConceptScheme-stub,stub,Classes row 73
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics.cdif_for,field,Properties row 185
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics.typeOfStatistic,field,Properties row 180
-cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics.statistic,field,Properties row 186
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics.hasWeight,field,Properties row 182
+cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics.statistic,field,Properties row 181
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics.appliesTo,field,Properties row 183
-cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics.hasCategoryStatistics,field,Properties row 184
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiCategoryStatistics,class,Classes row 62
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiComponentPosition.indexes,field,Properties row 303
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiComponentPosition.value,field,Properties row 304
@@ -1467,7 +1465,6 @@ cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatistics.typeOfS
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatistics.statistic,field,Properties row 181
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatistics.hasWeight,field,Properties row 182
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatistics.appliesTo,field,Properties row 183
-cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatistics.hasCategoryStatistics,field,Properties row 184
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatistics,class,Classes row 61
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatisticsCollection.hasStatistics,field,Properties row 187
 cdifDataDescription,Pydantic,models/cdifDataDescription.py,CdiStatisticsCollection.hasWeight,field,Properties row 188
@@ -2095,10 +2092,16 @@ cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme/pro
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme/properties/skos:definition,property,Properties row 55
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme/properties/skos:altLabel,property,Properties row 56
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme/properties/skos:note,property,Properties row 57
-cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme/properties/schema:subjectOf,property,Profile selection row 490 (narrowing)
+cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme/properties/schema:subjectOf,property,Properties row 280
+cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme/properties/schema:name,property,Properties row 342
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule ruleCLConformance,Profiles row 6
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule R-CL-01,Rules row 49
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule R-CL-04,Rules row 52
+cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule recCLConceptSchemeIdentifier,Profile selection row 71
+cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule recCLConceptSchemeDateModified,Profile selection row 72
+cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule recCLConceptSchemeUrl,Profile selection row 75
+cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule recCLConceptSchemeSubjectOf,Profile selection row 490
+cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,rule recCLConceptSchemeName,Profile selection row 604
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/skos.ConceptScheme,class,Classes row 73
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/cdif.CatalogRecord,stub,Classes row 45
 cdifCodelist,JSON Schema,cdifCodelist.schema.json,#/$defs/cdif.Identifier,stub,Classes row 18
@@ -2139,11 +2142,17 @@ cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme schema:creator,
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme skos:definition,property,Properties row 55
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme skos:altLabel,property,Properties row 56
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme skos:note,property,Properties row 57
-cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme schema:subjectOf,property,Profile selection row 490 (narrowing)
+cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme schema:subjectOf,property,Properties row 280
+cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme schema:name,property,Properties row 342
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:skos_ConceptScheme,class,Classes row 73
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-ruleCLConformance-skos_ConceptScheme,rule ruleCLConformance,Profiles row 6
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-R-CL-01-skos_ConceptScheme,rule R-CL-01,Rules row 49
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-R-CL-04-skos_ConceptScheme,rule R-CL-04,Rules row 52
+cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-recCLConceptSchemeIdentifier-skos_ConceptScheme,rule recCLConceptSchemeIdentifier,Profile selection row 71
+cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-recCLConceptSchemeDateModified-skos_ConceptScheme,rule recCLConceptSchemeDateModified,Profile selection row 72
+cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-recCLConceptSchemeUrl-skos_ConceptScheme,rule recCLConceptSchemeUrl,Profile selection row 75
+cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-recCLConceptSchemeSubjectOf-skos_ConceptScheme,rule recCLConceptSchemeSubjectOf,Profile selection row 490
+cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-recCLConceptSchemeName-skos_ConceptScheme,rule recCLConceptSchemeName,Profile selection row 604
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-R-CL-02-skos_Concept,rule R-CL-02,Rules row 50
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-R-CL-03-skos_Concept,rule R-CL-03,Rules row 51
 cdifCodelist,SHACL,cdifCodelist.shacl.ttl,shp:rule-R-CL-05-skos_Concept,rule R-CL-05,Rules row 59
@@ -2190,9 +2199,15 @@ cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme.definition,field,
 cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme.altLabel,field,Properties row 56
 cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme.note,field,Properties row 57
 cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme.subjectOf,field,Properties row 280
+cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme.name,field,Properties row 342
 cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_ruleCLConformance,rule ruleCLConformance,Profiles row 6
 cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_R_CL_01,rule R-CL-01,Rules row 49
 cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_R_CL_04,rule R-CL-04,Rules row 52
+cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_recCLConceptSchemeIdentifier,rule recCLConceptSchemeIdentifier,Profile selection row 71
+cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_recCLConceptSchemeDateModified,rule recCLConceptSchemeDateModified,Profile selection row 72
+cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_recCLConceptSchemeUrl,rule recCLConceptSchemeUrl,Profile selection row 75
+cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_recCLConceptSchemeSubjectOf,rule recCLConceptSchemeSubjectOf,Profile selection row 490
+cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme._rule_recCLConceptSchemeName,rule recCLConceptSchemeName,Profile selection row 604
 cdifCodelist,Pydantic,models/cdifCodelist.py,SkosConceptScheme,class,Classes row 73
 cdifCodelist,Pydantic,models/cdifCodelist.py,CdifCatalogRecord,stub,Classes row 45
 cdifCodelist,Pydantic,models/cdifCodelist.py,CdifIdentifier,stub,Classes row 18
@@ -2238,12 +2253,18 @@ cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.Concept
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/skos:definition,property,Profile selection row 99 (narrowing)
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/skos:altLabel,property,Properties row 56
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/skos:note,property,Properties row 57
-cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/schema:subjectOf,property,Profile selection row 489 (narrowing)
+cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/schema:subjectOf,property,Properties row 280
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/schema:version,property,Properties row 281
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/skos:notation,property,Properties row 282
+cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme/properties/schema:name,property,Properties row 342
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule ruleCSConformance,Profiles row 7
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule R-CS-01,Rules row 34
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule R-CS-05,Rules row 48
+cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule recCSConceptSchemeIdentifier,Profile selection row 93
+cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule recCSConceptSchemeDateModified,Profile selection row 94
+cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule recCSConceptSchemeUrl,Profile selection row 97
+cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule recCSConceptSchemeSubjectOf,Profile selection row 489
+cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,rule recCSConceptSchemeName,Profile selection row 605
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/skos.ConceptScheme,class,Classes row 73
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/cdif.CatalogRecord,stub,Classes row 45
 cdifConceptScheme,JSON Schema,cdifConceptScheme.schema.json,#/$defs/cdif.Identifier,stub,Classes row 18
@@ -2284,13 +2305,19 @@ cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme schem
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme skos:definition,property,Profile selection row 99 (narrowing)
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme skos:altLabel,property,Properties row 56
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme skos:note,property,Properties row 57
-cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme schema:subjectOf,property,Profile selection row 489 (narrowing)
+cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme schema:subjectOf,property,Properties row 280
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme schema:version,property,Properties row 281
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme skos:notation,property,Properties row 282
+cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme schema:name,property,Properties row 342
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:skos_ConceptScheme,class,Classes row 73
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-ruleCSConformance-skos_ConceptScheme,rule ruleCSConformance,Profiles row 7
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-R-CS-01-skos_ConceptScheme,rule R-CS-01,Rules row 34
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-R-CS-05-skos_ConceptScheme,rule R-CS-05,Rules row 48
+cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-recCSConceptSchemeIdentifier-skos_ConceptScheme,rule recCSConceptSchemeIdentifier,Profile selection row 93
+cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-recCSConceptSchemeDateModified-skos_ConceptScheme,rule recCSConceptSchemeDateModified,Profile selection row 94
+cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-recCSConceptSchemeUrl-skos_ConceptScheme,rule recCSConceptSchemeUrl,Profile selection row 97
+cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-recCSConceptSchemeSubjectOf-skos_ConceptScheme,rule recCSConceptSchemeSubjectOf,Profile selection row 489
+cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-recCSConceptSchemeName-skos_ConceptScheme,rule recCSConceptSchemeName,Profile selection row 605
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-R-CS-02-skos_Concept,rule R-CS-02,Rules row 35
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-R-CS-03-skos_Concept,rule R-CS-03,Rules row 36
 cdifConceptScheme,SHACL,cdifConceptScheme.shacl.ttl,shp:rule-R-CS-04-skos_Concept,rule R-CS-04,Rules row 37
@@ -2337,9 +2364,15 @@ cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme.note,fi
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme.subjectOf,field,Properties row 280
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme.version,field,Properties row 281
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme.notation,field,Properties row 282
+cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme.name,field,Properties row 342
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_ruleCSConformance,rule ruleCSConformance,Profiles row 7
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_R_CS_01,rule R-CS-01,Rules row 34
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_R_CS_05,rule R-CS-05,Rules row 48
+cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_recCSConceptSchemeIdentifier,rule recCSConceptSchemeIdentifier,Profile selection row 93
+cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_recCSConceptSchemeDateModified,rule recCSConceptSchemeDateModified,Profile selection row 94
+cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_recCSConceptSchemeUrl,rule recCSConceptSchemeUrl,Profile selection row 97
+cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_recCSConceptSchemeSubjectOf,rule recCSConceptSchemeSubjectOf,Profile selection row 489
+cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme._rule_recCSConceptSchemeName,rule recCSConceptSchemeName,Profile selection row 605
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,SkosConceptScheme,class,Classes row 73
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,CdifCatalogRecord,stub,Classes row 45
 cdifConceptScheme,Pydantic,models/cdifConceptScheme.py,CdifIdentifier,stub,Classes row 18

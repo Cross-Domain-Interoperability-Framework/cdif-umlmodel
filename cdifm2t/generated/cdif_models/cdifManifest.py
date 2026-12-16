@@ -71,7 +71,7 @@ class AttributeComponent(DataStructureComponent):
 class CategoryStatistics(rt.Node):
     """cdi:CategoryStatistics (Type values: cdi:CategoryStatistics)
 
-    Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+    Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
 
     Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]
     """
@@ -82,7 +82,6 @@ class CategoryStatistics(rt.Node):
     statistic: rt.Route[_V5] | None = Field(default=None, alias='cdif:statistic')
     has_weight: rt.Route[_V6] | None = Field(default=None, alias='cdif:hasWeight')
     applies_to: rt.Route[_V6] | None = Field(default=None, alias='cdif:appliesTo')
-    has_category_statistics: rt.Route[_V7] | None = Field(default=None, alias='cdif:hasCategoryStatistics')
     for_: rt.Route[_V4] | None = Field(default=None, alias='cdif:for')
 
 class ComponentPosition(rt.Node):
@@ -111,7 +110,7 @@ class DescriptorValueDomain(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:DescriptorValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    takes_values_from: rt.Route[_V8] | None = Field(default=None, alias='cdif:takesValuesFrom')
+    takes_values_from: rt.Route[_V7] | None = Field(default=None, alias='cdif:takesValuesFrom')
 
 class DescriptorVariable(rt.Node):
     """cdi:DescriptorVariable (Type values: cdi:DescriptorVariable)
@@ -123,22 +122,22 @@ class DescriptorVariable(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:DescriptorVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    external_definition: rt.Route[_V9] | None = Field(default=None, alias='cdif:externalDefinition')
+    external_definition: rt.Route[_V8] | None = Field(default=None, alias='cdif:externalDefinition')
     has_intended_data_type: rt.Route[_V4] | None = Field(default=None, alias='cdif:hasIntendedDataType')
     described_unit_of_measure: rt.Route[_V4] | None = Field(default=None, alias='cdif:describedUnitOfMeasure')
     unit_of_measure_kind: rt.Route[_V4] | None = Field(default=None, alias='cdif:unitOfMeasureKind')
-    measures: rt.Route[_V10] | None = Field(default=None, alias='cdif:measures')
-    takes_substantive_values_from: rt.Route[_V11] | None = Field(default=None, alias='cdif:takesSubstantiveValuesFrom')
-    takes_sentinel_values_from: rt.Route[_V12] | None = Field(default=None, alias='cdif:takesSentinelValuesFrom')
-    uses_concept: rt.Route[_V13] | None = Field(default=None, alias='cdif:usesConcept')
+    measures: rt.Route[_V9] | None = Field(default=None, alias='cdif:measures')
+    takes_substantive_values_from: rt.Route[_V10] | None = Field(default=None, alias='cdif:takesSubstantiveValuesFrom')
+    takes_sentinel_values_from: rt.Route[_V11] | None = Field(default=None, alias='cdif:takesSentinelValuesFrom')
+    uses_concept: rt.Route[_V12] | None = Field(default=None, alias='cdif:usesConcept')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
     physical_data_type: rt.Route[_V4] | None = Field(default=None, alias='cdif:physicalDataType')
     function: rt.Route[_V4] | None = Field(default=None, alias='cdif:function')
     platform_type: rt.Route[_V4] | None = Field(default=None, alias='cdif:platformType')
-    is_described_by_statistics_collection: rt.Route[_V14] | None = Field(default=None, alias='cdif:isDescribedByStatisticsCollection')
+    is_described_by_statistics_collection: rt.Route[_V13] | None = Field(default=None, alias='cdif:isDescribedByStatisticsCollection')
     qualifies: rt.Route[_V6] | None = Field(default=None, alias='cdif:qualifies')
-    is_defined_by_represented_variable: rt.Route[_V15] | None = Field(default=None, alias='cdif:isDefinedByRepresentedVariable')
-    has_values_from: rt.Route[_V16] | None = Field(default=None, alias='cdif:hasValuesFrom')
+    is_defined_by_represented_variable: rt.Route[_V14] | None = Field(default=None, alias='cdif:isDefinedByRepresentedVariable')
+    has_values_from: rt.Route[_V15] | None = Field(default=None, alias='cdif:hasValuesFrom')
 
 class DimensionComponent(DataStructureComponent):
     """cdi:DimensionComponent (Type values: cdi:DimensionComponent)
@@ -163,7 +162,7 @@ class DimensionGroup(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:DimensionGroup', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
-    has_dimension_component: rt.Route[_V17] | None = Field(default=None, alias='cdif:hasDimensionComponent')
+    has_dimension_component: rt.Route[_V16] | None = Field(default=None, alias='cdif:hasDimensionComponent')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
 
 class DataStructure(rt.Node):
@@ -185,9 +184,9 @@ class DimensionalDataStructure(DataStructure):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_data_structure_component: rt.Route[_V3] | None = Field(default=None, alias='cdif:hasDataStructureComponent')
-    has_primary_key: rt.Route[_V18] | None = Field(default=None, alias='cdif:hasPrimaryKey')
-    has_foreign_key: rt.Route[_V19] | None = Field(default=None, alias='cdif:hasForeignKey')
-    uses_dimension_group: rt.Route[_V20] | None = Field(default=None, alias='cdif:usesDimensionGroup')
+    has_primary_key: rt.Route[_V17] | None = Field(default=None, alias='cdif:hasPrimaryKey')
+    has_foreign_key: rt.Route[_V18] | None = Field(default=None, alias='cdif:hasForeignKey')
+    uses_dimension_group: rt.Route[_V19] | None = Field(default=None, alias='cdif:usesDimensionGroup')
 
 class IdentifierComponent(DataStructureComponent):
     """cdi:IdentifierComponent (Type values: cdi:IdentifierComponent)
@@ -210,21 +209,21 @@ class InstanceVariable(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:InstanceVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    external_definition: rt.Route[_V9] | None = Field(default=None, alias='cdif:externalDefinition')
+    external_definition: rt.Route[_V8] | None = Field(default=None, alias='cdif:externalDefinition')
     has_intended_data_type: rt.Route[_V4] | None = Field(default=None, alias='cdif:hasIntendedDataType')
     described_unit_of_measure: rt.Route[_V4] | None = Field(default=None, alias='cdif:describedUnitOfMeasure')
     unit_of_measure_kind: rt.Route[_V4] | None = Field(default=None, alias='cdif:unitOfMeasureKind')
-    measures: rt.Route[_V10] | None = Field(default=None, alias='cdif:measures')
-    takes_substantive_values_from: rt.Route[_V11] | None = Field(default=None, alias='cdif:takesSubstantiveValuesFrom')
-    takes_sentinel_values_from: rt.Route[_V12] | None = Field(default=None, alias='cdif:takesSentinelValuesFrom')
-    uses_concept: rt.Route[_V13] | None = Field(default=None, alias='cdif:usesConcept')
+    measures: rt.Route[_V9] | None = Field(default=None, alias='cdif:measures')
+    takes_substantive_values_from: rt.Route[_V10] | None = Field(default=None, alias='cdif:takesSubstantiveValuesFrom')
+    takes_sentinel_values_from: rt.Route[_V11] | None = Field(default=None, alias='cdif:takesSentinelValuesFrom')
+    uses_concept: rt.Route[_V12] | None = Field(default=None, alias='cdif:usesConcept')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
     physical_data_type: rt.Route[_V4] | None = Field(default=None, alias='cdif:physicalDataType')
     function: rt.Route[_V4] | None = Field(default=None, alias='cdif:function')
     platform_type: rt.Route[_V4] | None = Field(default=None, alias='cdif:platformType')
-    is_described_by_statistics_collection: rt.Route[_V14] | None = Field(default=None, alias='cdif:isDescribedByStatisticsCollection')
+    is_described_by_statistics_collection: rt.Route[_V13] | None = Field(default=None, alias='cdif:isDescribedByStatisticsCollection')
     qualifies: rt.Route[_V6] | None = Field(default=None, alias='cdif:qualifies')
-    is_defined_by_represented_variable: rt.Route[_V15] | None = Field(default=None, alias='cdif:isDefinedByRepresentedVariable')
+    is_defined_by_represented_variable: rt.Route[_V14] | None = Field(default=None, alias='cdif:isDefinedByRepresentedVariable')
 
     @model_validator(mode='after')
     def _co_type_variable_measured(self, info: ValidationInfo) -> Self:
@@ -243,8 +242,8 @@ class LongDataStructure(DataStructure):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_data_structure_component: rt.Route[_V3] | None = Field(default=None, alias='cdif:hasDataStructureComponent')
-    has_primary_key: rt.Route[_V18] | None = Field(default=None, alias='cdif:hasPrimaryKey')
-    has_foreign_key: rt.Route[_V19] | None = Field(default=None, alias='cdif:hasForeignKey')
+    has_primary_key: rt.Route[_V17] | None = Field(default=None, alias='cdif:hasPrimaryKey')
+    has_foreign_key: rt.Route[_V18] | None = Field(default=None, alias='cdif:hasForeignKey')
 
 class MeasureComponent(DataStructureComponent):
     """cdi:MeasureComponent (Type values: cdi:MeasureComponent)
@@ -270,14 +269,14 @@ class RepresentedVariable(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:RepresentedVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    external_definition: rt.Route[_V9] | None = Field(default=None, alias='cdif:externalDefinition')
+    external_definition: rt.Route[_V8] | None = Field(default=None, alias='cdif:externalDefinition')
     has_intended_data_type: rt.Route[_V4] | None = Field(default=None, alias='cdif:hasIntendedDataType')
     described_unit_of_measure: rt.Route[_V4] | None = Field(default=None, alias='cdif:describedUnitOfMeasure')
     unit_of_measure_kind: rt.Route[_V4] | None = Field(default=None, alias='cdif:unitOfMeasureKind')
-    measures: rt.Route[_V10] | None = Field(default=None, alias='cdif:measures')
-    takes_substantive_values_from: rt.Route[_V11] | None = Field(default=None, alias='cdif:takesSubstantiveValuesFrom')
-    takes_sentinel_values_from: rt.Route[_V12] | None = Field(default=None, alias='cdif:takesSentinelValuesFrom')
-    uses_concept: rt.Route[_V13] | None = Field(default=None, alias='cdif:usesConcept')
+    measures: rt.Route[_V9] | None = Field(default=None, alias='cdif:measures')
+    takes_substantive_values_from: rt.Route[_V10] | None = Field(default=None, alias='cdif:takesSubstantiveValuesFrom')
+    takes_sentinel_values_from: rt.Route[_V11] | None = Field(default=None, alias='cdif:takesSentinelValuesFrom')
+    uses_concept: rt.Route[_V12] | None = Field(default=None, alias='cdif:usesConcept')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
 
 class ValueDomain(rt.Node):
@@ -298,8 +297,8 @@ class SentinelValueDomain(ValueDomain):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:SentinelValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SentinelValueDomain')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    takes_values_from: rt.Route[_V21] | None = Field(default=None, alias='cdif:takesValuesFrom')
-    is_described_by: rt.Route[_V22] | None = Field(default=None, alias='cdif:isDescribedBy')
+    takes_values_from: rt.Route[_V20] | None = Field(default=None, alias='cdif:takesValuesFrom')
+    is_described_by: rt.Route[_V21] | None = Field(default=None, alias='cdif:isDescribedBy')
 
 class Statistic(rt.Data):
     """cdi:Statistic
@@ -321,7 +320,6 @@ class Statistics(rt.Node):
     statistic: rt.Route[_V5] | None = Field(default=None, alias='cdif:statistic')
     has_weight: rt.Route[_V6] | None = Field(default=None, alias='cdif:hasWeight')
     applies_to: rt.Route[_V6] | None = Field(default=None, alias='cdif:appliesTo')
-    has_category_statistics: rt.Route[_V7] | None = Field(default=None, alias='cdif:hasCategoryStatistics')
 
 class StatisticsCollection(rt.Node):
     """cdi:StatisticsCollection (Type values: cdi:StatisticsCollection)
@@ -333,7 +331,7 @@ class StatisticsCollection(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:StatisticsCollection', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    has_statistics: rt.Route[_V23] | None = Field(default=None, alias='cdif:hasStatistics')
+    has_statistics: rt.Route[_V22] | None = Field(default=None, alias='cdif:hasStatistics')
     has_weight: rt.Route[_V6] | None = Field(default=None, alias='cdif:hasWeight')
     indexed_by: rt.Route[_V6] | None = Field(default=None, alias='cdif:indexedBy')
 
@@ -347,8 +345,8 @@ class SubstantiveValueDomain(ValueDomain):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:SubstantiveValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    takes_values_from: rt.Route[_V21] | None = Field(default=None, alias='cdif:takesValuesFrom')
-    is_described_by: rt.Route[_V22] | None = Field(default=None, alias='cdif:isDescribedBy')
+    takes_values_from: rt.Route[_V20] | None = Field(default=None, alias='cdif:takesValuesFrom')
+    is_described_by: rt.Route[_V21] | None = Field(default=None, alias='cdif:isDescribedBy')
 
 class UnitType(rt.Node):
     """cdi:UnitType (Type values: cdi:UnitType)
@@ -360,9 +358,9 @@ class UnitType(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:UnitType', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    external_definition: rt.Route[_V9] | None = Field(default=None, alias='cdif:externalDefinition')
+    external_definition: rt.Route[_V8] | None = Field(default=None, alias='cdif:externalDefinition')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
-    uses_concept: rt.Route[_V13] | None = Field(default=None, alias='cdif:usesConcept')
+    uses_concept: rt.Route[_V12] | None = Field(default=None, alias='cdif:usesConcept')
 
 class ValueAndConceptDescription(rt.Node):
     """cdi:ValueAndConceptDescription (Type values: cdi:ValueAndConceptDescription)
@@ -387,8 +385,8 @@ class VariableDescriptorComponent(DataStructureComponent):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
     is_defined_by_represented_variable: rt.Route[_V2] | None = Field(default=None, alias='cdif:isDefinedByRepresentedVariable')
-    is_defined_by_descriptor_variable: rt.Route[_V24] | None = Field(default=None, alias='cdif:isDefinedByDescriptorVariable')
-    refers_to: rt.Route[_V25] | None = Field(default=None, alias='cdif:refersTo')
+    is_defined_by_descriptor_variable: rt.Route[_V23] | None = Field(default=None, alias='cdif:isDefinedByDescriptorVariable')
+    refers_to: rt.Route[_V24] | None = Field(default=None, alias='cdif:refersTo')
     semantic: rt.Route[_V4] | None = Field(default=None, alias='cdif:semantic')
 
 class VariableValueComponent(DataStructureComponent):
@@ -416,8 +414,8 @@ class WideDataStructure(DataStructure):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     has_data_structure_component: rt.Route[_V3] | None = Field(default=None, alias='cdif:hasDataStructureComponent')
-    has_primary_key: rt.Route[_V18] | None = Field(default=None, alias='cdif:hasPrimaryKey')
-    has_foreign_key: rt.Route[_V19] | None = Field(default=None, alias='cdif:hasForeignKey')
+    has_primary_key: rt.Route[_V17] | None = Field(default=None, alias='cdif:hasPrimaryKey')
+    has_foreign_key: rt.Route[_V18] | None = Field(default=None, alias='cdif:hasForeignKey')
 
 class ActionEntryPoint(rt.Node):
     """cdif:ActionEntryPoint (Type values: schema:EntryPoint)
@@ -440,8 +438,8 @@ class CatalogRecord(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Dataset', 'http://schema.org/Dataset')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
-    maintainer: rt.Route[_V26] | None = Field(default=None, alias='schema:maintainer')
-    included_in_data_catalog: rt.Route[_V27] | None = Field(default=None, alias='schema:includedInDataCatalog')
+    maintainer: rt.Route[_V25] | None = Field(default=None, alias='schema:maintainer')
+    included_in_data_catalog: rt.Route[_V26] | None = Field(default=None, alias='schema:includedInDataCatalog')
 
 class Contributor(rt.Node):
     """cdif:Contributor (Type values: schema:Role)
@@ -454,9 +452,9 @@ class Contributor(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Role', 'http://schema.org/Role')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     role_name: rt.Route[_V4] | None = Field(default=None, alias='schema:roleName')
-    contributor: rt.Route[_V26] | None = Field(default=None, alias='schema:contributor')
-    agent: rt.Route[_V26] | None = Field(default=None, alias='schema:agent')
-    participant: rt.Route[_V26] | None = Field(default=None, alias='schema:participant')
+    contributor: rt.Route[_V25] | None = Field(default=None, alias='schema:contributor')
+    agent: rt.Route[_V25] | None = Field(default=None, alias='schema:agent')
+    participant: rt.Route[_V25] | None = Field(default=None, alias='schema:participant')
 
 class DescriptorValueEntry(rt.Node):
     """cdif:DescriptorValueEntry
@@ -465,7 +463,7 @@ class DescriptorValueEntry(rt.Node):
     """
 
     id: rt.Forbidden = Field(default=None, alias='@id')
-    is_defined_by: rt.Route[_V15] | None = Field(default=None, alias='cdif:isDefinedBy')
+    is_defined_by: rt.Route[_V14] | None = Field(default=None, alias='cdif:isDefinedBy')
 
 class EnumerationDomain(rt.Node):
     """cdif:EnumerationDomain (Type values: cdif:EnumerationDomain)
@@ -475,7 +473,7 @@ class EnumerationDomain(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdif:EnumerationDomain', 'https://w3id.org/cdif/EnumerationDomain')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    references: rt.Route[_V28] | None = Field(default=None, alias='cdif:references')
+    references: rt.Route[_V27] | None = Field(default=None, alias='cdif:references')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
 
 class ForeignKey(rt.Node):
@@ -486,8 +484,8 @@ class ForeignKey(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdif:ForeignKey', 'https://w3id.org/cdif/ForeignKey')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    is_composed_of: rt.Route[_V29] | None = Field(default=None, alias='cdif:isComposedOf')
-    references: rt.Route[_V18] | None = Field(default=None, alias='cdif:references')
+    is_composed_of: rt.Route[_V28] | None = Field(default=None, alias='cdif:isComposedOf')
+    references: rt.Route[_V17] | None = Field(default=None, alias='cdif:references')
 
 class Identifier(rt.Node):
     """cdif:Identifier (Type values: schema:PropertyValue)
@@ -508,12 +506,14 @@ class LabeledLink(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:CreativeWork', 'http://schema.org/CreativeWork')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    had_role: rt.Route[_V30] | None = Field(default=None, alias='dcat:hadRole')
+    had_role: rt.Route[_V29] | None = Field(default=None, alias='dcat:hadRole')
 
 class LinkEntryPoint(rt.Node):
     """cdif:LinkEntryPoint (Type values: schema:EntryPoint)
 
     Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
+
+    A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
 
     An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]
     """
@@ -599,7 +599,7 @@ class PrimaryKey(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdif:PrimaryKey', 'https://w3id.org/cdif/PrimaryKey')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    is_composed_of: rt.Route[_V29] | None = Field(default=None, alias='cdif:isComposedOf')
+    is_composed_of: rt.Route[_V28] | None = Field(default=None, alias='cdif:isComposedOf')
 
 class TextMapping(rt.Node):
     """cdif:TextMapping (Type values: cdif:TextMapping)
@@ -654,8 +654,8 @@ class VariableMeasured(rt.Node):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     property_id: rt.Route[_V4] | None = Field(default=None, alias='schema:propertyID')
     measurement_technique: rt.Route[_V4] | None = Field(default=None, alias='schema:measurementTechnique')
-    unit_code: rt.Route[_V31] | None = Field(default=None, alias='schema:unitCode')
-    url: rt.Route[_V32] | None = Field(default=None, alias='schema:url')
+    unit_code: rt.Route[_V30] | None = Field(default=None, alias='schema:unitCode')
+    url: rt.Route[_V31] | None = Field(default=None, alias='schema:url')
 
 class Role(rt.Node):
     """dcat:Role (Type values: dcat:Role)
@@ -694,10 +694,10 @@ class Action(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Action', 'http://schema.org/Action')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class AssessAction(rt.Node):
     """schema:AssessAction (Type values: schema:AssessAction)
@@ -707,10 +707,10 @@ class AssessAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:AssessAction', 'http://schema.org/AssessAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class ConsumeAction(rt.Node):
     """schema:ConsumeAction (Type values: schema:ConsumeAction)
@@ -720,10 +720,10 @@ class ConsumeAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:ConsumeAction', 'http://schema.org/ConsumeAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class ContactPoint(rt.Node):
     """schema:ContactPoint (Type values: schema:ContactPoint)
@@ -744,10 +744,10 @@ class ControlAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:ControlAction', 'http://schema.org/ControlAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class CreateAction(rt.Node):
     """schema:CreateAction (Type values: schema:CreateAction)
@@ -757,10 +757,10 @@ class CreateAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:CreateAction', 'http://schema.org/CreateAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class CreativeWork(rt.Node):
     """schema:CreativeWork (Type values: schema:CreativeWork)
@@ -800,13 +800,13 @@ class DataDownload(rt.Node):
     about: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:about', description='The subject matter of an object. [schema.org: https://schema.org/about]')
     checksum: Checksum | None = Field(default=None, alias='spdx:checksum', description="Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.\n\nThe checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]")
     content_size: rt.Str | None = Field(default=None, alias='schema:contentSize', description='File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]')
-    additional_type: Annotated[list[_V37], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
+    additional_type: Annotated[list[_V36], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
     width: QuantitativeValue | None = Field(default=None, alias='schema:width', description='The width of the item. [schema.org: https://schema.org/width]')
     height: QuantitativeValue | None = Field(default=None, alias='schema:height', description='The height of the item. [schema.org: https://schema.org/height]')
-    has_physical_mapping: Annotated[list[_V38], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:hasPhysicalMapping', description='Distribution-level characterization — properties describing the physical file(s) on schema:distribution (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. Note on file-size properties. Earlier drafts defined cdif:fileSize / cdif:fileSizeUofM; t\n\n(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet_has_PhysicalMapping]')
+    has_physical_mapping: Annotated[list[_V37], AfterValidator(rt.unique)] | None = Field(default=None, alias='cdif:hasPhysicalMapping', description='Distribution-level characterization — properties describing the physical file(s) on schema:distribution (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. Note on file-size properties. Earlier drafts defined cdif:fileSize / cdif:fileSizeUofM; t\n\n(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet_has_PhysicalMapping]')
     has_part: Annotated[list[MediaObject], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
-    is_structured_by: rt.Route[_V39] | None = Field(default=None, alias='cdif:isStructuredBy')
-    provider: rt.Route[_V26] | None = Field(default=None, alias='schema:provider')
+    is_structured_by: rt.Route[_V38] | None = Field(default=None, alias='cdif:isStructuredBy')
+    provider: rt.Route[_V25] | None = Field(default=None, alias='schema:provider')
 
     @model_validator(mode='after')
     def _rec_mf_data_download_has_physical_mapping(self, info: ValidationInfo) -> Self:
@@ -836,34 +836,34 @@ class Dataset(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Dataset', 'http://schema.org/Dataset')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
-    distribution: Annotated[list[_V40], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
+    distribution: Annotated[list[_V39], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     subject_of: CatalogRecord = Field(alias='schema:subjectOf', description='A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
-    has_part: Annotated[list[_V41], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+    has_part: Annotated[list[_V40], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     about: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:about', description='The subject matter of an object. [schema.org: https://schema.org/about]')
     content_url: anyURI | None = Field(default=None, alias='schema:contentUrl', description='Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
-    conditions_of_access: rt.Route[_V32] | None = Field(default=None, alias='schema:conditionsOfAccess')
-    license: rt.Route[_V32] | None = Field(default=None, alias='schema:license')
-    additional_type: rt.Route[_V31] | None = Field(default=None, alias='schema:additionalType')
+    conditions_of_access: rt.Route[_V31] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    license: rt.Route[_V31] | None = Field(default=None, alias='schema:license')
+    additional_type: rt.Route[_V30] | None = Field(default=None, alias='schema:additionalType')
     same_as: rt.Route[_V1] | None = Field(default=None, alias='schema:sameAs')
-    related_link: rt.Route[_V42] | None = Field(default=None, alias='schema:relatedLink')
-    publishing_principles: rt.Route[_V32] | None = Field(default=None, alias='schema:publishingPrinciples')
+    related_link: rt.Route[_V41] | None = Field(default=None, alias='schema:relatedLink')
+    publishing_principles: rt.Route[_V31] | None = Field(default=None, alias='schema:publishingPrinciples')
     keywords: rt.Route[_V4] | None = Field(default=None, alias='schema:keywords')
-    creator: rt.Route[_V26] | None = Field(default=None, alias='schema:creator')
-    contributor: rt.Route[_V43] | None = Field(default=None, alias='schema:contributor')
-    publisher: rt.Route[_V26] | None = Field(default=None, alias='schema:publisher')
-    provider: rt.Route[_V26] | None = Field(default=None, alias='schema:provider')
-    funding: rt.Route[_V44] | None = Field(default=None, alias='schema:funding')
-    was_generated_by: rt.Route[_V45] | None = Field(default=None, alias='prov:wasGeneratedBy')
-    was_derived_from: rt.Route[_V32] | None = Field(default=None, alias='prov:wasDerivedFrom')
-    has_primary_key: rt.Route[_V18] | None = Field(default=None, alias='cdif:hasPrimaryKey')
-    statistics: rt.Route[_V46] | None = Field(default=None, alias='cdif:statistics')
-    variable_measured: rt.Route[_V47] | None = Field(default=None, alias='schema:variableMeasured')
+    creator: rt.Route[_V25] | None = Field(default=None, alias='schema:creator')
+    contributor: rt.Route[_V42] | None = Field(default=None, alias='schema:contributor')
+    publisher: rt.Route[_V25] | None = Field(default=None, alias='schema:publisher')
+    provider: rt.Route[_V25] | None = Field(default=None, alias='schema:provider')
+    funding: rt.Route[_V43] | None = Field(default=None, alias='schema:funding')
+    was_generated_by: rt.Route[_V44] | None = Field(default=None, alias='prov:wasGeneratedBy')
+    was_derived_from: rt.Route[_V31] | None = Field(default=None, alias='prov:wasDerivedFrom')
+    has_primary_key: rt.Route[_V17] | None = Field(default=None, alias='cdif:hasPrimaryKey')
+    statistics: rt.Route[_V45] | None = Field(default=None, alias='cdif:statistics')
+    variable_measured: rt.Route[_V46] | None = Field(default=None, alias='schema:variableMeasured')
     measurement_technique: rt.Route[_V4] | None = Field(default=None, alias='schema:measurementTechnique')
-    spatial_coverage: rt.Route[_V48] | None = Field(default=None, alias='schema:spatialCoverage')
-    temporal_coverage: rt.Route[_V49] | None = Field(default=None, alias='schema:temporalCoverage')
-    has_quality_measurement: rt.Route[_V50] | None = Field(default=None, alias='dqv:hasQualityMeasurement')
+    spatial_coverage: rt.Route[_V47] | None = Field(default=None, alias='schema:spatialCoverage')
+    temporal_coverage: rt.Route[_V48] | None = Field(default=None, alias='schema:temporalCoverage')
+    has_quality_measurement: rt.Route[_V49] | None = Field(default=None, alias='dqv:hasQualityMeasurement')
 
     @model_validator(mode='after')
     def _rec_mf_dataset_distribution(self, info: ValidationInfo) -> Self:
@@ -897,10 +897,10 @@ class DeleteAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:DeleteAction', 'http://schema.org/DeleteAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class FindAction(rt.Node):
     """schema:FindAction (Type values: schema:FindAction)
@@ -910,10 +910,10 @@ class FindAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:FindAction', 'http://schema.org/FindAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class GeoCoordinates(rt.Node):
     """schema:GeoCoordinates (Type values: schema:GeoCoordinates)
@@ -957,10 +957,10 @@ class InteractAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:InteractAction', 'http://schema.org/InteractAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class LinkRole(rt.Node):
     """schema:LinkRole (Type values: schema:LinkRole)
@@ -973,7 +973,7 @@ class LinkRole(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:LinkRole', 'http://schema.org/LinkRole')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     link_relationship: rt.Route[_V4] | None = Field(default=None, alias='schema:linkRelationship')
-    target: rt.Route[_V51] | None = Field(default=None, alias='schema:target')
+    target: rt.Route[_V50] | None = Field(default=None, alias='schema:target')
 
 class MediaObject(rt.Node):
     """schema:MediaObject (Type values: schema:MediaObject)
@@ -990,7 +990,7 @@ class MediaObject(rt.Node):
     about: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:about', description='The subject matter of an object. [schema.org: https://schema.org/about]')
     checksum: Checksum | None = Field(default=None, alias='spdx:checksum', description="Checksum string that is 'footprint' of the described file to enable testing for file modification. Algorithm used is specified by spdx:algorithm property.\n\nThe checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]")
     content_size: rt.Str | None = Field(default=None, alias='schema:contentSize', description='File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]')
-    additional_type: Annotated[list[_V37], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
+    additional_type: Annotated[list[_V36], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
     width: QuantitativeValue | None = Field(default=None, alias='schema:width', description='The width of the item. [schema.org: https://schema.org/width]')
     height: QuantitativeValue | None = Field(default=None, alias='schema:height', description='The height of the item. [schema.org: https://schema.org/height]')
 
@@ -1003,7 +1003,7 @@ class MonetaryGrant(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:MonetaryGrant', 'http://schema.org/MonetaryGrant')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
-    funder: rt.Route[_V26] | None = Field(default=None, alias='schema:funder')
+    funder: rt.Route[_V25] | None = Field(default=None, alias='schema:funder')
 
 class MoveAction(rt.Node):
     """schema:MoveAction (Type values: schema:MoveAction)
@@ -1013,10 +1013,10 @@ class MoveAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:MoveAction', 'http://schema.org/MoveAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class Organization(rt.Node):
     """schema:Organization (Type values: schema:Organization)
@@ -1027,7 +1027,7 @@ class Organization(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Organization', 'http://schema.org/Organization')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
-    additional_type: rt.Route[_V31] | None = Field(default=None, alias='schema:additionalType')
+    additional_type: rt.Route[_V30] | None = Field(default=None, alias='schema:additionalType')
 
 class Person(rt.Node):
     """schema:Person (Type values: schema:Person)
@@ -1040,8 +1040,8 @@ class Person(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:Person', 'http://schema.org/Person')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
-    affiliation: rt.Route[_V52] | None = Field(default=None, alias='schema:affiliation')
-    contact_point: rt.Route[_V53] | None = Field(default=None, alias='schema:contactPoint')
+    affiliation: rt.Route[_V51] | None = Field(default=None, alias='schema:affiliation')
+    contact_point: rt.Route[_V52] | None = Field(default=None, alias='schema:contactPoint')
 
 class Place(rt.Node):
     """schema:Place (Type values: schema:Place)
@@ -1053,9 +1053,9 @@ class Place(rt.Node):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     name: rt.Route[_V4] | None = Field(default=None, alias='schema:name')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
-    additional_type: rt.Route[_V31] | None = Field(default=None, alias='schema:additionalType')
-    geo: rt.Route[_V54] | None = Field(default=None, alias='schema:geo')
-    has_geometry: rt.Route[_V55] | None = Field(default=None, alias='geosparql:hasGeometry')
+    additional_type: rt.Route[_V30] | None = Field(default=None, alias='schema:additionalType')
+    geo: rt.Route[_V53] | None = Field(default=None, alias='schema:geo')
+    has_geometry: rt.Route[_V54] | None = Field(default=None, alias='geosparql:hasGeometry')
 
 class PlayAction(rt.Node):
     """schema:PlayAction (Type values: schema:PlayAction)
@@ -1065,10 +1065,10 @@ class PlayAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PlayAction', 'http://schema.org/PlayAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class PropertyValueSpecification(rt.Node):
     """schema:PropertyValueSpecification (Type values: schema:PropertyValueSpecification)
@@ -1102,10 +1102,10 @@ class SearchAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:SearchAction', 'http://schema.org/SearchAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class Thing(rt.Node):
     """schema:Thing (Type values: schema:Thing)
@@ -1124,10 +1124,10 @@ class TransferAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:TransferAction', 'http://schema.org/TransferAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class UpdateAction(rt.Node):
     """schema:UpdateAction (Type values: schema:UpdateAction)
@@ -1137,10 +1137,10 @@ class UpdateAction(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:UpdateAction', 'http://schema.org/UpdateAction')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    target: rt.Route[_V33] | None = Field(default=None, alias='schema:target')
-    result: rt.Route[_V34] | None = Field(default=None, alias='schema:result')
-    object: rt.Route[_V35] | None = Field(default=None, alias='schema:object')
-    query_input: rt.Route[_V36] | None = Field(default=None, alias='schema:query-input')
+    target: rt.Route[_V32] | None = Field(default=None, alias='schema:target')
+    result: rt.Route[_V33] | None = Field(default=None, alias='schema:result')
+    object: rt.Route[_V34] | None = Field(default=None, alias='schema:object')
+    query_input: rt.Route[_V35] | None = Field(default=None, alias='schema:query-input')
 
 class WebAPI(rt.Node):
     """schema:WebAPI (Type values: schema:WebAPI)
@@ -1153,9 +1153,9 @@ class WebAPI(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:WebAPI', 'http://schema.org/WebAPI')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     service_type: rt.Route[_V4] | None = Field(default=None, alias='schema:serviceType')
-    terms_of_service: rt.Route[_V32] | None = Field(default=None, alias='schema:termsOfService')
-    documentation: rt.Route[_V32] | None = Field(default=None, alias='schema:documentation')
-    potential_action: rt.Route[_V56] | None = Field(default=None, alias='schema:potentialAction')
+    terms_of_service: rt.Route[_V31] | None = Field(default=None, alias='schema:termsOfService')
+    documentation: rt.Route[_V31] | None = Field(default=None, alias='schema:documentation')
+    potential_action: rt.Route[_V55] | None = Field(default=None, alias='schema:potentialAction')
 
 class Geometry(rt.Node):
     """sf:Geometry
@@ -1236,11 +1236,11 @@ class Concept(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
-    in_scheme: rt.Route[_V28] | None = Field(default=None, alias='skos:inScheme')
-    broader: rt.Route[_V13] | None = Field(default=None, alias='skos:broader')
-    narrower: rt.Route[_V13] | None = Field(default=None, alias='skos:narrower')
-    top_concept_of: rt.Route[_V28] | None = Field(default=None, alias='skos:topConceptOf')
-    related: rt.Route[_V13] | None = Field(default=None, alias='skos:related')
+    in_scheme: rt.Route[_V27] | None = Field(default=None, alias='skos:inScheme')
+    broader: rt.Route[_V12] | None = Field(default=None, alias='skos:broader')
+    narrower: rt.Route[_V12] | None = Field(default=None, alias='skos:narrower')
+    top_concept_of: rt.Route[_V27] | None = Field(default=None, alias='skos:topConceptOf')
+    related: rt.Route[_V12] | None = Field(default=None, alias='skos:related')
 
 class ConceptScheme(rt.Node):
     """skos:ConceptScheme (Type values: skos:ConceptScheme)
@@ -1252,12 +1252,12 @@ class ConceptScheme(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('skos:ConceptScheme', 'http://www.w3.org/2004/02/skos/core#ConceptScheme')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] = Field(alias='@id')
-    has_top_concept: rt.Route[_V13] | None = Field(default=None, alias='skos:hasTopConcept')
+    has_top_concept: rt.Route[_V12] | None = Field(default=None, alias='skos:hasTopConcept')
     identifier: rt.Route[_V1] | None = Field(default=None, alias='schema:identifier')
-    license: rt.Route[_V32] | None = Field(default=None, alias='schema:license')
-    conditions_of_access: rt.Route[_V32] | None = Field(default=None, alias='schema:conditionsOfAccess')
-    creator: rt.Route[_V26] | None = Field(default=None, alias='schema:creator')
-    subject_of: rt.Route[_V57] | None = Field(default=None, alias='schema:subjectOf')
+    license: rt.Route[_V31] | None = Field(default=None, alias='schema:license')
+    conditions_of_access: rt.Route[_V31] | None = Field(default=None, alias='schema:conditionsOfAccess')
+    creator: rt.Route[_V25] | None = Field(default=None, alias='schema:creator')
+    subject_of: rt.Route[_V56] | None = Field(default=None, alias='schema:subjectOf')
 
 class Checksum(rt.Node):
     """spdx:Checksum (Type values: spdx:Checksum)
@@ -1267,7 +1267,7 @@ class Checksum(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('spdx:Checksum', 'http://spdx.org/rdf/terms#Checksum')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    algorithm: _V58 = Field(alias='spdx:algorithm', description='Name or identifier for the algorithm used to calculate the checksum.\n\nIdentifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]')
+    algorithm: _V57 = Field(alias='spdx:algorithm', description='Name or identifier for the algorithm used to calculate the checksum.\n\nIdentifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]')
     checksum_value: HexBinary = Field(alias='spdx:checksumValue', description='the checksum string.\n\nThe checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]')
 
 class Instant(rt.Node):
@@ -1278,7 +1278,7 @@ class Instant(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('time:Instant', 'http://www.w3.org/2006/time#Instant')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    in_time_position: rt.Route[_V59] | None = Field(default=None, alias='time:inTimePosition')
+    in_time_position: rt.Route[_V58] | None = Field(default=None, alias='time:inTimePosition')
 
 class ProperInterval(rt.Node):
     """time:ProperInterval (Type values: time:ProperInterval)
@@ -1290,8 +1290,8 @@ class ProperInterval(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('time:ProperInterval', 'http://www.w3.org/2006/time#ProperInterval')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    has_beginning: rt.Route[_V60] | None = Field(default=None, alias='time:hasBeginning')
-    has_end: rt.Route[_V60] | None = Field(default=None, alias='time:hasEnd')
+    has_beginning: rt.Route[_V59] | None = Field(default=None, alias='time:hasBeginning')
+    has_end: rt.Route[_V59] | None = Field(default=None, alias='time:hasEnd')
 
 class TimePosition(rt.Node):
     """time:TimePosition (Type values: time:TimePosition)
@@ -1308,60 +1308,59 @@ _V3 = Annotated[Annotated[AttributeComponent, Tag('AttributeComponent')] | Annot
 _V4 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
 _V5 = Annotated[Annotated[Statistic, Tag('Statistic')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Statistic', 'untyped', ()), ('IdRef', 'idref', ()))))]
 _V6 = Annotated[Annotated[InstanceVariable, Tag('InstanceVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('InstanceVariable', 'node', ('cdi:InstanceVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable')), ('IdRef', 'idref', ()))))]
-_V7 = Annotated[Annotated[CategoryStatistics, Tag('CategoryStatistics')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('CategoryStatistics', 'node', ('cdi:CategoryStatistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics')), ('IdRef', 'idref', ()))))]
-_V8 = Annotated[Annotated[DescriptorValueEntry, Tag('DescriptorValueEntry')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DescriptorValueEntry', 'untyped', ()), ('IdRef', 'idref', ()))))]
-_V9 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()))))]
-_V10 = Annotated[Annotated[UnitType, Tag('UnitType')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('UnitType', 'node', ('cdi:UnitType', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType')), ('IdRef', 'idref', ()))))]
-_V11 = Annotated[Annotated[SubstantiveValueDomain, Tag('SubstantiveValueDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('SubstantiveValueDomain', 'node', ('cdi:SubstantiveValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain')), ('IdRef', 'idref', ()))))]
-_V12 = Annotated[Annotated[SentinelValueDomain, Tag('SentinelValueDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('SentinelValueDomain', 'node', ('cdi:SentinelValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SentinelValueDomain')), ('IdRef', 'idref', ()))))]
-_V13 = Annotated[Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()))))]
-_V14 = Annotated[Annotated[StatisticsCollection, Tag('StatisticsCollection')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('StatisticsCollection', 'node', ('cdi:StatisticsCollection', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection')), ('IdRef', 'idref', ()))))]
-_V15 = Annotated[Annotated[RepresentedVariable, Tag('RepresentedVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('RepresentedVariable', 'node', ('cdi:RepresentedVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable')), ('IdRef', 'idref', ()))))]
-_V16 = Annotated[Annotated[DescriptorValueDomain, Tag('DescriptorValueDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DescriptorValueDomain', 'node', ('cdi:DescriptorValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain')), ('IdRef', 'idref', ()))))]
-_V17 = Annotated[Annotated[DimensionComponent, Tag('DimensionComponent')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionComponent', 'node', ('cdi:DimensionComponent', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent')), ('IdRef', 'idref', ()))))]
-_V18 = Annotated[Annotated[PrimaryKey, Tag('PrimaryKey')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('PrimaryKey', 'node', ('cdif:PrimaryKey', 'https://w3id.org/cdif/PrimaryKey')), ('IdRef', 'idref', ()))))]
-_V19 = Annotated[Annotated[ForeignKey, Tag('ForeignKey')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ForeignKey', 'node', ('cdif:ForeignKey', 'https://w3id.org/cdif/ForeignKey')), ('IdRef', 'idref', ()))))]
-_V20 = Annotated[Annotated[DimensionGroup, Tag('DimensionGroup')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionGroup', 'node', ('cdi:DimensionGroup', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup')), ('IdRef', 'idref', ()))))]
-_V21 = Annotated[Annotated[EnumerationDomain, Tag('EnumerationDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('EnumerationDomain', 'node', ('cdif:EnumerationDomain', 'https://w3id.org/cdif/EnumerationDomain')), ('IdRef', 'idref', ()))))]
-_V22 = Annotated[Annotated[ValueAndConceptDescription, Tag('ValueAndConceptDescription')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ValueAndConceptDescription', 'node', ('cdi:ValueAndConceptDescription', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription')), ('IdRef', 'idref', ()))))]
-_V23 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Statistics', 'node', ('cdi:Statistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics')), ('IdRef', 'idref', ()))))]
-_V24 = Annotated[Annotated[DescriptorVariable, Tag('DescriptorVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DescriptorVariable', 'node', ('cdi:DescriptorVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable')), ('IdRef', 'idref', ()))))]
-_V25 = Annotated[Annotated[VariableValueComponent, Tag('VariableValueComponent')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('VariableValueComponent', 'node', ('cdi:VariableValueComponent', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent')), ('IdRef', 'idref', ()))))]
-_V26 = Annotated[Annotated[Person, Tag('Person')] | Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
-_V27 = Annotated[Annotated[DataCatalog, Tag('DataCatalog')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DataCatalog', 'node', ('schema:DataCatalog', 'http://schema.org/DataCatalog')), ('IdRef', 'idref', ()))))]
-_V28 = Annotated[Annotated[ConceptScheme, Tag('ConceptScheme')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ConceptScheme', 'node', ('skos:ConceptScheme', 'http://www.w3.org/2004/02/skos/core#ConceptScheme')), ('IdRef', 'idref', ()))))]
-_V29 = Annotated[Annotated[ComponentPosition, Tag('ComponentPosition')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ComponentPosition', 'node', ('cdi:ComponentPosition', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition')), ('IdRef', 'idref', ()))))]
-_V30 = Annotated[Annotated[Role, Tag('Role')] | Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('Role', 'node', ('dcat:Role', 'http://www.w3.org/ns/dcat#Role')), ('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
-_V31 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
-_V32 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
-_V33 = Annotated[Annotated[ActionEntryPoint, Tag('ActionEntryPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ActionEntryPoint', 'node', ('schema:EntryPoint', 'http://schema.org/EntryPoint')), ('IdRef', 'idref', ()))))]
-_V34 = Annotated[Annotated[DataDownload, Tag('DataDownload')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('IdRef', 'idref', ()))))]
-_V35 = Annotated[Annotated[Thing, Tag('Thing')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Thing', 'node', ('schema:Thing', 'http://schema.org/Thing')), ('IdRef', 'idref', ()))))]
-_V36 = Annotated[Annotated[PropertyValueSpecification, Tag('PropertyValueSpecification')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('PropertyValueSpecification', 'node', ('schema:PropertyValueSpecification', 'http://schema.org/PropertyValueSpecification')), ('IdRef', 'idref', ()))))]
-_V37 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V38 = Annotated[Annotated[PhysicalMapping, Tag('PhysicalMapping')] | Annotated[TextMapping, Tag('TextMapping')] | Annotated[LocatorMapping, Tag('LocatorMapping')], Discriminator(rt.pick((('PhysicalMapping', 'node', ('cdif:PhysicalMapping', 'https://w3id.org/cdif/PhysicalMapping')), ('TextMapping', 'node', ('cdif:TextMapping', 'https://w3id.org/cdif/TextMapping')), ('LocatorMapping', 'node', ('cdif:LocatorMapping', 'https://w3id.org/cdif/LocatorMapping')))))]
-_V39 = Annotated[Annotated[DimensionalDataStructure, Tag('DimensionalDataStructure')] | Annotated[LongDataStructure, Tag('LongDataStructure')] | Annotated[WideDataStructure, Tag('WideDataStructure')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionalDataStructure', 'node', ('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')), ('LongDataStructure', 'node', ('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')), ('WideDataStructure', 'node', ('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')), ('IdRef', 'idref', ()))))]
-_V40 = Annotated[Annotated[DataDownload, Tag('DataDownload')] | Annotated[WebAPI, Tag('WebAPI')], Discriminator(rt.pick((('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('WebAPI', 'node', ('schema:WebAPI', 'http://schema.org/WebAPI')))))]
-_V41 = Annotated[Annotated[CreativeWork, Tag('CreativeWork')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[DataDownload, Tag('DataDownload')] | Annotated[Dataset, Tag('Dataset')] | Annotated[MediaObject, Tag('MediaObject')], Discriminator(rt.pick((('CreativeWork', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('Dataset', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('MediaObject', 'node', ('schema:MediaObject', 'http://schema.org/MediaObject')))))]
-_V42 = Annotated[Annotated[LinkRole, Tag('LinkRole')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('LinkRole', 'node', ('schema:LinkRole', 'http://schema.org/LinkRole')), ('IdRef', 'idref', ()))))]
-_V43 = Annotated[Annotated[Person, Tag('Person')] | Annotated[Organization, Tag('Organization')] | Annotated[Contributor, Tag('Contributor')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('Contributor', 'node', ('schema:Role', 'http://schema.org/Role')), ('IdRef', 'idref', ()))))]
-_V44 = Annotated[Annotated[MonetaryGrant, Tag('MonetaryGrant')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('MonetaryGrant', 'node', ('schema:MonetaryGrant', 'http://schema.org/MonetaryGrant')), ('IdRef', 'idref', ()))))]
-_V45 = Annotated[Annotated[Activity, Tag('Activity')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Activity', 'node', ('prov:Activity', 'http://www.w3.org/ns/prov#Activity')), ('IdRef', 'idref', ()))))]
-_V46 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[CategoryStatistics, Tag('CategoryStatistics')] | Annotated[StatisticsCollection, Tag('StatisticsCollection')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Statistics', 'node', ('cdi:Statistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics')), ('CategoryStatistics', 'node', ('cdi:CategoryStatistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics')), ('StatisticsCollection', 'node', ('cdi:StatisticsCollection', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection')), ('IdRef', 'idref', ()))))]
-_V47 = Annotated[Annotated[VariableMeasured, Tag('VariableMeasured')] | Annotated[InstanceVariable, Tag('InstanceVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('VariableMeasured', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('InstanceVariable', 'node', ('cdi:InstanceVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable')), ('IdRef', 'idref', ()))))]
-_V48 = Annotated[Annotated[Place, Tag('Place')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Place', 'node', ('schema:Place', 'http://schema.org/Place')), ('IdRef', 'idref', ()))))]
-_V49 = Annotated[Annotated[ProperInterval, Tag('ProperInterval')] | Annotated[Instant, Tag('Instant')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('ProperInterval', 'node', ('time:ProperInterval', 'http://www.w3.org/2006/time#ProperInterval')), ('Instant', 'node', ('time:Instant', 'http://www.w3.org/2006/time#Instant')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
-_V50 = Annotated[Annotated[QualityMeasurement, Tag('QualityMeasurement')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('QualityMeasurement', 'node', ('dqv:QualityMeasurement', 'http://www.w3.org/ns/dqv#QualityMeasurement')), ('IdRef', 'idref', ()))))]
-_V51 = Annotated[Annotated[LinkEntryPoint, Tag('LinkEntryPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('LinkEntryPoint', 'node', ('schema:EntryPoint', 'http://schema.org/EntryPoint')), ('IdRef', 'idref', ()))))]
-_V52 = Annotated[Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
-_V53 = Annotated[Annotated[ContactPoint, Tag('ContactPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ContactPoint', 'node', ('schema:ContactPoint', 'http://schema.org/ContactPoint')), ('IdRef', 'idref', ()))))]
-_V54 = Annotated[Annotated[GeoCoordinates, Tag('GeoCoordinates')] | Annotated[GeoShape, Tag('GeoShape')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('GeoCoordinates', 'node', ('schema:GeoCoordinates', 'http://schema.org/GeoCoordinates')), ('GeoShape', 'node', ('schema:GeoShape', 'http://schema.org/GeoShape')), ('IdRef', 'idref', ()))))]
-_V55 = Annotated[Annotated[Point, Tag('Point')] | Annotated[LineString, Tag('LineString')] | Annotated[Polygon, Tag('Polygon')] | Annotated[MultiPoint, Tag('MultiPoint')] | Annotated[MultiLineString, Tag('MultiLineString')] | Annotated[MultiPolygon, Tag('MultiPolygon')] | Annotated[GeometryCollection, Tag('GeometryCollection')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Point', 'node', ('sf:Point', 'http://www.opengis.net/ont/sf#Point')), ('LineString', 'node', ('sf:LineString', 'http://www.opengis.net/ont/sf#LineString')), ('Polygon', 'node', ('sf:Polygon', 'http://www.opengis.net/ont/sf#Polygon')), ('MultiPoint', 'node', ('sf:MultiPoint', 'http://www.opengis.net/ont/sf#MultiPoint')), ('MultiLineString', 'node', ('sf:MultiLineString', 'http://www.opengis.net/ont/sf#MultiLineString')), ('MultiPolygon', 'node', ('sf:MultiPolygon', 'http://www.opengis.net/ont/sf#MultiPolygon')), ('GeometryCollection', 'node', ('sf:GeometryCollection', 'http://www.opengis.net/ont/sf#GeometryCollection')), ('IdRef', 'idref', ()))))]
-_V56 = Annotated[Annotated[Action, Tag('Action')] | Annotated[AssessAction, Tag('AssessAction')] | Annotated[ConsumeAction, Tag('ConsumeAction')] | Annotated[ControlAction, Tag('ControlAction')] | Annotated[CreateAction, Tag('CreateAction')] | Annotated[DeleteAction, Tag('DeleteAction')] | Annotated[FindAction, Tag('FindAction')] | Annotated[InteractAction, Tag('InteractAction')] | Annotated[MoveAction, Tag('MoveAction')] | Annotated[PlayAction, Tag('PlayAction')] | Annotated[SearchAction, Tag('SearchAction')] | Annotated[TransferAction, Tag('TransferAction')] | Annotated[UpdateAction, Tag('UpdateAction')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Action', 'node', ('schema:Action', 'http://schema.org/Action')), ('AssessAction', 'node', ('schema:AssessAction', 'http://schema.org/AssessAction')), ('ConsumeAction', 'node', ('schema:ConsumeAction', 'http://schema.org/ConsumeAction')), ('ControlAction', 'node', ('schema:ControlAction', 'http://schema.org/ControlAction')), ('CreateAction', 'node', ('schema:CreateAction', 'http://schema.org/CreateAction')), ('DeleteAction', 'node', ('schema:DeleteAction', 'http://schema.org/DeleteAction')), ('FindAction', 'node', ('schema:FindAction', 'http://schema.org/FindAction')), ('InteractAction', 'node', ('schema:InteractAction', 'http://schema.org/InteractAction')), ('MoveAction', 'node', ('schema:MoveAction', 'http://schema.org/MoveAction')), ('PlayAction', 'node', ('schema:PlayAction', 'http://schema.org/PlayAction')), ('SearchAction', 'node', ('schema:SearchAction', 'http://schema.org/SearchAction')), ('TransferAction', 'node', ('schema:TransferAction', 'http://schema.org/TransferAction')), ('UpdateAction', 'node', ('schema:UpdateAction', 'http://schema.org/UpdateAction')), ('IdRef', 'idref', ()))))]
-_V57 = Annotated[Annotated[CatalogRecord, Tag('CatalogRecord')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('CatalogRecord', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('IdRef', 'idref', ()))))]
-_V58 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V59 = Annotated[Annotated[TimePosition, Tag('TimePosition')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('TimePosition', 'node', ('time:TimePosition', 'http://www.w3.org/2006/time#TimePosition')), ('IdRef', 'idref', ()))))]
-_V60 = Annotated[Annotated[Instant, Tag('Instant')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Instant', 'node', ('time:Instant', 'http://www.w3.org/2006/time#Instant')), ('IdRef', 'idref', ()))))]
+_V7 = Annotated[Annotated[DescriptorValueEntry, Tag('DescriptorValueEntry')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DescriptorValueEntry', 'untyped', ()), ('IdRef', 'idref', ()))))]
+_V8 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()))))]
+_V9 = Annotated[Annotated[UnitType, Tag('UnitType')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('UnitType', 'node', ('cdi:UnitType', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType')), ('IdRef', 'idref', ()))))]
+_V10 = Annotated[Annotated[SubstantiveValueDomain, Tag('SubstantiveValueDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('SubstantiveValueDomain', 'node', ('cdi:SubstantiveValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain')), ('IdRef', 'idref', ()))))]
+_V11 = Annotated[Annotated[SentinelValueDomain, Tag('SentinelValueDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('SentinelValueDomain', 'node', ('cdi:SentinelValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SentinelValueDomain')), ('IdRef', 'idref', ()))))]
+_V12 = Annotated[Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()))))]
+_V13 = Annotated[Annotated[StatisticsCollection, Tag('StatisticsCollection')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('StatisticsCollection', 'node', ('cdi:StatisticsCollection', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection')), ('IdRef', 'idref', ()))))]
+_V14 = Annotated[Annotated[RepresentedVariable, Tag('RepresentedVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('RepresentedVariable', 'node', ('cdi:RepresentedVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable')), ('IdRef', 'idref', ()))))]
+_V15 = Annotated[Annotated[DescriptorValueDomain, Tag('DescriptorValueDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DescriptorValueDomain', 'node', ('cdi:DescriptorValueDomain', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain')), ('IdRef', 'idref', ()))))]
+_V16 = Annotated[Annotated[DimensionComponent, Tag('DimensionComponent')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionComponent', 'node', ('cdi:DimensionComponent', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent')), ('IdRef', 'idref', ()))))]
+_V17 = Annotated[Annotated[PrimaryKey, Tag('PrimaryKey')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('PrimaryKey', 'node', ('cdif:PrimaryKey', 'https://w3id.org/cdif/PrimaryKey')), ('IdRef', 'idref', ()))))]
+_V18 = Annotated[Annotated[ForeignKey, Tag('ForeignKey')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ForeignKey', 'node', ('cdif:ForeignKey', 'https://w3id.org/cdif/ForeignKey')), ('IdRef', 'idref', ()))))]
+_V19 = Annotated[Annotated[DimensionGroup, Tag('DimensionGroup')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionGroup', 'node', ('cdi:DimensionGroup', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup')), ('IdRef', 'idref', ()))))]
+_V20 = Annotated[Annotated[EnumerationDomain, Tag('EnumerationDomain')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('EnumerationDomain', 'node', ('cdif:EnumerationDomain', 'https://w3id.org/cdif/EnumerationDomain')), ('IdRef', 'idref', ()))))]
+_V21 = Annotated[Annotated[ValueAndConceptDescription, Tag('ValueAndConceptDescription')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ValueAndConceptDescription', 'node', ('cdi:ValueAndConceptDescription', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription')), ('IdRef', 'idref', ()))))]
+_V22 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[CategoryStatistics, Tag('CategoryStatistics')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Statistics', 'node', ('cdi:Statistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics')), ('CategoryStatistics', 'node', ('cdi:CategoryStatistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics')), ('IdRef', 'idref', ()))))]
+_V23 = Annotated[Annotated[DescriptorVariable, Tag('DescriptorVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DescriptorVariable', 'node', ('cdi:DescriptorVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable')), ('IdRef', 'idref', ()))))]
+_V24 = Annotated[Annotated[VariableValueComponent, Tag('VariableValueComponent')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('VariableValueComponent', 'node', ('cdi:VariableValueComponent', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent')), ('IdRef', 'idref', ()))))]
+_V25 = Annotated[Annotated[Person, Tag('Person')] | Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
+_V26 = Annotated[Annotated[DataCatalog, Tag('DataCatalog')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DataCatalog', 'node', ('schema:DataCatalog', 'http://schema.org/DataCatalog')), ('IdRef', 'idref', ()))))]
+_V27 = Annotated[Annotated[ConceptScheme, Tag('ConceptScheme')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ConceptScheme', 'node', ('skos:ConceptScheme', 'http://www.w3.org/2004/02/skos/core#ConceptScheme')), ('IdRef', 'idref', ()))))]
+_V28 = Annotated[Annotated[ComponentPosition, Tag('ComponentPosition')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ComponentPosition', 'node', ('cdi:ComponentPosition', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition')), ('IdRef', 'idref', ()))))]
+_V29 = Annotated[Annotated[Role, Tag('Role')] | Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('Role', 'node', ('dcat:Role', 'http://www.w3.org/ns/dcat#Role')), ('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
+_V30 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
+_V31 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
+_V32 = Annotated[Annotated[ActionEntryPoint, Tag('ActionEntryPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ActionEntryPoint', 'node', ('schema:EntryPoint', 'http://schema.org/EntryPoint')), ('IdRef', 'idref', ()))))]
+_V33 = Annotated[Annotated[DataDownload, Tag('DataDownload')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('IdRef', 'idref', ()))))]
+_V34 = Annotated[Annotated[Thing, Tag('Thing')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Thing', 'node', ('schema:Thing', 'http://schema.org/Thing')), ('IdRef', 'idref', ()))))]
+_V35 = Annotated[Annotated[PropertyValueSpecification, Tag('PropertyValueSpecification')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('PropertyValueSpecification', 'node', ('schema:PropertyValueSpecification', 'http://schema.org/PropertyValueSpecification')), ('IdRef', 'idref', ()))))]
+_V36 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
+_V37 = Annotated[Annotated[PhysicalMapping, Tag('PhysicalMapping')] | Annotated[TextMapping, Tag('TextMapping')] | Annotated[LocatorMapping, Tag('LocatorMapping')], Discriminator(rt.pick((('PhysicalMapping', 'node', ('cdif:PhysicalMapping', 'https://w3id.org/cdif/PhysicalMapping')), ('TextMapping', 'node', ('cdif:TextMapping', 'https://w3id.org/cdif/TextMapping')), ('LocatorMapping', 'node', ('cdif:LocatorMapping', 'https://w3id.org/cdif/LocatorMapping')))))]
+_V38 = Annotated[Annotated[DimensionalDataStructure, Tag('DimensionalDataStructure')] | Annotated[LongDataStructure, Tag('LongDataStructure')] | Annotated[WideDataStructure, Tag('WideDataStructure')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionalDataStructure', 'node', ('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')), ('LongDataStructure', 'node', ('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')), ('WideDataStructure', 'node', ('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')), ('IdRef', 'idref', ()))))]
+_V39 = Annotated[Annotated[DataDownload, Tag('DataDownload')] | Annotated[WebAPI, Tag('WebAPI')], Discriminator(rt.pick((('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('WebAPI', 'node', ('schema:WebAPI', 'http://schema.org/WebAPI')))))]
+_V40 = Annotated[Annotated[CreativeWork, Tag('CreativeWork')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[DataDownload, Tag('DataDownload')] | Annotated[Dataset, Tag('Dataset')] | Annotated[MediaObject, Tag('MediaObject')], Discriminator(rt.pick((('CreativeWork', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('Dataset', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('MediaObject', 'node', ('schema:MediaObject', 'http://schema.org/MediaObject')))))]
+_V41 = Annotated[Annotated[LinkRole, Tag('LinkRole')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('LinkRole', 'node', ('schema:LinkRole', 'http://schema.org/LinkRole')), ('IdRef', 'idref', ()))))]
+_V42 = Annotated[Annotated[Person, Tag('Person')] | Annotated[Organization, Tag('Organization')] | Annotated[Contributor, Tag('Contributor')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('Contributor', 'node', ('schema:Role', 'http://schema.org/Role')), ('IdRef', 'idref', ()))))]
+_V43 = Annotated[Annotated[MonetaryGrant, Tag('MonetaryGrant')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('MonetaryGrant', 'node', ('schema:MonetaryGrant', 'http://schema.org/MonetaryGrant')), ('IdRef', 'idref', ()))))]
+_V44 = Annotated[Annotated[Activity, Tag('Activity')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Activity', 'node', ('prov:Activity', 'http://www.w3.org/ns/prov#Activity')), ('IdRef', 'idref', ()))))]
+_V45 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[CategoryStatistics, Tag('CategoryStatistics')] | Annotated[StatisticsCollection, Tag('StatisticsCollection')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Statistics', 'node', ('cdi:Statistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics')), ('CategoryStatistics', 'node', ('cdi:CategoryStatistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics')), ('StatisticsCollection', 'node', ('cdi:StatisticsCollection', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection')), ('IdRef', 'idref', ()))))]
+_V46 = Annotated[Annotated[VariableMeasured, Tag('VariableMeasured')] | Annotated[InstanceVariable, Tag('InstanceVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('VariableMeasured', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('InstanceVariable', 'node', ('cdi:InstanceVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable')), ('IdRef', 'idref', ()))))]
+_V47 = Annotated[Annotated[Place, Tag('Place')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Place', 'node', ('schema:Place', 'http://schema.org/Place')), ('IdRef', 'idref', ()))))]
+_V48 = Annotated[Annotated[ProperInterval, Tag('ProperInterval')] | Annotated[Instant, Tag('Instant')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Any, Tag('other')], Discriminator(rt.pick((('ProperInterval', 'node', ('time:ProperInterval', 'http://www.w3.org/2006/time#ProperInterval')), ('Instant', 'node', ('time:Instant', 'http://www.w3.org/2006/time#Instant')), ('IdRef', 'idref', ()), ('other', 'other', ()))))]
+_V49 = Annotated[Annotated[QualityMeasurement, Tag('QualityMeasurement')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('QualityMeasurement', 'node', ('dqv:QualityMeasurement', 'http://www.w3.org/ns/dqv#QualityMeasurement')), ('IdRef', 'idref', ()))))]
+_V50 = Annotated[Annotated[LinkEntryPoint, Tag('LinkEntryPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('LinkEntryPoint', 'node', ('schema:EntryPoint', 'http://schema.org/EntryPoint')), ('IdRef', 'idref', ()))))]
+_V51 = Annotated[Annotated[Organization, Tag('Organization')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('IdRef', 'idref', ()))))]
+_V52 = Annotated[Annotated[ContactPoint, Tag('ContactPoint')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ContactPoint', 'node', ('schema:ContactPoint', 'http://schema.org/ContactPoint')), ('IdRef', 'idref', ()))))]
+_V53 = Annotated[Annotated[GeoCoordinates, Tag('GeoCoordinates')] | Annotated[GeoShape, Tag('GeoShape')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('GeoCoordinates', 'node', ('schema:GeoCoordinates', 'http://schema.org/GeoCoordinates')), ('GeoShape', 'node', ('schema:GeoShape', 'http://schema.org/GeoShape')), ('IdRef', 'idref', ()))))]
+_V54 = Annotated[Annotated[Point, Tag('Point')] | Annotated[LineString, Tag('LineString')] | Annotated[Polygon, Tag('Polygon')] | Annotated[MultiPoint, Tag('MultiPoint')] | Annotated[MultiLineString, Tag('MultiLineString')] | Annotated[MultiPolygon, Tag('MultiPolygon')] | Annotated[GeometryCollection, Tag('GeometryCollection')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Point', 'node', ('sf:Point', 'http://www.opengis.net/ont/sf#Point')), ('LineString', 'node', ('sf:LineString', 'http://www.opengis.net/ont/sf#LineString')), ('Polygon', 'node', ('sf:Polygon', 'http://www.opengis.net/ont/sf#Polygon')), ('MultiPoint', 'node', ('sf:MultiPoint', 'http://www.opengis.net/ont/sf#MultiPoint')), ('MultiLineString', 'node', ('sf:MultiLineString', 'http://www.opengis.net/ont/sf#MultiLineString')), ('MultiPolygon', 'node', ('sf:MultiPolygon', 'http://www.opengis.net/ont/sf#MultiPolygon')), ('GeometryCollection', 'node', ('sf:GeometryCollection', 'http://www.opengis.net/ont/sf#GeometryCollection')), ('IdRef', 'idref', ()))))]
+_V55 = Annotated[Annotated[Action, Tag('Action')] | Annotated[AssessAction, Tag('AssessAction')] | Annotated[ConsumeAction, Tag('ConsumeAction')] | Annotated[ControlAction, Tag('ControlAction')] | Annotated[CreateAction, Tag('CreateAction')] | Annotated[DeleteAction, Tag('DeleteAction')] | Annotated[FindAction, Tag('FindAction')] | Annotated[InteractAction, Tag('InteractAction')] | Annotated[MoveAction, Tag('MoveAction')] | Annotated[PlayAction, Tag('PlayAction')] | Annotated[SearchAction, Tag('SearchAction')] | Annotated[TransferAction, Tag('TransferAction')] | Annotated[UpdateAction, Tag('UpdateAction')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Action', 'node', ('schema:Action', 'http://schema.org/Action')), ('AssessAction', 'node', ('schema:AssessAction', 'http://schema.org/AssessAction')), ('ConsumeAction', 'node', ('schema:ConsumeAction', 'http://schema.org/ConsumeAction')), ('ControlAction', 'node', ('schema:ControlAction', 'http://schema.org/ControlAction')), ('CreateAction', 'node', ('schema:CreateAction', 'http://schema.org/CreateAction')), ('DeleteAction', 'node', ('schema:DeleteAction', 'http://schema.org/DeleteAction')), ('FindAction', 'node', ('schema:FindAction', 'http://schema.org/FindAction')), ('InteractAction', 'node', ('schema:InteractAction', 'http://schema.org/InteractAction')), ('MoveAction', 'node', ('schema:MoveAction', 'http://schema.org/MoveAction')), ('PlayAction', 'node', ('schema:PlayAction', 'http://schema.org/PlayAction')), ('SearchAction', 'node', ('schema:SearchAction', 'http://schema.org/SearchAction')), ('TransferAction', 'node', ('schema:TransferAction', 'http://schema.org/TransferAction')), ('UpdateAction', 'node', ('schema:UpdateAction', 'http://schema.org/UpdateAction')), ('IdRef', 'idref', ()))))]
+_V56 = Annotated[Annotated[CatalogRecord, Tag('CatalogRecord')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('CatalogRecord', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('IdRef', 'idref', ()))))]
+_V57 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
+_V58 = Annotated[Annotated[TimePosition, Tag('TimePosition')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('TimePosition', 'node', ('time:TimePosition', 'http://www.w3.org/2006/time#TimePosition')), ('IdRef', 'idref', ()))))]
+_V59 = Annotated[Annotated[Instant, Tag('Instant')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('Instant', 'node', ('time:Instant', 'http://www.w3.org/2006/time#Instant')), ('IdRef', 'idref', ()))))]
 
 Root = Dataset
 """The root classes of the profile (profileRoot, PY-14)."""
@@ -1416,7 +1415,6 @@ CLOSED: rt.Closed = {
             'cdif:statistic': (('cdi.Statistic',), False, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
-            'cdif:hasCategoryStatistics': (('cdi.CategoryStatistics',), True, False),
             'cdif:for': (('schema.DefinedTerm', 'skos.Concept'), True, True),
         },
     ),
@@ -1618,7 +1616,6 @@ CLOSED: rt.Closed = {
             'cdif:statistic': (('cdi.Statistic',), False, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
-            'cdif:hasCategoryStatistics': (('cdi.CategoryStatistics',), True, False),
         },
     ),
     'cdi.StatisticsCollection': (
@@ -1626,7 +1623,7 @@ CLOSED: rt.Closed = {
         True,
         True,
         {
-            'cdif:hasStatistics': (('cdi.Statistics',), True, False),
+            'cdif:hasStatistics': (('cdi.Statistics', 'cdi.CategoryStatistics'), True, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:indexedBy': (('cdi.InstanceVariable',), True, False),
         },
@@ -2436,6 +2433,7 @@ CLOSED: rt.Closed = {
             'schema:subjectOf': (('cdif.CatalogRecord',), True, False),
             'schema:version': ((), False, True),
             'skos:notation': ((), False, True),
+            'schema:name': ((), False, True),
         },
     ),
     'spdx.Checksum': (

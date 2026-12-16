@@ -69,7 +69,7 @@
     "cdi.CategoryStatistics": {
       "$comment": "class cdi:CategoryStatistics (Classes row 62)",
       "type": "object",
-      "description": "Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.\n\nSource definition: Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]",
+      "description": "Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).\n\nSource definition: Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]",
       "properties": {
         "@type": {
           "anyOf": [
@@ -140,27 +140,24 @@
             }
           ]
         },
-        "cdif:statistic": {
-          "description": "Per-category Statistic value objects, embedded (D60 (3)).",
-          "$ref": "#/$defs/cdi.Statistic"
-        },
         "cdif:hasWeight": {
           "description": "The InstanceVariable whose values were used as weights (an @id-reference).\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]",
           "$ref": "#/$defs/idRef"
+        },
+        "cdif:statistic": {
+          "description": "The Statistic value objects of a Statistics or CategoryStatistics bundle, embedded (D60 (3)); one or more, a plain array (mBB #203).\n\nSource definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cdi.Statistic"
+          },
+          "uniqueItems": true,
+          "minItems": 1
         },
         "cdif:appliesTo": {
           "description": "CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle \"what these numbers describe\" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable.",
           "type": "array",
           "items": {
             "$ref": "#/$defs/idRef"
-          },
-          "uniqueItems": true
-        },
-        "cdif:hasCategoryStatistics": {
-          "description": "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/cdi.CategoryStatistics"
           },
           "uniqueItems": true
         }
@@ -2105,7 +2102,7 @@
           ]
         },
         "cdif:statistic": {
-          "description": "Per-category Statistic value objects, embedded (D60 (3)).\n\nSource definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]",
+          "description": "The Statistic value objects of a Statistics or CategoryStatistics bundle, embedded (D60 (3)); one or more, a plain array (mBB #203).\n\nSource definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]",
           "type": "array",
           "items": {
             "$ref": "#/$defs/cdi.Statistic"
@@ -2122,14 +2119,6 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/idRef"
-          },
-          "uniqueItems": true
-        },
-        "cdif:hasCategoryStatistics": {
-          "description": "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle.",
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/cdi.CategoryStatistics"
           },
           "uniqueItems": true
         }
@@ -2170,15 +2159,29 @@
           "pattern": "^(?!_:)"
         },
         "cdif:hasStatistics": {
-          "description": "Array of Statistic value objects carried by this collection (inline or @id-ref).",
+          "description": "Statistics and CategoryStatistics nodes carried by this collection, each inline or an @id reference (mBB #203).",
           "type": "array",
           "items": {
             "anyOf": [
               {
-                "$ref": "#/$defs/cdi.Statistics"
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdi.Statistics"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
               },
               {
-                "$ref": "#/$defs/idRef"
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdi.CategoryStatistics"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
               }
             ]
           },

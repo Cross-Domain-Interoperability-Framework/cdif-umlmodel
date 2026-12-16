@@ -6,7 +6,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 
 ## Result
 
-- Differences found: 634; listed in `out/divergence.csv`: 634; **unlisted: 0**.
+- Differences found: 628; listed in `out/divergence.csv`: 628; **unlisted: 0**.
 - Lines of `out/divergence.csv` (areas schema and shacl) that the artifacts do not reproduce: 0.
 - Artifacts against the composed workbook (multiplicity facts): 0 differences.
 
@@ -15,13 +15,13 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 | Area | Kind | Meaning | Lines | Listed | Unlisted |
 |---|---|---|---|---|---|
 | schema | schema.class | class of the composed profile without a node in the 1.1 JSON Schema | 79 | 79 | 0 |
-| schema | schema.extra | property in the 1.1 JSON Schema not in the composed profile | 10 | 10 | 0 |
-| schema | schema.key | JSON key changes (1.1 key -> generated key) | 183 | 183 | 0 |
+| schema | schema.extra | property in the 1.1 JSON Schema not in the composed profile | 12 | 12 | 0 |
+| schema | schema.key | JSON key changes (1.1 key -> generated key) | 181 | 181 | 0 |
 | schema | schema.missing | property of the composed profile not in the 1.1 JSON Schema | 209 | 209 | 0 |
-| schema | schema.multiplicity | required / array differs from the composed multiplicity | 117 | 117 | 0 |
+| schema | schema.multiplicity | required / array differs from the composed multiplicity | 110 | 110 | 0 |
 | shacl | shacl.extra | property shape for a property not in the composed profile | 3 | 3 | 0 |
-| shacl | shacl.missing | required property of the composed profile without a property shape | 15 | 15 | 0 |
-| shacl | shacl.multiplicity | sh:minCount / sh:maxCount differ from the composed multiplicity | 18 | 18 | 0 |
+| shacl | shacl.missing | required property of the composed profile without a property shape | 14 | 14 | 0 |
+| shacl | shacl.multiplicity | sh:minCount / sh:maxCount differ from the composed multiplicity | 20 | 20 | 0 |
 
 ## What this comparison does not cover
 
@@ -138,7 +138,7 @@ class of the composed profile without a node in the 1.1 JSON Schema.
 | cdifManifest schema:TransferAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifManifest schema:UpdateAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 
-### schema / schema.extra (10)
+### schema / schema.extra (12)
 
 property in the 1.1 JSON Schema not in the composed profile.
 
@@ -146,16 +146,18 @@ property in the 1.1 JSON Schema not in the composed profile.
 |---|---|---|---|---|---|
 | cdifDiscovery sf:Geometry geosparql:crs | 0..1 |  | yes | D50 | dropped (Properties row 214, on sf:SimpleFeature) |
 | cdifDataDescription cdi:InstanceVariable cdif:uses | 0..* |  | yes | D62, D69, D87 | dropped (Properties row 161) |
+| cdifDataDescription cdi:Statistics cdif:has_CategoryStatistics | 0..* |  | yes | D87 | dropped (Properties row 184) |
 | cdifDataDescription cdif:EnumerationDomain cdif:identifier | 0..1 |  | yes | D59, D87 | dropped (Properties row 167) |
 | cdifDataDescription schema:DataDownload cdi:fingerprint | 0..1 |  | yes | D18, D52, D70 | recorded on the class row of schema:DataDownload |
 | cdifDataStructure cdi:DataStructureComponent cdi:semantic | 0..* |  | yes | D29, D67, D87 | declared on the subclass cdi:AttributeComponent (D16, D30, D53) |
 | cdifDataStructure cdi:InstanceVariable cdif:uses | 0..* |  | yes | D62, D69, D87 | dropped (Properties row 161) |
+| cdifDataStructure cdi:Statistics cdif:has_CategoryStatistics | 0..* |  | yes | D87 | dropped (Properties row 184) |
 | cdifDataStructure cdi:UnitType cdi:identifier | 0..1 |  | yes | D29, D59, D87 | dropped (Properties row 8, on cdi:AttributeComponent) |
 | cdifDataStructure cdif:EnumerationDomain cdif:identifier | 0..1 |  | yes | D59, D87 | dropped (Properties row 167) |
 | cdifDataStructure schema:DataDownload cdi:fingerprint | 0..1 |  | yes | D18, D52, D70 | recorded on the class row of schema:DataDownload |
 | cdifDataStructure sf:Geometry geosparql:crs | 0..1 |  | yes | D50 | dropped (Properties row 214, on sf:SimpleFeature) |
 
-### schema / schema.key (183)
+### schema / schema.key (181)
 
 JSON key changes (1.1 key -> generated key).
 
@@ -165,7 +167,7 @@ JSON key changes (1.1 key -> generated key).
 | cdifDiscovery schema:Action schema:queryInput | schema:query-input | schema:queryInput | yes | D41 |  |
 | cdifDataDescription cdi:CategoryStatistics cdif:for | cdi:for | cdif:for | yes | D01, D87 |  |
 | cdifDataDescription cdi:CategoryStatistics cdif:hasWeight | cdi:hasWeight | cdif:hasWeight | yes | D52 |  |
-| cdifDataDescription cdi:CategoryStatistics cdif:statistic | cdi:statistic | cdif:statistic | yes | D52, D84 |  |
+| cdifDataDescription cdi:CategoryStatistics cdif:statistic | cdi:statistic | cdif:statistic | yes | D60, D01, D52, D84, D87 |  |
 | cdifDataDescription cdi:CategoryStatistics cdif:typeOfStatistic | cdi:typeOfStatistic | cdif:typeOfStatistic | yes | D52, D69, D87 |  |
 | cdifDataDescription cdi:ComponentPosition cdif:indexes | cdi:indexes | cdif:indexes | yes | D87 |  |
 | cdifDataDescription cdi:ComponentPosition cdif:value | cdi:value | cdif:value | yes | D87 |  |
@@ -179,11 +181,10 @@ JSON key changes (1.1 key -> generated key).
 | cdifDataDescription cdi:InstanceVariable cdif:takesSentinelValuesFrom | cdi:takesSentinelValuesFrom | cdif:takesSentinelValuesFrom | yes | D29, D52 |  |
 | cdifDataDescription cdi:InstanceVariable cdif:takesSubstantiveValuesFrom | cdi:takesSubstantiveValuesFrom | cdif:takesSubstantiveValuesFrom | yes | D29, D52, D01 |  |
 | cdifDataDescription cdi:SentinelValueDomain cdif:isDescribedBy | cdi:isDescribedBy | cdif:isDescribedBy | yes | D52 |  |
-| cdifDataDescription cdi:Statistics cdif:hasCategoryStatistics | cdif:has_CategoryStatistics | cdif:hasCategoryStatistics | yes | D29, D41 |  |
 | cdifDataDescription cdi:Statistics cdif:hasWeight | cdi:hasWeight | cdif:hasWeight | yes | D52 |  |
 | cdifDataDescription cdi:Statistics cdif:statistic | cdi:statistic | cdif:statistic | yes | D60, D01, D52, D84, D87 |  |
 | cdifDataDescription cdi:Statistics cdif:typeOfStatistic | cdi:typeOfStatistic | cdif:typeOfStatistic | yes | D52, D69, D87 |  |
-| cdifDataDescription cdi:StatisticsCollection cdif:hasStatistics | cdif:has_Statistics | cdif:hasStatistics | yes | D01 |  |
+| cdifDataDescription cdi:StatisticsCollection cdif:hasStatistics | cdif:has_Statistics | cdif:hasStatistics | yes | D01, D87 |  |
 | cdifDataDescription cdi:StatisticsCollection cdif:hasWeight | cdi:hasWeight | cdif:hasWeight | yes | D29, D41 |  |
 | cdifDataDescription cdi:SubstantiveValueDomain cdif:isDescribedBy | cdi:isDescribedBy | cdif:isDescribedBy | yes | D52 |  |
 | cdifDataDescription cdi:TabularTextDataSet cdif:arrayBase | cdi:arrayBase | cdif:arrayBase | yes | D87 |  |
@@ -236,7 +237,7 @@ JSON key changes (1.1 key -> generated key).
 | cdifDataStructure cdi:AttributeComponent schema:identifier | cdi:identifier | schema:identifier | yes | D87 |  |
 | cdifDataStructure cdi:CategoryStatistics cdif:for | cdi:for | cdif:for | yes | D01, D87 |  |
 | cdifDataStructure cdi:CategoryStatistics cdif:hasWeight | cdi:hasWeight | cdif:hasWeight | yes | D52 |  |
-| cdifDataStructure cdi:CategoryStatistics cdif:statistic | cdi:statistic | cdif:statistic | yes | D52, D84 |  |
+| cdifDataStructure cdi:CategoryStatistics cdif:statistic | cdi:statistic | cdif:statistic | yes | D60, D01, D52, D84, D87 |  |
 | cdifDataStructure cdi:CategoryStatistics cdif:typeOfStatistic | cdi:typeOfStatistic | cdif:typeOfStatistic | yes | D52, D69, D87 |  |
 | cdifDataStructure cdi:ComponentPosition cdif:indexes | cdi:indexes | cdif:indexes | yes | D87 |  |
 | cdifDataStructure cdi:ComponentPosition cdif:value | cdi:value | cdif:value | yes | D87 |  |
@@ -278,11 +279,10 @@ JSON key changes (1.1 key -> generated key).
 | cdifDataStructure cdi:RepresentedVariable schema:identifier | cdi:identifier | schema:identifier | yes | D87 |  |
 | cdifDataStructure cdi:RepresentedVariable schema:name | cdif:name | schema:name | yes | D87 |  |
 | cdifDataStructure cdi:SentinelValueDomain cdif:isDescribedBy | cdi:isDescribedBy | cdif:isDescribedBy | yes | D52 |  |
-| cdifDataStructure cdi:Statistics cdif:hasCategoryStatistics | cdif:has_CategoryStatistics | cdif:hasCategoryStatistics | yes | D29, D41 |  |
 | cdifDataStructure cdi:Statistics cdif:hasWeight | cdi:hasWeight | cdif:hasWeight | yes | D52 |  |
 | cdifDataStructure cdi:Statistics cdif:statistic | cdi:statistic | cdif:statistic | yes | D60, D01, D52, D84, D87 |  |
 | cdifDataStructure cdi:Statistics cdif:typeOfStatistic | cdi:typeOfStatistic | cdif:typeOfStatistic | yes | D52, D69, D87 |  |
-| cdifDataStructure cdi:StatisticsCollection cdif:hasStatistics | cdif:has_Statistics | cdif:hasStatistics | yes | D01 |  |
+| cdifDataStructure cdi:StatisticsCollection cdif:hasStatistics | cdif:has_Statistics | cdif:hasStatistics | yes | D01, D87 |  |
 | cdifDataStructure cdi:StatisticsCollection cdif:hasWeight | cdi:hasWeight | cdif:hasWeight | yes | D29, D41 |  |
 | cdifDataStructure cdi:SubstantiveValueDomain cdif:isDescribedBy | cdi:isDescribedBy | cdif:isDescribedBy | yes | D52 |  |
 | cdifDataStructure cdi:TabularTextDataSet cdif:arrayBase | cdi:arrayBase | cdif:arrayBase | yes | D87 |  |
@@ -369,7 +369,6 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifDiscovery schema:DefinedTerm schema:about |  | 0..1 | yes | D87 |  |
 | cdifDiscovery schema:Place schema:sameAs |  | 0..* | yes | D87 |  |
 | cdifDataDescription cdi:CategoryStatistics cdif:appliesTo |  | 0..* | yes | D01 |  |
-| cdifDataDescription cdi:CategoryStatistics cdif:hasCategoryStatistics |  | 0..* | yes | D01 |  |
 | cdifDataDescription cdi:InstanceVariable cdif:displayLabel |  | 0..* | yes | D25, D01 |  |
 | cdifDataDescription cdi:InstanceVariable cdif:usesConcept |  | 0..* | yes | D41 |  |
 | cdifDataDescription cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
@@ -427,7 +426,6 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifDataDescription schema:DataDownload schema:width |  | 0..1 | yes | D87 |  |
 | cdifDataDescription schema:DefinedTerm schema:about |  | 0..1 | yes | D87 |  |
 | cdifDataStructure cdi:CategoryStatistics cdif:appliesTo |  | 0..* | yes | D01 |  |
-| cdifDataStructure cdi:CategoryStatistics cdif:hasCategoryStatistics |  | 0..* | yes | D01 |  |
 | cdifDataStructure cdi:DescriptorVariable cdif:definition |  | 0..1 | yes | D01 |  |
 | cdifDataStructure cdi:DescriptorVariable cdif:describedUnitOfMeasure |  | 0..1 | yes | D29, D52, D67 |  |
 | cdifDataStructure cdi:DescriptorVariable cdif:descriptiveText |  | 0..1 | yes | D01 |  |
@@ -521,6 +519,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifDataStructure schema:DefinedTerm schema:about |  | 0..1 | yes | D87 |  |
 | cdifDataStructure schema:Place schema:sameAs |  | 0..* | yes | D87 |  |
 | cdifCodelist skos:ConceptScheme schema:creator |  | 0..* | yes | D35, D01, D87 |  |
+| cdifCodelist skos:ConceptScheme schema:name |  | 0..1 | yes | D87 |  |
 | cdifCodelist skos:ConceptScheme skos:altLabel |  | 0..* | yes | D25, D01 |  |
 | cdifConceptScheme skos:Concept skos:altLabel |  | 0..* | yes | D25, D01 |  |
 | cdifConceptScheme skos:Concept skos:broadMatch |  | 0..* | yes | D87 |  |
@@ -538,9 +537,10 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifConceptScheme skos:Concept skos:topConceptOf |  | 0..* | yes | D21, D01 |  |
 | cdifConceptScheme skos:ConceptScheme schema:conditionsOfAccess |  | 0..* | yes | D01, D87 |  |
 | cdifConceptScheme skos:ConceptScheme schema:creator |  | 0..* | yes | D35, D01, D87 |  |
-| cdifConceptScheme skos:ConceptScheme schema:dateModified |  | 1..1 | yes | D46, D01 |  |
-| cdifConceptScheme skos:ConceptScheme schema:identifier |  | 1..1 | yes | D01 |  |
+| cdifConceptScheme skos:ConceptScheme schema:dateModified |  | 0..1 | yes | D46, D01, D87 |  |
+| cdifConceptScheme skos:ConceptScheme schema:identifier |  | 0..1 | yes | D01, D87 |  |
 | cdifConceptScheme skos:ConceptScheme schema:license |  | 0..* | yes | D01, D87 |  |
+| cdifConceptScheme skos:ConceptScheme schema:name |  | 0..1 | yes | D87 |  |
 | cdifConceptScheme skos:ConceptScheme schema:url |  | 0..1 | yes | D46, D01 |  |
 | cdifManifest cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
 | cdifManifest cdif:Contributor schema:agent |  | 0..1 | yes | D87 |  |
@@ -561,7 +561,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifManifest schema:MediaObject schema:height |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:MediaObject schema:width |  | 0..1 | yes | D87 |  |
 
-### schema / schema.multiplicity (117)
+### schema / schema.multiplicity (110)
 
 required / array differs from the composed multiplicity.
 
@@ -570,7 +570,6 @@ required / array differs from the composed multiplicity.
 | cdifCore cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
 | cdifCore cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifCore cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
-| cdifCore cdif:LinkEntryPoint schema:url | 0..1 | 1..1 | yes | D46, D36, D33, D87 |  |
 | cdifCore schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
 | cdifCore schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
 | cdifCore schema:Dataset schema:creator | 0..1 | 0..* | yes | D35, D87 | array vs single value only |
@@ -586,7 +585,6 @@ required / array differs from the composed multiplicity.
 | cdifDiscovery cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
 | cdifDiscovery cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifDiscovery cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
-| cdifDiscovery cdif:LinkEntryPoint schema:url | 0..1 | 1..1 | yes | D46, D36, D33, D87 |  |
 | cdifDiscovery dqv:QualityMeasurement dqv:isMeasurementOf | 1..1 | 1..* | yes | D87 | array vs single value only |
 | cdifDiscovery schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
 | cdifDiscovery schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
@@ -603,12 +601,10 @@ required / array differs from the composed multiplicity.
 | cdifDiscovery spdx:Checksum spdx:algorithm | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifDiscovery spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
 | cdifDiscovery time:Instant time:inTimePosition | 0..1 | 1..1 | yes | D05 |  |
-| cdifDataDescription cdi:CategoryStatistics cdif:statistic | 1..* | 1..1 | yes | D52, D84 | array vs single value only |
 | cdifDataDescription cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
 | cdifDataDescription cdif:EnumerationDomain cdif:references | 1..1 | 0..1 | yes | D87 |  |
 | cdifDataDescription cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifDataDescription cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
-| cdifDataDescription cdif:LinkEntryPoint schema:url | 0..1 | 1..1 | yes | D46, D36, D33, D87 |  |
 | cdifDataDescription cdif:TextMapping cdif:displayLabel | 0..* | 0..1 | yes | D01 | array vs single value only |
 | cdifDataDescription schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
 | cdifDataDescription schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
@@ -622,7 +618,6 @@ required / array differs from the composed multiplicity.
 | cdifDataDescription schema:WebAPI schema:termsOfService | 1..1 | 1..* | yes | D01 | array vs single value only |
 | cdifDataDescription spdx:Checksum spdx:algorithm | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifDataDescription spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
-| cdifDataStructure cdi:CategoryStatistics cdif:statistic | 1..* | 1..1 | yes | D52, D84 | array vs single value only |
 | cdifDataStructure cdi:DataStructure cdif:hasDataStructureComponent | 0..* | 1..* | yes | D29, D30, D41, D53, D68 |  |
 | cdifDataStructure cdi:DescriptorVariable schema:name | 0..* | 1..1 | yes | D87 |  |
 | cdifDataStructure cdi:MeasureComponent schema:name | 0..* | 0..1 | yes | D87 | array vs single value only |
@@ -634,7 +629,6 @@ required / array differs from the composed multiplicity.
 | cdifDataStructure cdif:ForeignKey cdif:references | 0..1 | 1..1 | yes | D04, D01, D71 |  |
 | cdifDataStructure cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifDataStructure cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
-| cdifDataStructure cdif:LinkEntryPoint schema:url | 0..1 | 1..1 | yes | D46, D36, D33, D87 |  |
 | cdifDataStructure cdif:TextMapping cdif:displayLabel | 0..* | 0..1 | yes | D01 | array vs single value only |
 | cdifDataStructure dqv:QualityMeasurement dqv:isMeasurementOf | 1..1 | 1..* | yes | D87 | array vs single value only |
 | cdifDataStructure schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
@@ -653,7 +647,8 @@ required / array differs from the composed multiplicity.
 | cdifDataStructure spdx:Checksum spdx:algorithm | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifDataStructure spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
 | cdifDataStructure time:Instant time:inTimePosition | 0..1 | 1..1 | yes | D05 |  |
-| cdifCodelist skos:ConceptScheme schema:subjectOf | 0..1 | 1..1 | yes | D70, D87 |  |
+| cdifCodelist skos:ConceptScheme schema:dateModified | 1..1 | 0..1 | yes | D46, D01, D87 |  |
+| cdifCodelist skos:ConceptScheme schema:identifier | 1..1 | 0..1 | yes | D01, D87 |  |
 | cdifCodelist skos:ConceptScheme skos:definition | 0..1 | 0..* | yes | D25, D61 | array vs single value only |
 | cdifCodelist skos:ConceptScheme skos:note | 0..1 | 0..* | yes | D25, D01 | array vs single value only |
 | cdifCodelist skos:ConceptScheme skos:prefLabel | 1..1 | 1..* | yes | D25, D61 | array vs single value only |
@@ -662,7 +657,6 @@ required / array differs from the composed multiplicity.
 | cdifConceptScheme skos:Concept skos:notation | 0..1 | 0..* | yes | D61 | array vs single value only |
 | cdifConceptScheme skos:Concept skos:note | 0..1 | 0..* | yes | D25, D01 | array vs single value only |
 | cdifConceptScheme skos:Concept skos:prefLabel | 1..1 | 1..* | yes | D25, D61 | array vs single value only |
-| cdifConceptScheme skos:ConceptScheme schema:subjectOf | 0..1 | 1..1 | yes | D70, D87 |  |
 | cdifConceptScheme skos:ConceptScheme skos:altLabel | 0..1 | 0..* | yes | D25, D01 | array vs single value only |
 | cdifConceptScheme skos:ConceptScheme skos:definition | 1..1 | 1..* | yes | D25, D61 | array vs single value only |
 | cdifConceptScheme skos:ConceptScheme skos:note | 0..1 | 0..* | yes | D25, D01 | array vs single value only |
@@ -670,7 +664,6 @@ required / array differs from the composed multiplicity.
 | cdifManifest cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
 | cdifManifest cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifManifest cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
-| cdifManifest cdif:LinkEntryPoint schema:url | 0..1 | 1..1 | yes | D46, D36, D33, D87 |  |
 | cdifManifest schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
 | cdifManifest schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
 | cdifManifest schema:Dataset schema:creator | 0..1 | 0..* | yes | D35, D87 | array vs single value only |
@@ -695,7 +688,7 @@ property shape for a property not in the composed profile.
 | cdifDataStructure cdi:RepresentedVariable cdif:isDefinedBy_Concept | 0..* |  | yes | D01 | not in the workbook |
 | cdifDataStructure cdif:EnumerationDomain cdif:identifier | 0..* |  | yes | D59, D87 | dropped (Properties row 167) |
 
-### shacl / shacl.missing (15)
+### shacl / shacl.missing (14)
 
 required property of the composed profile without a property shape.
 
@@ -712,12 +705,11 @@ required property of the composed profile without a property shape.
 | cdifDataStructure schema:Action schema:name |  | 1..1 | yes | D01 | required, but no property shape |
 | cdifDataStructure schema:Dataset schema:subjectOf |  | 1..1 | yes | D01 | required, but no property shape |
 | cdifDataStructure schema:Dataset schema:variableMeasured |  | 1..* | yes | D57 | required, but no property shape |
-| cdifCodelist skos:ConceptScheme schema:subjectOf |  | 1..1 | yes | D70, D87 | required, but no property shape |
 | cdifCodelist skos:ConceptScheme skos:prefLabel |  | 1..* | yes | D25, D61 | required, but no property shape |
 | cdifManifest schema:Action schema:name |  | 1..1 | yes | D01 | required, but no property shape |
 | cdifManifest schema:Dataset schema:subjectOf |  | 1..1 | yes | D01 | required, but no property shape |
 
-### shacl / shacl.multiplicity (18)
+### shacl / shacl.multiplicity (20)
 
 sh:minCount / sh:maxCount differ from the composed multiplicity.
 
@@ -740,4 +732,6 @@ sh:minCount / sh:maxCount differ from the composed multiplicity.
 | cdifDataStructure time:TimePosition time:hasTRS | 0..* | 1..1 | yes | D05, D87 |  |
 | cdifDataStructure time:TimePosition time:numericPosition | 0..* | 1..1 | yes | D46 |  |
 | cdifCodelist skos:Concept skos:inScheme | 1..1 | 1..* | yes | D21, D01 |  |
+| cdifCodelist skos:ConceptScheme schema:dateModified | 1..1 | 0..1 | yes | D46, D01, D87 |  |
+| cdifCodelist skos:ConceptScheme schema:identifier | 1..* | 0..1 | yes | D01, D87 |  |
 | cdifManifest schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87 |  |

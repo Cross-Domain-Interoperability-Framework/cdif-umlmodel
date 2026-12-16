@@ -35,7 +35,7 @@ Role given to a represented variable in the context of a data structure to quali
 
 <https://w3id.org/cdif/discovery/2.0/shapes#cdi_CategoryStatistics> a sh:NodeShape ;
     sh:name "CategoryStatistics" ;
-    sh:description """Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+    sh:description """Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
 
 Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
@@ -369,6 +369,8 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
 <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LinkEntryPoint> a sh:NodeShape ;
     sh:name "LinkEntryPoint" ;
     sh:description """Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
+
+A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
 
 An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;

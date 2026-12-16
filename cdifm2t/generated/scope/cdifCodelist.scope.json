@@ -195,14 +195,14 @@
         {
           "key": "schema:identifier",
           "property": "skos.ConceptScheme.identifier",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "type": "unions.IdentifierOrString"
         },
         {
           "key": "schema:dateModified",
           "property": "skos.ConceptScheme.dateModified",
-          "min": 1,
+          "min": 0,
           "max": 1,
           "type": "unions.DateOrDateTime"
         },
@@ -258,21 +258,31 @@
         {
           "key": "schema:subjectOf",
           "property": "skos.ConceptScheme.subjectOf",
-          "min": 1,
+          "min": 0,
           "max": 1,
-          "type": "cdif.CatalogRecord",
-          "narrowedBy": "cdifCodelist.ConceptScheme.subjectOf"
+          "type": "cdif.CatalogRecord"
+        },
+        {
+          "key": "schema:name",
+          "property": "skos.ConceptScheme.name",
+          "min": 0,
+          "max": 1,
+          "type": "prim:String"
         }
       ]
     }
   },
   "profileClasses": {
-    "skos.Concept": "cdifCodelist.Concept",
-    "skos.ConceptScheme": "cdifCodelist.ConceptScheme"
+    "skos.Concept": "cdifCodelist.Concept"
   },
   "profileUnions": {},
   "rules": [
     "recCLConceptDefinition",
+    "recCLConceptSchemeDateModified",
+    "recCLConceptSchemeIdentifier",
+    "recCLConceptSchemeName",
+    "recCLConceptSchemeSubjectOf",
+    "recCLConceptSchemeUrl",
     "ruleCL01",
     "ruleCL02",
     "ruleCL03",

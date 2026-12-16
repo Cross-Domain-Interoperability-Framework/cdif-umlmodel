@@ -1,14 +1,14 @@
 # `generated/` – output of a cdifm2t run
 
 A committed snapshot of everything cdifm2t generates from the model release in `tests/data/cdif-model.xmi`
-(CDIF 2.0, toolkit branch `toolkit-align-2.0`, D87), with the reports and the test results of the same run. These
+(CDIF 2.0, toolkit branch `toolkit-align-2.0`, D87 groups A–M), with the reports and the test results of the same run. These
 files are **generated: do not edit them by hand**. To change them, change the specification and the tool, then
 regenerate them (see below).
 
 - Run: 15 Dec 2026
 - cdifm2t: 0.1.0
 - Specification: 0.13
-- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `6d86b5c3…5ba48c`
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `62938f29…d820b6`
 - Toolkit: branch `toolkit-align-2.0` (D87), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
@@ -16,8 +16,8 @@ regenerate them (see below).
 | Check | Result |
 | --- | --- |
 | Generator | 59 files written; no errors; 6 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous output (CDIF 1.1, 13 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md` |
-| Comparison with CDIF 1.1 | 823 rows, all matched in the toolkit's `divergence.csv`. Schema 593/593, shacl 36/36, profile 194/194. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
+| Differences from the previous output (CDIF 2.0, groups A–L, 15 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: the link-target and Codelist / Concept Scheme changes of group M (mBB #205, #207) |
+| Comparison with CDIF 1.1 | 817 rows, all matched in the toolkit's `divergence.csv`. Schema 586/586, shacl 37/37, profile 194/194. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
 | Test suite (with the toolkit) | 417 passed, 0 failed, 0 skipped |
 | ruff, mypy on the tool | clean |
 | Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 30 of 30 record checks as expected |

@@ -35,7 +35,7 @@ Role given to a represented variable in the context of a data structure to quali
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_CategoryStatistics> a sh:NodeShape ;
     sh:name "CategoryStatistics" ;
-    sh:description """Statistics for a specific Category of an instance variable within a data set. Maps a Statistic value object to a category concept. The Statistic value object represents a single computed value (mean, count, median, etc.), with optional computationBase and typeOfNumericValue.
+    sh:description """Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
 
 Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
@@ -43,12 +43,11 @@ Statistics related to a specific category of an instance variable within a data 
     sh:property [ sh:path cdif:typeOfStatistic ; sh:name "cdif:typeOfStatistic" ; sh:description """Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
 
 Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path cdif:statistic ; sh:name "cdif:statistic" ; sh:description "Narrowed in cdifDataDescription: [1..1] Statistic (Universe: [0..1] Statistic)." ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistic> ] ;
+    sh:property [ sh:path cdif:statistic ; sh:name "cdif:statistic" ; sh:description "Narrowed in cdifDataDescription: [1..*] Statistic (Universe: [0..*] Statistic)." ; sh:minCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistic> ] ;
     sh:property [ sh:path cdif:hasWeight ; sh:name "cdif:hasWeight" ; sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
 
 (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]""" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
     sh:property [ sh:path cdif:appliesTo ; sh:name "cdif:appliesTo" ; sh:description """CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable.""" ; sh:nodeKind sh:IRI ] ;
-    sh:property [ sh:path cdif:hasCategoryStatistics ; sh:name "cdif:hasCategoryStatistics" ; sh:description "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle." ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_CategoryStatistics> ] ;
     sh:property [ sh:path cdif:for ; sh:name "cdif:for" ; sh:description """The Category this CategoryStatistics is for (inline CDIF Concept or an object reference).
 
 (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics_for_Category]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] .
@@ -314,8 +313,7 @@ Type of summary statistics (e.g. count, mean, mode, median, etc.) or category st
     sh:property [ sh:path cdif:hasWeight ; sh:name "cdif:hasWeight" ; sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
 
 (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics_hasWeight_InstanceVariable]""" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-    sh:property [ sh:path cdif:appliesTo ; sh:name "cdif:appliesTo" ; sh:description """CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable.""" ; sh:nodeKind sh:IRI ] ;
-    sh:property [ sh:path cdif:hasCategoryStatistics ; sh:name "cdif:hasCategoryStatistics" ; sh:description "value is an array of CategoryStatistics objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle." ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_CategoryStatistics> ] .
+    sh:property [ sh:path cdif:appliesTo ; sh:name "cdif:appliesTo" ; sh:description """CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable.""" ; sh:nodeKind sh:IRI ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistics-target> a sh:NodeShape ;
     sh:targetClass cdi:Statistics ;
@@ -328,7 +326,7 @@ Type of summary statistics (e.g. count, mean, mode, median, etc.) or category st
 Collection of summary and category statistics for an instance variable [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue cdi:StatisticsCollection ] ;
-    sh:property [ sh:path cdif:hasStatistics ; sh:name "cdif:hasStatistics" ; sh:description "Array of Statistic value objects carried by this collection (inline or @id-ref)." ; sh:minCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistics> ] [ sh:nodeKind sh:IRI ] ) ] ;
+    sh:property [ sh:path cdif:hasStatistics ; sh:name "cdif:hasStatistics" ; sh:description "Statistics and CategoryStatistics nodes carried by this collection, each inline or an @id reference (mBB #203)." ; sh:minCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistics> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_CategoryStatistics> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path cdif:hasWeight ; sh:name "cdif:hasWeight" ; sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
 
 (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection_hasWeight_InstanceVariable]""" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
@@ -560,6 +558,8 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
 <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LinkEntryPoint> a sh:NodeShape ;
     sh:name "LinkEntryPoint" ;
     sh:description """Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
+
+A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
 
 An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;

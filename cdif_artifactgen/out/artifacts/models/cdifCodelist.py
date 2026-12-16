@@ -101,8 +101,8 @@ class SkosConceptScheme(rt.CdifNode):
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     prefLabel: Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='skos:prefLabel', description='Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nSource definition: The preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]')
     hasTopConcept: Union[SkosConcept, Annotated[List[SkosConcept], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='skos:hasTopConcept', description='Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.\n\nSource definition: Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]')
-    identifier: Union[CdifIdentifier, NonEmpty] = Field(alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
-    dateModified: Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime] = Field(alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
+    identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    dateModified: Optional[Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime]] = Field(None, alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     license: Optional[Union[Union[CdifLabeledLink, rt.IdRef, NonEmpty], Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='schema:license', description='Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditionsOfAccess: Optional[Union[Union[CdifLabeledLink, rt.IdRef, NonEmpty], Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='schema:conditionsOfAccess', description='Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
     url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
@@ -110,7 +110,8 @@ class SkosConceptScheme(rt.CdifNode):
     definition: Optional[Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='skos:definition', description='Formal definition of this concept.\n\nSource definition: A statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]')
     altLabel: Optional[Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='skos:altLabel', description='Alternative labels.\n\nSource definition: An alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')
     note: Optional[Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='skos:note', description='General note.\n\nSource definition: A general note, for any purpose. [SKOS 2009: http://www.w3.org/2004/02/skos/core#note]')
-    subjectOf: CdifCatalogRecord = Field(alias='schema:subjectOf', description='Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
+    subjectOf: Optional[CdifCatalogRecord] = Field(None, alias='schema:subjectOf', description='Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
+    name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
 
     @model_validator(mode='after')
     def _rule_ruleCLConformance(self):
@@ -122,10 +123,10 @@ class SkosConceptScheme(rt.CdifNode):
 
     @model_validator(mode='after')
     def _rule_R_CL_01(self):
-        """[violation] R-CL-01: A codelist needs a licence or conditions of access (schema anyOf required license | conditionsOfAccess)."""
+        """[warning] R-CL-01: A codelist should have a licence or conditions of access."""
         n = rt.raw(self)
         if not ((rt.present(n, 'schema:license')) or (rt.present(n, 'schema:conditionsOfAccess'))):
-            rt.report('R-CL-01', 'violation', 'R-CL-01: A codelist needs a licence or conditions of access (schema anyOf required license | conditionsOfAccess).')
+            rt.report('R-CL-01', 'warning', 'R-CL-01: A codelist should have a licence or conditions of access.')
         return self
 
     @model_validator(mode='after')
@@ -134,6 +135,46 @@ class SkosConceptScheme(rt.CdifNode):
         n = rt.raw(self)
         if not (rt.unique_lang(rt.get(n, 'skos:prefLabel'))):
             rt.report('R-CL-04', 'violation', 'R-CL-04: At most one prefLabel per language on the codelist.')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_recCLConceptSchemeIdentifier(self):
+        """[warning] schema:identifier is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56)."""
+        n = rt.raw(self)
+        if not (bool(rt.get(n, 'schema:identifier'))):
+            rt.report('recCLConceptSchemeIdentifier', 'warning', 'schema:identifier is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_recCLConceptSchemeDateModified(self):
+        """[warning] schema:dateModified is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56)."""
+        n = rt.raw(self)
+        if not (bool(rt.get(n, 'schema:dateModified'))):
+            rt.report('recCLConceptSchemeDateModified', 'warning', 'schema:dateModified is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_recCLConceptSchemeUrl(self):
+        """[warning] schema:url is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56)."""
+        n = rt.raw(self)
+        if not (bool(rt.get(n, 'schema:url'))):
+            rt.report('recCLConceptSchemeUrl', 'warning', 'schema:url is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_recCLConceptSchemeSubjectOf(self):
+        """[warning] schema:subjectOf is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56)."""
+        n = rt.raw(self)
+        if not (bool(rt.get(n, 'schema:subjectOf'))):
+            rt.report('recCLConceptSchemeSubjectOf', 'warning', 'schema:subjectOf is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_recCLConceptSchemeName(self):
+        """[warning] schema:name is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56)."""
+        n = rt.raw(self)
+        if not (bool(rt.get(n, 'schema:name'))):
+            rt.report('recCLConceptSchemeName', 'warning', 'schema:name is recommended on skos:ConceptScheme in cdifCodelist: a record without it gets a warning (D56).')
         return self
 
 

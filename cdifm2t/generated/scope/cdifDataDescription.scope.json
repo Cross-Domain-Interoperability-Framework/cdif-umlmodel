@@ -38,14 +38,6 @@
           "type": "unions.ConceptOrTermOrString"
         },
         {
-          "key": "cdif:statistic",
-          "property": "cdi.CategoryStatistics.statistic",
-          "min": 1,
-          "max": 1,
-          "type": "cdi.Statistic",
-          "narrowedBy": "cdifDataDescription.CategoryStatistics.statistic"
-        },
-        {
           "key": "cdif:hasWeight",
           "property": "cdi.Statistics.hasWeight",
           "min": 0,
@@ -53,18 +45,19 @@
           "type": "cdi.InstanceVariable"
         },
         {
+          "key": "cdif:statistic",
+          "property": "cdi.Statistics.statistic",
+          "min": 1,
+          "max": "*",
+          "type": "cdi.Statistic",
+          "narrowedBy": "cdifDataDescription.CategoryStatistics.statistic"
+        },
+        {
           "key": "cdif:appliesTo",
           "property": "cdi.Statistics.appliesTo",
           "min": 0,
           "max": "*",
           "type": "cdi.InstanceVariable"
-        },
-        {
-          "key": "cdif:hasCategoryStatistics",
-          "property": "cdi.Statistics.hasCategoryStatistics",
-          "min": 0,
-          "max": "*",
-          "type": "cdi.CategoryStatistics"
         }
       ]
     },
@@ -437,13 +430,6 @@
           "min": 0,
           "max": "*",
           "type": "cdi.InstanceVariable"
-        },
-        {
-          "key": "cdif:hasCategoryStatistics",
-          "property": "cdi.Statistics.hasCategoryStatistics",
-          "min": 0,
-          "max": "*",
-          "type": "cdi.CategoryStatistics"
         }
       ]
     },
@@ -460,7 +446,7 @@
           "property": "cdi.StatisticsCollection.hasStatistics",
           "min": 1,
           "max": "*",
-          "type": "cdi.Statistics"
+          "type": "unions.StatisticsOrCategoryStatistics"
         },
         {
           "key": "cdif:hasWeight",

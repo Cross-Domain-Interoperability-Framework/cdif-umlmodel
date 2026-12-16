@@ -160,6 +160,8 @@ class CdifLabeledLink(rt.CdifNode):
 class CdifLinkEntryPoint(rt.CdifNode):
     """Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
     
+    A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
+    
     Source definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]
     """
 
@@ -170,7 +172,15 @@ class CdifLinkEntryPoint(rt.CdifNode):
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    url: XsdAnyURI = Field(alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+
+    @model_validator(mode='after')
+    def _rule_R_CORE_16(self):
+        """[violation] R-CORE-16: A link target needs a url or a name."""
+        n = rt.raw(self)
+        if not ((rt.present(n, 'schema:url')) or (rt.present(n, 'schema:name'))):
+            rt.report('R-CORE-16', 'violation', 'R-CORE-16: A link target needs a url or a name.')
+        return self
 
 
 class ProvActivity(rt.CdifNode):
