@@ -7,18 +7,18 @@ regenerate them (see below).
 
 - Run: 16 Dec 2026
 - cdifm2t: 0.1.0
-- Specification: 0.13
-- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `6601fc80…f105571b`
+- Specification: 0.14
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `84bb0365…5f923019`
 - Toolkit: branch `toolkit-align-2.0` (D87), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
 
 | Check | Result |
 | --- | --- |
-| Generator | 59 files written; no errors; 6 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous output (CDIF 2.0, groups A–N, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: group N item 7 (package part types: Dataset, CreativeWork, ImageObject, VideoObject, AudioObject, DigitalDocument, SoftwareSourceCode, Map; no longer MediaObject or DataDownload) and the identifier `@id` description |
-| Comparison with CDIF 1.1 | 905 rows, all matched in the toolkit's `divergence.csv`. Schema 670/670, shacl 38/38, profile 197/197. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
-| Test suite (with the toolkit) | 423 passed, 0 failed, 0 skipped |
+| Generator | 66 files written; no errors; 6 warnings (rules the Pydantic models leave to SHACL) |
+| Differences from the previous output (CDIF 2.0, groups A–N with the item 7 part types, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: group N item 7 (c) `cdif:DatasetPart` and (d) parts of parts; D88, the closed check as a report (open entry points, `<profile>.unselected.schema.json`, SHACL `sh:Info`, Pydantic `CdifUnselectedWarning`) |
+| Comparison with CDIF 1.1 | 922 rows, all matched in the toolkit's `divergence.csv`. Schema 678/678, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
+| Test suite (with the toolkit) | 433 passed, 0 failed, 0 skipped |
 | ruff, mypy on the tool | clean |
 | Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 32 of 32 record checks as expected |
 
@@ -30,9 +30,10 @@ cdifCodelist.
 | File | Content |
 | --- | --- |
 | `<profile>.schema.json` | open JSON Schema (2020-12) of the profile: one `$defs` entry per class, narrowed properties, rules (JS-01 to JS-09) |
-| `<profile>.entry.schema.json` | closed JSON Schema entry point: `allOf` of the profile schemas of the `dependsOn` closure plus the closed check. Validate records against this file (JS-10) |
+| `<profile>.entry.schema.json` | JSON Schema entry point, open world (D88): `allOf` of the profile schemas of the `dependsOn` closure. Validate records against this file (JS-10) |
+| `<profile>.unselected.schema.json` | unselected-properties report (D88, JS-12): its errors list the properties no CDIF profile selects, for review; not a validity test |
 | `<profile>.shacl.ttl` | open SHACL shapes graph: class, property and rule shapes (SH-01 to SH-09) |
-| `<profile>.entry.shacl.ttl` | SHACL entry graph: imports of the shapes graphs, closed shapes, one-root constraints (SH-10). Validate against this graph together with the shapes graphs it imports |
+| `<profile>.entry.shacl.ttl` | SHACL entry graph: imports of the shapes graphs, closed shapes with `sh:severity sh:Info` (the unselected-properties report, D88), one-root constraints (SH-10). Validate against this graph together with the shapes graphs it imports, with Info results allowed |
 | `<profile>.context.jsonld` | JSON-LD context with the model's prefixes (CTX-01) |
 
 ## Shared files and folders

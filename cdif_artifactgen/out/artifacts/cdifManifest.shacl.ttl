@@ -15,7 +15,7 @@
 <https://w3id.org/cdif/manifest/2.0/shapes>
     a owl:Ontology ;
     rdfs:label "CDIF Manifest 2.0 - profile shapes" ;
-    rdfs:comment "Shapes graph of cdifManifest (https://w3id.org/cdif/manifest/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/manifest/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the closed shapes and the root check (D75 (1), D83 (8), D84 (2)). Generated from the resolved workbook model; do not edit." .
+    rdfs:comment "Shapes graph of cdifManifest (https://w3id.org/cdif/manifest/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/manifest/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the root check and the closed shapes, which report the properties no CDIF profile selects as sh:Info, not as violations (D75 (1), D83 (8), D84 (2), D88). Generated from the resolved workbook model; do not edit." .
 
 shp:cdi_TabularTextDataSet
     a sh:NodeShape ;
@@ -175,6 +175,354 @@ Source definition: A string indicating a null value. From the W3C Recommendation
         sh:in ( "Both" "End" "Neither" "Start" )
     ] .
 
+shp:cdif_DatasetPart
+    a sh:NodeShape ;
+    rdfs:label "cdif:DatasetPart" ;
+    sh:description """A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its
+own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of
+access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document
+describes, it carries no catalog record (schema:subjectOf). The description of a part inside another
+dataset may be lighter: the package's own description and catalog record supply the context. A part
+may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part
+described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] ,
+        [
+        sh:path schema:name ;
+        sh:name "schema:name" ;
+        sh:description "Source definition: The name of the item. [schema.org: https://schema.org/name]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:description ;
+        sh:name "schema:description" ;
+        sh:description "Source definition: A description of the item. [schema.org: https://schema.org/description]" ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:identifier ;
+        sh:name "schema:identifier" ;
+        sh:description "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:node shp:cdif_Identifier-stub
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:license ;
+        sh:name "schema:license" ;
+        sh:description "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:conditionsOfAccess ;
+        sh:name "schema:conditionsOfAccess" ;
+        sh:description "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_LabeledLink-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:datatype xsd:string ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:url ;
+        sh:name "schema:url" ;
+        sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:datatype xsd:anyURI
+            ] [
+                sh:datatype xsd:string ;
+                sh:pattern "^\\S*$"
+            ] ) ;
+        sh:minLength 1
+    ] ,
+        [
+        sh:path schema:distribution ;
+        sh:name "schema:distribution" ;
+        sh:description "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]" ;
+        sh:or ( [
+                sh:node shp:schema_DataDownload
+            ] [
+                sh:node shp:schema_WebAPI-stub
+            ] )
+    ] ,
+        [
+        sh:path schema:about ;
+        sh:name "schema:about" ;
+        sh:description "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]" ;
+        sh:nodeKind sh:IRI
+    ] ,
+        [
+        sh:path schema:provider ;
+        sh:name "schema:provider" ;
+        sh:description "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:schema_Person-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Organization-stub
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] ,
+        [
+        sh:path schema:dateModified ;
+        sh:name "schema:dateModified" ;
+        sh:description "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ;
+        sh:maxCount 1 ;
+        sh:or ( [
+                sh:or ( [
+                        sh:datatype xsd:gYear
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:gYearMonth
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:date
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] [
+                sh:or ( [
+                        sh:datatype xsd:dateTime
+                    ] [
+                        sh:datatype xsd:string ;
+                        sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+                    ] ) ;
+                sh:minLength 1
+            ] )
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:schema_AudioObject
+    a sh:NodeShape ;
+    rdfs:label "schema:AudioObject" ;
+    sh:description "Source definition: An audio file. [schema.org: https://schema.org/AudioObject]" ;
+    sh:targetClass schema:AudioObject ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:AudioObject
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:schema_CreativeWork
+    a sh:NodeShape ;
+    rdfs:label "schema:CreativeWork" ;
+    sh:description "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
+    sh:targetClass schema:CreativeWork ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
 shp:schema_DataDownload
     a sh:NodeShape ;
     rdfs:label "schema:DataDownload" ;
@@ -317,49 +665,49 @@ Profile note (cdifManifest): (required) conformance statement in the subjectOf/d
         sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
         sh:or ( [
                 sh:or ( [
-                        sh:node shp:schema_Dataset
+                        sh:node shp:cdif_DatasetPart
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_CreativeWork-stub
+                        sh:node shp:schema_CreativeWork
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_ImageObject-stub
+                        sh:node shp:schema_ImageObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_VideoObject-stub
+                        sh:node shp:schema_VideoObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_AudioObject-stub
+                        sh:node shp:schema_AudioObject
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_DigitalDocument-stub
+                        sh:node shp:schema_DigitalDocument
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_SoftwareSourceCode-stub
+                        sh:node shp:schema_SoftwareSourceCode
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
             ] [
                 sh:or ( [
-                        sh:node shp:schema_Map-stub
+                        sh:node shp:schema_Map
                     ] [
                         sh:nodeKind sh:IRI
                     ] )
@@ -429,6 +777,201 @@ shp:schema_Dataset-target
         ] [
             sh:node shp:schema_Dataset
         ] ) .
+
+shp:schema_DigitalDocument
+    a sh:NodeShape ;
+    rdfs:label "schema:DigitalDocument" ;
+    sh:description "Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]" ;
+    sh:targetClass schema:DigitalDocument ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:DigitalDocument
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:schema_ImageObject
+    a sh:NodeShape ;
+    rdfs:label "schema:ImageObject" ;
+    sh:description "Source definition: An image file. [schema.org: https://schema.org/ImageObject]" ;
+    sh:targetClass schema:ImageObject ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:ImageObject
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:schema_Map
+    a sh:NodeShape ;
+    rdfs:label "schema:Map" ;
+    sh:description "Source definition: A map. [schema.org: https://schema.org/Map]" ;
+    sh:targetClass schema:Map ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Map
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
 
 shp:schema_MediaObject
     a sh:NodeShape ;
@@ -555,6 +1098,136 @@ Source definition: A point value or interval for product characteristics and oth
         sh:maxCount 1 ;
         sh:datatype xsd:string ;
         sh:minLength 1
+    ] .
+
+shp:schema_SoftwareSourceCode
+    a sh:NodeShape ;
+    rdfs:label "schema:SoftwareSourceCode" ;
+    sh:description "Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]" ;
+    sh:targetClass schema:SoftwareSourceCode ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:SoftwareSourceCode
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
+    ] .
+
+shp:schema_VideoObject
+    a sh:NodeShape ;
+    rdfs:label "schema:VideoObject" ;
+    sh:description "Source definition: A video file. [schema.org: https://schema.org/VideoObject]" ;
+    sh:targetClass schema:VideoObject ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:VideoObject
+    ] ,
+        [
+        sh:path schema:hasPart ;
+        sh:name "schema:hasPart" ;
+        sh:description "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]" ;
+        sh:or ( [
+                sh:or ( [
+                        sh:node shp:cdif_DatasetPart
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_CreativeWork
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_ImageObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_VideoObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_AudioObject
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_DigitalDocument
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_SoftwareSourceCode
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] [
+                sh:or ( [
+                        sh:node shp:schema_Map
+                    ] [
+                        sh:nodeKind sh:IRI
+                    ] )
+            ] )
     ] .
 
 shp:spdx_Checksum
@@ -821,6 +1494,103 @@ shp:rule-rangeTabularTextDataSetSkipRows-cdi_TabularTextDataSet
             ]
         ] ) .
 
+shp:rule-R-MF-04-cdif_DatasetPart
+    a sh:NodeShape ;
+    rdfs:label "R-MF-04 on cdif:DatasetPart" ;
+    sh:message "R-MF-04: A dataset part needs a landing page (url) or at least one distribution." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:hasPart ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Dataset
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:url ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-05-cdif_DatasetPart
+    a sh:NodeShape ;
+    rdfs:label "R-MF-05 on cdif:DatasetPart" ;
+    sh:message "R-MF-05: A dataset part needs a licence or conditions of access." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:hasPart ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Dataset
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:property [
+                        sh:path schema:license ;
+                        sh:minCount 1
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:conditionsOfAccess ;
+                        sh:minCount 1
+                    ]
+                ] )
+        ] ) .
+
+shp:rule-R-MF-06-cdif_DatasetPart
+    a sh:NodeShape ;
+    rdfs:label "R-MF-06 on cdif:DatasetPart" ;
+    sh:message "R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url)." ;
+    sh:severity sh:Violation ;
+    sh:targetObjectsOf schema:hasPart ;
+    sh:or ( [
+            sh:not [
+                sh:property [
+                    sh:path rdf:type ;
+                    sh:hasValue schema:Dataset
+                ]
+            ]
+        ] [
+            sh:or ( [
+                    sh:not [
+                        sh:property [
+                            sh:path schema:url ;
+                            sh:maxCount 0
+                        ]
+                    ]
+                ] [
+                    sh:property [
+                        sh:path schema:distribution ;
+                        sh:node [
+                            sh:or ( [
+                                    sh:not [
+                                        sh:property [
+                                            sh:path rdf:type ;
+                                            sh:hasValue schema:Collection
+                                        ]
+                                    ]
+                                ] [
+                                    sh:property [
+                                        sh:path schema:contentUrl ;
+                                        sh:minCount 1
+                                    ]
+                                ] )
+                        ]
+                    ]
+                ] )
+        ] ) .
+
 shp:cdif_CatalogRecord-stub
     a sh:NodeShape ;
     rdfs:label "cdif:CatalogRecord (not selected)" ;
@@ -829,6 +1599,26 @@ shp:cdif_CatalogRecord-stub
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:Dataset
+    ] .
+
+shp:cdif_Identifier-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:Identifier (not selected)" ;
+    sh:description "cdif:Identifier: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:PropertyValue
+    ] .
+
+shp:cdif_LabeledLink-stub
+    a sh:NodeShape ;
+    rdfs:label "cdif:LabeledLink (not selected)" ;
+    sh:description "cdif:LabeledLink: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:CreativeWork
     ] .
 
 shp:cdif_LocatorMapping-stub
@@ -861,26 +1651,6 @@ shp:cdif_TextMapping-stub
         sh:hasValue cdif:TextMapping
     ] .
 
-shp:schema_AudioObject-stub
-    a sh:NodeShape ;
-    rdfs:label "schema:AudioObject (not selected)" ;
-    sh:description "schema:AudioObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue schema:AudioObject
-    ] .
-
-shp:schema_CreativeWork-stub
-    a sh:NodeShape ;
-    rdfs:label "schema:CreativeWork (not selected)" ;
-    sh:description "schema:CreativeWork: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue schema:CreativeWork
-    ] .
-
 shp:schema_DefinedTerm-stub
     a sh:NodeShape ;
     rdfs:label "schema:DefinedTerm (not selected)" ;
@@ -891,54 +1661,24 @@ shp:schema_DefinedTerm-stub
         sh:hasValue schema:DefinedTerm
     ] .
 
-shp:schema_DigitalDocument-stub
+shp:schema_Organization-stub
     a sh:NodeShape ;
-    rdfs:label "schema:DigitalDocument (not selected)" ;
-    sh:description "schema:DigitalDocument: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    rdfs:label "schema:Organization (not selected)" ;
+    sh:description "schema:Organization: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
         sh:path rdf:type ;
-        sh:hasValue schema:DigitalDocument
+        sh:hasValue schema:Organization
     ] .
 
-shp:schema_ImageObject-stub
+shp:schema_Person-stub
     a sh:NodeShape ;
-    rdfs:label "schema:ImageObject (not selected)" ;
-    sh:description "schema:ImageObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
+    rdfs:label "schema:Person (not selected)" ;
+    sh:description "schema:Person: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
         sh:path rdf:type ;
-        sh:hasValue schema:ImageObject
-    ] .
-
-shp:schema_Map-stub
-    a sh:NodeShape ;
-    rdfs:label "schema:Map (not selected)" ;
-    sh:description "schema:Map: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue schema:Map
-    ] .
-
-shp:schema_SoftwareSourceCode-stub
-    a sh:NodeShape ;
-    rdfs:label "schema:SoftwareSourceCode (not selected)" ;
-    sh:description "schema:SoftwareSourceCode: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue schema:SoftwareSourceCode
-    ] .
-
-shp:schema_VideoObject-stub
-    a sh:NodeShape ;
-    rdfs:label "schema:VideoObject (not selected)" ;
-    sh:description "schema:VideoObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue schema:VideoObject
+        sh:hasValue schema:Person
     ] .
 
 shp:schema_WebAPI-stub

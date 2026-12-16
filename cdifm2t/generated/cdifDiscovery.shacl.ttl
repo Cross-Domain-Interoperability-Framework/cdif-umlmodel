@@ -326,6 +326,18 @@ Represents additional information about a relationship or property. For example 
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Role ] .
 
+<https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> a sh:NodeShape ;
+    sh:name "DatasetPart" ;
+    sh:description """A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document describes, it carries no catalog record (schema:subjectOf). The description of a part inside another dataset may be lighter: the package's own description and catalog record supply the context. A part may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).
+
+A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] ;
+    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
+    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
+
 <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DescriptorValueEntry> a sh:NodeShape ;
     sh:name "DescriptorValueEntry" ;
     sh:description "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom." ;
@@ -494,7 +506,8 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:name "AudioObject" ;
     sh:description "An audio file. [schema.org: https://schema.org/AudioObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:AudioObject ] .
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:AudioObject ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_AudioObject-target> a sh:NodeShape ;
     sh:targetClass schema:AudioObject ;
@@ -549,7 +562,8 @@ A contact point&#x2014;for example, a Customer Complaints department. [schema.or
     sh:name "CreativeWork" ;
     sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] .
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_CreativeWork-target> a sh:NodeShape ;
     sh:targetClass schema:CreativeWork ;
@@ -599,7 +613,8 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:property [ sh:path schema:sameAs ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:publishingPrinciples ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
     sh:property [ sh:path schema:contributor ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_Contributor> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_Contributor> ] ) ] ] ) ] ;
-    sh:property [ sh:path prov:wasDerivedFrom ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_Dataset-target> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
@@ -636,7 +651,8 @@ A word, name, acronym, phrase, etc. with a formal definition. Often used in the 
     sh:name "DigitalDocument" ;
     sh:description "An electronic file or document. [schema.org: https://schema.org/DigitalDocument]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DigitalDocument ] .
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:DigitalDocument ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_DigitalDocument-target> a sh:NodeShape ;
     sh:targetClass schema:DigitalDocument ;
@@ -685,7 +701,8 @@ The geographic shape of a place. A GeoShape can be described using several prope
     sh:name "ImageObject" ;
     sh:description "An image file. [schema.org: https://schema.org/ImageObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:ImageObject ] .
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:ImageObject ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_ImageObject-target> a sh:NodeShape ;
     sh:targetClass schema:ImageObject ;
@@ -719,7 +736,8 @@ A Role that represents a Web link, e.g. as expressed via the 'url' property. Its
     sh:name "Map" ;
     sh:description "A map. [schema.org: https://schema.org/Map]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Map ] .
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:Map ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_Map-target> a sh:NodeShape ;
     sh:targetClass schema:Map ;
@@ -852,7 +870,8 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:name "SoftwareSourceCode" ;
     sh:description "Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:SoftwareSourceCode ] .
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:SoftwareSourceCode ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_SoftwareSourceCode-target> a sh:NodeShape ;
     sh:targetClass schema:SoftwareSourceCode ;
@@ -894,7 +913,8 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:name "VideoObject" ;
     sh:description "A video file. [schema.org: https://schema.org/VideoObject]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:VideoObject ] .
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:VideoObject ] ;
+    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#schema_VideoObject-target> a sh:NodeShape ;
     sh:targetClass schema:VideoObject ;

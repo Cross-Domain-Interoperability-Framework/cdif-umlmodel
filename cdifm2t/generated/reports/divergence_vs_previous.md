@@ -1,148 +1,141 @@
 # Divergence from the previous run (REP-06)
 
-Previous output: `generated/` as committed before this run (model release CDIF 2.0, groups A-N, 16 Dec 2026)
+Previous output: `generated/` as committed before this run (model release CDIF 2.0, groups A-N with the item 7 part types, 16 Dec 2026)
 
 ## JS-01 to JS-09: JSON Schema profile schemas
 
-- changed `cdifCodelist.schema.json`
-  - changed /$defs/cdif.Identifier/description
-- changed `cdifConceptScheme.schema.json`
-  - changed /$defs/cdif.Identifier/description
 - changed `cdifCore.schema.json`
-  - changed /$defs/cdif.Identifier/description
-  - added /$defs/schema.AudioObject
+  - added /$defs/cdif.DatasetPart
+  - added /$defs/schema.AudioObject/properties/schema:hasPart
+  - added /$defs/schema.CreativeWork/properties/schema:hasPart
   - changed /$defs/schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/schema.DigitalDocument
-  - added /$defs/schema.ImageObject
-  - added /$defs/schema.Map
-  - added /$defs/schema.SoftwareSourceCode
-  - added /$defs/schema.VideoObject
+  - added /$defs/schema.DigitalDocument/properties/schema:hasPart
+  - added /$defs/schema.ImageObject/properties/schema:hasPart
+  - added /$defs/schema.Map/properties/schema:hasPart
+  - added /$defs/schema.SoftwareSourceCode/properties/schema:hasPart
+  - added /$defs/schema.VideoObject/properties/schema:hasPart
 - changed `cdifDataDescription.schema.json`
-  - changed /$defs/cdif.Identifier/description
-  - added /$defs/schema.AudioObject
+  - added /$defs/cdif.DatasetPart
+  - added /$defs/schema.AudioObject/properties/schema:hasPart
+  - added /$defs/schema.CreativeWork/properties/schema:hasPart
   - changed /$defs/schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/schema.DigitalDocument
-  - added /$defs/schema.ImageObject
-  - added /$defs/schema.Map
-  - added /$defs/schema.SoftwareSourceCode
-  - added /$defs/schema.VideoObject
+  - added /$defs/schema.DigitalDocument/properties/schema:hasPart
+  - added /$defs/schema.ImageObject/properties/schema:hasPart
+  - added /$defs/schema.Map/properties/schema:hasPart
+  - added /$defs/schema.SoftwareSourceCode/properties/schema:hasPart
+  - added /$defs/schema.VideoObject/properties/schema:hasPart
 - changed `cdifDataStructure.schema.json`
-  - changed /$defs/cdif.Identifier/description
-  - added /$defs/schema.AudioObject
+  - added /$defs/cdif.DatasetPart
+  - added /$defs/schema.AudioObject/properties/schema:hasPart
+  - added /$defs/schema.CreativeWork/properties/schema:hasPart
   - changed /$defs/schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/schema.DigitalDocument
-  - added /$defs/schema.ImageObject
-  - added /$defs/schema.Map
-  - added /$defs/schema.SoftwareSourceCode
-  - added /$defs/schema.VideoObject
+  - added /$defs/schema.DigitalDocument/properties/schema:hasPart
+  - added /$defs/schema.ImageObject/properties/schema:hasPart
+  - added /$defs/schema.Map/properties/schema:hasPart
+  - added /$defs/schema.SoftwareSourceCode/properties/schema:hasPart
+  - added /$defs/schema.VideoObject/properties/schema:hasPart
 - changed `cdifDiscovery.schema.json`
-  - changed /$defs/cdif.Identifier/description
-  - added /$defs/schema.AudioObject
+  - added /$defs/cdif.DatasetPart
+  - added /$defs/schema.AudioObject/properties/schema:hasPart
+  - added /$defs/schema.CreativeWork/properties/schema:hasPart
   - changed /$defs/schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/schema.DigitalDocument
-  - added /$defs/schema.ImageObject
-  - added /$defs/schema.Map
-  - added /$defs/schema.SoftwareSourceCode
-  - added /$defs/schema.VideoObject
+  - added /$defs/schema.DigitalDocument/properties/schema:hasPart
+  - added /$defs/schema.ImageObject/properties/schema:hasPart
+  - added /$defs/schema.Map/properties/schema:hasPart
+  - added /$defs/schema.SoftwareSourceCode/properties/schema:hasPart
+  - added /$defs/schema.VideoObject/properties/schema:hasPart
 - changed `cdifManifest.schema.json`
-  - changed /$defs/cdif.Identifier/description
-  - added /$defs/schema.AudioObject
+  - added /$defs/cdif.DatasetPart
+  - added /$defs/schema.AudioObject/properties/schema:hasPart
+  - added /$defs/schema.CreativeWork/properties/schema:hasPart
   - changed /$defs/schema.Dataset/properties/schema:hasPart/items/anyOf
-  - added /$defs/schema.DigitalDocument
-  - added /$defs/schema.ImageObject
-  - added /$defs/schema.Map
-  - added /$defs/schema.SoftwareSourceCode
-  - added /$defs/schema.VideoObject
+  - added /$defs/schema.DigitalDocument/properties/schema:hasPart
+  - added /$defs/schema.ImageObject/properties/schema:hasPart
+  - added /$defs/schema.Map/properties/schema:hasPart
+  - added /$defs/schema.SoftwareSourceCode/properties/schema:hasPart
+  - added /$defs/schema.VideoObject/properties/schema:hasPart
 
 ## JS-10: JSON Schema entry points
 
+- changed `cdifCodelist.entry.schema.json`
+  - removed /$defs
+  - changed /allOf
+  - changed /description
+- changed `cdifConceptScheme.entry.schema.json`
+  - removed /$defs
+  - changed /allOf
+  - changed /description
 - changed `cdifCore.entry.schema.json`
-  - added /$defs/closed-schema.AudioObject
-  - changed /$defs/closed-schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/closed-schema.DigitalDocument
-  - added /$defs/closed-schema.ImageObject
-  - added /$defs/closed-schema.Map
-  - added /$defs/closed-schema.SoftwareSourceCode
-  - added /$defs/closed-schema.VideoObject
+  - removed /$defs
+  - changed /allOf
+  - changed /description
 - changed `cdifDataDescription.entry.schema.json`
-  - added /$defs/closed-schema.AudioObject
-  - changed /$defs/closed-schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/closed-schema.DigitalDocument
-  - added /$defs/closed-schema.ImageObject
-  - added /$defs/closed-schema.Map
-  - added /$defs/closed-schema.SoftwareSourceCode
-  - added /$defs/closed-schema.VideoObject
+  - removed /$defs
+  - changed /allOf
+  - changed /description
 - changed `cdifDataStructure.entry.schema.json`
-  - added /$defs/closed-schema.AudioObject
-  - changed /$defs/closed-schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/closed-schema.DigitalDocument
-  - added /$defs/closed-schema.ImageObject
-  - added /$defs/closed-schema.Map
-  - added /$defs/closed-schema.SoftwareSourceCode
-  - added /$defs/closed-schema.VideoObject
+  - removed /$defs
+  - changed /allOf
+  - changed /description
 - changed `cdifDiscovery.entry.schema.json`
-  - added /$defs/closed-schema.AudioObject
-  - changed /$defs/closed-schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/closed-schema.DigitalDocument
-  - added /$defs/closed-schema.ImageObject
-  - added /$defs/closed-schema.Map
-  - added /$defs/closed-schema.SoftwareSourceCode
-  - added /$defs/closed-schema.VideoObject
+  - removed /$defs
+  - changed /allOf
+  - changed /description
 - changed `cdifManifest.entry.schema.json`
-  - added /$defs/closed-schema.AudioObject
-  - changed /$defs/closed-schema.Dataset/properties/schema:hasPart/anyOf
-  - added /$defs/closed-schema.DigitalDocument
-  - added /$defs/closed-schema.ImageObject
-  - added /$defs/closed-schema.Map
-  - added /$defs/closed-schema.SoftwareSourceCode
-  - added /$defs/closed-schema.VideoObject
+  - removed /$defs
+  - changed /allOf
+  - changed /description
+
+## JS-12: JSON Schema unselected properties reports
+
+- added `cdifCodelist.unselected.schema.json`
+- added `cdifConceptScheme.unselected.schema.json`
+- added `cdifCore.unselected.schema.json`
+- added `cdifDataDescription.unselected.schema.json`
+- added `cdifDataStructure.unselected.schema.json`
+- added `cdifDiscovery.unselected.schema.json`
+- added `cdifManifest.unselected.schema.json`
+
+## OUT catalogue: entry point index
+
+- changed `entrypoints.json`
+  - added /cdifCodelist/unselectedReport
+  - added /cdifConceptScheme/unselectedReport
+  - added /cdifCore/unselectedReport
+  - added /cdifDataDescription/unselectedReport
+  - added /cdifDataStructure/unselectedReport
+  - added /cdifDiscovery/unselectedReport
+  - added /cdifManifest/unselectedReport
 
 ## PY-01 to PY-19: Pydantic modules
 
+- changed `cdif_models/__init__.py`
+  - 2 lines removed, 19 added
 - changed `cdif_models/cdifCodelist.py`
-  - 0 lines removed, 2 added
+  - 2 lines removed, 2 added
 - changed `cdif_models/cdifConceptScheme.py`
-  - 0 lines removed, 2 added
+  - 2 lines removed, 2 added
 - changed `cdif_models/cdifCore.py`
-  - 3 lines removed, 95 added
-  - class AudioObject
-  - class DigitalDocument
-  - class ImageObject
-  - class Map
-  - class SoftwareSourceCode
-  - class VideoObject
+  - 111 lines removed, 296 added
+  - class DatasetPart
 - changed `cdif_models/cdifDataDescription.py`
-  - 3 lines removed, 95 added
-  - class AudioObject
-  - class DigitalDocument
-  - class ImageObject
-  - class Map
-  - class SoftwareSourceCode
-  - class VideoObject
+  - 141 lines removed, 325 added
+  - class DatasetPart
 - changed `cdif_models/cdifDataStructure.py`
-  - 3 lines removed, 95 added
-  - class AudioObject
-  - class DigitalDocument
-  - class ImageObject
-  - class Map
-  - class SoftwareSourceCode
-  - class VideoObject
+  - 148 lines removed, 332 added
+  - class DatasetPart
 - changed `cdif_models/cdifDiscovery.py`
-  - 3 lines removed, 95 added
-  - class AudioObject
-  - class DigitalDocument
-  - class ImageObject
-  - class Map
-  - class SoftwareSourceCode
-  - class VideoObject
+  - 146 lines removed, 330 added
+  - class DatasetPart
 - changed `cdif_models/cdifManifest.py`
-  - 3 lines removed, 95 added
-  - class AudioObject
-  - class DigitalDocument
-  - class ImageObject
-  - class Map
-  - class SoftwareSourceCode
-  - class VideoObject
+  - 151 lines removed, 376 added
+  - class DatasetPart
+
+## PY-02: Pydantic runtime
+
+- changed `cdif_models/_runtime.py`
+  - 7 lines removed, 24 added
+  - class CdifUnselectedWarning
 
 ## RM-10: scope manifests
 
@@ -155,120 +148,308 @@ Previous output: `generated/` as committed before this run (model release CDIF 2
 - changed `scope/cdifDiscovery.scope.json`
   - changed /entryReach
 - changed `scope/cdifManifest.scope.json`
+  - added /classes/cdif.DatasetPart
+  - added /classes/schema.AudioObject
+  - added /classes/schema.CreativeWork
+  - added /classes/schema.DigitalDocument
+  - added /classes/schema.ImageObject
+  - added /classes/schema.Map
+  - added /classes/schema.SoftwareSourceCode
+  - added /classes/schema.VideoObject
   - changed /entryReach
+  - changed /rules
 
 ## SH-01 to SH-09: SHACL profile shapes
 
-- changed `cdifCodelist.shacl.ttl`
-  - changed https://w3id.org/cdif/codelist/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-- changed `cdifConceptScheme.shacl.ttl`
-  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
 - changed `cdifCore.shacl.ttl`
-  - changed https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_AudioObject
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_AudioObject-target
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_DigitalDocument
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_DigitalDocument-target
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_ImageObject
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_ImageObject-target
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_Map
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_Map-target
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_SoftwareSourceCode-target
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_VideoObject
-  - added https://w3id.org/cdif/core/2.0/shapes#schema_VideoObject-target
+  - added https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_AudioObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_CreativeWork: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_Dataset: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_DigitalDocument: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_ImageObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_Map: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_SoftwareSourceCode: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes#schema_VideoObject: 0 statements removed, 1 added
 - changed `cdifDataDescription.shacl.ttl`
-  - changed https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_AudioObject
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_AudioObject-target
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_DigitalDocument
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_DigitalDocument-target
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_ImageObject
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_ImageObject-target
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_Map
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_Map-target
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_SoftwareSourceCode-target
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_VideoObject
-  - added https://w3id.org/cdif/data_description/2.0/shapes#schema_VideoObject-target
+  - added https://w3id.org/cdif/data_description/2.0/shapes#cdif_DatasetPart
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_AudioObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_CreativeWork: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_Dataset: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_DigitalDocument: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_ImageObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_Map: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_SoftwareSourceCode: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes#schema_VideoObject: 0 statements removed, 1 added
 - changed `cdifDataStructure.shacl.ttl`
-  - changed https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_AudioObject
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_AudioObject-target
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_DigitalDocument
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_DigitalDocument-target
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_ImageObject
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_ImageObject-target
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_Map
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_Map-target
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_SoftwareSourceCode-target
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_VideoObject
-  - added https://w3id.org/cdif/data_structure/2.0/shapes#schema_VideoObject-target
+  - added https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DatasetPart
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_AudioObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_CreativeWork: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_Dataset: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_DigitalDocument: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_ImageObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_Map: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_SoftwareSourceCode: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#schema_VideoObject: 0 statements removed, 1 added
 - changed `cdifDiscovery.shacl.ttl`
-  - changed https://w3id.org/cdif/discovery/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_AudioObject
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_AudioObject-target
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_DigitalDocument
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_DigitalDocument-target
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_ImageObject
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_ImageObject-target
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_Map
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_Map-target
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_SoftwareSourceCode-target
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_VideoObject
-  - added https://w3id.org/cdif/discovery/2.0/shapes#schema_VideoObject-target
+  - added https://w3id.org/cdif/discovery/2.0/shapes#cdif_DatasetPart
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_AudioObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_CreativeWork: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_Dataset: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_DigitalDocument: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_ImageObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_Map: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_SoftwareSourceCode: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes#schema_VideoObject: 0 statements removed, 1 added
 - changed `cdifManifest.shacl.ttl`
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_AudioObject
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_AudioObject-target
+  - added https://w3id.org/cdif/manifest/2.0/shapes#cdif_DatasetPart
+  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF04
+  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF05
+  - added https://w3id.org/cdif/manifest/2.0/shapes#ruleMF06
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_AudioObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_CreativeWork: 0 statements removed, 1 added
   - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_Dataset: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_DigitalDocument
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_DigitalDocument-target
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_ImageObject
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_ImageObject-target
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_Map
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_Map-target
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_SoftwareSourceCode-target
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_VideoObject
-  - added https://w3id.org/cdif/manifest/2.0/shapes#schema_VideoObject-target
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_DigitalDocument: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_ImageObject: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_Map: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_SoftwareSourceCode: 0 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_VideoObject: 0 statements removed, 1 added
 
 ## SH-10: SHACL entry graphs
 
+- changed `cdifCodelist.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-common_LanguageTaggedValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-dcat_Role: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_ContactPoint: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_CreativeWork: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_DataCatalog: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_Dataset: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_DefinedTerm: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_Organization: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_Person: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-schema_PropertyValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-skos_Concept: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/codelist/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 2 added
+- changed `cdifConceptScheme.entry.shacl.ttl`
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-common_LanguageTaggedValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-dcat_Role: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_ContactPoint: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_CreativeWork: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_DataCatalog: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_Dataset: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_DefinedTerm: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_Organization: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_Person: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-schema_PropertyValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-skos_Concept: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes/entry#closed-skos_ConceptScheme: 0 statements removed, 2 added
 - changed `cdifCore.entry.shacl.ttl`
-  - added https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_AudioObject
-  - added https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_DigitalDocument
-  - added https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_ImageObject
-  - added https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_Map
-  - added https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_VideoObject
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_AttributeComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_CategoryStatistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_ComponentPosition: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 4 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_DescriptorVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_DimensionComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_DimensionGroup: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_DimensionalDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_IdentifierComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_InstanceVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_LongDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_MeasureComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_RepresentedVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_SentinelValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_Statistic: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_Statistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_StatisticsCollection: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_SubstantiveValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_UnitType: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_ValueAndConceptDescription: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_VariableDescriptorComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_VariableValueComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_WideDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_EnumerationDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_ForeignKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_LocatorMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_PhysicalMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_PrimaryKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_TextMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-common_LanguageTaggedValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-dcat_Role: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-dqv_QualityMeasurement: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-prov_Activity: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_Action: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_AssessAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_AudioObject: 0 statements removed, 3 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_ConsumeAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_ContactPoint: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_ControlAction: 0 statements removed, 2 added
+  - ... 56 more
 - changed `cdifDataDescription.entry.shacl.ttl`
-  - added https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_AudioObject
-  - added https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_DigitalDocument
-  - added https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_ImageObject
-  - added https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_Map
-  - added https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_VideoObject
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_AttributeComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_CategoryStatistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_ComponentPosition: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 4 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DescriptorVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DimensionComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DimensionGroup: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DimensionalDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_IdentifierComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_InstanceVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_LongDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_MeasureComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_RepresentedVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_SentinelValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_Statistic: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_Statistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_StatisticsCollection: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_SubstantiveValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_UnitType: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_ValueAndConceptDescription: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_VariableDescriptorComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_VariableValueComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_WideDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_EnumerationDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_ForeignKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_LocatorMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_PhysicalMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_PrimaryKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_TextMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-common_LanguageTaggedValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-dcat_Role: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-dqv_QualityMeasurement: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-prov_Activity: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_Action: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_AssessAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_AudioObject: 0 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_ConsumeAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_ContactPoint: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_ControlAction: 0 statements removed, 2 added
+  - ... 56 more
 - changed `cdifDataStructure.entry.shacl.ttl`
-  - added https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_AudioObject
-  - added https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_DigitalDocument
-  - added https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_ImageObject
-  - added https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_Map
-  - added https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_VideoObject
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_AttributeComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_CategoryStatistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_ComponentPosition: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 4 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_DescriptorVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_DimensionComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_DimensionGroup: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_DimensionalDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_IdentifierComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_InstanceVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_LongDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_MeasureComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_RepresentedVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_SentinelValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_Statistic: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_Statistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_StatisticsCollection: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_SubstantiveValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_UnitType: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_ValueAndConceptDescription: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_VariableDescriptorComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_VariableValueComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_WideDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_EnumerationDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_ForeignKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_LocatorMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_PhysicalMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_PrimaryKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_TextMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-common_LanguageTaggedValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-dcat_Role: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-dqv_QualityMeasurement: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-prov_Activity: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_Action: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_AssessAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_AudioObject: 0 statements removed, 3 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_ConsumeAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_ContactPoint: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_ControlAction: 0 statements removed, 2 added
+  - ... 56 more
 - changed `cdifDiscovery.entry.shacl.ttl`
-  - added https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_AudioObject
-  - added https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_DigitalDocument
-  - added https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_ImageObject
-  - added https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_Map
-  - added https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_VideoObject
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_AttributeComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_CategoryStatistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_ComponentPosition: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 4 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DescriptorVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DimensionComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DimensionGroup: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DimensionalDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_IdentifierComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_InstanceVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_LongDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_MeasureComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_RepresentedVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_SentinelValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_Statistic: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_Statistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_StatisticsCollection: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_SubstantiveValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_UnitType: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_ValueAndConceptDescription: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_VariableDescriptorComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_VariableValueComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_WideDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_EnumerationDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_ForeignKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_LocatorMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_PhysicalMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_PrimaryKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_TextMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-common_LanguageTaggedValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-dcat_Role: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-dqv_QualityMeasurement: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-prov_Activity: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_Action: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_AssessAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_AudioObject: 0 statements removed, 3 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_ConsumeAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_ContactPoint: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_ControlAction: 0 statements removed, 2 added
+  - ... 56 more
 - changed `cdifManifest.entry.shacl.ttl`
-  - added https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_AudioObject
-  - added https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_DigitalDocument
-  - added https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_ImageObject
-  - added https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_Map
-  - added https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_SoftwareSourceCode
-  - added https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_VideoObject
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_AttributeComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_CategoryStatistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_ComponentPosition: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 4 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_DescriptorVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_DimensionComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_DimensionGroup: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_DimensionalDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_IdentifierComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_InstanceVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_LongDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_MeasureComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_RepresentedVariable: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_SentinelValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_Statistic: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_Statistics: 1 statements removed, 3 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_StatisticsCollection: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_SubstantiveValueDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_UnitType: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_ValueAndConceptDescription: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_VariableDescriptorComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_VariableValueComponent: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_WideDataStructure: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_EnumerationDomain: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_ForeignKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_LocatorMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_PhysicalMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_PrimaryKey: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_TextMapping: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-common_LanguageTaggedValue: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-dcat_Role: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-dqv_QualityMeasurement: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-prov_Activity: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_Action: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_AssessAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_AudioObject: 0 statements removed, 3 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_ConsumeAction: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_ContactPoint: 0 statements removed, 2 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_ControlAction: 0 statements removed, 2 added
+  - ... 56 more

@@ -27,6 +27,10 @@ Decimal = Union[StrictInt, StrictFloat]
 HexBinary = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^([0-9A-Fa-f]{2})*$')]
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
 XsdAnyURI = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^\\S*$')]
+XsdDate = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
+XsdDateTime = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
+XsdGYear = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
+XsdGYearMonth = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
 
 class CdiTabularTextDataSet(rt.CdifNode):
     """Source definition: Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]"""
@@ -98,6 +102,82 @@ class CdiTabularTextDataSet(rt.CdifNode):
         return self
 
 
+class CdifDatasetPart(rt.CdifNode):
+    """A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its
+    own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of
+    access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document
+    describes, it carries no catalog record (schema:subjectOf). The description of a part inside another
+    dataset may be lighter: the package's own description and catalog record supply the context. A part
+    may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part
+    described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).
+    
+    Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]
+    """
+
+    CLASS: ClassVar[str] = 'cdif:DatasetPart'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
+    IDENTITY: ClassVar[str] = 'required'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
+    name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
+    description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
+    identifier: Union[CdifIdentifier, NonEmpty] = Field(alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
+    license: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:license', description='Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
+    conditionsOfAccess: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:conditionsOfAccess', description='Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
+    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
+    about: Optional[Annotated[List[rt.IdRef], AfterValidator(rt.unique)]] = Field(None, alias='schema:about', description='Source definition: The subject matter of an object. [schema.org: https://schema.org/about]')
+    provider: Optional[Annotated[List[Union[SchemaPerson, rt.IdRef, SchemaOrganization]], AfterValidator(rt.unique)]] = Field(None, alias='schema:provider', description='Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]')
+    dateModified: Optional[Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime]] = Field(None, alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+
+    @model_validator(mode='after')
+    def _rule_R_MF_04(self):
+        """[violation] R-MF-04: A dataset part needs a landing page (url) or at least one distribution."""
+        n = rt.raw(self)
+        if not ((rt.present(n, 'schema:url')) or (rt.present(n, 'schema:distribution'))):
+            rt.report('R-MF-04', 'violation', 'R-MF-04: A dataset part needs a landing page (url) or at least one distribution.')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_R_MF_05(self):
+        """[violation] R-MF-05: A dataset part needs a licence or conditions of access."""
+        n = rt.raw(self)
+        if not ((rt.present(n, 'schema:license')) or (rt.present(n, 'schema:conditionsOfAccess'))):
+            rt.report('R-MF-05', 'violation', 'R-MF-05: A dataset part needs a licence or conditions of access.')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_R_MF_06(self):
+        """[violation] R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url)."""
+        n = rt.raw(self)
+        if not ((not (not rt.get(n, 'schema:url'))) or (rt.every(rt.get(n, 'schema:distribution'), lambda v1: (not (rt.type_contains(v1, ('schema:Collection',)))) or (bool(rt.get(v1, 'schema:contentUrl')))))):
+            rt.report('R-MF-06', 'violation', 'R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url).')
+        return self
+
+
+class SchemaAudioObject(rt.CdifNode):
+    """Source definition: An audio file. [schema.org: https://schema.org/AudioObject]"""
+
+    CLASS: ClassVar[str] = 'schema:AudioObject'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:AudioObject',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+
+
+class SchemaCreativeWork(rt.CdifNode):
+    """Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]"""
+
+    CLASS: ClassVar[str] = 'schema:CreativeWork'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:CreativeWork',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+
+
 class SchemaDataDownload(rt.CdifNode):
     """file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.
     
@@ -167,7 +247,7 @@ class SchemaDataset(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     subjectOf: CdifCatalogRecord = Field(alias='schema:subjectOf', description='Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]\n\nProfile note (cdifManifest): (required) conformance statement in the subjectOf/dcat:catalogRecord must include "dcterms:conformsTo" includes    "https://w3id.org/cdif/manifest/1.1"')
-    hasPart: Optional[Annotated[List[Union[SchemaDataset, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description="Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]\n\nProfile note (cdifManifest): A bundle distribution is marked positively, by including schema:Collection in its @type alongside schema:DataDownload. When that marker is present the distribution MUST carry schema:hasPart enumerating the member files, each a schema:MediaObject. The archive's media type goes in schema:encodingFormat and is not the trigger — an earlier version keyed off application/zip, which meant the rule silently failed to apply to tar, 7z, or any other bundle format.")
     about: Optional[Annotated[List[rt.IdRef], AfterValidator(rt.unique)]] = Field(None, alias='schema:about', description='Source definition: The subject matter of an object. [schema.org: https://schema.org/about]')
     contentUrl: Optional[XsdAnyURI] = Field(None, alias='schema:contentUrl', description='Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
@@ -188,6 +268,39 @@ class SchemaDataset(rt.CdifNode):
         if not (bool(rt.get(n, 'schema:distribution'))):
             rt.report('recMFDatasetDistribution', 'warning', 'schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56).')
         return self
+
+
+class SchemaDigitalDocument(rt.CdifNode):
+    """Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]"""
+
+    CLASS: ClassVar[str] = 'schema:DigitalDocument'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:DigitalDocument',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+
+
+class SchemaImageObject(rt.CdifNode):
+    """Source definition: An image file. [schema.org: https://schema.org/ImageObject]"""
+
+    CLASS: ClassVar[str] = 'schema:ImageObject'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:ImageObject',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+
+
+class SchemaMap(rt.CdifNode):
+    """Source definition: A map. [schema.org: https://schema.org/Map]"""
+
+    CLASS: ClassVar[str] = 'schema:Map'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Map',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
 
 
 class SchemaMediaObject(rt.CdifNode):
@@ -233,6 +346,28 @@ class SchemaQuantitativeValue(rt.CdifNode):
     unitText: Optional[NonEmpty] = Field(None, alias='schema:unitText', description="Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]")
 
 
+class SchemaSoftwareSourceCode(rt.CdifNode):
+    """Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]"""
+
+    CLASS: ClassVar[str] = 'schema:SoftwareSourceCode'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:SoftwareSourceCode',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+
+
+class SchemaVideoObject(rt.CdifNode):
+    """Source definition: A video file. [schema.org: https://schema.org/VideoObject]"""
+
+    CLASS: ClassVar[str] = 'schema:VideoObject'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:VideoObject',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
+    hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
+
+
 class SpdxChecksum(rt.CdifNode):
     """Source definition: A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]"""
 
@@ -251,6 +386,22 @@ class CdifCatalogRecord(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:CatalogRecord'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
+
+
+class CdifIdentifier(rt.CdifNode):
+    """cdif:Identifier: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'cdif:Identifier'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValue',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
+class CdifLabeledLink(rt.CdifNode):
+    """cdif:LabeledLink: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'cdif:LabeledLink'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:CreativeWork',)
+    IDENTITY: ClassVar[str] = 'optional'
 
 
 class CdifLocatorMapping(rt.CdifNode):
@@ -277,22 +428,6 @@ class CdifTextMapping(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
 
 
-class SchemaAudioObject(rt.CdifNode):
-    """schema:AudioObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
-
-    CLASS: ClassVar[str] = 'schema:AudioObject'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:AudioObject',)
-    IDENTITY: ClassVar[str] = 'optional'
-
-
-class SchemaCreativeWork(rt.CdifNode):
-    """schema:CreativeWork: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
-
-    CLASS: ClassVar[str] = 'schema:CreativeWork'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:CreativeWork',)
-    IDENTITY: ClassVar[str] = 'optional'
-
-
 class SchemaDefinedTerm(rt.CdifNode):
     """schema:DefinedTerm: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
 
@@ -301,43 +436,19 @@ class SchemaDefinedTerm(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
 
 
-class SchemaDigitalDocument(rt.CdifNode):
-    """schema:DigitalDocument: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+class SchemaOrganization(rt.CdifNode):
+    """schema:Organization: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
 
-    CLASS: ClassVar[str] = 'schema:DigitalDocument'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:DigitalDocument',)
+    CLASS: ClassVar[str] = 'schema:Organization'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Organization',)
     IDENTITY: ClassVar[str] = 'optional'
 
 
-class SchemaImageObject(rt.CdifNode):
-    """schema:ImageObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
+class SchemaPerson(rt.CdifNode):
+    """schema:Person: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
 
-    CLASS: ClassVar[str] = 'schema:ImageObject'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:ImageObject',)
-    IDENTITY: ClassVar[str] = 'optional'
-
-
-class SchemaMap(rt.CdifNode):
-    """schema:Map: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
-
-    CLASS: ClassVar[str] = 'schema:Map'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:Map',)
-    IDENTITY: ClassVar[str] = 'optional'
-
-
-class SchemaSoftwareSourceCode(rt.CdifNode):
-    """schema:SoftwareSourceCode: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
-
-    CLASS: ClassVar[str] = 'schema:SoftwareSourceCode'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:SoftwareSourceCode',)
-    IDENTITY: ClassVar[str] = 'optional'
-
-
-class SchemaVideoObject(rt.CdifNode):
-    """schema:VideoObject: not selected by cdifManifest. Only its Type values and identity are checked here (A3)."""
-
-    CLASS: ClassVar[str] = 'schema:VideoObject'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:VideoObject',)
+    CLASS: ClassVar[str] = 'schema:Person'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Person',)
     IDENTITY: ClassVar[str] = 'optional'
 
 
@@ -357,7 +468,7 @@ class SkosConcept(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'required'
 
 
-_MODELS = [CdiTabularTextDataSet, SchemaDataDownload, SchemaDataset, SchemaMediaObject, SchemaQuantitativeValue, SpdxChecksum, CdifCatalogRecord, CdifLocatorMapping, CdifPhysicalMapping, CdifTextMapping, SchemaAudioObject, SchemaCreativeWork, SchemaDefinedTerm, SchemaDigitalDocument, SchemaImageObject, SchemaMap, SchemaSoftwareSourceCode, SchemaVideoObject, SchemaWebAPI, SkosConcept]
+_MODELS = [CdiTabularTextDataSet, CdifDatasetPart, SchemaAudioObject, SchemaCreativeWork, SchemaDataDownload, SchemaDataset, SchemaDigitalDocument, SchemaImageObject, SchemaMap, SchemaMediaObject, SchemaQuantitativeValue, SchemaSoftwareSourceCode, SchemaVideoObject, SpdxChecksum, CdifCatalogRecord, CdifIdentifier, CdifLabeledLink, CdifLocatorMapping, CdifPhysicalMapping, CdifTextMapping, SchemaDefinedTerm, SchemaOrganization, SchemaPerson, SchemaWebAPI, SkosConcept]
 for _m in _MODELS:
     _m.model_rebuild()
 

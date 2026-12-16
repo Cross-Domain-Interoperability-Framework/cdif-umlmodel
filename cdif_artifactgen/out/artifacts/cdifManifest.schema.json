@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "cdifManifest.schema.json",
   "title": "CDIF Manifest 2.0 - profile schema",
-  "description": "Profile artifact of cdifManifest (https://w3id.org/cdif/manifest/2.0). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifManifest.entry.schema.json, which adds the profiles this one depends on (cdifCore), the closed check and the root check (D75 (1), D84 (2)). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThe CDIF Manifest profile (cdifManifest) — a simple profile to describe distributions that contain multiple files bundled in a single data download media object for distribution.",
+  "description": "Profile artifact of cdifManifest (https://w3id.org/cdif/manifest/2.0). Open (D82 (3)): properties the profile does not select pass. Validate records through the entry point cdifManifest.entry.schema.json, which adds the profiles this one depends on (cdifCore) and the root check (D75 (1), D84 (2)); cdifManifest.unselected.schema.json lists the properties no CDIF profile selects, for review, not as a validity test (D88). Repeated values: array (D66). Generated from the resolved workbook model; do not edit.\n\nThe CDIF Manifest profile (cdifManifest) — a simple profile to describe distributions that contain multiple files bundled in a single data download media object for distribution.",
   "allOf": [
     {
       "anyOf": [
@@ -779,6 +779,960 @@
         }
       ]
     },
+    "cdif.DatasetPart": {
+      "$comment": "class cdif:DatasetPart (Classes row 155)",
+      "type": "object",
+      "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its\nown address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of\naccess (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document\ndescribes, it carries no catalog record (schema:subjectOf). The description of a part inside another\ndataset may be lighter: the package's own description and catalog record supply the context. A part\nmay have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part\ndescribed in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- R-MF-04: A dataset part needs a landing page (url) or at least one distribution. [violation, enforced]\n- R-MF-05: A dataset part needs a licence or conditions of access. [violation, enforced]\n- R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url). [violation, enforced]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Dataset"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Dataset"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:name": {
+          "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "description": "Source definition: A description of the item. [schema.org: https://schema.org/description]",
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:identifier": {
+          "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "schema:license": {
+          "description": "Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "type": "string",
+                "minLength": 1
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:url": {
+          "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^\\S*$"
+        },
+        "schema:distribution": {
+          "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:about": {
+          "description": "Source definition: The subject matter of an object. [schema.org: https://schema.org/about]",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "uniqueItems": true
+        },
+        "schema:provider": {
+          "description": "Source definition: The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "description": "Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$"
+            }
+          ]
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type",
+        "@id",
+        "schema:name",
+        "schema:identifier"
+      ],
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:url"
+              ],
+              "properties": {
+                "schema:url": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:distribution"
+              ],
+              "properties": {
+                "schema:distribution": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-MF-04: A dataset part needs a landing page (url) or at least one distribution. [violation]"
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "schema:license"
+              ],
+              "properties": {
+                "schema:license": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "required": [
+                "schema:conditionsOfAccess"
+              ],
+              "properties": {
+                "schema:conditionsOfAccess": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ],
+          "description": "R-MF-05: A dataset part needs a licence or conditions of access. [violation]"
+        },
+        {
+          "if": {
+            "not": {
+              "required": [
+                "schema:url"
+              ],
+              "properties": {
+                "schema:url": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "array",
+                        "maxItems": 0
+                      },
+                      {
+                        "allOf": [
+                          {
+                            "type": "object",
+                            "required": [
+                              "@list"
+                            ]
+                          },
+                          {
+                            "properties": {
+                              "@list": {
+                                "maxItems": 0
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "schema:distribution": {
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "required": [
+                            "@type"
+                          ],
+                          "properties": {
+                            "@type": {
+                              "allOf": [
+                                {
+                                  "anyOf": [
+                                    {
+                                      "const": "schema:Collection"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "contains": {
+                                        "const": "schema:Collection"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "required": [
+                          "schema:contentUrl"
+                        ],
+                        "properties": {
+                          "schema:contentUrl": {
+                            "not": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "array",
+                                  "maxItems": 0
+                                },
+                                {
+                                  "allOf": [
+                                    {
+                                      "type": "object",
+                                      "required": [
+                                        "@list"
+                                      ]
+                                    },
+                                    {
+                                      "properties": {
+                                        "@list": {
+                                          "maxItems": 0
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "else": {
+                  "if": {
+                    "type": "object",
+                    "required": [
+                      "@list"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "@list": {
+                        "items": {
+                          "anyOf": [
+                            {
+                              "not": {
+                                "required": [
+                                  "@type"
+                                ],
+                                "properties": {
+                                  "@type": {
+                                    "allOf": [
+                                      {
+                                        "anyOf": [
+                                          {
+                                            "const": "schema:Collection"
+                                          },
+                                          {
+                                            "type": "array",
+                                            "contains": {
+                                              "const": "schema:Collection"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "required": [
+                                "schema:contentUrl"
+                              ],
+                              "properties": {
+                                "schema:contentUrl": {
+                                  "not": {
+                                    "anyOf": [
+                                      {
+                                        "type": "null"
+                                      },
+                                      {
+                                        "type": "array",
+                                        "maxItems": 0
+                                      },
+                                      {
+                                        "allOf": [
+                                          {
+                                            "type": "object",
+                                            "required": [
+                                              "@list"
+                                            ]
+                                          },
+                                          {
+                                            "properties": {
+                                              "@list": {
+                                                "maxItems": 0
+                                              }
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "else": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "required": [
+                            "@type"
+                          ],
+                          "properties": {
+                            "@type": {
+                              "allOf": [
+                                {
+                                  "anyOf": [
+                                    {
+                                      "const": "schema:Collection"
+                                    },
+                                    {
+                                      "type": "array",
+                                      "contains": {
+                                        "const": "schema:Collection"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "required": [
+                          "schema:contentUrl"
+                        ],
+                        "properties": {
+                          "schema:contentUrl": {
+                            "not": {
+                              "anyOf": [
+                                {
+                                  "type": "null"
+                                },
+                                {
+                                  "type": "array",
+                                  "maxItems": 0
+                                },
+                                {
+                                  "allOf": [
+                                    {
+                                      "type": "object",
+                                      "required": [
+                                        "@list"
+                                      ]
+                                    },
+                                    {
+                                      "properties": {
+                                        "@list": {
+                                          "maxItems": 0
+                                        }
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "description": "R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url). [violation]"
+        }
+      ]
+    },
+    "schema.AudioObject": {
+      "$comment": "class schema:AudioObject (Classes row 150)",
+      "type": "object",
+      "description": "Source definition: An audio file. [schema.org: https://schema.org/AudioObject]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:AudioObject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:AudioObject"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.CreativeWork": {
+      "$comment": "class schema:CreativeWork (Classes row 92)",
+      "type": "object",
+      "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:CreativeWork"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:CreativeWork"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
     "schema.DataDownload": {
       "$comment": "class schema:DataDownload (Classes row 20)",
       "type": "object",
@@ -1265,7 +2219,7 @@
               {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/schema.Dataset"
+                    "$ref": "#/$defs/cdif.DatasetPart"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -1708,6 +2662,378 @@
         }
       ]
     },
+    "schema.DigitalDocument": {
+      "$comment": "class schema:DigitalDocument (Classes row 151)",
+      "type": "object",
+      "description": "Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:DigitalDocument"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:DigitalDocument"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.ImageObject": {
+      "$comment": "class schema:ImageObject (Classes row 148)",
+      "type": "object",
+      "description": "Source definition: An image file. [schema.org: https://schema.org/ImageObject]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:ImageObject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:ImageObject"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.Map": {
+      "$comment": "class schema:Map (Classes row 153)",
+      "type": "object",
+      "description": "Source definition: A map. [schema.org: https://schema.org/Map]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:Map"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:Map"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
     "schema.MediaObject": {
       "$comment": "class schema:MediaObject (Classes row 74)",
       "type": "object",
@@ -1888,6 +3214,254 @@
         "schema:value"
       ]
     },
+    "schema.SoftwareSourceCode": {
+      "$comment": "class schema:SoftwareSourceCode (Classes row 152)",
+      "type": "object",
+      "description": "Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:SoftwareSourceCode"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:SoftwareSourceCode"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "schema.VideoObject": {
+      "$comment": "class schema:VideoObject (Classes row 149)",
+      "type": "object",
+      "description": "Source definition: A video file. [schema.org: https://schema.org/VideoObject]",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:VideoObject"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:VideoObject"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
+        "schema:hasPart": {
+          "description": "Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
     "spdx.Checksum": {
       "$comment": "class spdx:Checksum (Classes row 43)",
       "type": "object",
@@ -1987,6 +3561,76 @@
       "required": [
         "@type",
         "@id"
+      ]
+    },
+    "cdif.Identifier": {
+      "$comment": "stub cdif:Identifier (Classes row 18; A3)",
+      "type": "object",
+      "description": "cdif:Identifier: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:PropertyValue"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:PropertyValue"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "cdif.LabeledLink": {
+      "$comment": "stub cdif:LabeledLink (Classes row 24; A3)",
+      "type": "object",
+      "description": "cdif:LabeledLink: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "schema:CreativeWork"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "schema:CreativeWork"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
       ]
     },
     "cdif.LocatorMapping": {
@@ -2094,76 +3738,6 @@
         "@type"
       ]
     },
-    "schema.AudioObject": {
-      "$comment": "stub schema:AudioObject (Classes row 150; A3)",
-      "type": "object",
-      "description": "schema:AudioObject: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
-      "properties": {
-        "@type": {
-          "anyOf": [
-            {
-              "const": "schema:AudioObject"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:AudioObject"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "@id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^(?!_:)"
-        }
-      },
-      "required": [
-        "@type"
-      ]
-    },
-    "schema.CreativeWork": {
-      "$comment": "stub schema:CreativeWork (Classes row 92; A3)",
-      "type": "object",
-      "description": "schema:CreativeWork: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
-      "properties": {
-        "@type": {
-          "anyOf": [
-            {
-              "const": "schema:CreativeWork"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreativeWork"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "@id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^(?!_:)"
-        }
-      },
-      "required": [
-        "@type"
-      ]
-    },
     "schema.DefinedTerm": {
       "$comment": "stub schema:DefinedTerm (Classes row 21; A3)",
       "type": "object",
@@ -2199,15 +3773,15 @@
         "@type"
       ]
     },
-    "schema.DigitalDocument": {
-      "$comment": "stub schema:DigitalDocument (Classes row 151; A3)",
+    "schema.Organization": {
+      "$comment": "stub schema:Organization (Classes row 37; A3)",
       "type": "object",
-      "description": "schema:DigitalDocument: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "description": "schema:Organization: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
           "anyOf": [
             {
-              "const": "schema:DigitalDocument"
+              "const": "schema:Organization"
             },
             {
               "type": "array",
@@ -2217,7 +3791,7 @@
               "allOf": [
                 {
                   "contains": {
-                    "const": "schema:DigitalDocument"
+                    "const": "schema:Organization"
                   }
                 }
               ]
@@ -2234,15 +3808,15 @@
         "@type"
       ]
     },
-    "schema.ImageObject": {
-      "$comment": "stub schema:ImageObject (Classes row 148; A3)",
+    "schema.Person": {
+      "$comment": "stub schema:Person (Classes row 38; A3)",
       "type": "object",
-      "description": "schema:ImageObject: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
+      "description": "schema:Person: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
           "anyOf": [
             {
-              "const": "schema:ImageObject"
+              "const": "schema:Person"
             },
             {
               "type": "array",
@@ -2252,112 +3826,7 @@
               "allOf": [
                 {
                   "contains": {
-                    "const": "schema:ImageObject"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "@id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^(?!_:)"
-        }
-      },
-      "required": [
-        "@type"
-      ]
-    },
-    "schema.Map": {
-      "$comment": "stub schema:Map (Classes row 153; A3)",
-      "type": "object",
-      "description": "schema:Map: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
-      "properties": {
-        "@type": {
-          "anyOf": [
-            {
-              "const": "schema:Map"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Map"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "@id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^(?!_:)"
-        }
-      },
-      "required": [
-        "@type"
-      ]
-    },
-    "schema.SoftwareSourceCode": {
-      "$comment": "stub schema:SoftwareSourceCode (Classes row 152; A3)",
-      "type": "object",
-      "description": "schema:SoftwareSourceCode: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
-      "properties": {
-        "@type": {
-          "anyOf": [
-            {
-              "const": "schema:SoftwareSourceCode"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:SoftwareSourceCode"
-                  }
-                }
-              ]
-            }
-          ]
-        },
-        "@id": {
-          "type": "string",
-          "minLength": 1,
-          "pattern": "^(?!_:)"
-        }
-      },
-      "required": [
-        "@type"
-      ]
-    },
-    "schema.VideoObject": {
-      "$comment": "stub schema:VideoObject (Classes row 149; A3)",
-      "type": "object",
-      "description": "schema:VideoObject: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
-      "properties": {
-        "@type": {
-          "anyOf": [
-            {
-              "const": "schema:VideoObject"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:VideoObject"
+                    "const": "schema:Person"
                   }
                 }
               ]

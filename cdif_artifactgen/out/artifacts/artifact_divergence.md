@@ -6,7 +6,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 
 ## Result
 
-- Differences found: 713; listed in `out/divergence.csv`: 713; **unlisted: 0**.
+- Differences found: 722; listed in `out/divergence.csv`: 722; **unlisted: 0**.
 - Lines of `out/divergence.csv` (areas schema and shacl) that the artifacts do not reproduce: 0.
 - Artifacts against the composed workbook (multiplicity facts): 0 differences.
 
@@ -14,12 +14,12 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 
 | Area | Kind | Meaning | Lines | Listed | Unlisted |
 |---|---|---|---|---|---|
-| schema | schema.class | class of the composed profile without a node in the 1.1 JSON Schema | 79 | 79 | 0 |
+| schema | schema.class | class of the composed profile without a node in the 1.1 JSON Schema | 87 | 87 | 0 |
 | schema | schema.extra | property in the 1.1 JSON Schema not in the composed profile | 26 | 26 | 0 |
 | schema | schema.key | JSON key changes (1.1 key -> generated key) | 187 | 187 | 0 |
 | schema | schema.missing | property of the composed profile not in the 1.1 JSON Schema | 271 | 271 | 0 |
 | schema | schema.multiplicity | required / array differs from the composed multiplicity | 112 | 112 | 0 |
-| shacl | shacl.extra | property shape for a property not in the composed profile | 4 | 4 | 0 |
+| shacl | shacl.extra | property shape for a property not in the composed profile | 5 | 5 | 0 |
 | shacl | shacl.missing | required property of the composed profile without a property shape | 14 | 14 | 0 |
 | shacl | shacl.multiplicity | sh:minCount / sh:maxCount differ from the composed multiplicity | 20 | 20 | 0 |
 
@@ -52,7 +52,7 @@ A per-facet reference list would be needed to make these checkable (see the prot
 
 ## All differences, by kind
 
-### schema / schema.class (79)
+### schema / schema.class (87)
 
 class of the composed profile without a node in the 1.1 JSON Schema.
 
@@ -125,18 +125,26 @@ class of the composed profile without a node in the 1.1 JSON Schema.
 | cdifDataStructure sf:Point | no node | selected | yes | D17, D50 | subclass of sf:Geometry, whose node the 1.1 schema has (GQ-29) |
 | cdifDataStructure sf:Polygon | no node | selected | yes | D17, D50 | subclass of sf:Geometry, whose node the 1.1 schema has (GQ-29) |
 | cdifCodelist skos:Concept | no node | selected | yes | D01 |  |
+| cdifManifest cdif:DatasetPart | no node | selected | yes | D87 |  |
 | cdifManifest schema:AssessAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
+| cdifManifest schema:AudioObject | no node | selected | yes | D87 |  |
 | cdifManifest schema:ConsumeAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifManifest schema:ControlAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifManifest schema:CreateAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
+| cdifManifest schema:CreativeWork | no node | selected | yes | D70 |  |
 | cdifManifest schema:DeleteAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
+| cdifManifest schema:DigitalDocument | no node | selected | yes | D87 |  |
 | cdifManifest schema:FindAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
+| cdifManifest schema:ImageObject | no node | selected | yes | D87 |  |
 | cdifManifest schema:InteractAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
+| cdifManifest schema:Map | no node | selected | yes | D87 |  |
 | cdifManifest schema:MoveAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifManifest schema:PlayAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifManifest schema:SearchAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
+| cdifManifest schema:SoftwareSourceCode | no node | selected | yes | D87 |  |
 | cdifManifest schema:TransferAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifManifest schema:UpdateAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
+| cdifManifest schema:VideoObject | no node | selected | yes | D87 |  |
 
 ### schema / schema.extra (26)
 
@@ -762,7 +770,7 @@ required / array differs from the composed multiplicity.
 | cdifManifest spdx:Checksum spdx:algorithm | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifManifest spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
 
-### shacl / shacl.extra (4)
+### shacl / shacl.extra (5)
 
 property shape for a property not in the composed profile.
 
@@ -772,6 +780,7 @@ property shape for a property not in the composed profile.
 | cdifDataStructure cdi:RepresentedVariable cdif:isDefinedBy_Concept | 0..* |  | yes | D01 | not in the workbook |
 | cdifDataStructure cdif:EnumerationDomain cdif:identifier | 0..* |  | yes | D59, D87 | dropped (Properties row 167) |
 | cdifManifest cdi:TabularTextDataSet cdif:hasPhysicalMapping | 1..* |  | yes | D01 | not in the workbook |
+| cdifManifest schema:CreativeWork schema:url | 1..* |  | yes | D01 | not in the workbook |
 
 ### shacl / shacl.missing (14)
 

@@ -7400,6 +7400,518 @@
       "title": "Contributor",
       "type": "object"
     },
+    "cdif.DatasetPart": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:Dataset",
+                  "http://schema.org/Dataset"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:Dataset",
+                    "http://schema.org/Dataset"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
+      "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document describes, it carries no catalog record (schema:subjectOf). The description of a part inside another dataset may be lighter: the package's own description and catalog record supply the context. A part may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nA body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:conditionsOfAccess": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.LabeledLink"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:distribution": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.DataDownload"
+                },
+                {
+                  "$ref": "#/$defs/schema.WebAPI"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DataDownload"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.WebAPI"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.DataDownload"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.WebAPI"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.Identifier"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.Identifier"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.Identifier"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:license": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.LabeledLink"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                },
+                {
+                  "not": {
+                    "type": "object"
+                  }
+                },
+                {
+                  "required": [
+                    "@value"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  },
+                  {
+                    "not": {
+                      "type": "object"
+                    }
+                  },
+                  {
+                    "required": [
+                      "@value"
+                    ],
+                    "type": "object"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.LabeledLink"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      },
+                      {
+                        "not": {
+                          "type": "object"
+                        }
+                      },
+                      {
+                        "required": [
+                          "@value"
+                        ],
+                        "type": "object"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:provider": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/schema.Person"
+                },
+                {
+                  "$ref": "#/$defs/schema.Organization"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/schema.Person"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Organization"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        }
+      },
+      "required": [
+        "@id",
+        "@type"
+      ],
+      "title": "DatasetPart",
+      "type": "object"
+    },
     "cdif.DescriptorValueEntry": {
       "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom.",
       "properties": {
@@ -10361,6 +10873,117 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -10739,6 +11362,117 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -12161,7 +12895,7 @@
             {
               "anyOf": [
                 {
-                  "$ref": "#/$defs/schema.Dataset"
+                  "$ref": "#/$defs/cdif.DatasetPart"
                 },
                 {
                   "$ref": "#/$defs/schema.CreativeWork"
@@ -12193,7 +12927,7 @@
               "items": {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/schema.Dataset"
+                    "$ref": "#/$defs/cdif.DatasetPart"
                   },
                   {
                     "$ref": "#/$defs/schema.CreativeWork"
@@ -12229,7 +12963,7 @@
                   "items": {
                     "anyOf": [
                       {
-                        "$ref": "#/$defs/schema.Dataset"
+                        "$ref": "#/$defs/cdif.DatasetPart"
                       },
                       {
                         "$ref": "#/$defs/schema.CreativeWork"
@@ -13020,6 +13754,117 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -13321,6 +14166,117 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -13521,6 +14477,117 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -15192,6 +16259,117 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [
@@ -15442,6 +16620,117 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/cdif.DatasetPart"
+                },
+                {
+                  "$ref": "#/$defs/schema.CreativeWork"
+                },
+                {
+                  "$ref": "#/$defs/schema.ImageObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.VideoObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.AudioObject"
+                },
+                {
+                  "$ref": "#/$defs/schema.DigitalDocument"
+                },
+                {
+                  "$ref": "#/$defs/schema.SoftwareSourceCode"
+                },
+                {
+                  "$ref": "#/$defs/schema.Map"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/cdif.DatasetPart"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.CreativeWork"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.ImageObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.VideoObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.AudioObject"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.DigitalDocument"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.SoftwareSourceCode"
+                      },
+                      {
+                        "$ref": "#/$defs/schema.Map"
+                      },
+                      {
+                        "$ref": "#/$defs/idRef"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
         }
       },
       "required": [

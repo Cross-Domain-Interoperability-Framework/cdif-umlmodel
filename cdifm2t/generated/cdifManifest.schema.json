@@ -8012,6 +8012,484 @@
       "title": "Contributor",
       "type": "object"
     },
+    "cdif.DatasetPart": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "schema:Dataset",
+                  "http://schema.org/Dataset"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "schema:Dataset",
+                    "http://schema.org/Dataset"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "schema:url": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:url"
+              ]
+            },
+            {
+              "properties": {
+                "schema:distribution": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:distribution"
+              ]
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "schema:license": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:license"
+              ]
+            },
+            {
+              "properties": {
+                "schema:conditionsOfAccess": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:conditionsOfAccess"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "not": {
+              "properties": {
+                "schema:url": {
+                  "if": {
+                    "type": "array"
+                  },
+                  "then": {
+                    "minItems": 1
+                  }
+                }
+              },
+              "required": [
+                "schema:url"
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "schema:distribution": {
+                "else": {
+                  "anyOf": [
+                    {
+                      "not": {
+                        "properties": {
+                          "@type": {
+                            "else": {
+                              "enum": [
+                                "schema:Collection",
+                                "http://schema.org/Collection"
+                              ]
+                            },
+                            "if": {
+                              "type": "array"
+                            },
+                            "then": {
+                              "contains": {
+                                "enum": [
+                                  "schema:Collection",
+                                  "http://schema.org/Collection"
+                                ]
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "@type"
+                        ]
+                      }
+                    },
+                    {
+                      "properties": {
+                        "schema:contentUrl": {
+                          "if": {
+                            "type": "array"
+                          },
+                          "then": {
+                            "minItems": 1
+                          }
+                        }
+                      },
+                      "required": [
+                        "schema:contentUrl"
+                      ]
+                    }
+                  ]
+                },
+                "if": {
+                  "type": "array"
+                },
+                "then": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "not": {
+                          "properties": {
+                            "@type": {
+                              "else": {
+                                "enum": [
+                                  "schema:Collection",
+                                  "http://schema.org/Collection"
+                                ]
+                              },
+                              "if": {
+                                "type": "array"
+                              },
+                              "then": {
+                                "contains": {
+                                  "enum": [
+                                    "schema:Collection",
+                                    "http://schema.org/Collection"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "required": [
+                            "@type"
+                          ]
+                        }
+                      },
+                      {
+                        "properties": {
+                          "schema:contentUrl": {
+                            "if": {
+                              "type": "array"
+                            },
+                            "then": {
+                              "minItems": 1
+                            }
+                          }
+                        },
+                        "required": [
+                          "schema:contentUrl"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document describes, it carries no catalog record (schema:subjectOf). The description of a part inside another dataset may be lighter: the package's own description and catalog record supply the context. A part may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nA body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]",
+      "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
+        "schema:about": {
+          "description": "The subject matter of an object. [schema.org: https://schema.org/about]",
+          "items": {
+            "$ref": "#/$defs/idRef"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:conditionsOfAccess": {
+          "description": "Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example \"Available by appointment from the Reading Room\" or \"Accessible only from logged-in accounts \". [schema.org: https://schema.org/conditionsOfAccess]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:dateModified": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            },
+            {
+              "minLength": 1,
+              "pattern": "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$",
+              "type": "string"
+            }
+          ],
+          "description": "The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]"
+        },
+        "schema:description": {
+          "description": "A description of the item. [schema.org: https://schema.org/description]",
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema:distribution": {
+          "description": "A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/schema.DataDownload"
+              },
+              {
+                "$ref": "#/$defs/schema.WebAPI"
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:identifier": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cdif.Identifier"
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]"
+        },
+        "schema:license": {
+          "description": "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.LabeledLink"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "minLength": 1,
+                "type": "string"
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:name": {
+          "description": "The name of the item. [schema.org: https://schema.org/name]",
+          "minLength": 1,
+          "type": "string"
+        },
+        "schema:provider": {
+          "description": "The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Person"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Organization"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "schema:url": {
+          "description": "URL of the item. [schema.org: https://schema.org/url]",
+          "minLength": 1,
+          "pattern": "^\\S*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "@id",
+        "@type",
+        "schema:name",
+        "schema:identifier"
+      ],
+      "title": "DatasetPart",
+      "type": "object"
+    },
     "cdif.DescriptorValueEntry": {
       "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom.",
       "properties": {
@@ -11130,6 +11608,95 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
       "required": [
@@ -11921,6 +12488,95 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
       "required": [
@@ -13333,7 +13989,7 @@
               {
                 "anyOf": [
                   {
-                    "$ref": "#/$defs/schema.Dataset"
+                    "$ref": "#/$defs/cdif.DatasetPart"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -14687,6 +15343,95 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
       "required": [
@@ -15141,6 +15886,95 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
       "required": [
@@ -15600,6 +16434,95 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
       "required": [
@@ -17662,6 +18585,95 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
       "required": [
@@ -18218,6 +19230,95 @@
         "@id": {
           "pattern": "^(?!_:)",
           "type": "string"
+        },
+        "schema:hasPart": {
+          "description": "Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]",
+          "items": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/cdif.DatasetPart"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.CreativeWork"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.ImageObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.VideoObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.AudioObject"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.DigitalDocument"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.SoftwareSourceCode"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              },
+              {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/schema.Map"
+                  },
+                  {
+                    "$ref": "#/$defs/idRef"
+                  }
+                ]
+              }
+            ]
+          },
+          "type": "array",
+          "uniqueItems": true
         }
       },
       "required": [
