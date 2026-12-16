@@ -84,6 +84,8 @@ def scheme(profile: str) -> dict:
     r = {'@id': s, '@type': ['skos:ConceptScheme'],
          'skos:prefLabel': [{'@value': 'Colours', '@language': 'en'}],
          'skos:hasTopConcept': [c],
+         'schema:name': 'Colours',                                         # recommended since mBB #207 (D87 group M)
+         'schema:url': 'https://example.org/scheme/colours.html',
          'schema:identifier': 'colours',
          'schema:dateModified': '2026-11-30',
          'schema:license': ['https://creativecommons.org/licenses/by/4.0/'],
@@ -227,7 +229,7 @@ MUTATIONS = [
     ('cdifDataStructure', 'R-DD-09 variable not co-typed', lambda r: (r['schema:variableMeasured'][1].__setitem__('@type', ['cdi:InstanceVariable']), r)[-1],
      dict(json='reject', shacl='reject', pydantic='reject'), 'composition (Discovery narrows to PropertyValue); R-DD-09 itself needs the entry point'),
     ('cdifCodelist', 'R-CL-01 no license', _set(['schema:license'], DELETE),
-     dict(json='reject', shacl='reject', pydantic='reject'), 'at-least-one-of'),
+     dict(json='accept', shacl='warn', pydantic='warn'), 'at-least-one-of, a warning since mBB #207 (D87 group M)'),
     ('cdifCodelist', 'R-CL-03 two prefLabels in one language',
      lambda r: (r['skos:hasTopConcept'][0]['skos:prefLabel'].append({'@value': 'rot', '@language': 'en'}), r)[-1],
      dict(json='accept', shacl='reject', pydantic='reject'), 'unique per language: no JSON Schema form'),

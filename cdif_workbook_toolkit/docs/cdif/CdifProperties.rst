@@ -244,16 +244,6 @@ Definition
 
 Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm
 
-hasCategoryStatistics
-~~~~~~~~~~~~~~~~~~~~~
-
-Definition
-^^^^^^^^^^
-
-.. bootstrap: from the cdifDataDescription IG (cdi:Statistics); review
-
-value is an array of **CategoryStatistics** objects that maps a Statistic value object to a category concept in the Statistics bundle. When CategoryStatistics is used in the context of a Statistics bundle, use object references to the Statistic definitions in the bundle.
-
 hasPhysicalMapping
 ~~~~~~~~~~~~~~~~~~
 
@@ -272,7 +262,7 @@ Definition
 
 .. bootstrap: from the cdifDataDescription IG (cdi:StatisticsCollection); review
 
-Array of Statistic value objects carried by this collection (inline or @id-ref).
+Statistics and CategoryStatistics nodes carried by this collection, each inline or an @id reference (mBB #203).
 
 hasWeight
 ~~~~~~~~~
@@ -542,7 +532,7 @@ Definition
 
 .. bootstrap: from the cdifDataDescription IG (cdi:CategoryStatistics); review
 
-Per-category Statistic value objects, embedded (D60 (3)).
+The Statistic value objects of a Statistics or CategoryStatistics bundle, embedded (D60 (3)); one or more, a plain array (mBB #203).
 
 statistics
 ~~~~~~~~~~

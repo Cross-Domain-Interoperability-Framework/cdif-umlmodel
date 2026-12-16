@@ -61,6 +61,14 @@ Explanatory notes
 
 License for the codelist. Takes precedence over ``dcterms:license``.
 
+name
+~~~~
+
+Explanatory notes
+^^^^^^^^^^^^^^^^^
+
+Name of the codelist or concept scheme as a CDIF resource, beside its ``skos:prefLabel``. Recommended (mBB #207).
+
 url
 ~~~
 

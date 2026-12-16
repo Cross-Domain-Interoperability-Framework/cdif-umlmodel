@@ -39,6 +39,8 @@ Required elements for the Concept Scheme:
 -  **``skos:definition``** — what the scheme is for;
 -  **``skos:hasTopConcept``** — at least one top-level concept, defining the vocabulary's entry points.
 
+The cdifCore properties ``schema:name``, ``schema:identifier``, ``schema:dateModified``, ``schema:url``, ``schema:subjectOf`` (the catalog record) and a licence or conditions of access are recommended: a stand-alone concept scheme should give them, and a missing one is a warning, not an error (mBB #207). A document that is also a CDIF resource composes the Concept Scheme profile with CDIF Core, which requires them.
+
 Concepts
 ~~~~~~~~
 

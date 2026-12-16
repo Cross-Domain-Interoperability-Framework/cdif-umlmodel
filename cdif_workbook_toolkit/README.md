@@ -144,6 +144,13 @@ python3 wb_build.py && python3 wb_export.py CDIF_profile_workbook.xlsx /tmp/rt
 for f in workbook_src/*.csv; do cmp "$f" "/tmp/rt/$(basename "$f")"; done    # no output = lossless
 ```
 
+### F. Follow a CDIF 2.0 change from metadataBuildingBlocks
+
+Refresh the 2.0 inputs from the release repositories, compare, classify the new differences, apply them with
+the next `extract/apply_align20_*.py`, run the checks and build of workflow A, record the pass under D87, then
+refresh the two downstream generators (`../cdifm2t/`, `../cdif_artifactgen/`). The steps and commands are in
+[`align-2.0/README.md`](align-2.0/README.md), section "Following a new 2.0 change".
+
 ### Tests
 
 ```bash
@@ -180,15 +187,20 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
 
 ---
 
-## Status (14 Dec 2026, local alignment branch `toolkit-align-2.0`)
+## Status (15 Dec 2026, local alignment branch `toolkit-align-2.0`)
 
-- Workbook: 1,584 rows (1,517 active), 0 problems, no open rows. Decisions D01–D87: D81–D84 from main (9 Dec), D85 and D86
+- Workbook: 1,593 rows (1,521 active), 0 problems, no open rows. Decisions D01–D87: D81–D84 from main (9 Dec), D85 and D86
   open; D87 aligns the model with the CDIF 2.0 schemas (numbered D82 on this branch until 14 Dec; main's D82 is the
   interface for downstream generators) and settles D32 (TabularTextDataSet, review H3).
-- Aligned with CDIF 2.0 (D87, `align-2.0/`, inputs synced from metadataBuildingBlocks db784220a0, 14 Dec): the scripts
-  `extract/apply_align20_a_names.py` … `apply_align20_k_dimension.py` run on main's workbook (after `apply_review2.py`);
-  `align-2.0/compare.py` reports no ALIGN, UNMAPPED or 2.0-FIX difference; what remains is KEEP (review DISCUSS, and
-  D84 (1): one statistic on a CategoryStatistics), 2.0-GAP and no-change lines (`align-2.0/report.md`).
+- Aligned with CDIF 2.0 (D87, `align-2.0/`, inputs from the release `updates` branches of 15 Dec, which include
+  metadataBuildingBlocks #203–#208): the scripts `extract/apply_align20_a_names.py` … `apply_align20_m_optional_core.py`
+  run on main's workbook (after `apply_review2.py`); group L (15 Dec) follows the DDI-CDI statistics model of mBB #203,
+  group M (15 Dec) the optional link-target url (#205) and the optional cdifCore properties of a codelist or concept
+  scheme (#207); #204, #206 and #208 need no toolkit change. `align-2.0/compare.py` reports no ALIGN, 2.0-FIX or
+  UNMAPPED difference; what remains is KEEP (review DISCUSS), 2.0-GAP, TOOLKIT-ONLY and no-change lines
+  (`align-2.0/report.md`).
+- Downstream generators (Joachim Wackerow's `../cdifm2t/` from the XMI, `../cdif_artifactgen/` from the workbook)
+  run on this 2.0 model: test data, fixtures and committed output regenerated from it (workflow F).
 - Generator: Stages 1–6 done: checks (0 errors, 0 warnings), the Universe model, the seven profile packages (D75, D78) and
   `out/cdif-model.xmi` (deterministic; Eclipse UML2 Diagnostician (`uml2val`): 0 errors, 0 warnings; `generator/tools/check_uml.py`: OK),
   with the rST ownedComments from docs/ (Stage 5, 0 problems); Stage 6: `out/divergence_report.md` (1,355 differences against

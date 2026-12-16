@@ -8,6 +8,8 @@ Definition
 
 Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
 
+A link target gives a ``schema:url``, a ``schema:name``, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
+
 Properties
 ----------
 

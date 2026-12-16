@@ -96,5 +96,5 @@ Validation
 
 .. bootstrap: from the IG section "Validation"; review
 
--  **JSON Schema** validates structure: codelist required properties (``@id``, ``skos:prefLabel``, ``skos:hasTopConcept``, ``schema:identifier``, ``schema:dateModified``, license/access), concept requirements (``@id``, ``skos:notation``, ``skos:prefLabel``), and bidirectional hierarchy (inline narrower concepts must have ``skos:broader``)
+-  **JSON Schema** validates structure: codelist required properties (``@id``, ``skos:prefLabel``, ``skos:hasTopConcept``; since mBB #207 the cdifCore properties ``schema:name``, ``schema:identifier``, ``schema:dateModified``, ``schema:url``, ``schema:subjectOf`` and a licence or conditions of access are recommended, with a warning when absent), concept requirements (``@id``, ``skos:notation``, ``skos:prefLabel``), and bidirectional hierarchy (inline narrower concepts must have ``skos:broader``)
 -  **SHACL** validates RDF constraints: ``sh:uniqueLang`` on ``skos:prefLabel``, ``sh:class skos:ConceptScheme`` on ``skos:inScheme``, ``sh:class skos:Concept`` on ``skos:broader``, and the ``narrowerImpliesBroaderShape`` SPARQL-targeted rule

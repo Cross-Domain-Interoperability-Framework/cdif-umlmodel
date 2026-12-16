@@ -14,15 +14,6 @@ cdifd:AdditionalTypeUriShouldBeIRIShape a sh:NodeShape ;
     sh:severity sh:Violation ;
     sh:targetObjectsOf schema:additionalType .
 
-cdifd:CDIFConceptSchemeAccessShape a sh:NodeShape ;
-    sh:message "Either schema:license or schema:conditionsOfAccess must be provided." ;
-    sh:or ( [ a sh:PropertyShape ;
-                sh:minCount 1 ;
-                sh:path schema:license ] [ a sh:PropertyShape ;
-                sh:minCount 1 ;
-                sh:path schema:conditionsOfAccess ] ) ;
-    sh:targetClass skos:ConceptScheme .
-
 cdifd:CDIFConceptSchemeConformsToShape a sh:NodeShape ;
     sh:property [ a sh:PropertyShape ;
             sh:hasValue <https://w3id.org/cdif/conceptscheme/2.0> ;
@@ -42,6 +33,39 @@ cdifd:CDIFConceptSchemeConformsToShape a sh:NodeShape ;
                     ?resource a skos:ConceptScheme .
                 }
             """ ] .
+
+cdifd:CDIFConceptSchemeCoreInfoShape a sh:NodeShape ;
+    sh:property [ a sh:PropertyShape ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: neither schema:url nor schema:distribution is given." ;
+            sh:minCount 1 ;
+            sh:path [ sh:alternativePath ( schema:url schema:distribution ) ] ;
+            sh:severity sh:Info ],
+        [ a sh:PropertyShape ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:name is not given." ;
+            sh:minCount 1 ;
+            sh:path schema:name ;
+            sh:severity sh:Info ],
+        [ a sh:PropertyShape ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:identifier is not given." ;
+            sh:minCount 1 ;
+            sh:path schema:identifier ;
+            sh:severity sh:Info ],
+        [ a sh:PropertyShape ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:dateModified is not given." ;
+            sh:minCount 1 ;
+            sh:path schema:dateModified ;
+            sh:severity sh:Info ],
+        [ a sh:PropertyShape ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: schema:subjectOf, the catalog record, is not given." ;
+            sh:minCount 1 ;
+            sh:path schema:subjectOf ;
+            sh:severity sh:Info ],
+        [ a sh:PropertyShape ;
+            sh:message "If the semantic resource is a stand alone object, the cdifCore properties should be specified: neither schema:license nor schema:conditionsOfAccess is given." ;
+            sh:minCount 1 ;
+            sh:path [ sh:alternativePath ( schema:license schema:conditionsOfAccess ) ] ;
+            sh:severity sh:Info ] ;
+    sh:targetClass skos:ConceptScheme .
 
 cdifd:CDIFConceptSchemeShape a sh:NodeShape ;
     sh:message "A CDIF concept scheme must have a resolvable IRI as @id." ;

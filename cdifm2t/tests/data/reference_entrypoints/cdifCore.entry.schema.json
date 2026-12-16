@@ -480,55 +480,6 @@
             }
           ]
         },
-        "cdif:hasCategoryStatistics": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/closed-cdi.CategoryStatistics"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/closed-cdi.CategoryStatistics"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/closed-cdi.CategoryStatistics"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:hasWeight": {
           "anyOf": [
             {
@@ -7405,55 +7356,6 @@
             }
           ]
         },
-        "cdif:hasCategoryStatistics": {
-          "anyOf": [
-            {
-              "anyOf": [
-                {
-                  "$ref": "#/$defs/closed-cdi.CategoryStatistics"
-                },
-                {
-                  "$ref": "#/$defs/idRef"
-                }
-              ]
-            },
-            {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/closed-cdi.CategoryStatistics"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
-              },
-              "type": "array"
-            },
-            {
-              "additionalProperties": false,
-              "properties": {
-                "@list": {
-                  "items": {
-                    "anyOf": [
-                      {
-                        "$ref": "#/$defs/closed-cdi.CategoryStatistics"
-                      },
-                      {
-                        "$ref": "#/$defs/idRef"
-                      }
-                    ]
-                  },
-                  "type": "array"
-                }
-              },
-              "required": [
-                "@list"
-              ],
-              "type": "object"
-            }
-          ]
-        },
         "cdif:hasWeight": {
           "anyOf": [
             {
@@ -7639,6 +7541,9 @@
                   "$ref": "#/$defs/closed-cdi.Statistics"
                 },
                 {
+                  "$ref": "#/$defs/closed-cdi.CategoryStatistics"
+                },
+                {
                   "$ref": "#/$defs/idRef"
                 }
               ]
@@ -7648,6 +7553,9 @@
                 "anyOf": [
                   {
                     "$ref": "#/$defs/closed-cdi.Statistics"
+                  },
+                  {
+                    "$ref": "#/$defs/closed-cdi.CategoryStatistics"
                   },
                   {
                     "$ref": "#/$defs/idRef"
@@ -7664,6 +7572,9 @@
                     "anyOf": [
                       {
                         "$ref": "#/$defs/closed-cdi.Statistics"
+                      },
+                      {
+                        "$ref": "#/$defs/closed-cdi.CategoryStatistics"
                       },
                       {
                         "$ref": "#/$defs/idRef"
@@ -30328,6 +30239,70 @@
                       {
                         "$ref": "#/$defs/idRef"
                       },
+                      {
+                        "not": {
+                          "type": [
+                            "object",
+                            "array"
+                          ]
+                        }
+                      },
+                      {
+                        "$ref": "#/$defs/typedLiteral"
+                      }
+                    ]
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "@list"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "schema:name": {
+          "anyOf": [
+            {
+              "anyOf": [
+                {
+                  "not": {
+                    "type": [
+                      "object",
+                      "array"
+                    ]
+                  }
+                },
+                {
+                  "$ref": "#/$defs/typedLiteral"
+                }
+              ]
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "not": {
+                      "type": [
+                        "object",
+                        "array"
+                      ]
+                    }
+                  },
+                  {
+                    "$ref": "#/$defs/typedLiteral"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "@list": {
+                  "items": {
+                    "anyOf": [
                       {
                         "not": {
                           "type": [

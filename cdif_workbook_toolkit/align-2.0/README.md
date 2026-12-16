@@ -79,12 +79,72 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
 1. **Structural comparison and classification** (done): `report.md`.
 2. **Value types, rules, conformance URIs, namespace** (done): `values.py`, `other_map.csv`. The ALIGN-NEW lines
    were confirmed by the maintainer in `align_new_review.csv` (8 Dec 2026).
-3. **Apply** (done): `extract/apply_align20_a_names.py` … `apply_align20_g_profiles.py`, one per group (names,
-   value types, Core, Data Description and Structure, Manifest, SKOS, profiles and rules), change
-   `workbook_src/*.csv` (Status `decided`, Notes and Decision refs citing D87). All checks and the workflow A build
-   pass; `compare.py` reports no ALIGN or UNMAPPED line: only KEEP, SAME, 2.0-GAP, 2.0-FIX (to report to mBB),
-   TOOLKIT-ONLY and no-change lines remain.
+3. **Apply** (done): one script per group in `../extract/`, each changing `workbook_src/*.csv` (Status
+   `decided`, Notes and Decision refs citing D87):
+   - 8 Dec, first pass: `apply_align20_a_names.py` … `apply_align20_g_profiles.py` (names, value types, Core, Data
+     Description and Structure, Manifest, SKOS, profiles and rules).
+   - 14 Dec, second pass (metadataBuildingBlocks #196–#202): `h_rollback`, `i_names`, `j_vocab`, `k_dimension`.
+   - 15 Dec (metadataBuildingBlocks #203): `l_statistics`, statistics as in DDI-CDI (a CategoryStatistics is a
+     member of a StatisticsCollection, with every Statistics property plus `cdif:for`).
+   - 15 Dec (metadataBuildingBlocks #205, #207): `m_optional_core`, a link target gives a url or a name (R-CORE-16);
+     the cdifCore properties of a codelist or concept scheme are recommended, not required (2.0's Info advisories
+     become warnings). #204 (UML browser), #206 (temporalCoverage SHACL target) and #208 (conformance-rule targets)
+     need no toolkit change.
+   All checks and the workflow A build pass; `compare.py` reports no ALIGN, 2.0-FIX or UNMAPPED line. What remains is
+   KEEP, SAME, 2.0-GAP, TOOLKIT-ONLY and no-change lines (`report.md`).
 4. **Record** (done): decision D87 in `../decisions/` (amends D02, D32, D51, D61; D32 settled by H3), the
    generator run (`out/cdif-model.xmi`), and the rST for the new elements without a source definition
    (`docs/dcat/`, `cdif:indexes`). The fixes 2.0 needs went to metadataBuildingBlocks #195 (merged) or are
    listed as 2.0-FIX in `report.md`.
+
+## Following a new 2.0 change (the repeatable workflow)
+
+The toolkit follows 2.0; it does not generate it. A change made in metadataBuildingBlocks reaches the toolkit as data
+(the CSVs in `workbook_src/`), and from there the generators build the XMI and the artifacts. Code changes only when
+2.0 needs something the model or the generators cannot express yet (D87: boolean values in rules, in
+`generator/rule_grammar.py` and in the two downstream generators).
+
+1. **Wait for the release sync.** mBB changes reach the release repositories' `updates` branches through a sync
+   commit ("Sync with metadataBuildingBlocks …"). Pull the `profile-*` checkouts beside `cdif-umlmodel`.
+2. **Compare.** From `cdif_workbook_toolkit/`:
+   ```bash
+   python align-2.0/fetch_inputs.py     # inputs/ and inputs/SOURCES.md
+   python align-2.0/compare.py          # out/diffs.csv, report.md
+   ```
+   New differences show as UNMAPPED (or move between dispositions). Ones unrelated to the change at hand stay
+   UNMAPPED until their own pass. UNMAPPED is not the whole list: a broad `review_map.csv` line (Kind `*`, or Class
+   `*`) also catches a new difference on its property and gives it an old disposition, and `compare.py` does not
+   read SHACL rule targets or rule severities. So also read the mBB merges since the last sync
+   (`git log --first-parent` in metadataBuildingBlocks) and look at every row of `out/diffs.csv` that changed (on 15 Dec
+   the S54 and Concept Scheme `schema:subjectOf` lines hid #207 this way).
+3. **Classify.** For each new difference, add a line to `review_map.csv` (per property) or `other_map.csv` (rules,
+   conformance URIs, namespace) with its disposition. A change no review row covers is ALIGN-NEW: the maintainer
+   decides it. A difference that is a misreading by `compare.py` (for example a property 2.0 declares only to reject
+   it, `{not: {}}`) is NO-CHANGE-TOOL.
+4. **Apply.** Write the next `extract/apply_align20_<letter>_<topic>.py` with the helpers of `extract/align20.py`
+   (`set_prop`, `add_prop`, `drop_prop`, `select`, `unselect`, `union`, `add_rule`, …). Each edit notes D87 and the
+   mBB issue. Add the script to the order in `../extract/README.md`.
+5. **Documentation.** Update `docs/` for the changed elements, and remove the entry of a dropped property: the
+   generator reports a docs entry without a model element as an error.
+6. **Check and build** (workflow A of `../README.md`):
+   ```bash
+   python extract/catalogue_widest.py && python extract/compose_check.py && python wb_build.py
+   python docs_tools/check_docs.py CDIF_profile_workbook.xlsx docs all
+   python -m generator                  # out/cdif-model.xmi, out/entrypoints/
+   python -m unittest discover -s generator/tests -t .
+   python align-2.0/compare.py          # the change is gone from report.md
+   ```
+7. **Record.** Add the pass to D87 in `decisions/decisions.csv` and `decisions/live_sheet_update_D87.md`
+   (Your decision, Report), and to the Status section of `../README.md`.
+8. **Downstream generators** (in `cdif-umlmodel/`, both by Joachim Wackerow):
+   - `cdifm2t/` (from the XMI): copy `out/cdif-model.xmi` and every file of `out/entrypoints/` into
+     `cdifm2t/tests/data/` and `tests/data/reference_entrypoints/`, and update the SHA-256 in `tests/data/README.md`.
+     If `generator/rule_grammar.py` changed, re-vendor it (`cdifm2t/_vendor/`, SHA-256 in
+     `tests/test_rule_grammar.py`). Run `CDIF_TOOLKIT=<toolkit> python -m pytest` and fix counts the model change
+     moved. Then regenerate `cdifm2t/generated/` (its README, section Regenerating). Spec changes follow cdifm2t's
+     own change process (`spec/`, CHANGELOG, `tools/traceability.py`).
+   - `cdif_artifactgen/` (from the workbook): `artifactgen/` imports the toolkit's `generator` package, so run it
+     with `cdif_artifactgen/artifactgen/` placed in a copy of the toolkit folder: `python -m pytest artifactgen/tests`,
+     then `python -m artifactgen --out <cdif-umlmodel>/cdif_artifactgen/out/artifacts`. A changed rule construct needs
+     the same change in its three writers (`jsonschema_writer.py`, `shacl_writer.py`, `pydantic_writer.py`).
+   - Commit regenerated output separately from the source change.

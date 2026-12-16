@@ -31,8 +31,7 @@ def test_roots_and_form(model):
 
 
 def test_narrowing(model):                                          # IS 7.2
-    assert model.profiles['cdifCodelist'].narrowed == {'skos.Concept.notation': 'cdifCodelist.Concept.notation',
-                                                       'skos.ConceptScheme.subjectOf': 'cdifCodelist.ConceptScheme.subjectOf'}   # 2.0 (D87)
+    assert model.profiles['cdifCodelist'].narrowed == {'skos.Concept.notation': 'cdifCodelist.Concept.notation'}   # 2.0 (D87; subjectOf optional since group M)
     assert model.properties['cdifCodelist.Concept.notation'].lower == 1
 
 

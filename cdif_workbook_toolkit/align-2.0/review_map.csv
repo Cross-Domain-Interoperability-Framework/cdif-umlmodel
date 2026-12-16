@@ -1,8 +1,10 @@
 Class,Property,Kind,Review,Disposition,Proposed change,Note
+*,cdif:hasCategoryStatistics,schema.extra,,NO-CHANGE-TOOL,,"mBB #203: 2.0 declares it only to reject it ({not: {}}); dropped in the toolkit (group L), where the closed entry point rejects it"
 cdi:TabularTextDataSet,cdif:hasPhysicalMapping,shacl.extra,H3,NO-CHANGE-MODEL,,Rule R-DD-13: a tabular text distribution has cdif:hasPhysicalMapping (declared on schema:DataDownload)
 *,cdif:isDefinedByRepresentedVariable,schema.multiplicity,C3;S3,NO-CHANGE-TOOL,,"Required on Dimension and Identifier components in the toolkit, the 2.0 SHACL and the 2.0 JSON Schema (in the allOf, which compare.py does not read)"
-skos:ConceptScheme,schema:identifier,*,S54,KEEP,,DISCUSS
-skos:ConceptScheme,schema:dateModified,*,S54,KEEP,,DISCUSS
+skos:ConceptScheme,schema:name,schema.missing,,NO-CHANGE-TOOL,,"mBB #207: 2.0 makes the cdifCore properties of a codelist or concept scheme optional and does not declare this one in the JSON Schema (open schema); its SHACL advises it (Info). Toolkit: optional, recommended (warning), D87 group M; maintainer, 15 Dec 2026: follow 2.0. S54 superseded"
+skos:ConceptScheme,schema:identifier,schema.missing,,NO-CHANGE-TOOL,,"mBB #207: 2.0 makes the cdifCore properties of a codelist or concept scheme optional and does not declare this one in the JSON Schema (open schema); its SHACL advises it (Info). Toolkit: optional, recommended (warning), D87 group M; maintainer, 15 Dec 2026: follow 2.0. S54 superseded"
+skos:ConceptScheme,schema:dateModified,schema.missing,,NO-CHANGE-TOOL,,"mBB #207: 2.0 makes the cdifCore properties of a codelist or concept scheme optional and does not declare this one in the JSON Schema (open schema); its SHACL advises it (Info). Toolkit: optional, recommended (warning), D87 group M; maintainer, 15 Dec 2026: follow 2.0. S54 superseded"
 *,schema:creator,value.ordered,C15;S26,NO-CHANGE-MODEL,,"C15, S26: the model keeps schema:creator ordered; D87 records that a plain array is also accepted (exception to the D35 @list serialization)"
 *,cdif:statistic,value.ordered,,ALIGN,"cdif:statistic: a plain array, not ordered (no @list)","Not in the review; confirmed by the maintainer, 8 Dec 2026 (align_new_review.csv)"
 *,cdif:semantic,value.format,S15,ALIGN,"Value type unions:ConceptOrTermOrString (a free string, not a URI string)",
@@ -113,10 +115,7 @@ skos:Concept,skos:definition,*,S55,ALIGN,"skos:definition recommended on a Codel
 skos:Concept,skos:inScheme,shacl.missing,S55,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
 skos:Concept,skos:notation,shacl.missing,,2.0-GAP,,Required in the JSON Schema; Codelist SHACL does not check it
 skos:Concept,*,schema.extra,S56,ALIGN,"Add the SKOS properties 2.0 has (mapping relations, related, notes, example, hiddenLabel): language-tagged, single value or array",
-skos:ConceptScheme,schema:subjectOf,shacl.missing,,2.0-GAP,,"Required in both JSON Schemas; 2.0 SHACL checks the conformance declaration, not the count (as for a Dataset)"
-skos:ConceptScheme,schema:subjectOf,*,,NO-CHANGE-TOOL,,"Required in both JSON Schemas (root required list; the properties are in the allOf, which compare.py does not read) and in the toolkit (maintainer, 14 Dec 2026: follow 2.0, mBB #197)"
 skos:ConceptScheme,skos:prefLabel,shacl.multiplicity,R-CS-04,2.0-GAP,,Required in the JSON Schema; SHACL checks one per language
 schema:Action,,schema.class,S37,NO-CHANGE-MODEL,,2.0 validates the 13 Action types with the schema:Action node
 *,,schema.class,S44,NO-CHANGE-MODEL,,"2.0 validates the subclasses with the parent's node (the seven sf: geometry types, the 13 Action types)"
 schema:DataDownload,*,schema.missing,H3,NO-CHANGE-TOOL,,"cdi:TabularTextDataSet (co-type) properties: 2.0 declares them in the TabularTextDataSet then-branch of the distribution, which the comparison reads as its own node"
-cdi:CategoryStatistics,cdif:statistic,schema.multiplicity,,KEEP,,"D84 (1) and D52 (3) (main, 9 Dec): a CategoryStatistics carries one statistic; 2.0 allows an array (1..*)"
