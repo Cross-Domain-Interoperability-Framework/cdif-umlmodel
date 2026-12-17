@@ -4,6 +4,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -444,6 +445,13 @@
     sh:targetClass dqv:QualityMeasurement ;
     sh:property [ sh:path dqv:isMeasurementOf ] ;
     sh:property [ sh:path dqv:value ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-odrl_Offer> a sh:NodeShape ;
+    sh:targetClass odrl:Offer ;
     sh:severity sh:Info ;
     sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
     sh:closed true ;

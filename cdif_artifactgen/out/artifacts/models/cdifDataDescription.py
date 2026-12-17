@@ -22,9 +22,9 @@ PROFILE = 'cdifDataDescription'
 CONFORMS_TO = 'https://w3id.org/cdif/data_description/2.0'
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
+AbsoluteUri = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'), AfterValidator(rt.base_pattern('^\\S*$'))]
 Decimal = Union[StrictInt, StrictFloat]
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
-XsdAnyURI = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^\\S*$')]
 
 class CdiCategoryStatistics(rt.CdifNode):
     """Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
@@ -677,7 +677,7 @@ class CdifVariableMeasured(rt.CdifNode):
     unitCode: Optional[Union[SchemaDefinedTerm, NonEmpty]] = Field(None, alias='schema:unitCode', description='Source definition: The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]')
     minValue: Optional[Decimal] = Field(None, alias='schema:minValue', description='Source definition: The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]')
     maxValue: Optional[Decimal] = Field(None, alias='schema:maxValue', description='Source definition: The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]')
-    url: Optional[Union[CdifLabeledLink, XsdAnyURI]] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[Union[CdifLabeledLink, AbsoluteUri]] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rule_recDDVariableMeasuredPropertyID(self):

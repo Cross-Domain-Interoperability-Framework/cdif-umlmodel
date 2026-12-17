@@ -1,5 +1,6 @@
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -258,9 +259,9 @@ Source definition: A property-value pair, e.g. representing a feature of a produ
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string ;
-                sh:pattern "^\\S*$"
+                sh:datatype xsd:string
             ] ) ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
         sh:minLength 1
     ] ,
         [
@@ -289,13 +290,14 @@ shp:cdif_LabeledLink
         sh:path schema:url ;
         sh:name "schema:url" ;
         sh:description "Source definition: URL of the item. [schema.org: https://schema.org/url]" ;
+        sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string ;
-                sh:pattern "^\\S*$"
+                sh:datatype xsd:string
             ] ) ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
         sh:minLength 1
     ] ,
         [
@@ -345,9 +347,9 @@ shp:cdif_LabeledLink
                 sh:or ( [
                         sh:datatype xsd:anyURI
                     ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
+                        sh:datatype xsd:string
                     ] ) ;
+                sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
                 sh:minLength 1
             ] )
     ] .
@@ -388,9 +390,9 @@ Source definition: An entry point, within some Web-based protocol. [schema.org: 
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string ;
-                sh:pattern "^\\S*$"
+                sh:datatype xsd:string
             ] ) ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
         sh:minLength 1
     ] .
 
@@ -589,9 +591,9 @@ Source definition: A contact point&#x2014;for example, a Customer Complaints dep
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string ;
-                sh:pattern "^\\S*$"
+                sh:datatype xsd:string
             ] ) ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
         sh:minLength 1
     ] .
 
@@ -719,9 +721,9 @@ Source definition: A collection of datasets. [schema.org: https://schema.org/Dat
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string ;
-                sh:pattern "^\\S*$"
+                sh:datatype xsd:string
             ] ) ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
         sh:minLength 1
     ] ,
         [
@@ -757,9 +759,9 @@ Source definition: All or part of a Dataset in downloadable form. [schema.org: h
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string ;
-                sh:pattern "^\\S*$"
+                sh:datatype xsd:string
             ] ) ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
         sh:minLength 1
     ] ,
         [
@@ -948,6 +950,8 @@ Profile notes (cdifCore): This profile applies to description of resources that 
                         sh:nodeKind sh:IRI
                     ] )
             ] [
+                sh:node shp:odrl_Offer-stub
+            ] [
                 sh:datatype xsd:string ;
                 sh:minLength 1
             ] )
@@ -975,9 +979,9 @@ Profile notes (cdifCore): This profile applies to description of resources that 
         sh:or ( [
                 sh:datatype xsd:anyURI
             ] [
-                sh:datatype xsd:string ;
-                sh:pattern "^\\S*$"
+                sh:datatype xsd:string
             ] ) ;
+        sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
         sh:minLength 1
     ] ,
         [
@@ -1768,7 +1772,6 @@ Source definition: A person (alive, dead, undead, or fictional). [schema.org: ht
         sh:path schema:affiliation ;
         sh:name "schema:affiliation" ;
         sh:description "Source definition: An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]" ;
-        sh:maxCount 1 ;
         sh:node shp:schema_Organization
     ] ,
         [
@@ -2805,6 +2808,16 @@ shp:dcat_Role-stub
     sh:property [
         sh:path rdf:type ;
         sh:hasValue dcat:Role
+    ] .
+
+shp:odrl_Offer-stub
+    a sh:NodeShape ;
+    rdfs:label "odrl:Offer (not selected)" ;
+    sh:description "odrl:Offer: not selected by cdifCore. Only its Type values and identity are checked here (A3)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue odrl:Offer
     ] .
 
 shp:schema_QuantitativeValue-stub

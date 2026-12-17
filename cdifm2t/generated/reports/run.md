@@ -4,12 +4,12 @@
 - specification version: 0.18
 - model: tests/data/cdif-model.xmi
 - model release: 2.0 (Cross-Domain Interoperability Framework)
-- started: 2026-12-16 20:53:04, duration 9.7 s
+- started: 2026-12-17 10:57:33, duration 14.2 s
 - targets: scope, jsonschema, shacl, context, pydantic
 
 ## Counts
 
-- classifiers: 246, properties: 820, rules: 140, profiles: 7
+- classifiers: 250, properties: 824, rules: 140, profiles: 7
 - files written: 83
 
 ## Errors

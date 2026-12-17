@@ -33,6 +33,7 @@ PREFIXES: dict[str, str] = {
     'dcterms': 'http://purl.org/dc/terms/',
     'dqv': 'http://www.w3.org/ns/dqv#',
     'geosparql': 'http://www.opengis.net/ont/geosparql#',
+    'odrl': 'http://www.w3.org/ns/odrl/2/',
     'prov': 'http://www.w3.org/ns/prov#',
     'schema': 'http://schema.org/',
     'sf': 'http://www.opengis.net/ont/sf#',
@@ -54,8 +55,8 @@ gYearMonth = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0
 dateTime = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
 """A point on the timeline given by year, month, day, hour, minute and second (seconds required, optionally fractional), with an optional time zone offset (section 3.3.7). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#dateTime]"""
 
-anyURI = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$'))]
-"""An Internationalized Resource Identifier reference (absolute or relative, possibly with a fragment); lexically any finite sequence of XML characters (section 3.3.17). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#anyURI]"""
+AbsoluteUri = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$')), AfterValidator(rt.pattern('^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'))]
+"""Pattern type (D36): a xsd:anyURI matching the regular expression PatternInformation.absoluteUri."""
 
 decimal = rt.Number
 """Numbers that can be written as an integer divided by a non-negative power of ten; precision is not part of the value, so 2.0 and 2.00 are the same value (section 3.3.3). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#decimal]"""
@@ -149,7 +150,7 @@ class ConceptScheme(rt.Node):
     date_modified: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     license: _V5 | Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: _V5 | Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     creator: Annotated[rt.ListValue[_V1], AfterValidator(rt.list_len(1, None))] | Annotated[list[_V1], Field(min_length=1), AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:creator', description='The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
     definition: _V2 | Annotated[list[_V2], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='skos:definition', description='Narrowed in cdifConceptScheme: [1..*] LangStringOrString (Universe: [0..*] LangStringOrString).')
     alt_label: _V2 | Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='skos:altLabel', description='Alternative labels.\n\nAn alternative lexical label for a resource. [SKOS 2009: http://www.w3.org/2004/02/skos/core#altLabel]')

@@ -6,7 +6,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 
 ## Result
 
-- Differences found: 722; listed in `out/divergence.csv`: 722; **unlisted: 0**.
+- Differences found: 720; listed in `out/divergence.csv`: 720; **unlisted: 0**.
 - Lines of `out/divergence.csv` (areas schema and shacl) that the artifacts do not reproduce: 0.
 - Artifacts against the workbook (multiplicity facts; profiles alone, composites composed): 0 differences.
 
@@ -18,7 +18,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 | schema | schema.extra | property in the 1.1 JSON Schema not in the composed profile | 26 | 26 | 0 |
 | schema | schema.key | JSON key changes (1.1 key -> generated key) | 187 | 187 | 0 |
 | schema | schema.missing | property of the composed profile not in the 1.1 JSON Schema | 271 | 271 | 0 |
-| schema | schema.multiplicity | required / array differs from the composed multiplicity | 112 | 112 | 0 |
+| schema | schema.multiplicity | required / array differs from the composed multiplicity | 110 | 110 | 0 |
 | shacl | shacl.extra | property shape for a property not in the composed profile | 4 | 4 | 0 |
 | shacl | shacl.missing | required property of the composed profile without a property shape | 14 | 14 | 0 |
 | shacl | shacl.multiplicity | sh:minCount / sh:maxCount differ from the composed multiplicity | 21 | 21 | 0 |
@@ -382,7 +382,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifCore cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
 | cdifCore cdif:Contributor schema:agent |  | 0..1 | yes | D87 |  |
 | cdifCore cdif:Contributor schema:participant |  | 0..1 | yes | D87 |  |
-| cdifCore schema:ContactPoint schema:url |  | 0..1 | yes | D87 |  |
+| cdifCore schema:ContactPoint schema:url |  | 0..1 | yes | D87, D94 |  |
 | cdifCore schema:DataDownload schema:additionalType |  | 0..* | yes | D87 |  |
 | cdifCore schema:DataDownload schema:height |  | 0..1 | yes | D87 |  |
 | cdifCore schema:DataDownload schema:width |  | 0..1 | yes | D87 |  |
@@ -390,7 +390,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifDiscovery cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
 | cdifDiscovery cdif:Contributor schema:agent |  | 0..1 | yes | D87 |  |
 | cdifDiscovery cdif:Contributor schema:participant |  | 0..1 | yes | D87 |  |
-| cdifDiscovery schema:ContactPoint schema:url |  | 0..1 | yes | D87 |  |
+| cdifDiscovery schema:ContactPoint schema:url |  | 0..1 | yes | D87, D94 |  |
 | cdifDiscovery schema:DataDownload schema:additionalType |  | 0..* | yes | D87 |  |
 | cdifDiscovery schema:DataDownload schema:height |  | 0..1 | yes | D87 |  |
 | cdifDiscovery schema:DataDownload schema:width |  | 0..1 | yes | D87 |  |
@@ -428,7 +428,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifDataDescription cdif:TextMapping cdif:numberPattern |  | 0..1 | yes | D01 |  |
 | cdifDataDescription cdif:TextMapping cdif:physicalDataType |  | 0..1 | yes | D01 |  |
 | cdifDataDescription cdif:TextMapping cdif:scale |  | 0..1 | yes | D01 |  |
-| cdifDataDescription schema:ContactPoint schema:url |  | 0..1 | yes | D87 |  |
+| cdifDataDescription schema:ContactPoint schema:url |  | 0..1 | yes | D87, D94 |  |
 | cdifDataDescription schema:DataDownload cdif:arrayBase |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifDataDescription schema:DataDownload cdif:commentPrefix |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifDataDescription schema:DataDownload cdif:delimiter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
@@ -520,7 +520,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifDataStructure cdif:TextMapping cdif:numberPattern |  | 0..1 | yes | D01 |  |
 | cdifDataStructure cdif:TextMapping cdif:physicalDataType |  | 0..1 | yes | D01 |  |
 | cdifDataStructure cdif:TextMapping cdif:scale |  | 0..1 | yes | D01 |  |
-| cdifDataStructure schema:ContactPoint schema:url |  | 0..1 | yes | D87 |  |
+| cdifDataStructure schema:ContactPoint schema:url |  | 0..1 | yes | D87, D94 |  |
 | cdifDataStructure schema:DataDownload cdif:arrayBase |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifDataStructure schema:DataDownload cdif:commentPrefix |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifDataStructure schema:DataDownload cdif:delimiter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
@@ -577,7 +577,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifConceptScheme skos:ConceptScheme schema:identifier |  | 0..1 | yes | D01, D87 |  |
 | cdifConceptScheme skos:ConceptScheme schema:license |  | 0..* | yes | D01, D87 |  |
 | cdifConceptScheme skos:ConceptScheme schema:name |  | 0..1 | yes | D87 |  |
-| cdifConceptScheme skos:ConceptScheme schema:url |  | 0..1 | yes | D46, D01 |  |
+| cdifConceptScheme skos:ConceptScheme schema:url |  | 0..1 | yes | D46, D01, D94 |  |
 | cdifManifest cdi:TabularTextDataSet cdif:commentPrefix |  | 0..1 | yes | D87 |  |
 | cdifManifest cdi:TabularTextDataSet cdif:delimiter |  | 0..1 | yes | D87 |  |
 | cdifManifest cdi:TabularTextDataSet cdif:hasHeader |  | 0..1 | yes | D87 |  |
@@ -595,7 +595,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifManifest cdif:CatalogRecord schema:description |  | 0..1 | yes | D01 |  |
 | cdifManifest cdif:Contributor schema:agent |  | 0..1 | yes | D87 |  |
 | cdifManifest cdif:Contributor schema:participant |  | 0..1 | yes | D87 |  |
-| cdifManifest schema:ContactPoint schema:url |  | 0..1 | yes | D87 |  |
+| cdifManifest schema:ContactPoint schema:url |  | 0..1 | yes | D87, D94 |  |
 | cdifManifest schema:DataDownload cdif:arrayBase |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifManifest schema:DataDownload cdif:commentPrefix |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
 | cdifManifest schema:DataDownload cdif:delimiter |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
@@ -623,7 +623,7 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifManifest schema:DataDownload schema:size |  | 0..1 | yes | D01 |  |
 | cdifManifest schema:DataDownload schema:width |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:Dataset schema:about |  | 0..* | yes | D87 |  |
-| cdifManifest schema:Dataset schema:contentUrl |  | 0..1 | yes | D87 |  |
+| cdifManifest schema:Dataset schema:contentUrl |  | 0..1 | yes | D87, D94 |  |
 | cdifManifest schema:Dataset schema:encodingFormat |  | 0..* | yes | D87 |  |
 | cdifManifest schema:DefinedTerm schema:about |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:MediaObject cdif:arrayBase |  | 0..1 | yes | D01 | selected on cdi:TabularTextDataSet, applies to its subclasses (GQ-29) |
@@ -651,21 +651,21 @@ property of the composed profile not in the 1.1 JSON Schema.
 | cdifManifest schema:MediaObject schema:height |  | 0..1 | yes | D87 |  |
 | cdifManifest schema:MediaObject schema:width |  | 0..1 | yes | D87 |  |
 
-### schema / schema.multiplicity (112)
+### schema / schema.multiplicity (110)
 
 required / array differs from the composed multiplicity.
 
 | Subject | Before (1.1) | Generated artifact | Listed in out/divergence.csv | Decision refs | Note |
 |---|---|---|---|---|---|
 | cdifCore cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
-| cdifCore cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifCore cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
 | cdifCore schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
-| cdifCore schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
+| cdifCore schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87, D94 |  |
 | cdifCore schema:Dataset schema:creator | 0..1 | 0..* | yes | D35, D87 | array vs single value only |
 | cdifCore schema:LinkRole schema:linkRelationship | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifCore schema:LinkRole schema:target | 0..1 | 1..1 | yes | D33, D01 |  |
 | cdifCore schema:Organization schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
+| cdifCore schema:Person schema:affiliation | 0..1 | 0..* | yes | D94 | array vs single value only |
 | cdifCore schema:Person schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
 | cdifCore schema:WebAPI schema:serviceType | 1..1 | 1..* | yes | D87 | array vs single value only |
 | cdifCore schema:WebAPI schema:termsOfService | 1..1 | 1..* | yes | D01 | array vs single value only |
@@ -673,17 +673,16 @@ required / array differs from the composed multiplicity.
 | cdifCore spdx:Checksum spdx:checksumValue | 0..1 | 1..1 | yes | D01, D71 |  |
 | cdifDiscovery cdif:CatalogRecord dcterms:conformsTo | 1..1 | 1..* | yes | D01 | array vs single value only |
 | cdifDiscovery cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
-| cdifDiscovery cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifDiscovery cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
-| cdifDiscovery dqv:QualityMeasurement dqv:isMeasurementOf | 1..1 | 1..* | yes | D87 | array vs single value only |
 | cdifDiscovery schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
-| cdifDiscovery schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
+| cdifDiscovery schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87, D94 |  |
 | cdifDiscovery schema:Dataset schema:creator | 0..1 | 0..* | yes | D35, D87 | array vs single value only |
 | cdifDiscovery schema:GeoShape schema:box | 1..1 | 0..1 | yes | D01 |  |
 | cdifDiscovery schema:GeoShape schema:line | 1..1 | 0..1 | yes | D01 |  |
 | cdifDiscovery schema:LinkRole schema:linkRelationship | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifDiscovery schema:LinkRole schema:target | 0..1 | 1..1 | yes | D33, D01 |  |
 | cdifDiscovery schema:Organization schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
+| cdifDiscovery schema:Person schema:affiliation | 0..1 | 0..* | yes | D94 | array vs single value only |
 | cdifDiscovery schema:Person schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
 | cdifDiscovery schema:WebAPI schema:serviceType | 1..1 | 1..* | yes | D87 | array vs single value only |
 | cdifDiscovery schema:WebAPI schema:termsOfService | 1..1 | 1..* | yes | D01 | array vs single value only |
@@ -693,15 +692,15 @@ required / array differs from the composed multiplicity.
 | cdifDiscovery time:Instant time:inTimePosition | 0..1 | 1..1 | yes | D05 |  |
 | cdifDataDescription cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
 | cdifDataDescription cdif:EnumerationDomain cdif:references | 1..1 | 0..1 | yes | D87 |  |
-| cdifDataDescription cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifDataDescription cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
 | cdifDataDescription cdif:TextMapping cdif:displayLabel | 0..* | 0..1 | yes | D01 | array vs single value only |
 | cdifDataDescription schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
-| cdifDataDescription schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
+| cdifDataDescription schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87, D94 |  |
 | cdifDataDescription schema:Dataset schema:creator | 0..1 | 0..* | yes | D35, D87 | array vs single value only |
 | cdifDataDescription schema:LinkRole schema:linkRelationship | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifDataDescription schema:LinkRole schema:target | 0..1 | 1..1 | yes | D33, D01 |  |
 | cdifDataDescription schema:Organization schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
+| cdifDataDescription schema:Person schema:affiliation | 0..1 | 0..* | yes | D94 | array vs single value only |
 | cdifDataDescription schema:Person schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
 | cdifDataDescription schema:WebAPI schema:potentialAction | 1..1 | 1..* | yes | D64 | array vs single value only |
 | cdifDataDescription schema:WebAPI schema:serviceType | 1..1 | 1..* | yes | D87 | array vs single value only |
@@ -717,18 +716,17 @@ required / array differs from the composed multiplicity.
 | cdifDataStructure cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
 | cdifDataStructure cdif:EnumerationDomain cdif:references | 1..1 | 0..1 | yes | D87 |  |
 | cdifDataStructure cdif:ForeignKey cdif:references | 0..1 | 1..1 | yes | D04, D01, D71 |  |
-| cdifDataStructure cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifDataStructure cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
 | cdifDataStructure cdif:TextMapping cdif:displayLabel | 0..* | 0..1 | yes | D01 | array vs single value only |
-| cdifDataStructure dqv:QualityMeasurement dqv:isMeasurementOf | 1..1 | 1..* | yes | D87 | array vs single value only |
 | cdifDataStructure schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
-| cdifDataStructure schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
+| cdifDataStructure schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87, D94 |  |
 | cdifDataStructure schema:Dataset schema:creator | 0..1 | 0..* | yes | D35, D87 | array vs single value only |
 | cdifDataStructure schema:GeoShape schema:box | 1..1 | 0..1 | yes | D01 |  |
 | cdifDataStructure schema:GeoShape schema:line | 1..1 | 0..1 | yes | D01 |  |
 | cdifDataStructure schema:LinkRole schema:linkRelationship | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifDataStructure schema:LinkRole schema:target | 0..1 | 1..1 | yes | D33, D01 |  |
 | cdifDataStructure schema:Organization schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
+| cdifDataStructure schema:Person schema:affiliation | 0..1 | 0..* | yes | D94 | array vs single value only |
 | cdifDataStructure schema:Person schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
 | cdifDataStructure schema:WebAPI schema:potentialAction | 1..1 | 1..* | yes | D64 | array vs single value only |
 | cdifDataStructure schema:WebAPI schema:serviceType | 1..1 | 1..* | yes | D87 | array vs single value only |
@@ -754,15 +752,15 @@ required / array differs from the composed multiplicity.
 | cdifConceptScheme skos:ConceptScheme skos:note | 0..1 | 0..* | yes | D25, D01 | array vs single value only |
 | cdifConceptScheme skos:ConceptScheme skos:prefLabel | 1..1 | 1..* | yes | D25, D61 | array vs single value only |
 | cdifManifest cdif:Contributor schema:contributor | 1..1 | 0..1 | yes | D09, D87 |  |
-| cdifManifest cdif:LabeledLink schema:url | 1..1 | 0..1 | yes | D46, D36, D87 |  |
 | cdifManifest cdif:LinkEntryPoint schema:encodingFormat | 0..1 | 0..* | yes | D24, D33, D87 | array vs single value only |
 | cdifManifest schema:ContactPoint schema:email | 1..1 | 0..1 | yes | D36, D87 |  |
-| cdifManifest schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87 |  |
+| cdifManifest schema:DataDownload schema:contentUrl | 1..1 | 0..1 | yes | D46, D87, D94 |  |
 | cdifManifest schema:Dataset schema:creator | 0..1 | 0..* | yes | D35, D87 | array vs single value only |
 | cdifManifest schema:LinkRole schema:linkRelationship | 0..1 | 1..1 | yes | D01, D87 |  |
 | cdifManifest schema:LinkRole schema:target | 0..1 | 1..1 | yes | D33, D01 |  |
 | cdifManifest schema:MediaObject schema:encodingFormat | 1..* | 0..* | yes | D52, D01 |  |
 | cdifManifest schema:Organization schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
+| cdifManifest schema:Person schema:affiliation | 0..1 | 0..* | yes | D94 | array vs single value only |
 | cdifManifest schema:Person schema:alternateName | 0..1 | 0..* | yes | D87 | array vs single value only |
 | cdifManifest schema:QuantitativeValue schema:value | 0..1 | 1..1 | yes | D46, D01 |  |
 | cdifManifest schema:WebAPI schema:serviceType | 1..1 | 1..* | yes | D87 | array vs single value only |
@@ -808,17 +806,17 @@ sh:minCount / sh:maxCount differ from the composed multiplicity.
 
 | Subject | Before (1.1) | Generated artifact | Listed in out/divergence.csv | Decision refs | Note |
 |---|---|---|---|---|---|
-| cdifCore schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87 |  |
-| cdifDiscovery schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87 |  |
+| cdifCore schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87, D94 |  |
+| cdifDiscovery schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87, D94 |  |
 | cdifDiscovery time:Instant time:inTimePosition | 0..* | 1..1 | yes | D05 |  |
 | cdifDiscovery time:ProperInterval time:hasBeginning | 1..* | 0..1 | yes | D05 |  |
 | cdifDiscovery time:ProperInterval time:hasEnd | 1..* | 0..1 | yes | D05 |  |
 | cdifDiscovery time:TimePosition time:hasTRS | 0..* | 1..1 | yes | D05, D87 |  |
 | cdifDiscovery time:TimePosition time:numericPosition | 0..* | 1..1 | yes | D46 |  |
 | cdifDataDescription cdif:EnumerationDomain cdif:references | 1..* | 0..1 | yes | D87 |  |
-| cdifDataDescription schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87 |  |
+| cdifDataDescription schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87, D94 |  |
 | cdifDataStructure cdif:EnumerationDomain cdif:references | 1..* | 0..1 | yes | D87 |  |
-| cdifDataStructure schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87 |  |
+| cdifDataStructure schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87, D94 |  |
 | cdifDataStructure time:Instant time:inTimePosition | 0..* | 1..1 | yes | D05 |  |
 | cdifDataStructure time:ProperInterval time:hasBeginning | 1..* | 0..1 | yes | D05 |  |
 | cdifDataStructure time:ProperInterval time:hasEnd | 1..* | 0..1 | yes | D05 |  |
@@ -827,5 +825,5 @@ sh:minCount / sh:maxCount differ from the composed multiplicity.
 | cdifCodelist skos:Concept skos:inScheme | 1..1 | 1..* | yes | D21, D01 |  |
 | cdifCodelist skos:ConceptScheme schema:dateModified | 1..1 | 0..1 | yes | D46, D01, D87 |  |
 | cdifCodelist skos:ConceptScheme schema:identifier | 1..* | 0..1 | yes | D01, D87 |  |
-| cdifManifest schema:CreativeWork schema:url | 1..* | 0..1 | yes | D87 |  |
-| cdifManifest schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87 |  |
+| cdifManifest schema:CreativeWork schema:url | 1..* | 0..1 | yes | D87, D94 |  |
+| cdifManifest schema:DataDownload schema:contentUrl | 1..* | 0..1 | yes | D46, D87, D94 |  |
