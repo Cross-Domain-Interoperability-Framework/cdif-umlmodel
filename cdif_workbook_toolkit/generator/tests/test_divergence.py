@@ -149,11 +149,11 @@ class ClosedEntryPoints(unittest.TestCase):
         self.assertFalse(self.shacl_ok('<https://a/x> a schema:Dataset ; schema:name "x" ; schema:bogus "1" .'))
 
     def test_shacl_datatype_list_members(self):
-        """Review 2 F53 and N3: a cdi:Statistic list member (a DataType, untyped) is closed."""
-        cs = '<https://a/c> a cdi:Statistics ; cdif:statistic [ cdif:content "1" %s ] .'   # D87: a plain array, as in 2.0
+        """Review 2 F53 and N3: a cdi:Statistic list member is closed (D96: a typed class, no longer an untyped DataType)."""
+        cs = '<https://a/c> a cdi:Statistics ; cdif:statistic [ a cdi:Statistic ; cdif:content "1" %s ] .'   # D87: a plain array, as in 2.0
         self.assertTrue(self.shacl_ok(cs % ''))
         self.assertFalse(self.shacl_ok(cs % '; schema:bogus 1'))
-        one = '<https://a/c> a cdi:CategoryStatistics ; cdif:statistic [ cdif:content "1" %s ] .'   # D84 (1): [0..1]
+        one = '<https://a/c> a cdi:CategoryStatistics ; cdif:statistic [ a cdi:Statistic ; cdif:content "1" %s ] .'   # D84 (1): [0..1]
         self.assertTrue(self.shacl_ok(one % ''))
         self.assertFalse(self.shacl_ok(one % '; schema:bogus 1'))
 

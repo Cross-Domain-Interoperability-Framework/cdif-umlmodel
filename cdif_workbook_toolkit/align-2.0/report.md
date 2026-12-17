@@ -24,6 +24,7 @@ Review verdicts: `review_rows.csv`, from `docs/CDIF_toolkit_mBB_decisions_2026-1
 |---|---|---|
 | KEEP | Keep the toolkit: the review row is DISCUSS or open | 20 |
 | 2.0-GAP | No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does not check it | 7 |
+| 2.0-FIX | No toolkit change: the review accepted the toolkit, or 2.0 is inconsistent; to report to mBB | 1 |
 | TOOLKIT-ONLY | No toolkit change: an optional toolkit property 2.0 does not declare (the 2.0 schemas are open) | 3 |
 | NO-CHANGE-MODEL | No toolkit change: the same constraint, modelled differently (inheritance, subclass nodes) | 47 |
 | NO-CHANGE-TOOL | No toolkit change: a reading the comparison gets wrong | 84 |
@@ -70,6 +71,14 @@ No toolkit change: the toolkit and the 2.0 JSON Schema agree; the 2.0 SHACL does
 | skos:Concept | skos:inScheme | shacl.missing |  | 1..* | Codelist | S55 ACCEPT | Required in the JSON Schema; Codelist SHACL does not check it |
 | skos:Concept | skos:notation | shacl.missing |  | 1..1 | Codelist |  | Required in the JSON Schema; Codelist SHACL does not check it |
 | skos:ConceptScheme | skos:prefLabel | shacl.multiplicity | 0..* | 1..* | Codelist | R-CS-04 ACCEPT | Required in the JSON Schema; SHACL checks one per language |
+
+## 2.0-FIX (1)
+
+No toolkit change: the review accepted the toolkit, or 2.0 is inconsistent; to report to mBB.
+
+| Class | Property | Kind | 2.0 | Toolkit | Profiles | Review | Proposed change / note |
+|---|---|---|---|---|---|---|---|
+| cdi:Statistic |  | schema.class | no node | selected | DataDescription,DataStructure |  | D96, issue cdif-umlmodel#6: the model types a statistic (cdi:Statistic, @id optional); the released 2.0 statistic is untyped, so it has no node. Fix proposed in metadataBuildingBlocks#221 |
 
 ## TOOLKIT-ONLY (3)
 
