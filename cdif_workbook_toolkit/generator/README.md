@@ -28,11 +28,11 @@ Exit code 1 when a check reports an error; the later stages do not run on such a
 | `load.py` | All sheets as typed records with their workbook row numbers. Derived facts: hierarchy (D17), RDF types (D40), union flattening (U7), primitive narrowing and conformance (D63), profile selection and narrowing rows (D75), composition by intersection (D57, GQ-29). |
 | `rule_grammar.py` | Parser for the rule expressions (If, Then, Properties (group kinds)): the D22 grammar with the D62, D66 and GQ-36 additions. |
 | `names.py` | Planned UML names and xmi:ids (D13, D41, D42, D58, D72, D74, D75), shared by the checks and the later stages, so that checked and written names are identical. |
-| `checks.py` | Checks C01–C19 and warnings W01–W02; each finding names sheet, row, check and decision. |
+| `checks.py` | Checks C01–C19 and C21 (C20 retired by D93) and warnings W01–W02; each finding names sheet, row, check and decision. |
 | `model.py` | Stage 2: in-memory UML (Model, Package, Class, DataType, PrimitiveType, Enumeration, Property, Association, Dependency, Generalization, value specifications); every element registered under its xmi:id (D42). |
 | `build_universe.py` | Stage 2: the CDIFUniverse packages from the checked workbook: PackageInformation, primitive and pattern types, classes, data types, enumerations, unions, attributes and associations, id attributes, catalogue classes, Key/Pattern/RuleInformation, rdfType / coType / uses dependencies; each element records its workbook row. |
 | `__main__.py` | Command line; writes the report. |
-| `build_profiles.py` | Stage 4: the CDIFProfiles packages (D75, D78): PackageInformation, dependsOn dependencies, SelectionInformation, profile classes and profile unions only where a row narrows, RuleInformation with the profile's rules, recommended rows and the conformance rule; `build_model()` runs Stages 2 and 4. |
+| `build_profiles.py` | Stage 4: the CDIFProfiles packages (D75, D78): PackageInformation, SelectionInformation, profile classes and profile unions only where a row narrows, RuleInformation with the profile's rules, recommended rows and the conformance rule; the CDIFComposites packages (D92, D93): PackageInformation with the entry IRI and `<Composite>_hasMember_<Profile>` dependencies; `build_model()` runs Stages 2 and 4. |
 | `comments.py` | Stage 5: one rST ownedComment per element (D26, D43): docs/ sections plus the Source definition from the pinned releases; generated texts for unions, enumerations, catalogue classes, Universe packages, pattern and information types, profile classes and unions; profile notes on SelectionInformation and the profile class (D72, D75); reports docs/ entries without an element; `invalid_comments()` parses every body with docutils. |
 | `divergence/` | Stage 6: `draft.py` reads the draft model (`review-1.1/inputs/model/cdif-universe.xmi`); `model_diff.py` compares it with the generated model (packages, classes, properties, profiles); `artifacts.py` compares the composed profiles with the 1.1 JSON Schemas and SHACL (both sides composed); `entrypoints.py` writes the D75 (1) entry points; `report.py` writes the report and CSV; `common.py` holds the kind rules (decision refs per kind of difference); `aliases.csv` and `property_aliases.csv` map draft classifiers and properties without a successor by name. |
 | `xmi.py` | Stage 3: canonical XMI (UML 2.5 / XMI 2.5.1, element style as DDI-CDI 1.1b): D42 ids, uuids and suffixes, href to the OMG primitive types, D48 order; deterministic. |
@@ -70,14 +70,15 @@ Exit code 1 when a check reports an error; the later stages do not run on such a
 | C16 | Relationship names unique per package | D13, D41 (2), D58 |
 | C17 | xmi:id unique, no reserved names | D42, D74 |
 | C18 | Range values | D66 |
-| C19 | Profiles: roots, dependencies, value form | D57, D65, D66 |
+| C19 | Profiles: roots, value form | D57, D65, D66, D93 |
+| C21 | Composites: members are profiles, unique ID, https entry IRI | D92, D93 |
 | W01, W02 | Open rows; pending D32 | D01, D32 |
 
 ## Report (`../out/generator_report.md`)
 
 Checks with counts, all findings, records loaded, planned elements per package (with a legend of the element kinds),
 unions used only as catalogue widest types (D74), the profile packages (selection, profile classes, narrowing; D75),
-Universe properties outside each composed profile (D12 (7)), and rules per profile; Stage 5 comments; Stage 3 XMI
+Universe properties outside each profile (D12 (7)), the composites (D93), and rules per profile; Stage 5 comments; Stage 3 XMI
 checks; Stage 6 summary.
 
 ## Divergence report (`../out/divergence_report.md`, `../out/divergence.csv`)

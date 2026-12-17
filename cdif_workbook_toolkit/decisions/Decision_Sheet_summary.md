@@ -89,6 +89,18 @@ Along the way, review batches 1, 1b, 2 and 3 settled the remaining rows using th
 - **D84 (open points of the second review, 9 Dec):** D52 (3) is implemented (`cdi:Statistics.statistic` [0..*], CategoryStatistics [0..1]); `schema:distribution` is [0..*] in Core and Manifest; the closed entry points close over the union of all profiles' selections, so records combining profiles outside one dependency chain pass; rules apply to the UML class and its subclasses, with defined semantics; a `dcat` package carries the prefix of `dcat:CatalogRecord` (ready for the planned dcat-based Discovery profile); the root check allows the model's back-links; D30's abstract-class rule is dropped; Pydantic gets every rule it can evaluate. The second independent review's other findings were corrected under existing decisions, with dated amendment notes on 30 decisions.
 - **D83 (validation options, 9 Dec):** a review of the model against what JSON Schema and SHACL can check: the lexical patterns of the xsd types are now in `xsd.PatternInformation`; the rule grammar can compare two properties (`less than`, `at most`) and test an IRI's namespace; two comparison rules (minValue at most maxValue, minimumLength at most maximumLength) and four numeric bounds where the IGs support them; every rule has a message text; strings are non-empty and unordered repeatable values unique by convention; the SHACL entry point checks for a single root node.
 
+On the local branch `toolkit-align-2.0` (CDIF 2.0 alignment), D85 to D93 follow; the rows are in `decisions.csv`:
+
+- **D85 (ordered properties, decided by D87):** an ordered property accepts `{"@list": [...]}` or a plain array.
+- **D86 (authority, open):** whether the XMI or the workbook is normative for the artifacts.
+- **D87 (CDIF 2.0, 8 to 16 Dec):** the model is aligned with the CDIF 2.0 schemas, difference by difference (`align-2.0/`).
+- **D88 (16 Dec):** the closed check of the entry points is a review report, not a validity test; CDIF schemas are open world.
+- **D89 (16 Dec):** Core ignores `schema:hasPart`; package parts are checked in SHACL by Manifest only.
+- **D90 (16 Dec):** a file inside a download bundle is never a dataset part (rule kind scope); collection rules as in 2.0.
+- **D91 (16 Dec):** the review report also lists undeclared profile content: keys another profile selects.
+- **D92 (16 Dec):** a Composites sheet lists 2.0's composite profiles (CoreDiscovery, DiscoveryDataDescription, DiscoveryDataDescriptionStructure, cdifComplete), each with an entry point.
+- **D93 (16 Dec):** Depends on is replaced by the composites: each profile stands alone, and the XMI carries the composites as packages in `CDIFComposites` (issue cdif-umlmodel#4).
+
 ## How decisions reach the model
 
 Each decision is carried out by its own script (`extract/apply_dNN.py`, `apply_review_batchN.py`), with a backup before every run. After each run:

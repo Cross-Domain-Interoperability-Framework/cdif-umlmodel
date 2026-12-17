@@ -25,7 +25,7 @@ Two specifications share one middle layer, the resolved model:
 
 | Step | From | To | Specified by | Checked by |
 | --- | --- | --- | --- | --- |
-| Resolve | workbook (CSV sheets) | resolved model | the workbook checks C01 to C20 and the decisions | `python3 -m generator` (Stage 1, composition check) |
+| Resolve | workbook (CSV sheets) | resolved model | the workbook checks C01 to C20 (**[D93]** C20 retired, C21 for the composites) and the decisions | `python3 -m generator` (Stage 1, composition check) |
 | Encode | resolved model | XMI (UCMIS + D81) | XMI interface specification, sections 2 to 8 | check_uml.py, Eclipse UML2 Diagnostician |
 | Decode | XMI | resolved model | the same sections, read in reverse | round-trip test: decoded model equals resolved model |
 | Generate | resolved model | JSON Schema, SHACL, Pydantic, entry points, documentation | **this specification** | conformance tests, section 11 |
