@@ -27,6 +27,18 @@ This repo holds the UML models that define CDIF (Cross-Domain Interoperability F
 - `docs/`: reference PDFs and review documents. `~$*.xlsx` files are Excel lock files; don't commit them.
 - The HTML model documentation is published from the `gh-pages` branch, not from `main`.
 
+## Issues, branches and pull requests (CDIF 2.0 alignment)
+
+Every change to the 2.0 alignment goes through an issue and a reviewed pull request:
+
+1. **Issue.** Record the problem as an issue in cdif-umlmodel before fixing it.
+2. **Fix where it belongs.** A fix to the model, the toolkit or the generators goes on a topic branch cut from `toolkit-align-2.0`, one issue per branch. A fix to the 2.0 schemas goes to metadataBuildingBlocks instead.
+3. **Pull request.** Open the PR into `toolkit-align-2.0` (or into metadataBuildingBlocks). The PR names its issue, and the issue gets a comment linking to the PR.
+4. **Review.** `toolkit-align-2.0` is the stable target that Deirdre's schema-generation tools work from. It changes only by merging a PR she has reviewed and approved: don't commit to it directly, and don't merge a PR yourself.
+5. **metadataBuildingBlocks fixes.** After review and approval by Joachim Wackerow and/or Deirdre, the fix propagates to the dependent building blocks and is then synced into the release repositories' `updates` branches. A 2.0 change reaches the toolkit through the "Following a new 2.0 change" steps, under its own issue and PR.
+
+Commit the regenerated output (workbook, XMI, `cdifm2t/generated/`, `cdif_artifactgen/out/artifacts/`) on the same topic branch, in a separate commit from the source change. `toolkit-align-2.0` is never merged into `main`.
+
 ## tools/ is a mirror. Don't edit the mirrored files
 
 `.github/workflows/sync-tools-from-validation.yml` runs daily, and also on demand through workflow_dispatch. It copies files from the public `Cross-Domain-Interoperability-Framework/validation` repo into `tools/`. That repo is the source of truth, and the list of mirrored files is `tools/sync_mirror_tools.sh` in the validation repo. Fix scripts, schemas, SHACL shapes and the frame upstream, then re-sync. Edits made here get overwritten.
