@@ -42,6 +42,7 @@ PREFIXES: dict[str, str] = {
     'dcterms': 'http://purl.org/dc/terms/',
     'dqv': 'http://www.w3.org/ns/dqv#',
     'geosparql': 'http://www.opengis.net/ont/geosparql#',
+    'odrl': 'http://www.w3.org/ns/odrl/2/',
     'prov': 'http://www.w3.org/ns/prov#',
     'schema': 'http://schema.org/',
     'sf': 'http://www.opengis.net/ont/sf#',
@@ -60,8 +61,8 @@ TextDirection = Literal['Auto', 'Inherit', 'Ltr', 'Rtl']
 Trim = Literal['Both', 'End', 'Neither', 'Start']
 """Closed value set: Both, End, Neither, Start."""
 
-anyURI = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$'))]
-"""An Internationalized Resource Identifier reference (absolute or relative, possibly with a fragment); lexically any finite sequence of XML characters (section 3.3.17). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#anyURI]"""
+AbsoluteUri = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$')), AfterValidator(rt.pattern('^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'))]
+"""Pattern type (D36): a xsd:anyURI matching the regular expression PatternInformation.absoluteUri."""
 
 gYear = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
 """A year in the Gregorian calendar, with an optional time zone offset (section 3.3.11). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#gYear]"""
@@ -155,7 +156,7 @@ class DatasetPart(rt.Node):
     identifier: _V1 = Field(alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     distribution: Annotated[list[_V3], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     about: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:about', description='The subject matter of an object. [schema.org: https://schema.org/about]')
     provider: Annotated[list[_V4], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:provider', description='The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]')
@@ -197,7 +198,7 @@ class AudioObject(rt.Node):
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V1 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
@@ -224,7 +225,7 @@ class CreativeWork(rt.Node):
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V1 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
@@ -301,7 +302,7 @@ class Dataset(rt.Node):
     subject_of: CatalogRecord = Field(alias='schema:subjectOf', description='A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     about: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:about', description='The subject matter of an object. [schema.org: https://schema.org/about]')
-    content_url: anyURI | None = Field(default=None, alias='schema:contentUrl', description='Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
+    content_url: AbsoluteUri | None = Field(default=None, alias='schema:contentUrl', description='Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
 
     @model_validator(mode='after')
@@ -333,7 +334,7 @@ class DigitalDocument(rt.Node):
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V1 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
@@ -360,7 +361,7 @@ class ImageObject(rt.Node):
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V1 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
@@ -387,7 +388,7 @@ class Map(rt.Node):
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V1 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
@@ -452,7 +453,7 @@ class SoftwareSourceCode(rt.Node):
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V1 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
@@ -479,7 +480,7 @@ class VideoObject(rt.Node):
     has_part: Annotated[list[_V5], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:hasPart', description='Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V1 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     license: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
     conditions_of_access: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
@@ -953,7 +954,7 @@ CLOSED: rt.Closed = {
             'schema:name': ((), False, True),
             'schema:identifier': (('cdif.Identifier',), True, True),
             'schema:license': (('cdif.LabeledLink',), True, True),
-            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink', 'odrl.Offer'), True, True),
             'schema:url': ((), False, True),
             'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
             'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
@@ -1010,7 +1011,7 @@ CLOSED: rt.Closed = {
             'schema:name': ((), False, True),
             'schema:identifier': (('cdif.Identifier',), True, True),
             'schema:license': (('cdif.LabeledLink',), True, True),
-            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink', 'odrl.Offer'), True, True),
             'schema:url': ((), False, True),
             'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
             'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
@@ -1278,6 +1279,12 @@ CLOSED: rt.Closed = {
             'dqv:value': (('schema.DefinedTerm', 'skos.Concept'), True, True),
         },
     ),
+    'odrl.Offer': (
+        True,
+        True,
+        True,
+        {},
+    ),
     'prov.Activity': (
         True,
         True,
@@ -1464,7 +1471,7 @@ CLOSED: rt.Closed = {
             'schema:name': ((), False, True),
             'schema:identifier': (('cdif.Identifier',), True, True),
             'schema:license': (('cdif.LabeledLink',), True, True),
-            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink', 'odrl.Offer'), True, True),
             'schema:url': ((), False, True),
             'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
             'schema:provider': (('schema.Person', 'schema.Organization'), True, False),

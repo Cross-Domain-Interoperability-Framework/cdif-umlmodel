@@ -109,6 +109,11 @@ Whether 2.0 has a rule was read from the 2.0 SHACL messages by hand.
      `n_part_types_check` (D90): a file inside a download bundle is never a dataset part (R-MF-15, a scope rule,
      as 2.0's CDIFCollectionMemberShape), and a dataset or part with parts is typed `schema:Collection` (R-MF-16 to
      R-MF-24, as CDIFCollectionTypeShape).
+   - 17 Dec (D94, the 2.0 releases of 16 Dec): `p_uri_links`, every URI value has a scheme (`patterns:AbsoluteUri`,
+     2.0's pattern at every `format: uri` site; `values.py` reads it as `uri~scheme`); a labelled link requires
+     `schema:url`; `schema:affiliation` is repeatable; `dqv:isMeasurementOf` is single; a dataset's
+     `schema:conditionsOfAccess` may be an ODRL Offer, an open class `odrl:Offer` for now (the comparison reads the
+     Offer's `odrl:permission`, `odrl:prohibition` and `odrl:obligation` on the dataset: NO-CHANGE-TOOL).
    All checks and the workflow A build pass; `compare.py` reports no ALIGN, 2.0-FIX or UNMAPPED line. What remains is
    KEEP, SAME, 2.0-GAP, TOOLKIT-ONLY and no-change lines (`report.md`).
 4. **Record** (done): decision D87 in `../decisions/` (amends D02, D32, D51, D61; D32 settled by H3), the

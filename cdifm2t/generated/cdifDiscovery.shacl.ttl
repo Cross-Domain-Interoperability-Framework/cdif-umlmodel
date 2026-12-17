@@ -4,6 +4,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix dqv: <http://www.w3.org/ns/dqv#> .
 @prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -36,14 +37,14 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:property [ sh:path schema:unitCode ; sh:name "schema:unitCode" ; sh:description "The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#schema_DefinedTerm> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:minValue ; sh:name "schema:minValue" ; sh:description "The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ] ;
     sh:property [ sh:path schema:maxValue ; sh:name "schema:maxValue" ; sh:description "The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ] ;
-    sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink-stub> ] [ sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ) ] .
+    sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#cdif_LabeledLink-stub> ] [ sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ; sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#dqv_QualityMeasurement> a sh:NodeShape ;
     sh:name "QualityMeasurement" ;
     sh:description "Represents the evaluation of a given dataset (or dataset distribution) against a specific quality metric. [DQV 2016: http://www.w3.org/ns/dqv#QualityMeasurement]" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue dqv:QualityMeasurement ] ;
-    sh:property [ sh:path dqv:isMeasurementOf ; sh:name "dqv:isMeasurementOf" ; sh:description "Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]" ; sh:minCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path dqv:isMeasurementOf ; sh:name "dqv:isMeasurementOf" ; sh:description "Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path dqv:value ; sh:name "dqv:value" ; sh:description "Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/discovery/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] .
 
 <https://w3id.org/cdif/discovery/2.0/shapes#dqv_QualityMeasurement-target> a sh:NodeShape ;
@@ -278,7 +279,7 @@ End of a temporal entity. [OWL-Time 2016 (published version): http://www.w3.org/
     sh:property [ sh:path rdf:type ; sh:hasValue time:TimePosition ] ;
     sh:property [ sh:path time:hasTRS ; sh:name "time:hasTRS" ; sh:description """identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime
 
-The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ) ] ;
+The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ; sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ] ) ] ;
     sh:property [ sh:path time:numericPosition ; sh:name "time:numericPosition" ; sh:description """Number that locates a temporal position in the reference frame defined by the hasTRS property.
 
 The (numeric) value indicating position within a temporal coordinate system [OWL-Time 2016 (published version): http://www.w3.org/2006/time#numericPosition]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ] .

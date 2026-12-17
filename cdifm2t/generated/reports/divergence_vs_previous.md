@@ -1,6 +1,6 @@
 # Divergence from the previous run (REP-06)
 
-Previous output: `generated/` as committed before this run (model release CDIF 2.0, D93 and JS-14, 16 Dec 2026); this run follows D95 (issue cdif-umlmodel#8, 17 Dec 2026): cdif:DescriptorValueEntry is typed (@type required, @id optional), cdif:isDefinedBy is an @id reference to a cdi:InstanceVariable or cdi:RepresentedVariable, and ruleDS15 checks the referenced node's type in SHACL
+Previous output: `generated/` of `toolkit-align-2.0` (model release CDIF 2.0, D94, 17 Dec 2026); this run follows D95 (issue cdif-umlmodel#8, 17 Dec 2026): cdif:DescriptorValueEntry is typed, cdif:isDefinedBy is a reference, rule R-DS-15
 
 ## JS-01 to JS-09: JSON Schema profile schemas
 

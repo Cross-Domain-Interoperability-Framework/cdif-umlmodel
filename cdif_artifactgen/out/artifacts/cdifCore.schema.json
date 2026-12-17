@@ -620,7 +620,12 @@
           "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
           "type": "string",
           "minLength": 1,
-          "pattern": "^\\S*$"
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
         },
         "schema:propertyID": {
           "description": "Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]",
@@ -945,7 +950,12 @@
           "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
           "type": "string",
           "minLength": 1,
-          "pattern": "^\\S*$"
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
         },
         "schema:name": {
           "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]",
@@ -991,13 +1001,19 @@
             {
               "type": "string",
               "minLength": 1,
-              "pattern": "^\\S*$"
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+              "allOf": [
+                {
+                  "pattern": "^\\S*$"
+                }
+              ]
             }
           ]
         }
       },
       "required": [
-        "@type"
+        "@type",
+        "schema:url"
       ]
     },
     "cdif.LinkEntryPoint": {
@@ -1048,7 +1064,12 @@
           "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
           "type": "string",
           "minLength": 1,
-          "pattern": "^\\S*$"
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
         }
       },
       "required": [
@@ -1413,7 +1434,12 @@
           "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
           "type": "string",
           "minLength": 1,
-          "pattern": "^\\S*$"
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
         }
       },
       "required": [
@@ -1664,7 +1690,12 @@
           "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
           "type": "string",
           "minLength": 1,
-          "pattern": "^\\S*$"
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
         },
         "schema:identifier": {
           "description": "Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]",
@@ -1717,7 +1748,12 @@
           "description": "Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]",
           "type": "string",
           "minLength": 1,
-          "pattern": "^\\S*$"
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
         },
         "schema:name": {
           "description": "Source definition: The name of the item. [schema.org: https://schema.org/name]\n\nProfile note (cdifCore): String to identify this download option in user interface",
@@ -1904,6 +1940,9 @@
                 ]
               },
               {
+                "$ref": "#/$defs/odrl.Offer"
+              },
+              {
                 "type": "string",
                 "minLength": 1
               }
@@ -1938,7 +1977,12 @@
           "description": "Source definition: URL of the item. [schema.org: https://schema.org/url]",
           "type": "string",
           "minLength": 1,
-          "pattern": "^\\S*$"
+          "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$",
+          "allOf": [
+            {
+              "pattern": "^\\S*$"
+            }
+          ]
         },
         "schema:distribution": {
           "description": "Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]",
@@ -4808,7 +4852,11 @@
         },
         "schema:affiliation": {
           "description": "Source definition: An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]",
-          "$ref": "#/$defs/schema.Organization"
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/schema.Organization"
+          },
+          "uniqueItems": true
         },
         "schema:contactPoint": {
           "description": "Source definition: A contact point for a person or organization. [schema.org: https://schema.org/contactPoint]",
@@ -5461,6 +5509,41 @@
                 {
                   "contains": {
                     "const": "dcat:Role"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        }
+      },
+      "required": [
+        "@type"
+      ]
+    },
+    "odrl.Offer": {
+      "$comment": "stub odrl:Offer (Classes row 156; A3)",
+      "type": "object",
+      "description": "odrl:Offer: not selected by cdifCore. Only its Type values and identity are checked here; its properties are open (A3).",
+      "properties": {
+        "@type": {
+          "anyOf": [
+            {
+              "const": "odrl:Offer"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "odrl:Offer"
                   }
                 }
               ]

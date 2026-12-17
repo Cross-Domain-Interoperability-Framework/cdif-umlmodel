@@ -4,10 +4,10 @@ Copied by `align-2.0/fetch_inputs.py` from the release repositories.
 
 | Profile | Repository | Branch | Commit |
 |---|---|---|---|
-| cdifCore | profile-core | updates | 5c678a4 2026-12-14 Sync FrameAndValidate.py: restore a one-creator array on a concept scheme |
-| cdifDiscovery | profile-discovery | updates | 44fc3c2 2026-12-14 Sync FrameAndValidate.py: restore a one-creator array on a concept scheme |
-| cdifDataDescription | profile-datadescription | updates | b3e329b 2026-12-15 Add CLAUDE.md; fix stale conformance version in AGENTS.md |
-| cdifDataStructure | profile-datastructure | updates | 82e858f 2026-12-14 Sync FrameAndValidate.py: restore a one-creator array on a concept scheme |
-| cdifCodelist | profile-codelist | updates | b4b46e5 2026-12-14 Sync FrameAndValidate.py: restore a one-creator array on a concept scheme |
-| cdifConceptScheme | profile-conceptscheme | updates | e84ba14 2026-12-14 Sync FrameAndValidate.py: restore a one-creator array on a concept scheme |
-| cdifManifest | profile-manifest | updates | e72f93e 2026-12-14 Sync FrameAndValidate.py: restore a one-creator array on a concept scheme |
+| cdifCore | profile-core | updates | a2c6f05 2026-12-16 Sync with metadataBuildingBlocks f91fd3c79f: cdifCore pins cdifa1: |
+| cdifDiscovery | profile-discovery | updates | e402d41 2026-12-16 FrameAndValidate.py: frame ODRL Offers in conditionsOfAccess and hasPolicy |
+| cdifDataDescription | profile-datadescription | updates | b75cbdc 2026-12-16 FrameAndValidate.py: frame ODRL Offers in conditionsOfAccess and hasPolicy |
+| cdifDataStructure | profile-datastructure | updates | bf1c26c 2026-12-16 FrameAndValidate.py: frame ODRL Offers in conditionsOfAccess and hasPolicy |
+| cdifCodelist | profile-codelist | updates | b6e09a7 2026-12-16 FrameAndValidate.py: frame ODRL Offers in conditionsOfAccess and hasPolicy |
+| cdifConceptScheme | profile-conceptscheme | updates | 4068232 2026-12-16 FrameAndValidate.py: frame ODRL Offers in conditionsOfAccess and hasPolicy |
+| cdifManifest | profile-manifest | updates | fca2128 2026-12-16 FrameAndValidate.py: frame ODRL Offers in conditionsOfAccess and hasPolicy |

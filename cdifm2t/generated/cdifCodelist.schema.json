@@ -306,6 +306,9 @@
                 "geosparql": {
                   "const": "http://www.opengis.net/ont/geosparql#"
                 },
+                "odrl": {
+                  "const": "http://www.w3.org/ns/odrl/2/"
+                },
                 "prov": {
                   "const": "http://www.w3.org/ns/prov#"
                 },
@@ -358,6 +361,9 @@
                   },
                   "geosparql": {
                     "const": "http://www.opengis.net/ont/geosparql#"
+                  },
+                  "odrl": {
+                    "const": "http://www.w3.org/ns/odrl/2/"
                   },
                   "prov": {
                     "const": "http://www.w3.org/ns/prov#"
@@ -1433,10 +1439,17 @@
           "description": "A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]"
         },
         "schema:url": {
-          "description": "URL of the item. [schema.org: https://schema.org/url]",
-          "minLength": 1,
-          "pattern": "^\\S*$",
-          "type": "string"
+          "allOf": [
+            {
+              "minLength": 1,
+              "pattern": "^\\S*$",
+              "type": "string"
+            },
+            {
+              "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
+            }
+          ],
+          "description": "URL of the item. [schema.org: https://schema.org/url]"
         },
         "skos:altLabel": {
           "anyOf": [

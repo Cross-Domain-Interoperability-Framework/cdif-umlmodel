@@ -39,6 +39,7 @@ PREFIXES: dict[str, str] = {
     'dcterms': 'http://purl.org/dc/terms/',
     'dqv': 'http://www.w3.org/ns/dqv#',
     'geosparql': 'http://www.opengis.net/ont/geosparql#',
+    'odrl': 'http://www.w3.org/ns/odrl/2/',
     'prov': 'http://www.w3.org/ns/prov#',
     'schema': 'http://schema.org/',
     'sf': 'http://www.opengis.net/ont/sf#',
@@ -48,8 +49,8 @@ PREFIXES: dict[str, str] = {
     'xsd': 'http://www.w3.org/2001/XMLSchema#',
 }
 
-anyURI = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$'))]
-"""An Internationalized Resource Identifier reference (absolute or relative, possibly with a fragment); lexically any finite sequence of XML characters (section 3.3.17). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#anyURI]"""
+AbsoluteUri = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$')), AfterValidator(rt.pattern('^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'))]
+"""Pattern type (D36): a xsd:anyURI matching the regular expression PatternInformation.absoluteUri."""
 
 class LanguageTaggedValue(rt.LangString):
     """An RDF literal with a language tag, serialized as a JSON-LD value object."""
@@ -475,7 +476,7 @@ class Identifier(rt.Node):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     property_id: _V14 | None = Field(default=None, alias='schema:propertyID', description='A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
     value: rt.Str | None = Field(default=None, alias='schema:value', description="The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rec_ds_identifier_property_id(self, info: ValidationInfo) -> Self:
@@ -1272,6 +1273,12 @@ CLOSED: rt.Closed = {
             'dqv:isMeasurementOf': (('schema.DefinedTerm', 'skos.Concept'), True, True),
             'dqv:value': (('schema.DefinedTerm', 'skos.Concept'), True, True),
         },
+    ),
+    'odrl.Offer': (
+        True,
+        True,
+        True,
+        {},
     ),
     'prov.Activity': (
         True,

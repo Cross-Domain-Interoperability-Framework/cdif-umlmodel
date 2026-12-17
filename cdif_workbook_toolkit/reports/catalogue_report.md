@@ -2,11 +2,10 @@
 
 Widest type and Max are derived from the class rows by extract/catalogue_widest.py.
 
-## Changed entries (1)
+## Changed entries (0)
 
 | Property | Before | After |
 |---|---|---|
-| cdif:isDefinedBy | cdi:RepresentedVariable 0..1 | unions:RepresentedOrInstanceVariable 0..1 |
 
 ## Unions created (0)
 

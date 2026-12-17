@@ -5,7 +5,8 @@ Both sides are reduced to the same atoms. The toolkit side is the composed Value
 the Embedding per alternative. The 2.0 side is the property's alternatives (schema_index.summarize), with $defs resolved.
   @id         a reference: common:Resource, a class with Embedding reference or either, a bare {"@id"} branch
   obj         an embedded object; its @type values are compared separately
-  string      a free string;  uri  (xsd:anyURI, format uri);  uri~http  (patterns:HttpUrl);  date  (xsd date types, a date pattern)
+  string      a free string;  uri  (xsd:anyURI, format uri);  uri~http  (patterns:HttpUrl);  uri~scheme  (patterns:AbsoluteUri, the 2.0
+              format uri with the scheme pattern, D94);  date  (xsd date types, a date pattern)
   string~X    a string with a pattern: email, hex, lang, interval, mediatype
   enum        an enumeration (the toolkit enumeration, a 2.0 enum)
   number, integer, boolean, langstring (common:LanguageTaggedValue; on the 2.0 side an object with no @type)
@@ -24,14 +25,19 @@ import schema_index
 from generator.divergence.common import Diff
 
 TK_ATOM = {'String': 'string', 'xsd:language': 'string~lang', 'common:LanguageTaggedValue': 'langstring',
-           'xsd:anyURI': 'uri', 'patterns:HttpUrl': 'uri~http', 'xsd:date': 'date', 'xsd:dateTime': 'date',
+           'xsd:anyURI': 'uri', 'patterns:HttpUrl': 'uri~http', 'patterns:AbsoluteUri': 'uri~scheme', 'xsd:date': 'date', 'xsd:dateTime': 'date',
            'xsd:gYear': 'date', 'xsd:gYearMonth': 'date', 'patterns:Email': 'string~email', 'patterns:HexBinary': 'string~hex',
            'patterns:Iso8601Interval': 'string~interval', 'patterns:MediaType': 'string~mediatype',
            'Integer': 'integer', 'xsd:decimal': 'number', 'Boolean': 'boolean', 'common:Resource': '@id'}
 STRINGY = {'string', 'uri', 'date', 'enum', 'langstring'}
 
 
+SCHEME = r'^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$'     # D94: 2.0's pattern at every format: uri site
+
+
 def pattern_atom(rx):
+    if rx == SCHEME:
+        return 'uri~scheme'
     if re.match(r'^\^(\[0-9\]\{4\}|-\?\\d\{4)', rx):
         return 'date'
     if '@' in rx:

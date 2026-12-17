@@ -145,9 +145,9 @@ Source definition: A property-value pair, e.g. representing a feature of a produ
                 sh:or ( [
                         sh:datatype xsd:anyURI
                     ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
+                        sh:datatype xsd:string
                     ] ) ;
+                sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
                 sh:minLength 1
             ] )
     ] .
@@ -167,6 +167,7 @@ shp:dqv_QualityMeasurement
         sh:name "dqv:isMeasurementOf" ;
         sh:description "Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]" ;
         sh:minCount 1 ;
+        sh:maxCount 1 ;
         sh:or ( [
                 sh:node shp:schema_DefinedTerm
             ] [
@@ -831,9 +832,9 @@ Source definition: The temporal reference system used by a temporal position or 
                 sh:or ( [
                         sh:datatype xsd:anyURI
                     ] [
-                        sh:datatype xsd:string ;
-                        sh:pattern "^\\S*$"
+                        sh:datatype xsd:string
                     ] ) ;
+                sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$" ;
                 sh:minLength 1
             ] )
     ] ,
