@@ -182,6 +182,7 @@ class ProfileSchema:
             props['@id'] = False
         if c.type_values:
             required.append('@type')
+            props['@type'] = {'type': 'array', 'items': {'type': 'string'}}      # JS-15 (D97): always an array
             all_of += self.type_check(c)
         props['@context'] = {}
 

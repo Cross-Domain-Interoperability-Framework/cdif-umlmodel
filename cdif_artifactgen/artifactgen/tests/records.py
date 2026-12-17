@@ -15,7 +15,7 @@ CONF = {'cdifCore': 'https://w3id.org/cdif/core/2.0', 'cdifDiscovery': 'https://
 
 
 def record_node(about: str, profiles: list[str]) -> dict:
-    return {'@id': about + '#record', '@type': 'schema:Dataset',
+    return {'@id': about + '#record', '@type': ['schema:Dataset'],
             'schema:additionalType': [{'@id': 'dcat:CatalogRecord'}],
             'schema:about': {'@id': about},
             'dcterms:conformsTo': [{'@id': CONF[p]} for p in profiles],
@@ -160,7 +160,7 @@ def _set(path, value):
 
 
 DELETE = object()
-
+
 def _tabular(r, delimited: bool, fixed: bool):
     """The distribution as a cdi:TabularTextDataSet (co-type, D87): R-DD-13 asks for a physical mapping, R-DD-14 for
     exactly one of isDelimited and isFixedWidth to be true."""
@@ -201,7 +201,7 @@ MUTATIONS = [
      dict(json='accept', shacl='warn', pydantic='warn'), 'D56 warning'),
     ('cdifCore', 'recommended contactPoint missing on a person', lambda r: (r['schema:creator']['@list'][0].pop('schema:contactPoint'), r)[-1],
      dict(json='accept', shacl='warn', pydantic='warn'), 'D56 warning on a targeted class without guard: severity kept (F8)'),
-    ('cdifCore', 'recommended propertyID missing on an identifier', _set(['schema:identifier'], {'@type': 'schema:PropertyValue', 'schema:value': '10.1234/sst-2025'}),
+    ('cdifCore', 'recommended propertyID missing on an identifier', _set(['schema:identifier'], {'@type': ['schema:PropertyValue'], 'schema:value': '10.1234/sst-2025'}),
      dict(json='accept', shacl='warn', pydantic='warn'), 'D56 warning on a context class (A5)'),
     ('cdifCore', 'enumeration value outside the list',
      lambda r: (r.__setitem__('schema:potentialAction', None), r.pop('schema:potentialAction'),

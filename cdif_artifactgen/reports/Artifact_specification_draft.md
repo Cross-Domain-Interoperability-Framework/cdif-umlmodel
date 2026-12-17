@@ -65,7 +65,7 @@ A CDIF record is compacted JSON-LD. Every artifact validates this form; JSON Sch
 | Construct | In the record | In RDF |
 | --- | --- | --- |
 | Property key | the property's CURIE: prefix + `:` + key (`schema:name`, `schema:query-input`); keys starting with `@` are written bare (`@value`, `@language`) | the property IRI |
-| Node type | `@type`: a string or an array; must contain the class's Type values; further types are allowed (D72 GQ-14) | `rdf:type` |
+| Node type | `@type`: an array of strings, also with one type (D97, IS 4.2); must contain the class's Type values; further types are allowed (D72 GQ-14) | `rdf:type` |
 | Node identifier | `@id`: an IRI, never a `_:` label, where identity is required or optional | the node IRI; a blank node where identity is forbidden or `@id` is absent |
 | Reference | `{"@id": IRI}` | an IRI object, not necessarily described in the graph (D21) |
 | IRI values **[R1-3]** | an IRI in full, or compacted with a prefix of the model's vocabularies (`dcat:CatalogRecord`; `cdif:core/1.1` for `https://w3id.org/cdif/core/1.1`) | the expanded IRI |

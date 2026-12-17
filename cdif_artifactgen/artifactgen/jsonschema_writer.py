@@ -73,11 +73,8 @@ def type_contains(types: list[str]) -> dict:
 
 
 def type_schema(types: tuple) -> dict:
-    """Section 4: @type is a string or an array and contains the Type values; further types are allowed (D72 GQ-14)."""
-    arr = {'type': 'array', 'items': {'type': 'string'}, 'allOf': [{'contains': {'const': t}} for t in types]}
-    if len(types) == 1:
-        return {'anyOf': [{'const': types[0]}, arr]}
-    return arr
+    """Section 4.2: @type is an array (D97) and contains the Type values; further types are allowed (D72 GQ-14)."""
+    return {'type': 'array', 'items': {'type': 'string'}, 'allOf': [{'contains': {'const': t}} for t in types]}
 
 
 class NotExpressible(Exception):

@@ -16,7 +16,7 @@ Every requirement has an ID (for example `JS-07`). Each ID is cited in the code 
 [`spec/traceability.csv`](spec/traceability.csv) is generated and shows the state of each requirement. Changes start in the
 specification, not in the code (section *After a specification change* below).
 
-- Specification version: **0.18** (16 Dec 2026)
+- Specification version: **0.19** (17 Dec 2026)
 - Tool version: **0.1.0**
 - Model release covered: **CDIF 2.0** (toolkit branch `toolkit-align-2.0`, D87)
 

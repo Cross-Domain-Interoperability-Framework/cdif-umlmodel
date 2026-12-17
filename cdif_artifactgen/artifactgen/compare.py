@@ -300,7 +300,7 @@ def write_reports(rm, outdir, model_diffs, rows, not_reproduced, cov, unassigned
           '- value forms: unions as `anyOf` / `sh:or` of the flattened alternatives (never `oneOf`), the xsd lexical patterns '
           '(D46 R2, D83 (1)) in place of `format`, `minLength: 1` on every string (D83 (3)), `uniqueItems` (D83 (4)), '
           'references as `{"@id"}` objects and `sh:nodeKind sh:IRI` (D21), enumerations as `sh:in` of string literals;',
-          '- `@type` as a string or an array that contains the Type values (D72 GQ-14), where 1.1 has closed enums of types;',
+          '- `@type` as an array that contains the Type values (D72 GQ-14, D97), where 1.1 has closed enums of types;',
           '- rules: the generated forms of section 7 against the hand-written 1.1 constraints;',
           '- documentation texts (D26, D79).',
           '', 'A per-facet reference list would be needed to make these checkable (see the prototype report, finding F7).', '']
