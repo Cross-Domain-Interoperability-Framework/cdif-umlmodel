@@ -372,10 +372,15 @@ Structure of a wide dataset (organized collection of wide data). It is described
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry> a sh:NodeShape ;
     sh:name "DescriptorValueEntry" ;
-    sh:description "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom." ;
-    sh:nodeKind sh:BlankNode ;
+    sh:description "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and a reference to the variable it stands for (cdif:isDefinedBy), a cdi:InstanceVariable or cdi:RepresentedVariable defined in the dataset's schema:variableMeasured, never inline. A typed node (@type cdif:DescriptorValueEntry, @id optional), written in the ordered list cdif:takesValuesFrom (D95, issue cdif-umlmodel#8)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cdif:DescriptorValueEntry ] ;
     sh:property [ sh:path cdif:value ; sh:name "cdif:value" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
-    sh:property [ sh:path cdif:isDefinedBy ; sh:name "cdif:isDefinedBy" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdi_RepresentedVariable> ] [ sh:nodeKind sh:IRI ] ) ] .
+    sh:property [ sh:path cdif:isDefinedBy ; sh:name "cdif:isDefinedBy" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+
+<https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry-target> a sh:NodeShape ;
+    sh:targetClass cdif:DescriptorValueEntry ;
+    sh:node <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry> .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#cdif_ForeignKey> a sh:NodeShape ;
     sh:name "ForeignKey" ;
@@ -586,6 +591,12 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:severity sh:Violation ;
     sh:message "R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), not with the abstract cdi:DataStructure." ;
     sh:not [ sh:property [ sh:path rdf:type ; sh:hasValue cdi:DataStructure ] ] .
+
+<https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS15> a sh:NodeShape ;
+    sh:targetClass cdif:DescriptorValueEntry ;
+    sh:severity sh:Violation ;
+    sh:message "R-DS-15: A descriptor value entry references a variable: the node cdif:isDefinedBy names is typed cdi:InstanceVariable or cdi:RepresentedVariable." ;
+    sh:or ( [ sh:property [ sh:path cdif:isDefinedBy ; sh:qualifiedValueShape [ sh:class cdi:InstanceVariable ] ; sh:qualifiedMinCount 1 ] ] [ sh:property [ sh:path cdif:isDefinedBy ; sh:qualifiedValueShape [ sh:class cdi:RepresentedVariable ] ; sh:qualifiedMinCount 1 ] ] ) .
 
 <https://w3id.org/cdif/data_structure/2.0/shapes#ruleDSConformance> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;

@@ -82,7 +82,7 @@ def test_1_every_rule_in_every_target(rm, out):
         for r in rm.rules_for(p):
             for t in ('JSON Schema', 'SHACL', 'Pydantic'):
                 assert (p, r.id, t) in got, (p, r.id, t)
-    assert len({r.id for r in rm.rules}) == 140                         # interface specification 7.4: 90 rules in 1.1, 140 in 2.0 (D87 group N, D89, D90)
+    assert len({r.id for r in rm.rules}) == 141                         # interface specification 7.4: 90 rules in 1.1, 141 in 2.0 (D87 group N, D89, D90, D95 R-DS-15)
 
 
 # ---------------------------------------------------------------- 2 well-formed

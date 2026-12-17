@@ -6,7 +6,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 
 ## Result
 
-- Differences found: 722; listed in `out/divergence.csv`: 722; **unlisted: 0**.
+- Differences found: 723; listed in `out/divergence.csv`: 723; **unlisted: 0**.
 - Lines of `out/divergence.csv` (areas schema and shacl) that the artifacts do not reproduce: 0.
 - Artifacts against the workbook (multiplicity facts; profiles alone, composites composed): 0 differences.
 
@@ -14,7 +14,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 
 | Area | Kind | Meaning | Lines | Listed | Unlisted |
 |---|---|---|---|---|---|
-| schema | schema.class | class of the composed profile without a node in the 1.1 JSON Schema | 87 | 87 | 0 |
+| schema | schema.class | class of the composed profile without a node in the 1.1 JSON Schema | 88 | 88 | 0 |
 | schema | schema.extra | property in the 1.1 JSON Schema not in the composed profile | 26 | 26 | 0 |
 | schema | schema.key | JSON key changes (1.1 key -> generated key) | 187 | 187 | 0 |
 | schema | schema.missing | property of the composed profile not in the 1.1 JSON Schema | 271 | 271 | 0 |
@@ -52,7 +52,7 @@ A per-facet reference list would be needed to make these checkable (see the prot
 
 ## All differences, by kind
 
-### schema / schema.class (87)
+### schema / schema.class (88)
 
 class of the composed profile without a node in the 1.1 JSON Schema.
 
@@ -105,6 +105,7 @@ class of the composed profile without a node in the 1.1 JSON Schema.
 | cdifDataDescription schema:TransferAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifDataDescription schema:UpdateAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifDataStructure cdi:DimensionGroup | no node | selected | yes | D06, D38 |  |
+| cdifDataStructure cdif:DescriptorValueEntry | no node | selected | yes | D47, D81, D95 |  |
 | cdifDataStructure schema:AssessAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifDataStructure schema:ConsumeAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |
 | cdifDataStructure schema:ControlAction | no node | selected | yes | D17, D64 | subclass of schema:Action, whose node the 1.1 schema has (GQ-29) |

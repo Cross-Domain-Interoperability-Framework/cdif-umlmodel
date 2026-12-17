@@ -3360,25 +3360,43 @@
     "cdif.DescriptorValueEntry": {
       "$comment": "class cdif:DescriptorValueEntry (Classes row 110)",
       "type": "object",
-      "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom.",
+      "description": "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and a reference to the variable it stands for (cdif:isDefinedBy), a cdi:InstanceVariable or cdi:RepresentedVariable defined in the dataset's schema:variableMeasured, never inline. A typed node (@type cdif:DescriptorValueEntry, @id optional), written in the ordered list cdif:takesValuesFrom (D95, issue cdif-umlmodel#8).\n\nRules (D84 (3)):\n- R-DS-15: A descriptor value entry references a variable: the node cdif:isDefinedBy names is typed cdi:InstanceVariable or cdi:RepresentedVariable. [violation, not checked by JSON Schema: PATH has type X (graph only)]",
       "properties": {
-        "@id": false,
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdif:DescriptorValueEntry"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdif:DescriptorValueEntry"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
         "cdif:value": {
           "type": "string",
           "minLength": 1
         },
         "cdif:isDefinedBy": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/cdi.RepresentedVariable"
-            },
-            {
-              "$ref": "#/$defs/idRef"
-            }
-          ]
+          "$ref": "#/$defs/idRef"
         }
       },
       "required": [
+        "@type",
         "cdif:value",
         "cdif:isDefinedBy"
       ]

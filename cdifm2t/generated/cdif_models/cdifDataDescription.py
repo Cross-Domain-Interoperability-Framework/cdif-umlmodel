@@ -1249,12 +1249,12 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.DescriptorValueEntry': (
-        False,
-        False,
-        False,
+        True,
+        True,
+        True,
         {
             'cdif:value': ((), False, True),
-            'cdif:isDefinedBy': (('cdi.RepresentedVariable',), True, False),
+            'cdif:isDefinedBy': (('cdi.RepresentedVariable', 'cdi.InstanceVariable'), True, False),
         },
     ),
     'cdif.EnumerationDomain': (
