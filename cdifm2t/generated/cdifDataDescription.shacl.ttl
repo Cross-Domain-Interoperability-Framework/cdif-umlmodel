@@ -175,10 +175,16 @@ A formal description of the set of valid values - for described value domains. [
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistic> a sh:NodeShape ;
     sh:name "Statistic" ;
     sh:description "The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]" ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cdi:Statistic ] ;
     sh:property [ sh:path cdif:computationBase ; sh:name "cdif:computationBase" ; sh:description "Defines the cases included in determining the statistic. The options are total = all cases, valid and missing (invalid); validOnly = Only valid values, missing (invalid) are not included in the calculation; missingOnly = Only missing (invalid) cases included in the calculation. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-computationBase]" ; sh:maxCount 1 ; sh:in ( "MissingOnly" "Total" "ValidOnly" ) ] ;
     sh:property [ sh:path cdif:content ; sh:name "cdif:content" ; sh:description "The value of the statistic expressed as a real number. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-content]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ] ;
     sh:property [ sh:path cdif:isWeighted ; sh:name "cdif:isWeighted" ; sh:description "Set to True if the statistic is weighted. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-isWeighted]" ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
     sh:property [ sh:path cdif:typeOfNumericValue ; sh:name "cdif:typeOfNumericValue" ; sh:description "Indicate the type of numeric value as decimal, float, double. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-typeOfNumericValue]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+
+<https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistic-target> a sh:NodeShape ;
+    sh:targetClass cdi:Statistic ;
+    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistic> .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistics> a sh:NodeShape ;
     sh:name "Statistics" ;

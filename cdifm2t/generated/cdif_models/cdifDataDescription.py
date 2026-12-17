@@ -258,12 +258,14 @@ class SentinelValueDomain(ValueDomain):
         rt.check(self, info, RULES['ruleDD07@SentinelValueDomain'])
         return self
 
-class Statistic(rt.Data):
-    """cdi:Statistic
+class Statistic(rt.Node):
+    """cdi:Statistic (Type values: cdi:Statistic)
 
     The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]
     """
 
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdi:Statistic', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     computation_base: ComputationBaseList | None = Field(default=None, alias='cdif:computationBase', description='Defines the cases included in determining the statistic. The options are total = all cases, valid and missing (invalid); validOnly = Only valid values, missing (invalid) are not included in the calculation; missingOnly = Only missing (invalid) cases included in the calculation. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-computationBase]')
     content: decimal | None = Field(default=None, alias='cdif:content', description='The value of the statistic expressed as a real number. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-content]')
     is_weighted: rt.Bool = Field(default=False, alias='cdif:isWeighted', description='Set to True if the statistic is weighted. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-isWeighted]')
@@ -843,7 +845,7 @@ CLOSED: rt.Closed = {
         True,
         {
             'cdif:typeOfStatistic': (('schema.DefinedTerm', 'skos.Concept'), True, True),
-            'cdif:statistic': (('cdi.Statistic',), False, False),
+            'cdif:statistic': (('cdi.Statistic',), True, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
             'cdif:for': (('schema.DefinedTerm', 'skos.Concept'), True, True),
@@ -1028,9 +1030,9 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdi.Statistic': (
-        False,
-        False,
-        False,
+        True,
+        True,
+        True,
         {
             'cdif:computationBase': ((), False, True),
             'cdif:content': ((), False, True),
@@ -1044,7 +1046,7 @@ CLOSED: rt.Closed = {
         True,
         {
             'cdif:typeOfStatistic': (('schema.DefinedTerm', 'skos.Concept'), True, True),
-            'cdif:statistic': (('cdi.Statistic',), False, False),
+            'cdif:statistic': (('cdi.Statistic',), True, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
         },

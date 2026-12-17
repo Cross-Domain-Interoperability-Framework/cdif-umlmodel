@@ -607,8 +607,13 @@ shp:cdi_Statistic
     a sh:NodeShape ;
     rdfs:label "cdi:Statistic" ;
     sh:description "Source definition: The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]" ;
-    sh:nodeKind sh:BlankNode ;
+    sh:targetClass cdi:Statistic ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [
+        sh:path rdf:type ;
+        sh:hasValue cdi:Statistic
+    ] ,
+        [
         sh:path cdif:computationBase ;
         sh:name "cdif:computationBase" ;
         sh:description "Source definition: Defines the cases included in determining the statistic. The options are total = all cases, valid and missing (invalid); validOnly = Only valid values, missing (invalid) are not included in the calculation; missingOnly = Only missing (invalid) cases included in the calculation. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-computationBase]" ;

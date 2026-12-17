@@ -630,7 +630,7 @@ CLOSED: rt.Closed = {
         True,
         {
             'cdif:typeOfStatistic': (('schema.DefinedTerm', 'skos.Concept'), True, True),
-            'cdif:statistic': (('cdi.Statistic',), False, False),
+            'cdif:statistic': (('cdi.Statistic',), True, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
             'cdif:for': (('schema.DefinedTerm', 'skos.Concept'), True, True),
@@ -815,9 +815,9 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdi.Statistic': (
-        False,
-        False,
-        False,
+        True,
+        True,
+        True,
         {
             'cdif:computationBase': ((), False, True),
             'cdif:content': ((), False, True),
@@ -831,7 +831,7 @@ CLOSED: rt.Closed = {
         True,
         {
             'cdif:typeOfStatistic': (('schema.DefinedTerm', 'skos.Concept'), True, True),
-            'cdif:statistic': (('cdi.Statistic',), False, False),
+            'cdif:statistic': (('cdi.Statistic',), True, False),
             'cdif:hasWeight': (('cdi.InstanceVariable',), True, False),
             'cdif:appliesTo': (('cdi.InstanceVariable',), True, False),
         },

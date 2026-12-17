@@ -101,6 +101,7 @@ On the local branch `toolkit-align-2.0` (CDIF 2.0 alignment), D85 to D94 follow;
 - **D92 (16 Dec):** a Composites sheet lists 2.0's composite profiles (CoreDiscovery, DiscoveryDataDescription, DiscoveryDataDescriptionStructure, cdifComplete), each with an entry point.
 - **D93 (16 Dec):** Depends on is replaced by the composites: each profile stands alone, and the XMI carries the composites as packages in `CDIFComposites` (issue cdif-umlmodel#4).
 - **D94 (17 Dec):** the 2.0 changes of 16 Dec: URI values have a scheme (`patterns:AbsoluteUri`), a labelled link requires `schema:url`, `schema:affiliation` is repeatable, `dqv:isMeasurementOf` is single, and a dataset's `schema:conditionsOfAccess` may be an ODRL Offer (an open class `odrl:Offer` for now).
+- **D96 (17 Dec):** a statistic is a typed node: `cdi:Statistic` is a class with `@type` required and `@id` optional, no longer an untyped data type (issue cdif-umlmodel#6, metadataBuildingBlocks#221; amends D60).
 
 ## How decisions reach the model
 

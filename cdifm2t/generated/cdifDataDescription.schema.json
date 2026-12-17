@@ -1405,8 +1405,41 @@
       "type": "object"
     },
     "cdi.Statistic": {
+      "allOf": [
+        {
+          "properties": {
+            "@type": {
+              "else": {
+                "enum": [
+                  "cdi:Statistic",
+                  "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic"
+                ]
+              },
+              "if": {
+                "type": "array"
+              },
+              "then": {
+                "contains": {
+                  "enum": [
+                    "cdi:Statistic",
+                    "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic"
+                  ]
+                }
+              }
+            }
+          },
+          "required": [
+            "@type"
+          ]
+        }
+      ],
       "description": "The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]",
       "properties": {
+        "@context": {},
+        "@id": {
+          "pattern": "^(?!_:)",
+          "type": "string"
+        },
         "cdif:computationBase": {
           "allOf": [
             {
@@ -1430,6 +1463,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "@type"
+      ],
       "title": "Statistic",
       "type": "object"
     },

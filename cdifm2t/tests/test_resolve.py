@@ -30,7 +30,7 @@ def test_kinds(model):                                              # RM-02
     ('cdif.VariableMeasured', 'ordinary', 'optional', ['schema:PropertyValue']),
     ('cdi.DataStructure', 'abstract', 'optional', []),
     ('schema.SchemaProperties', 'catalogue', 'forbidden', []),
-    ('cdi.Statistic', 'datatype', 'forbidden', []),
+    ('cdi.Statistic', 'ordinary', 'optional', ['cdi:Statistic']),                 # D96 (issue #6): typed class, was an untyped data type
     ('common.Resource', 'reference', 'forbidden', []),
 ])
 def test_classifier(model, cid, kind, identity, type_values):       # RM-02, RM-04
