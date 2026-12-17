@@ -44,7 +44,6 @@ __all__ = [
     'ListValue',
     'Node',
     'Number',
-    'Route',
     'Str',
     'TypedLiteral',
     'as_list',
@@ -142,10 +141,6 @@ class ListValue(BaseModel, Generic[T]):
 
     model_config = ConfigDict(extra='forbid', populate_by_name=True)
     items: list[T] = Field(alias='@list')
-
-
-Route: TypeAlias = T | list[T] | ListValue[T]
-"""A property the profile does not select but whose values lead to classes it checks (JS-04a): any value form."""
 
 
 def _forbid(v: Any) -> None:
@@ -664,7 +659,7 @@ def unselected_properties(data: str | bytes | Mapping[str, Any], profile: str) -
 
 def undeclared_properties(data: str | bytes | Mapping[str, Any], profile: str) -> list[tuple[str, str]]:
     """D91: (location, message) of each property of the record that another CDIF profile selects but none of the
-    profile's entry point (the profile and its dependsOn closure) does; the message names the selecting profiles.
+    entry point's profiles (the profile alone, or a composite's members, D93) does; the message names the selecting profiles.
     Not a validity test; `validate_entry` warns with `CdifUndeclaredWarning`. A record declaring several profiles
     outside one chain: a key is undeclared only if every declared profile's report lists it."""
     return _closed_report(data, profile, True)
@@ -728,18 +723,49 @@ def errors_of(profile: str, e: ValidationError) -> list[tuple[str, str, str]]:
     return out
 
 
-def load(adapter: TypeAdapter[T], data: str | bytes | Mapping[str, Any], prefixes: Mapping[str, str], profile: str) -> T:
-    """PY-14: validate the record against one profile module and return the typed root."""
+Walk: TypeAlias = tuple[tuple[type[BaseModel], tuple[tuple[str, ...], ...]], ...]
+"""JS-14: (class, the forms of each of its Type values) of the classes applied to every node that carries them."""
+
+
+def walk_problems(record: Any, walk: Walk, profile: str, ctx: Context) -> list[tuple[str, str, str]]:
+    """JS-14 (D93): every node carrying all Type values of a walked class is validated against that class."""
+    out: list[tuple[str, str, str]] = []
+    for loc, node in _walk_nodes(record):
+        types = _types(node)
+        for model, forms in walk:
+            if all(types & set(f) for f in forms):
+                try:
+                    model.model_validate(node, context={'cdif': ctx})
+                except ValidationError as e:
+                    out += [(p, loc + x, msg) for p, x, msg in errors_of(profile, e) if (p, loc + x, msg) not in out]
+    return out
+
+
+def load(adapter: TypeAdapter[T], data: str | bytes | Mapping[str, Any], prefixes: Mapping[str, str], profile: str,
+         walk: Walk = ()) -> T:
+    """PY-14: validate the record against one profile module and return the typed root; JS-14: then the walked classes.
+    Raises ValidationError, or EntryError where the walk finds problems."""
     record = _parse(data)
     problems = check_context(record, prefixes)
     if problems:
         raise EntryError([(profile, loc, msg) for loc, msg in problems])
-    return adapter.validate_python(record, context={'cdif': context(record)})
+    ctx = context(record)
+    walked = walk_problems(record, walk, profile, ctx)
+    try:
+        result = adapter.validate_python(record, context={'cdif': ctx})
+    except ValidationError as e:
+        if walked:
+            raise EntryError(errors_of(profile, e) + [w for w in walked if w not in errors_of(profile, e)]) from e
+        raise
+    if walked:
+        raise EntryError(walked)
+    return result
 
 
 def validate_entry(data: str | bytes | Mapping[str, Any], profile: str) -> Any:
-    """PY-10 with Q-29: the record against every module of the profile's dependsOn closure and the record-level checks,
-    once; returns the typed root from the profile's own module. Raises EntryError. Properties no CDIF profile selects
+    """PY-10 with Q-29: the record against the profile's module, or against every member module of a composite profile
+    (D93), and the record-level checks, once; returns the typed root from the profile's module, for a composite from its
+    first member's module. Raises EntryError. Properties no CDIF profile selects
     are not errors (D88): each is reported by a `CdifUnselectedWarning`; undeclared profile content (D91) by a
     `CdifUndeclaredWarning`."""
     record = _parse(data)
@@ -760,7 +786,7 @@ def validate_entry(data: str | bytes | Mapping[str, Any], profile: str) -> Any:
         except ValidationError as e:
             errors += errors_of(pid, e)
             continue
-        if pid == profile:
+        if result is None:
             result = obj
     ctx = context(record)
     for rule, place in own.COMPOSED:                     # RT-04: rules that apply when two profiles are composed

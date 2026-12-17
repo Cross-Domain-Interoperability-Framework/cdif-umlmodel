@@ -33,97 +33,9 @@ A body of structured information describing some topic(s) of interest. [schema.o
 
 An established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]""" ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
     sh:property [ sh:path schema:description ; sh:name "schema:description" ; sh:description "A description of the item. [schema.org: https://schema.org/description]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
-    sh:property [ sh:path schema:maintainer ; sh:name "schema:maintainer" ; sh:description """A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on "upstream" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]""" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
+    sh:property [ sh:path schema:maintainer ; sh:name "schema:maintainer" ; sh:description """A maintainer of a Dataset, software package (SoftwareApplication), or other Project. A maintainer is a Person or Organization that manages contributions to, and/or publication of, some (typically complex) artifact. It is common for distributions of software and data to be based on "upstream" sources. When maintainer is applied to a specific version of something e.g. a particular version or packaging of a Dataset, it is always possible that the upstream source has a different maintainer. The isBasedOn property can be used to indicate such relationships between datasets to make the different maintenance roles clear. Similarly in the case of software, a package may have dedicated maintainers working on integration into software distributions such as Ubuntu, as well as upstream maintainers of the underlying work. [schema.org: https://schema.org/maintainer]""" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization-stub> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path schema:sdDatePublished ; sh:name "schema:sdDatePublished" ; sh:description "Indicates the date on which the current structured data was generated / published. Typically used alongside sdPublisher. [schema.org: https://schema.org/sdDatePublished]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] ;
-    sh:property [ sh:path schema:includedInDataCatalog ; sh:name "schema:includedInDataCatalog" ; sh:description "A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DataCatalog> ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> a sh:NodeShape ;
-    sh:name "Identifier" ;
-    sh:description """Identifier of a component or variable in a global context.
-
-The identifier node may carry an @id (Identity optional, as in CDIF 2.0; group N, 16 Dec 2026).
-
-A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_LabeledLink> a sh:NodeShape ;
-    sh:name "LabeledLink" ;
-    sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#dcat_Role> a sh:NodeShape ;
-    sh:name "Role" ;
-    sh:description "A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Class:Role)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue dcat:Role ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#dcat_Role-target> a sh:NodeShape ;
-    sh:targetClass dcat:Role ;
-    sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#dcat_Role> .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_ContactPoint> a sh:NodeShape ;
-    sh:name "ContactPoint" ;
-    sh:description """Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.
-
-A contact point&#x2014;for example, a Customer Complaints department. [schema.org: https://schema.org/ContactPoint]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:ContactPoint ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_ContactPoint-target> a sh:NodeShape ;
-    sh:targetClass schema:ContactPoint ;
-    sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_ContactPoint> .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DataCatalog> a sh:NodeShape ;
-    sh:name "DataCatalog" ;
-    sh:description """An accessible collection of data. The data might be metadata (about other resources) or datasets.
-
-A collection of datasets. [schema.org: https://schema.org/DataCatalog]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DataCatalog ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DataCatalog-target> a sh:NodeShape ;
-    sh:targetClass schema:DataCatalog ;
-    sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DataCatalog> .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DefinedTerm> a sh:NodeShape ;
-    sh:name "DefinedTerm" ;
-    sh:description """A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.
-
-A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DefinedTerm ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DefinedTerm-target> a sh:NodeShape ;
-    sh:targetClass schema:DefinedTerm ;
-    sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DefinedTerm> .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization> a sh:NodeShape ;
-    sh:name "Organization" ;
-    sh:description "An organization such as a school, NGO, corporation, club, etc. [schema.org: https://schema.org/Organization]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Organization ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization-target> a sh:NodeShape ;
-    sh:targetClass schema:Organization ;
-    sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization> .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person> a sh:NodeShape ;
-    sh:name "Person" ;
-    sh:description """Object representing a person.
-
-A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Person]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Person ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person-target> a sh:NodeShape ;
-    sh:targetClass schema:Person ;
-    sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person> .
+    sh:property [ sh:path schema:includedInDataCatalog ; sh:name "schema:includedInDataCatalog" ; sh:description "A data catalog which contains this dataset. [schema.org: https://schema.org/includedInDataCatalog]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DataCatalog-stub> ] .
 
 <https://w3id.org/cdif/conceptscheme/2.0/shapes#skos_Concept> a sh:NodeShape ;
     sh:name "Concept" ;
@@ -195,13 +107,13 @@ The preferred lexical label for a resource, in a given language. [SKOS 2009: htt
     sh:property [ sh:path skos:hasTopConcept ; sh:name "skos:hasTopConcept" ; sh:description """Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.
 
 Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]""" ; sh:minCount 1 ; sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#skos_Concept> ] ;
-    sh:property [ sh:path schema:identifier ; sh:name "schema:identifier" ; sh:description "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:identifier ; sh:name "schema:identifier" ; sh:description "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier-stub> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:dateModified ; sh:name "schema:dateModified" ; sh:description "The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:datatype xsd:gYear ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:gYearMonth ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:name "schema:license" ; sh:description "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:name "schema:conditionsOfAccess" ; sh:description """Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]""" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:license ; sh:name "schema:license" ; sh:description "A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_LabeledLink-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ; sh:name "schema:conditionsOfAccess" ; sh:description """Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]""" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_LabeledLink-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ;
-    sh:property [ sh:path schema:creator ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] [ sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ) ; sh:not [ sh:hasValue rdf:nil ] ] ;
-    sh:property [ sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:name "schema:creator" ; sh:description "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
+    sh:property [ sh:path schema:creator ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] [ sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization-stub> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ) ; sh:not [ sh:hasValue rdf:nil ] ] ;
+    sh:property [ sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:name "schema:creator" ; sh:description "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization-stub> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path skos:definition ; sh:name "skos:definition" ; sh:description "Narrowed in cdifConceptScheme: [1..*] LangStringOrString (Universe: [0..*] LangStringOrString)." ; sh:minCount 1 ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path skos:altLabel ; sh:name "skos:altLabel" ; sh:description """Alternative labels.
 
@@ -291,3 +203,33 @@ A notation, also known as classification code, is a string of characters such as
     sh:severity sh:Violation ;
     sh:message "A record of cdifConceptScheme declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
     sh:property [ sh:severity sh:Violation ; sh:message "A record of cdifConceptScheme declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/conceptscheme/2.0> ] .
+
+<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Person-stub> a sh:NodeShape ;
+    sh:name "Person (not selected)" ;
+    sh:description "schema:Person: not selected by cdifConceptScheme. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:Person ] .
+
+<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_Organization-stub> a sh:NodeShape ;
+    sh:name "Organization (not selected)" ;
+    sh:description "schema:Organization: not selected by cdifConceptScheme. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:Organization ] .
+
+<https://w3id.org/cdif/conceptscheme/2.0/shapes#schema_DataCatalog-stub> a sh:NodeShape ;
+    sh:name "DataCatalog (not selected)" ;
+    sh:description "schema:DataCatalog: not selected by cdifConceptScheme. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:DataCatalog ] .
+
+<https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_Identifier-stub> a sh:NodeShape ;
+    sh:name "Identifier (not selected)" ;
+    sh:description "cdif:Identifier: not selected by cdifConceptScheme. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] .
+
+<https://w3id.org/cdif/conceptscheme/2.0/shapes#cdif_LabeledLink-stub> a sh:NodeShape ;
+    sh:name "LabeledLink (not selected)" ;
+    sh:description "cdif:LabeledLink: not selected by cdifConceptScheme. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] .

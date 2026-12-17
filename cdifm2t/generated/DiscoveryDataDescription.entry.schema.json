@@ -1,0 +1,168 @@
+{
+  "$id": "DiscoveryDataDescription.entry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "allOf": [
+    {
+      "$ref": "cdifCore.schema.json"
+    },
+    {
+      "$ref": "cdifDiscovery.schema.json"
+    },
+    {
+      "$ref": "cdifDataDescription.schema.json"
+    },
+    {
+      "if": {
+        "properties": {
+          "@type": {
+            "else": {
+              "enum": [
+                "schema:Dataset",
+                "http://schema.org/Dataset"
+              ]
+            },
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "contains": {
+                "enum": [
+                  "schema:Dataset",
+                  "http://schema.org/Dataset"
+                ]
+              }
+            }
+          }
+        },
+        "required": [
+          "@type"
+        ]
+      },
+      "then": {
+        "properties": {
+          "schema:variableMeasured": {
+            "else": {
+              "allOf": [
+                {
+                  "properties": {
+                    "@type": {
+                      "else": {
+                        "enum": [
+                          "cdi:InstanceVariable",
+                          "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                        ]
+                      },
+                      "if": {
+                        "type": "array"
+                      },
+                      "then": {
+                        "contains": {
+                          "enum": [
+                            "cdi:InstanceVariable",
+                            "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                },
+                {
+                  "properties": {
+                    "@type": {
+                      "else": {
+                        "enum": [
+                          "schema:PropertyValue",
+                          "http://schema.org/PropertyValue"
+                        ]
+                      },
+                      "if": {
+                        "type": "array"
+                      },
+                      "then": {
+                        "contains": {
+                          "enum": [
+                            "schema:PropertyValue",
+                            "http://schema.org/PropertyValue"
+                          ]
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "@type"
+                  ]
+                }
+              ]
+            },
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "items": {
+                "allOf": [
+                  {
+                    "properties": {
+                      "@type": {
+                        "else": {
+                          "enum": [
+                            "cdi:InstanceVariable",
+                            "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                          ]
+                        },
+                        "if": {
+                          "type": "array"
+                        },
+                        "then": {
+                          "contains": {
+                            "enum": [
+                              "cdi:InstanceVariable",
+                              "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "@type"
+                    ]
+                  },
+                  {
+                    "properties": {
+                      "@type": {
+                        "else": {
+                          "enum": [
+                            "schema:PropertyValue",
+                            "http://schema.org/PropertyValue"
+                          ]
+                        },
+                        "if": {
+                          "type": "array"
+                        },
+                        "then": {
+                          "contains": {
+                            "enum": [
+                              "schema:PropertyValue",
+                              "http://schema.org/PropertyValue"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "@type"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "A record valid for this composite is valid for each member profile (conjunction, D57, D93). Open world: properties no profile selects are allowed; DiscoveryDataDescription.unselected.schema.json lists them for review (D88). Generated by cdifm2t (JS-10).",
+  "title": "CDIF Core, Discovery and Data Description 2.0 - entry point"
+}

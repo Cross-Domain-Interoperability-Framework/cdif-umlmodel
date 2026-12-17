@@ -14,8 +14,10 @@ from ._runtime import (
 
 __version__ = '2.0.0'
 PROFILES = ('cdifCodelist', 'cdifConceptScheme', 'cdifCore', 'cdifDataDescription', 'cdifDataStructure', 'cdifDiscovery', 'cdifManifest')
+COMPOSITES = ('CoreDiscovery', 'DiscoveryDataDescription', 'DiscoveryDataDescriptionStructure', 'cdifComplete')
 
 __all__ = [
+    'COMPOSITES',
     'PROFILES',
     'CdifRuleWarning',
     'CdifUndeclaredWarning',

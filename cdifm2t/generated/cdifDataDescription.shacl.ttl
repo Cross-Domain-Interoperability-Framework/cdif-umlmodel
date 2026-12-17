@@ -20,19 +20,6 @@
 <https://w3id.org/cdif/data_description/2.0/shapes> a owl:Ontology ;
     rdfs:label "CDIF Data Description 2.0 - shapes" .
 
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_AttributeComponent> a sh:NodeShape ;
-    sh:name "AttributeComponent" ;
-    sh:description """Role given to a represented variable in the context of a data structure to qualify observations or provide other supplementary information. Permitted in all three concrete DataStructure subtypes.
-
-Role given to a represented variable in the context of a data structure to qualify observations or provide other types of supplementary information. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:AttributeComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_AttributeComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:AttributeComponent ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_AttributeComponent> .
-
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_CategoryStatistics> a sh:NodeShape ;
     sh:name "CategoryStatistics" ;
     sh:description """Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
@@ -42,7 +29,7 @@ Statistics related to a specific category of an instance variable within a data 
     sh:property [ sh:path rdf:type ; sh:hasValue cdi:CategoryStatistics ] ;
     sh:property [ sh:path cdif:typeOfStatistic ; sh:name "cdif:typeOfStatistic" ; sh:description """Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
 
-Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:statistic ; sh:name "cdif:statistic" ; sh:description "Narrowed in cdifDataDescription: [1..*] Statistic (Universe: [0..*] Statistic)." ; sh:minCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistic> ] ;
     sh:property [ sh:path cdif:hasWeight ; sh:name "cdif:hasWeight" ; sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
 
@@ -50,7 +37,7 @@ Type of summary statistics (e.g. count, mean, mode, median, etc.) or category st
     sh:property [ sh:path cdif:appliesTo ; sh:name "cdif:appliesTo" ; sh:description """CDIF addition (not in canonical DDI-CDI): the InstanceVariable(s) this Statistics bundle summarizes — the per-bundle "what these numbers describe" link. When a Statistics node sits inside a StatisticsCollection that indexes more than one variable, cdif:appliesTo disambiguates which variable each bundle describes. Value is an object reference to an InstanceVariable.""" ; sh:nodeKind sh:IRI ] ;
     sh:property [ sh:path cdif:for ; sh:name "cdif:for" ; sh:description """The Category this CategoryStatistics is for (inline CDIF Concept or an object reference).
 
-(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics_for_Category]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] .
+(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics_for_Category]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_CategoryStatistics-target> a sh:NodeShape ;
     sh:targetClass cdi:CategoryStatistics ;
@@ -68,19 +55,6 @@ Type of summary statistics (e.g. count, mean, mode, median, etc.) or category st
     sh:targetClass cdi:ComponentPosition ;
     sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_ComponentPosition> .
 
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorValueDomain> a sh:NodeShape ;
-    sh:name "DescriptorValueDomain" ;
-    sh:description """The set of permissible values for a variable playing the role of a variable descriptor component. Each entry pairs a code (cdif:value) with the represented variable that the code identifies (cdif:isDefinedBy).
-
-Set of permissible values for a variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DescriptorValueDomain ] ;
-    sh:property [ sh:path ( cdif:takesValuesFrom [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_DescriptorValueEntry> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorValueDomain-target> a sh:NodeShape ;
-    sh:targetClass cdi:DescriptorValueDomain ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorValueDomain> .
-
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorVariable> a sh:NodeShape ;
     sh:name "DescriptorVariable" ;
     sh:description """A presentational variable found only in long-format datasets. Its values reference the variables whose values populate the row: a descriptor variable answers "which represented variable's value is in this row's value column?". Referenced from cdif:isDefinedByDescriptorVariable on a variable descriptor component.
@@ -91,7 +65,7 @@ Variable that provides codes for variable identification in the context of a dat
     sh:property [ sh:path cdif:displayLabel ; sh:name "cdif:displayLabel" ; sh:description """A human-readable display label for the value domain. type: string
 
 A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path cdif:describedUnitOfMeasure ; sh:name "cdif:describedUnitOfMeasure" ; sh:description "The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path cdif:describedUnitOfMeasure ; sh:name "cdif:describedUnitOfMeasure" ; sh:description "The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:simpleUnitOfMeasure ; sh:name "cdif:simpleUnitOfMeasure" ; sh:description """Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.
 
 The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -101,20 +75,20 @@ The substantive representation (substantive value domain) of the variable. This 
     sh:property [ sh:path cdif:takesSentinelValuesFrom ; sh:name "cdif:takesSentinelValuesFrom" ; sh:description """Sentinel (missing / not-applicable) values for this variable.
 
 A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_SentinelValueDomain> ] [ sh:nodeKind sh:IRI ] ) ] ;
-    sh:property [ sh:path cdif:usesConcept ; sh:name "cdif:usesConcept" ; sh:description """The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] ;
+    sh:property [ sh:path cdif:usesConcept ; sh:name "cdif:usesConcept" ; sh:description """The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "Narrowed in cdifDataDescription: [1..1] String (Universe: [0..1] String)." ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path cdif:physicalDataType ; sh:name "cdif:physicalDataType" ; sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
 
-The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:role ; sh:name "cdif:role" ; sh:description """Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Enumeration: {UnitIdentifier, Measure, Attribute, Dimension, Descriptor, ReferenceVariable}
 
 Role of the variable when no reusable data structure is available or necessary. The role can be any of the types of data structure components supported, e.g. identifier, measure, dimension, attribute, etc. (that means the data structure is not reused across physical data sets) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-role]""" ; sh:maxCount 1 ; sh:in ( "UnitIdentifier" "Measure" "Attribute" "Dimension" "Descriptor" "ReferenceVariable" ) ] ;
     sh:property [ sh:path cdif:function ; sh:name "cdif:function" ; sh:description """Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm
 
-Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:platformType ; sh:name "cdif:platformType" ; sh:description """The application or technical system context in which the variable has been realized, typically a statistical processing package or processing environment.type: string or cdifConceptOrTerm
 
-Describes the application or technical system context in which the variable has been realized. Typically a statistical processing package or other processing environment. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-platformType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Describes the application or technical system context in which the variable has been realized. Typically a statistical processing package or other processing environment. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-platformType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:source ; sh:name "cdif:source" ; sh:description """Reference capturing provenance information for this InstanceVariable, either a string citation or object reference to the source resource.
 
 Reference capturing provenance information of the instance variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-source]""" ; sh:maxCount 1 ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
@@ -123,64 +97,11 @@ Reference capturing provenance information of the instance variable. [DDI-CDI 1.
 (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable_isDescribedBy_StatisticsCollection]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_StatisticsCollection> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path cdif:qualifies ; sh:name "cdif:qualifies" ; sh:description "Other components that this attribute qualifies." ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
     sh:property [ sh:path cdif:isDefinedByRepresentedVariable ; sh:name "cdif:isDefinedByRepresentedVariable" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-    sh:property [ sh:path cdif:hasValuesFrom ; sh:name "cdif:hasValuesFrom" ; sh:description "(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorValueDomain> ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
+    sh:property [ sh:path cdif:hasValuesFrom ; sh:name "cdif:hasValuesFrom" ; sh:description "(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorValueDomain-stub> ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorVariable-target> a sh:NodeShape ;
     sh:targetClass cdi:DescriptorVariable ;
     sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorVariable> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionComponent> a sh:NodeShape ;
-    sh:name "DimensionComponent" ;
-    sh:description """Role given to a represented variable that acts as a coordinate axis in a multidimensional structure. Used only in cdi:DimensionalDataStructure. Dimensions are typically categorical (codelist-valued) or quantized continuous variables (e.g., time bins). The value domain for the represented variable associated with this component defines the dimension space.
-
-Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional "cube". [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DimensionComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:DimensionComponent ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionComponent> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionGroup> a sh:NodeShape ;
-    sh:name "DimensionGroup" ;
-    sh:description """A collection of dimension components that can be reused across multiple dimensional data structures (for example Sex, Province, Marital Status). Definition from DDI-CDI 1.1b (D06); the IG's year/month/day example describes another concept and is not used.
-
-Collection of dimensions that can be reused across multiple dimensional structures. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DimensionGroup ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionGroup-target> a sh:NodeShape ;
-    sh:targetClass cdi:DimensionGroup ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionGroup> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionalDataStructure> a sh:NodeShape ;
-    sh:name "DimensionalDataStructure" ;
-    sh:description """Structure of a multidimensional ("cube") dataset, described by dimension, measure and attribute components. Subtype of cdi:DataStructure.
-
-Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DimensionalDataStructure ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionalDataStructure-target> a sh:NodeShape ;
-    sh:targetClass cdi:DimensionalDataStructure ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_DimensionalDataStructure> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_IdentifierComponent> a sh:NodeShape ;
-    sh:name "IdentifierComponent" ;
-    sh:description """Role given to a represented variable that identifies the unit (individual) that is the subject of properties specified in the record. Used in cdi:WideDataStructure and cdi:LongDataStructure.
-
-Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/IdentifierComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:IdentifierComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_IdentifierComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:IdentifierComponent ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_IdentifierComponent> .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_InstanceVariable> a sh:NodeShape ;
     sh:name "InstanceVariable" ;
@@ -190,7 +111,7 @@ Role given to a represented variable in the context of a long or wide data struc
     sh:property [ sh:path cdif:displayLabel ; sh:name "cdif:displayLabel" ; sh:description """A human-readable display label for the value domain. type: string
 
 A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-displayLabel]""" ; sh:or ( [ sh:datatype rdf:langString ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path cdif:describedUnitOfMeasure ; sh:name "cdif:describedUnitOfMeasure" ; sh:description "The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path cdif:describedUnitOfMeasure ; sh:name "cdif:describedUnitOfMeasure" ; sh:description "The unit in which the data values are measured (kg, pound, euro), expressed as a value from a controlled system of entries (i.e., QDT). Supports the provision of an identifier for the entry in the authoritative source (a URI, etc.), and the specific vocabulary. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-describedUnitOfMeasure]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:simpleUnitOfMeasure ; sh:name "cdif:simpleUnitOfMeasure" ; sh:description """Unit expressed as a simple string when no controlled-vocabulary entry is available or needed.
 
 The unit in which the data values are measured (kg, pound, euro), expressed as a simple string, in cases where no additional information is available (in the legacy system) or needed (as in the case of broad agreement within the community of use [i.e., ISO country codes, currencies, etc. in SDMX]) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable-simpleUnitOfMeasure]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -200,19 +121,19 @@ The substantive representation (substantive value domain) of the variable. This 
     sh:property [ sh:path cdif:takesSentinelValuesFrom ; sh:name "cdif:takesSentinelValuesFrom" ; sh:description """Sentinel (missing / not-applicable) values for this variable.
 
 A represented variable may have more than one sets of sentinel value domains, one for each type of software platform on which related instance variables might be instantiated. All of the sentinel value domains must have sentinel conceptual domains that correspond exactly. This allows codes for missing values to be explicitly matched across platforms. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable_takesSentinelValuesFrom_SentinelValueDomain]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_SentinelValueDomain> ] [ sh:nodeKind sh:IRI ] ) ] ;
-    sh:property [ sh:path cdif:usesConcept ; sh:name "cdif:usesConcept" ; sh:description """The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] ;
+    sh:property [ sh:path cdif:usesConcept ; sh:name "cdif:usesConcept" ; sh:description """The uses association is intended to describe specific relationships between Concepts and several of its sub-classes. This is documented in section VII.D.5 of the "DDI-Cross Domain Integration: Detailed Model" document. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept_uses_Concept]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path cdif:physicalDataType ; sh:name "cdif:physicalDataType" ; sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
 
-The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:role ; sh:name "cdif:role" ; sh:description """Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Enumeration: {UnitIdentifier, Measure, Attribute, Dimension, Descriptor, ReferenceVariable}
 
 Role of the variable when no reusable data structure is available or necessary. The role can be any of the types of data structure components supported, e.g. identifier, measure, dimension, attribute, etc. (that means the data structure is not reused across physical data sets) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-role]""" ; sh:maxCount 1 ; sh:in ( "UnitIdentifier" "Measure" "Attribute" "Dimension" "Descriptor" "ReferenceVariable" ) ] ;
     sh:property [ sh:path cdif:function ; sh:name "cdif:function" ; sh:description """Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. type: array of string or cdifConceptOrTerm
 
-Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Immutable characteristic of the variable such as geographic designator, weight, temporal designation, etc. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-function]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:platformType ; sh:name "cdif:platformType" ; sh:description """The application or technical system context in which the variable has been realized, typically a statistical processing package or processing environment.type: string or cdifConceptOrTerm
 
-Describes the application or technical system context in which the variable has been realized. Typically a statistical processing package or other processing environment. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-platformType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Describes the application or technical system context in which the variable has been realized. Typically a statistical processing package or other processing environment. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-platformType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:source ; sh:name "cdif:source" ; sh:description """Reference capturing provenance information for this InstanceVariable, either a string citation or object reference to the source resource.
 
 Reference capturing provenance information of the instance variable. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-source]""" ; sh:maxCount 1 ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
@@ -220,52 +141,11 @@ Reference capturing provenance information of the instance variable. [DDI-CDI 1.
 
 (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable_isDescribedBy_StatisticsCollection]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_StatisticsCollection> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path cdif:qualifies ; sh:name "cdif:qualifies" ; sh:description "Other components that this attribute qualifies." ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ; sh:name "cdif:isDefinedByRepresentedVariable" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ; sh:name "cdif:isDefinedByRepresentedVariable" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_InstanceVariable-target> a sh:NodeShape ;
     sh:targetClass cdi:InstanceVariable ;
     sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_InstanceVariable> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_LongDataStructure> a sh:NodeShape ;
-    sh:name "LongDataStructure" ;
-    sh:description """Structure of a long ("entity-attribute-value") dataset, described by identifier, measure, attribute, variable-descriptor and variable-value components. Subtype of cdi:DataStructure.
-
-Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:LongDataStructure ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_LongDataStructure-target> a sh:NodeShape ;
-    sh:targetClass cdi:LongDataStructure ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_LongDataStructure> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_MeasureComponent> a sh:NodeShape ;
-    sh:name "MeasureComponent" ;
-    sh:description """Role given to a represented variable that holds the observed or derived values of the dataset. Permitted in cdi:DimensionalDataStructure and cdi:WideDataStructure. (In cdi:LongDataStructure the measured value is carried by cdi:VariableValueComponent instead.)
-
-Role given to a represented variable in the context of a data structure to hold the observed/derived values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:MeasureComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_MeasureComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:MeasureComponent ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_MeasureComponent> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_RepresentedVariable> a sh:NodeShape ;
-    sh:name "RepresentedVariable" ;
-    sh:description """A conceptual variable bound to a substantive value domain — logical in the sense that it is not tied to a particular physical data type or column position. Components in a DataStructure reference RepresentedVariables to indicate which logical variable plays which role. RepresentedVariables are the same thing across wide / long / dimensional structures, which is what lets the same dataset be presented in more than one layout.
-
-Conceptual variable with a substantive value domain specified. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:RepresentedVariable ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_RepresentedVariable-target> a sh:NodeShape ;
-    sh:targetClass cdi:RepresentedVariable ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_RepresentedVariable> .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_SentinelValueDomain> a sh:NodeShape ;
     sh:name "SentinelValueDomain" ;
@@ -308,7 +188,7 @@ Statistics related to an instance variable within a data set. [DDI-CDI 1.1b, pro
     sh:property [ sh:path rdf:type ; sh:hasValue cdi:Statistics ] ;
     sh:property [ sh:path cdif:typeOfStatistic ; sh:name "cdif:typeOfStatistic" ; sh:description """Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference
 
-Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:statistic ; sh:name "cdif:statistic" ; sh:description "Narrowed in cdifDataDescription: [1..*] Statistic (Universe: [0..*] Statistic)." ; sh:minCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistic> ] ;
     sh:property [ sh:path cdif:hasWeight ; sh:name "cdif:hasWeight" ; sh:description """The InstanceVariable whose values were used as weights (an @id-reference).
 
@@ -392,20 +272,6 @@ A string indicating a null value. From the W3C Recommendation "Metadata Vocabula
     sh:targetClass cdi:TabularTextDataSet ;
     sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_TabularTextDataSet> .
 
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_UnitType> a sh:NodeShape ;
-    sh:name "UnitType" ;
-    sh:description """A type or class of objects of interest (units). Used as the structured value of cdif:measures on a represented variable's unit description.
-
-Unit type is a type or class of objects of interest (units). [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:UnitType ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_UnitType-target> a sh:NodeShape ;
-    sh:targetClass cdi:UnitType ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_UnitType> .
-
 <https://w3id.org/cdif/data_description/2.0/shapes#cdi_ValueAndConceptDescription> a sh:NodeShape ;
     sh:name "ValueAndConceptDescription" ;
     sh:description """A Formal description of a set of values.
@@ -445,84 +311,6 @@ A regular expression where strings matching the expression belong to the set of 
     sh:targetClass cdi:ValueAndConceptDescription ;
     sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_ValueAndConceptDescription> .
 
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_VariableDescriptorComponent> a sh:NodeShape ;
-    sh:name "VariableDescriptorComponent" ;
-    sh:description """Role given to a represented variable that holds codes identifying which logical variable a given row in a long-format dataset is recording. Used only in cdi:LongDataStructure.
-
-Role given to a represented variable in the context of a data structure to provide codes for variable identification. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableDescriptorComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_VariableDescriptorComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:VariableDescriptorComponent ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_VariableDescriptorComponent> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_VariableValueComponent> a sh:NodeShape ;
-    sh:name "VariableValueComponent" ;
-    sh:description """Role given to a represented variable that carries the value of whichever logical variable the row's VariableDescriptorComponent identifies. Used only in cdi:LongDataStructure.
-
-Role given to a represented variable in the context of a data structure to record values of multiple variables. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableValueComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_VariableValueComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:VariableValueComponent ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_VariableValueComponent> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_WideDataStructure> a sh:NodeShape ;
-    sh:name "WideDataStructure" ;
-    sh:description """Structure of a wide (one-row-per-unit) dataset, described by identifier, measure and attribute components. Each record represents properties of one unit in the population. Subtype of cdi:DataStructure.
-
-Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:WideDataStructure ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdi_WideDataStructure-target> a sh:NodeShape ;
-    sh:targetClass cdi:WideDataStructure ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_WideDataStructure> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> a sh:NodeShape ;
-    sh:name "ActionEntryPoint" ;
-    sh:description """The target of a schema:Action: the URL template for invoking the action, with HTTP method and content type (D33). Serialized as schema:EntryPoint.
-
-An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:EntryPoint ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_CatalogRecord> a sh:NodeShape ;
-    sh:name "CatalogRecord" ;
-    sh:description """This is the class used to provide information about the metadata record itself.
-
-A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_Contributor> a sh:NodeShape ;
-    sh:name "Contributor" ;
-    sh:description """For more granularity on how an agent contributed to a resource, use schema:Role. The schema.org documentation does not state that the Role type is an expected data type for the contributor property, but that is addressed in this blog post (http://blog.schema.org/2014/06/introducing-role.html). see also ESIPfed Science on Schema.org roles of people note (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#roles-of-people).
-
-Represents additional information about a relationship or property. For example a Role can be used to say that a 'member' role linking some SportsTeam to a player occurred during a particular time period. Or that a Person's 'actor' role in a Movie was for some particular characterName. Such properties can be attached to a Role entity, which is then associated with the main entities using ordinary properties like 'member' or 'actor'. See also blog post. [schema.org: https://schema.org/Role]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Role ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_DatasetPart> a sh:NodeShape ;
-    sh:name "DatasetPart" ;
-    sh:description """A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document describes, it carries no catalog record (schema:subjectOf). The description of a part inside another dataset may be lighter: the package's own description and catalog record supply the context. A part may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).
-
-A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_DescriptorValueEntry> a sh:NodeShape ;
-    sh:name "DescriptorValueEntry" ;
-    sh:description "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom." ;
-    sh:nodeKind sh:BlankNode .
-
 <https://w3id.org/cdif/data_description/2.0/shapes#cdif_EnumerationDomain> a sh:NodeShape ;
     sh:name "EnumerationDomain" ;
     sh:description "A wrapper acting as an extension point to allow a cdif Codelist to be documented as enumerated value domain." ;
@@ -531,52 +319,16 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path cdif:references ; sh:name "cdif:references" ; sh:description """a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain.
 
-Category set associated with the enumeration. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain_references_CategorySet]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_ConceptScheme> ] [ sh:nodeKind sh:IRI ] ) ] ;
+Category set associated with the enumeration. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain_references_CategorySet]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_ConceptScheme-stub> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path cdif:purpose ; sh:name "cdif:purpose" ; sh:description """Intent or reason for the Enumerated Domain. type: string
 
 Intent or reason for the object/the description of the object. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain-purpose]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
-    sh:property [ sh:path schema:identifier ; sh:name "schema:identifier" ; sh:description "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:identifier ; sh:name "schema:identifier" ; sh:description "The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier-stub> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:description ; sh:name "schema:description" ; sh:description "A description of the item. [schema.org: https://schema.org/description]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdif_EnumerationDomain-target> a sh:NodeShape ;
     sh:targetClass cdif:EnumerationDomain ;
     sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_EnumerationDomain> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_ForeignKey> a sh:NodeShape ;
-    sh:name "ForeignKey" ;
-    sh:description "A set of represented variables whose values match a primary key in another dataset, expressing a cross-dataset reference." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdif:ForeignKey ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_ForeignKey-target> a sh:NodeShape ;
-    sh:targetClass cdif:ForeignKey ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ForeignKey> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> a sh:NodeShape ;
-    sh:name "Identifier" ;
-    sh:description """Identifier of a component or variable in a global context.
-
-The identifier node may carry an @id (Identity optional, as in CDIF 2.0; group N, 16 Dec 2026).
-
-A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> a sh:NodeShape ;
-    sh:name "LabeledLink" ;
-    sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#cdif_LinkEntryPoint> a sh:NodeShape ;
-    sh:name "LinkEntryPoint" ;
-    sh:description """Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.
-
-A link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).
-
-An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:EntryPoint ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LocatorMapping> a sh:NodeShape ;
     sh:name "LocatorMapping" ;
@@ -591,7 +343,7 @@ Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mappe
 This defines the format of the physical representation of the value. From https://www.w3.org/TR/tabular-metadata/ 5.11.2 format: "An atomic property that contains either a single string or an object that defines the format of a value of this type, used when parsing a string value as described in Parsing Cells in [tabular-data-model]. The value of this property becomes the format annotation for the described datatype." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4.2 "Formats for numeric datatypes" this may include decimalChar, groupChar, pattern "By default, numeric values must be in the formats defined in [xmlschema11-2]. It is not uncommon for numbers within tabular data to be formatted for human consumption, which may involve using commas for decimal points, grouping digits in the number using commas, or adding percent signs to the number." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4. Formats for Booleans " Boolean values may be represented in many ways aside from the standard 1 and 0 or true and false." See https://www.w3.org/TR/tabular-metadata/ 6.4.4. Formats for dates and times "By default, dates and times are assumed to be in the format defined in [xmlschema11-2]. However dates and times are commonly represented in tabular data in other formats." See https://www.w3.org/TR/tabular-metadata/ 6.4.5 Formats for durations "Durations MUST be formatted and interpreted as defined in [xmlschema11-2], using the [ISO8601] format -?PnYnMnDTnHnMnS. For example, the duration P1Y1D is used for a year and a day; the duration PT2H30M for 2 hours and 30 minutes." See https://www.w3.org/TR/tabular-metadata/ 6.4.6 Formats for other types "If the datatype base is not numeric, boolean, a date/time type, or a duration type, the datatype format annotation provides a regular expression for the string values, with syntax and processing defined by [ECMASCRIPT]. If the supplied value is not a valid regular expression, implementations MUST issue a warning and proceed as if no format had been provided." From DDI3.2 ManagedNumericRepresentation@format (mailto:ManagedNumericRepresentation@format) "A format for number expressed as a string." From DDI3.2 ManagedDateTimeRepresentation_DateFieldFormat "Describes the format of the date field, in formats such as YYYY/MM or MM-DD-YY, etc. If this element is omitted, then the format is assumed to be the XML Schema format corresponding to the type attribute value." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-format]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path cdif:physicalDataType ; sh:name "cdif:physicalDataType" ; sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
 
-The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:numberPattern ; sh:name "cdif:numberPattern" ; sh:description """Number format pattern for the field. Note that text-format properties (column width, decimal/digit-group separators, display label) are specified in a TextMapping subclass instance. type: string
 
 A pattern description of the format of a numeric value. In W3C part of the datatype format From https://www.w3.org/TR/tabular-metadata/ tabular 6.4.2 pattern: "A number format pattern as defined in [UAX35] http://www.unicode.org/reports/tr35/tr35-31/tr35-numbers.html#Number_Format_Patterns. Implementations MUST recognise number format patterns containing the symbols 0, #, the specified decimalChar (or "." if unspecified), the specified groupChar (or "," if unspecified), E, +, % and ‰. Implementations MAY additionally recognise number format patterns containing other special pattern characters defined in [UAX35]. If the supplied value is not a string, or if it contains an invalid number format pattern or uses special pattern characters that the implementation does not recognise, implementations MUST issue a warning and proceed as if the property had not been specified. If the datatype format annotation is a single string, this is interpreted in the same way as if it were an object with a pattern property whose value is that string. If the groupChar is specified, but no pattern is supplied, when parsing the string value of a cell against this format specification, implementations MUST recognise and parse numbers that consist of: an optional + or - sign, … Implementations MAY also recognise numeric values that are in any of the standard-decimal, standard-percent or standard-scientific formats listed in the Unicode Common Locale Data Repository. …" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-numberPattern]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -640,7 +392,7 @@ Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mappe
 This defines the format of the physical representation of the value. From https://www.w3.org/TR/tabular-metadata/ 5.11.2 format: "An atomic property that contains either a single string or an object that defines the format of a value of this type, used when parsing a string value as described in Parsing Cells in [tabular-data-model]. The value of this property becomes the format annotation for the described datatype." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4.2 "Formats for numeric datatypes" this may include decimalChar, groupChar, pattern "By default, numeric values must be in the formats defined in [xmlschema11-2]. It is not uncommon for numbers within tabular data to be formatted for human consumption, which may involve using commas for decimal points, grouping digits in the number using commas, or adding percent signs to the number." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4. Formats for Booleans " Boolean values may be represented in many ways aside from the standard 1 and 0 or true and false." See https://www.w3.org/TR/tabular-metadata/ 6.4.4. Formats for dates and times "By default, dates and times are assumed to be in the format defined in [xmlschema11-2]. However dates and times are commonly represented in tabular data in other formats." See https://www.w3.org/TR/tabular-metadata/ 6.4.5 Formats for durations "Durations MUST be formatted and interpreted as defined in [xmlschema11-2], using the [ISO8601] format -?PnYnMnDTnHnMnS. For example, the duration P1Y1D is used for a year and a day; the duration PT2H30M for 2 hours and 30 minutes." See https://www.w3.org/TR/tabular-metadata/ 6.4.6 Formats for other types "If the datatype base is not numeric, boolean, a date/time type, or a duration type, the datatype format annotation provides a regular expression for the string values, with syntax and processing defined by [ECMASCRIPT]. If the supplied value is not a valid regular expression, implementations MUST issue a warning and proceed as if no format had been provided." From DDI3.2 ManagedNumericRepresentation@format (mailto:ManagedNumericRepresentation@format) "A format for number expressed as a string." From DDI3.2 ManagedDateTimeRepresentation_DateFieldFormat "Describes the format of the date field, in formats such as YYYY/MM or MM-DD-YY, etc. If this element is omitted, then the format is assumed to be the XML Schema format corresponding to the type attribute value." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-format]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path cdif:physicalDataType ; sh:name "cdif:physicalDataType" ; sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
 
-The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:numberPattern ; sh:name "cdif:numberPattern" ; sh:description """Number format pattern for the field. Note that text-format properties (column width, decimal/digit-group separators, display label) are specified in a TextMapping subclass instance. type: string
 
 A pattern description of the format of a numeric value. In W3C part of the datatype format From https://www.w3.org/TR/tabular-metadata/ tabular 6.4.2 pattern: "A number format pattern as defined in [UAX35] http://www.unicode.org/reports/tr35/tr35-31/tr35-numbers.html#Number_Format_Patterns. Implementations MUST recognise number format patterns containing the symbols 0, #, the specified decimalChar (or "." if unspecified), the specified groupChar (or "," if unspecified), E, +, % and ‰. Implementations MAY additionally recognise number format patterns containing other special pattern characters defined in [UAX35]. If the supplied value is not a string, or if it contains an invalid number format pattern or uses special pattern characters that the implementation does not recognise, implementations MUST issue a warning and proceed as if the property had not been specified. If the datatype format annotation is a single string, this is interpreted in the same way as if it were an object with a pattern property whose value is that string. If the groupChar is specified, but no pattern is supplied, when parsing the string value of a cell against this format specification, implementations MUST recognise and parse numbers that consist of: an optional + or - sign, … Implementations MAY also recognise numeric values that are in any of the standard-decimal, standard-percent or standard-scientific formats listed in the Unicode Common Locale Data Repository. …" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-numberPattern]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -697,7 +449,7 @@ Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mappe
 This defines the format of the physical representation of the value. From https://www.w3.org/TR/tabular-metadata/ 5.11.2 format: "An atomic property that contains either a single string or an object that defines the format of a value of this type, used when parsing a string value as described in Parsing Cells in [tabular-data-model]. The value of this property becomes the format annotation for the described datatype." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4.2 "Formats for numeric datatypes" this may include decimalChar, groupChar, pattern "By default, numeric values must be in the formats defined in [xmlschema11-2]. It is not uncommon for numbers within tabular data to be formatted for human consumption, which may involve using commas for decimal points, grouping digits in the number using commas, or adding percent signs to the number." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4. Formats for Booleans " Boolean values may be represented in many ways aside from the standard 1 and 0 or true and false." See https://www.w3.org/TR/tabular-metadata/ 6.4.4. Formats for dates and times "By default, dates and times are assumed to be in the format defined in [xmlschema11-2]. However dates and times are commonly represented in tabular data in other formats." See https://www.w3.org/TR/tabular-metadata/ 6.4.5 Formats for durations "Durations MUST be formatted and interpreted as defined in [xmlschema11-2], using the [ISO8601] format -?PnYnMnDTnHnMnS. For example, the duration P1Y1D is used for a year and a day; the duration PT2H30M for 2 hours and 30 minutes." See https://www.w3.org/TR/tabular-metadata/ 6.4.6 Formats for other types "If the datatype base is not numeric, boolean, a date/time type, or a duration type, the datatype format annotation provides a regular expression for the string values, with syntax and processing defined by [ECMASCRIPT]. If the supplied value is not a valid regular expression, implementations MUST issue a warning and proceed as if no format had been provided." From DDI3.2 ManagedNumericRepresentation@format (mailto:ManagedNumericRepresentation@format) "A format for number expressed as a string." From DDI3.2 ManagedDateTimeRepresentation_DateFieldFormat "Describes the format of the date field, in formats such as YYYY/MM or MM-DD-YY, etc. If this element is omitted, then the format is assumed to be the XML Schema format corresponding to the type attribute value." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-format]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path cdif:physicalDataType ; sh:name "cdif:physicalDataType" ; sh:description """Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.
 
-The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path cdif:numberPattern ; sh:name "cdif:numberPattern" ; sh:description """Number format pattern for the field. Note that text-format properties (column width, decimal/digit-group separators, display label) are specified in a TextMapping subclass instance. type: string
 
 A pattern description of the format of a numeric value. In W3C part of the datatype format From https://www.w3.org/TR/tabular-metadata/ tabular 6.4.2 pattern: "A number format pattern as defined in [UAX35] http://www.unicode.org/reports/tr35/tr35-31/tr35-numbers.html#Number_Format_Patterns. Implementations MUST recognise number format patterns containing the symbols 0, #, the specified decimalChar (or "." if unspecified), the specified groupChar (or "," if unspecified), E, +, % and ‰. Implementations MAY additionally recognise number format patterns containing other special pattern characters defined in [UAX35]. If the supplied value is not a string, or if it contains an invalid number format pattern or uses special pattern characters that the implementation does not recognise, implementations MUST issue a warning and proceed as if the property had not been specified. If the datatype format annotation is a single string, this is interpreted in the same way as if it were an object with a pattern property whose value is that string. If the groupChar is specified, but no pattern is supplied, when parsing the string value of a cell against this format specification, implementations MUST recognise and parse numbers that consist of: an optional + or - sign, … Implementations MAY also recognise numeric values that are in any of the standard-decimal, standard-percent or standard-scientific formats listed in the Unicode Common Locale Data Repository. …" [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-numberPattern]""" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
@@ -750,149 +502,13 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:description ; sh:name "schema:description" ; sh:description "A description of the item. [schema.org: https://schema.org/description]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:alternateName ; sh:name "schema:alternateName" ; sh:description "An alias for the item. [schema.org: https://schema.org/alternateName]" ; sh:datatype xsd:string ; sh:minLength 1 ] ;
-    sh:property [ sh:path schema:propertyID ; sh:name "schema:propertyID" ; sh:description "A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path schema:measurementTechnique ; sh:name "schema:measurementTechnique" ; sh:description """A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and "knowledge graphs". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: "mass spectrometry" or "nmr spectroscopy" or "colorimetry" or "immunofluorescence". If the variableMeasured is "depression rating", the measurementTechnique could be "Zung Scale" or "HAM-D" or "Beck Depression Inventory". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:propertyID ; sh:name "schema:propertyID" ; sh:description "A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]" ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:measurementTechnique ; sh:name "schema:measurementTechnique" ; sh:description """A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and "knowledge graphs". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: "mass spectrometry" or "nmr spectroscopy" or "colorimetry" or "immunofluorescence". If the variableMeasured is "depression rating", the measurementTechnique could be "Zung Scale" or "HAM-D" or "Beck Depression Inventory". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]""" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:unitText ; sh:name "schema:unitText" ; sh:description "A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
-    sh:property [ sh:path schema:unitCode ; sh:name "schema:unitCode" ; sh:description "The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:unitCode ; sh:name "schema:unitCode" ; sh:description "The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:minValue ; sh:name "schema:minValue" ; sh:description "The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ] ;
     sh:property [ sh:path schema:maxValue ; sh:name "schema:maxValue" ; sh:description "The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ] ;
-    sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#dcat_Role> a sh:NodeShape ;
-    sh:name "Role" ;
-    sh:description "A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Class:Role)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue dcat:Role ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#dcat_Role-target> a sh:NodeShape ;
-    sh:targetClass dcat:Role ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#dcat_Role> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#dqv_QualityMeasurement> a sh:NodeShape ;
-    sh:name "QualityMeasurement" ;
-    sh:description "Represents the evaluation of a given dataset (or dataset distribution) against a specific quality metric. [DQV 2016: http://www.w3.org/ns/dqv#QualityMeasurement]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue dqv:QualityMeasurement ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#dqv_QualityMeasurement-target> a sh:NodeShape ;
-    sh:targetClass dqv:QualityMeasurement ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#dqv_QualityMeasurement> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#prov_Activity> a sh:NodeShape ;
-    sh:name "Activity" ;
-    sh:description "An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities. [PROV-O 2013: http://www.w3.org/ns/prov#Activity]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue prov:Activity ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#prov_Activity-target> a sh:NodeShape ;
-    sh:targetClass prov:Activity ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#prov_Activity> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Action> a sh:NodeShape ;
-    sh:name "Action" ;
-    sh:description "An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce a result. Specific action sub-type documentation specifies the exact expectation of each argument/role. See also blog post and Actions overview document. [schema.org: https://schema.org/Action]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Action ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Action-target> a sh:NodeShape ;
-    sh:targetClass schema:Action ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_Action> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_AssessAction> a sh:NodeShape ;
-    sh:name "AssessAction" ;
-    sh:description "The act of forming one's opinion, reaction or sentiment. [schema.org: https://schema.org/AssessAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:AssessAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_AssessAction-target> a sh:NodeShape ;
-    sh:targetClass schema:AssessAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_AssessAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_AudioObject> a sh:NodeShape ;
-    sh:name "AudioObject" ;
-    sh:description "An audio file. [schema.org: https://schema.org/AudioObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:AudioObject ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_AudioObject-target> a sh:NodeShape ;
-    sh:targetClass schema:AudioObject ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_AudioObject> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ConsumeAction> a sh:NodeShape ;
-    sh:name "ConsumeAction" ;
-    sh:description "The act of ingesting information/resources/food. [schema.org: https://schema.org/ConsumeAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:ConsumeAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ConsumeAction-target> a sh:NodeShape ;
-    sh:targetClass schema:ConsumeAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_ConsumeAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ContactPoint> a sh:NodeShape ;
-    sh:name "ContactPoint" ;
-    sh:description """Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.
-
-A contact point&#x2014;for example, a Customer Complaints department. [schema.org: https://schema.org/ContactPoint]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:ContactPoint ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ContactPoint-target> a sh:NodeShape ;
-    sh:targetClass schema:ContactPoint ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_ContactPoint> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ControlAction> a sh:NodeShape ;
-    sh:name "ControlAction" ;
-    sh:description "An agent controls a device or application. [schema.org: https://schema.org/ControlAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:ControlAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ControlAction-target> a sh:NodeShape ;
-    sh:targetClass schema:ControlAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_ControlAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_CreateAction> a sh:NodeShape ;
-    sh:name "CreateAction" ;
-    sh:description "The act of deliberately creating/producing/generating/building a result out of the agent. [schema.org: https://schema.org/CreateAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreateAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_CreateAction-target> a sh:NodeShape ;
-    sh:targetClass schema:CreateAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_CreateAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_CreativeWork> a sh:NodeShape ;
-    sh:name "CreativeWork" ;
-    sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_CreativeWork-target> a sh:NodeShape ;
-    sh:targetClass schema:CreativeWork ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_CreativeWork> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DataCatalog> a sh:NodeShape ;
-    sh:name "DataCatalog" ;
-    sh:description """An accessible collection of data. The data might be metadata (about other resources) or datasets.
-
-A collection of datasets. [schema.org: https://schema.org/DataCatalog]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DataCatalog ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DataCatalog-target> a sh:NodeShape ;
-    sh:targetClass schema:DataCatalog ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DataCatalog> .
+    sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink-stub> ] [ sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ) ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#schema_DataDownload> a sh:NodeShape ;
     sh:name "DataDownload" ;
@@ -919,467 +535,11 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] ;
     sh:property [ sh:path cdif:hasPrimaryKey ; sh:name "cdif:hasPrimaryKey" ; sh:description "Variables in the structure that uniquely identify a record." ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_PrimaryKey> ] [ sh:nodeKind sh:IRI ] ) ] ;
     sh:property [ sh:path cdif:statistics ; sh:name "cdif:statistics" ; sh:description "summary statistics for the dataset: each entry is a cdi:Statistics bundle, cdi:CategoryStatistics, or a cdi:StatisticsCollection, given inline or as an @id reference to a node declared elsewhere in the document." ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_Statistics> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_CategoryStatistics> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_StatisticsCollection> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
-    sh:property [ sh:path schema:variableMeasured ; sh:name "schema:variableMeasured" ; sh:description "Narrowed in cdifDataDescription: [1..*] VariableMeasuredOrInstanceVariable (Universe: [0..*] VariableMeasuredOrInstanceVariable)." ; sh:minCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_InstanceVariable> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:subjectOf ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_CatalogRecord> ] ;
-    sh:property [ sh:path schema:sameAs ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:publishingPrinciples ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:contributor ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Contributor> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Contributor> ] ) ] ] ) ] ;
-    sh:property [ sh:path prov:wasDerivedFrom ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
+    sh:property [ sh:path schema:variableMeasured ; sh:name "schema:variableMeasured" ; sh:description "Narrowed in cdifDataDescription: [1..*] VariableMeasuredOrInstanceVariable (Universe: [0..*] VariableMeasuredOrInstanceVariable)." ; sh:minCount 1 ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdi_InstanceVariable> ] .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#schema_Dataset-target> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
     sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_Dataset> ] ) .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> a sh:NodeShape ;
-    sh:name "DefinedTerm" ;
-    sh:description """A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.
-
-A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DefinedTerm ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-target> a sh:NodeShape ;
-    sh:targetClass schema:DefinedTerm ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DeleteAction> a sh:NodeShape ;
-    sh:name "DeleteAction" ;
-    sh:description "The act of editing a recipient by removing one of its objects. [schema.org: https://schema.org/DeleteAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DeleteAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DeleteAction-target> a sh:NodeShape ;
-    sh:targetClass schema:DeleteAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DeleteAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DigitalDocument> a sh:NodeShape ;
-    sh:name "DigitalDocument" ;
-    sh:description "An electronic file or document. [schema.org: https://schema.org/DigitalDocument]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DigitalDocument ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_DigitalDocument-target> a sh:NodeShape ;
-    sh:targetClass schema:DigitalDocument ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_DigitalDocument> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_FindAction> a sh:NodeShape ;
-    sh:name "FindAction" ;
-    sh:description "The act of finding an object. Related actions: * SearchAction: FindAction is generally lead by a SearchAction, but not necessarily. [schema.org: https://schema.org/FindAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:FindAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_FindAction-target> a sh:NodeShape ;
-    sh:targetClass schema:FindAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_FindAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_GeoCoordinates> a sh:NodeShape ;
-    sh:name "GeoCoordinates" ;
-    sh:description """A point location specified with latitude and longitude in decimal degrees, using the WGS84 spatial reference system.
-
-The geographic coordinates of a place or event. [schema.org: https://schema.org/GeoCoordinates]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:GeoCoordinates ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_GeoCoordinates-target> a sh:NodeShape ;
-    sh:targetClass schema:GeoCoordinates ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_GeoCoordinates> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_GeoShape> a sh:NodeShape ;
-    sh:name "GeoShape" ;
-    sh:description """CDIF limits schema:GeoShape to a box or line (schema.org includes other options). Point locations are tuples of {latitude east-longitude} (y x). (documentation from Science on Schema.org (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#spatial-coverage) see details there)
-
-The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude pairs. Either whitespace or commas can be used to separate latitude and longitude; whitespace should be used when writing a list of several such points. [schema.org: https://schema.org/GeoShape]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:GeoShape ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_GeoShape-target> a sh:NodeShape ;
-    sh:targetClass schema:GeoShape ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_GeoShape> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ImageObject> a sh:NodeShape ;
-    sh:name "ImageObject" ;
-    sh:description "An image file. [schema.org: https://schema.org/ImageObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:ImageObject ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_ImageObject-target> a sh:NodeShape ;
-    sh:targetClass schema:ImageObject ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_ImageObject> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_InteractAction> a sh:NodeShape ;
-    sh:name "InteractAction" ;
-    sh:description "The act of interacting with another person or organization. [schema.org: https://schema.org/InteractAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:InteractAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_InteractAction-target> a sh:NodeShape ;
-    sh:targetClass schema:InteractAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_InteractAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_LinkRole> a sh:NodeShape ;
-    sh:name "LinkRole" ;
-    sh:description """This is the type used for links that have an associated semantic conveyed by the linkRelationship.
-
-A Role that represents a Web link, e.g. as expressed via the 'url' property. Its linkRelationship property can indicate URL-based and plain textual link types, e.g. those in IANA link registry or others such as 'amphtml'. This structure provides a placeholder where details from HTML's link element can be represented outside of HTML, e.g. in JSON-LD feeds. [schema.org: https://schema.org/LinkRole]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:LinkRole ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LinkEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_LinkRole-target> a sh:NodeShape ;
-    sh:targetClass schema:LinkRole ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_LinkRole> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Map> a sh:NodeShape ;
-    sh:name "Map" ;
-    sh:description "A map. [schema.org: https://schema.org/Map]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Map ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Map-target> a sh:NodeShape ;
-    sh:targetClass schema:Map ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_Map> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_MediaObject> a sh:NodeShape ;
-    sh:name "MediaObject" ;
-    sh:description "A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable dataset i.e. DataDownload. Note that a creative work may have many media objects associated with it on the same web page. For example, a page about a single song (MusicRecording) may have a music video (VideoObject), and a high and low bandwidth audio stream (2 AudioObject's). [schema.org: https://schema.org/MediaObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:MediaObject ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_MediaObject-target> a sh:NodeShape ;
-    sh:targetClass schema:MediaObject ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_MediaObject> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_MonetaryGrant> a sh:NodeShape ;
-    sh:name "MonetaryGrant" ;
-    sh:description "A monetary grant. [schema.org: https://schema.org/MonetaryGrant]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:MonetaryGrant ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_MonetaryGrant-target> a sh:NodeShape ;
-    sh:targetClass schema:MonetaryGrant ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_MonetaryGrant> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_MoveAction> a sh:NodeShape ;
-    sh:name "MoveAction" ;
-    sh:description "The act of an agent relocating to a place. Related actions: * TransferAction: Unlike TransferAction, the subject of the move is a living Person or Organization rather than an inanimate object. [schema.org: https://schema.org/MoveAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:MoveAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_MoveAction-target> a sh:NodeShape ;
-    sh:targetClass schema:MoveAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_MoveAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Organization> a sh:NodeShape ;
-    sh:name "Organization" ;
-    sh:description "An organization such as a school, NGO, corporation, club, etc. [schema.org: https://schema.org/Organization]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Organization ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Organization-target> a sh:NodeShape ;
-    sh:targetClass schema:Organization ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_Organization> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Person> a sh:NodeShape ;
-    sh:name "Person" ;
-    sh:description """Object representing a person.
-
-A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Person]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Person ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Person-target> a sh:NodeShape ;
-    sh:targetClass schema:Person ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_Person> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Place> a sh:NodeShape ;
-    sh:name "Place" ;
-    sh:description "Entities that have a somewhat fixed, physical extension. [schema.org: https://schema.org/Place]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Place ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Place-target> a sh:NodeShape ;
-    sh:targetClass schema:Place ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_Place> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_PlayAction> a sh:NodeShape ;
-    sh:name "PlayAction" ;
-    sh:description "The act of playing/exercising/training/performing for enjoyment, leisure, recreation, competition or exercise. Related actions: * ListenAction: Unlike ListenAction (which is under ConsumeAction), PlayAction refers to performing for an audience or at an event, rather than consuming music. * WatchAction: Unlike WatchAction (which is under ConsumeAction), PlayAction refers to showing/displaying for an audience or at an event, rather than consuming visual content. [schema.org: https://schema.org/PlayAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:PlayAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_PlayAction-target> a sh:NodeShape ;
-    sh:targetClass schema:PlayAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_PlayAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_PropertyValueSpecification> a sh:NodeShape ;
-    sh:name "PropertyValueSpecification" ;
-    sh:description """Description of the kind of value expected for a parameter value.
-
-A Property value specification. [schema.org: https://schema.org/PropertyValueSpecification]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValueSpecification ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_PropertyValueSpecification-target> a sh:NodeShape ;
-    sh:targetClass schema:PropertyValueSpecification ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_PropertyValueSpecification> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_QuantitativeValue> a sh:NodeShape ;
-    sh:name "QuantitativeValue" ;
-    sh:description """object that specifies a numeric value and units of measure
-
-A point value or interval for product characteristics and other purposes. [schema.org: https://schema.org/QuantitativeValue]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:QuantitativeValue ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_QuantitativeValue-target> a sh:NodeShape ;
-    sh:targetClass schema:QuantitativeValue ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_QuantitativeValue> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_SearchAction> a sh:NodeShape ;
-    sh:name "SearchAction" ;
-    sh:description "The act of searching for an object. Related actions: * FindAction: SearchAction generally leads to a FindAction, but not necessarily. [schema.org: https://schema.org/SearchAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:SearchAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_SearchAction-target> a sh:NodeShape ;
-    sh:targetClass schema:SearchAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_SearchAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_SoftwareSourceCode> a sh:NodeShape ;
-    sh:name "SoftwareSourceCode" ;
-    sh:description "Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:SoftwareSourceCode ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_SoftwareSourceCode-target> a sh:NodeShape ;
-    sh:targetClass schema:SoftwareSourceCode ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_SoftwareSourceCode> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Thing> a sh:NodeShape ;
-    sh:name "Thing" ;
-    sh:description "The most generic type of item. [schema.org: https://schema.org/Thing]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Thing ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_Thing-target> a sh:NodeShape ;
-    sh:targetClass schema:Thing ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_Thing> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_TransferAction> a sh:NodeShape ;
-    sh:name "TransferAction" ;
-    sh:description "The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another. [schema.org: https://schema.org/TransferAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:TransferAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_TransferAction-target> a sh:NodeShape ;
-    sh:targetClass schema:TransferAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_TransferAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_UpdateAction> a sh:NodeShape ;
-    sh:name "UpdateAction" ;
-    sh:description "The act of managing by changing/editing the state of the object. [schema.org: https://schema.org/UpdateAction]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:UpdateAction ] ;
-    sh:property [ sh:path schema:target ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_ActionEntryPoint> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_UpdateAction-target> a sh:NodeShape ;
-    sh:targetClass schema:UpdateAction ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_UpdateAction> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_VideoObject> a sh:NodeShape ;
-    sh:name "VideoObject" ;
-    sh:description "A video file. [schema.org: https://schema.org/VideoObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:VideoObject ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_VideoObject-target> a sh:NodeShape ;
-    sh:targetClass schema:VideoObject ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_VideoObject> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_WebAPI> a sh:NodeShape ;
-    sh:name "WebAPI" ;
-    sh:description """Provides information to request data through a web accessible service endpoint. This implementation uses the schema.org Action to document url or url template and parameters. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query parameters to filter the source data, request particular output formats or other options offered by the interface.
-
-An application programming interface accessible over Web/Internet technologies. [schema.org: https://schema.org/WebAPI]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:WebAPI ] ;
-    sh:property [ sh:path schema:termsOfService ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:documentation ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#schema_WebAPI-target> a sh:NodeShape ;
-    sh:targetClass schema:WebAPI ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#schema_WebAPI> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_GeometryCollection> a sh:NodeShape ;
-    sh:name "GeometryCollection" ;
-    sh:description "A GeometryCollection is a geometric object that is a collection of some number of geometric objects. All the elements in a GeometryCollection shall be in the same Spatial Reference System. This is also the Spatial Reference System for the GeometryCollection. GeometryCollection places no other constraints on its elements. Subclasses of GeometryCollection may restrict membership based on dimension and may also place other constraints on the degree of spatial overlap between elements. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#GeometryCollection]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:GeometryCollection ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_GeometryCollection-target> a sh:NodeShape ;
-    sh:targetClass sf:GeometryCollection ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#sf_GeometryCollection> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_LineString> a sh:NodeShape ;
-    sh:name "LineString" ;
-    sh:description "A LineString is a Curve with linear interpolation between Points. Each consecutive pair of Points defines a Line segment. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#LineString]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:LineString ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_LineString-target> a sh:NodeShape ;
-    sh:targetClass sf:LineString ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#sf_LineString> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiLineString> a sh:NodeShape ;
-    sh:name "MultiLineString" ;
-    sh:description "A MultiLineString is a MultiCurve whose elements are LineStrings. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiLineString]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiLineString ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiLineString-target> a sh:NodeShape ;
-    sh:targetClass sf:MultiLineString ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiLineString> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiPoint> a sh:NodeShape ;
-    sh:name "MultiPoint" ;
-    sh:description "A MultiPoint is a 0-dimensional GeometryCollection. The elements of a MultiPoint are restricted to Points. ThePoints are not connected or ordered in any semantically important way. A MultiPoint is simple if no two Points in the MultiPoint are equal (have identical coordinate values in X and Y). Every MultiPoint is spatially equal to a simple Multipoint. The boundary of a MultiPoint is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPoint]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiPoint ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiPoint-target> a sh:NodeShape ;
-    sh:targetClass sf:MultiPoint ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiPoint> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiPolygon> a sh:NodeShape ;
-    sh:name "MultiPolygon" ;
-    sh:description "A MultiPolygon is a MultiSurface whose elements are Polygons. The assertions for MultiPolygons are as follows. a) The interiors of 2 Polygons that are elements of a MultiPolygon may not intersect. b) The boundaries of any 2 Polygons that are elements of a MultiPolygon may not cross and may touch at only a finite number of Points. c) A MultiPolygon is defined as topologically closed. d) A MultiPolygon may not have cut lines, spikes or punctures, a MultiPolygon is a regular closed Point set, e) The interior of a MultiPolygon with more than 1 Polygon is not connected; the number of connected components of the interior of a MultiPolygon is equal to the number of Polygons in the MultiPolygon. The boundary of a MultiPolygon is a set of closed Curves (LineStrings) corresponding to the boundaries of its element Polygons. Each Curve in the boundary of the MultiPolygon is in the boundary of exactly 1 element Polygon, and every Curve in the boundary of an element Polygon is in the boundary of the MultiPolygon. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPolygon]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiPolygon ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiPolygon-target> a sh:NodeShape ;
-    sh:targetClass sf:MultiPolygon ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#sf_MultiPolygon> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_Point> a sh:NodeShape ;
-    sh:name "Point" ;
-    sh:description "A Point is a 0-dimensional geometric object and represents a single location in coordinate space. A Point has an x-coordinate value, a y-coordinate value. If called for by the associated Spatial Reference System, it may also have coordinate values for z and m. The boundary of a Point is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Point]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:Point ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_Point-target> a sh:NodeShape ;
-    sh:targetClass sf:Point ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#sf_Point> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_Polygon> a sh:NodeShape ;
-    sh:name "Polygon" ;
-    sh:description "A Polygon is a planar Surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior boundary defines a hole in the Polygon. The exterior boundary LinearRing defines the top of the surface which is the side of the surface from which the exterior boundary appears to traverse the boundary in a counter clockwise direction. The interior LinearRings will have the opposite orientation, and appear as clockwise when viewed from the top, The assertions for Polygons (the rules that define valid Polygons) are as follows: a) Polygons are topologically closed; b) The boundary of a Polygon consists of a set of LinearRings that make up its exterior and interior boundaries; c) No two Rings in the boundary cross and the Rings in the boundary of a Polygon may intersect at a Point but only as a tangent. d) A Polygon may not have cut lines, spikes or punctures. e) The interior of every Polygon is a connected point set; f) The exterior of a Polygon with 1 or more holes is not connected. Each hole defines a connected component of the exterior. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Polygon]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:Polygon ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#sf_Polygon-target> a sh:NodeShape ;
-    sh:targetClass sf:Polygon ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#sf_Polygon> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> a sh:NodeShape ;
-    sh:name "Concept" ;
-    sh:description """SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.
-
-An idea or notion; a unit of thought. [SKOS 2009: http://www.w3.org/2004/02/skos/core#Concept]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue skos:Concept ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-target> a sh:NodeShape ;
-    sh:targetClass skos:Concept ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#skos_ConceptScheme> a sh:NodeShape ;
-    sh:name "ConceptScheme" ;
-    sh:description """The root object representing the concept scheme.
-
-A set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue skos:ConceptScheme ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:subjectOf ; sh:node <https://w3id.org/cdif/data_description/2.0/shapes#cdif_CatalogRecord> ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#skos_ConceptScheme-target> a sh:NodeShape ;
-    sh:targetClass skos:ConceptScheme ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#skos_ConceptScheme> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#spdx_Checksum> a sh:NodeShape ;
-    sh:name "Checksum" ;
-    sh:description "A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue spdx:Checksum ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#spdx_Checksum-target> a sh:NodeShape ;
-    sh:targetClass spdx:Checksum ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#spdx_Checksum> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#time_Instant> a sh:NodeShape ;
-    sh:name "Instant" ;
-    sh:description "A temporal entity with zero extent or duration [OWL-Time 2016 (published version): http://www.w3.org/2006/time#Instant]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue time:Instant ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#time_Instant-target> a sh:NodeShape ;
-    sh:targetClass time:Instant ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#time_Instant> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#time_ProperInterval> a sh:NodeShape ;
-    sh:name "ProperInterval" ;
-    sh:description """Intervals can be bounded by named ordinal eras (e.g. Jurassic, Tang dynasty, Paleolithic) identified by URI, or by numeric bounds that are time coordinates in a specified reference system (implemented by the TimePosition data type). This implementation is a simplified profile based on the W3C OWL time specification (https://www.w3.org/TR/owl-time/), using the http://www.w3.org/2006/time# namespace, which is included in the default context for this profile.
-
-A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different [OWL-Time 2016 (published version): http://www.w3.org/2006/time#ProperInterval]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue time:ProperInterval ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#time_ProperInterval-target> a sh:NodeShape ;
-    sh:targetClass time:ProperInterval ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#time_ProperInterval> .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#time_TimePosition> a sh:NodeShape ;
-    sh:name "TimePosition" ;
-    sh:description "A temporal position described using either a (nominal) value from an ordinal reference system, or a (numeric) value in a temporal coordinate system. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#TimePosition]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue time:TimePosition ] .
-
-<https://w3id.org/cdif/data_description/2.0/shapes#time_TimePosition-target> a sh:NodeShape ;
-    sh:targetClass time:TimePosition ;
-    sh:node <https://w3id.org/cdif/data_description/2.0/shapes#time_TimePosition> .
 
 <https://w3id.org/cdif/data_description/2.0/shapes#rangeComponentPositionValue> a sh:NodeShape ;
     sh:targetClass cdi:ComponentPosition ;
@@ -1657,14 +817,38 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:message "A record of cdifDataDescription declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ;
     sh:or ( [ sh:property [ sh:path schema:additionalType ; sh:hasValue dcat:CatalogRecord ] ] [ sh:property [ sh:path [ sh:inversePath schema:hasPart ] ; sh:minCount 1 ] ] [ sh:property [ sh:severity sh:Violation ; sh:message "A record of cdifDataDescription declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))." ; sh:path ( schema:subjectOf dcterms:conformsTo ) ; sh:hasValue <https://w3id.org/cdif/data_description/2.0> ] ] ) .
 
-<https://w3id.org/cdif/data_description/2.0/shapes#rangeGeoCoordinatesLatitude> a sh:NodeShape ;
-    sh:targetClass schema:GeoCoordinates ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66)." ; sh:path schema:latitude ; sh:minInclusive -90 ; sh:maxInclusive 90 ] .
+<https://w3id.org/cdif/data_description/2.0/shapes#schema_DefinedTerm-stub> a sh:NodeShape ;
+    sh:name "DefinedTerm (not selected)" ;
+    sh:description "schema:DefinedTerm: not selected by cdifDataDescription. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:DefinedTerm ] .
 
-<https://w3id.org/cdif/data_description/2.0/shapes#rangeGeoCoordinatesLongitude> a sh:NodeShape ;
-    sh:targetClass schema:GeoCoordinates ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of schema:longitude on schema:GeoCoordinates must be between -180 and 180 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of schema:longitude on schema:GeoCoordinates must be between -180 and 180 (D66)." ; sh:path schema:longitude ; sh:minInclusive -180 ; sh:maxInclusive 180 ] .
+<https://w3id.org/cdif/data_description/2.0/shapes#skos_Concept-stub> a sh:NodeShape ;
+    sh:name "Concept (not selected)" ;
+    sh:description "skos:Concept: not selected by cdifDataDescription. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue skos:Concept ] .
+
+<https://w3id.org/cdif/data_description/2.0/shapes#cdi_DescriptorValueDomain-stub> a sh:NodeShape ;
+    sh:name "DescriptorValueDomain (not selected)" ;
+    sh:description "cdi:DescriptorValueDomain: not selected by cdifDataDescription. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DescriptorValueDomain ] .
+
+<https://w3id.org/cdif/data_description/2.0/shapes#skos_ConceptScheme-stub> a sh:NodeShape ;
+    sh:name "ConceptScheme (not selected)" ;
+    sh:description "skos:ConceptScheme: not selected by cdifDataDescription. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue skos:ConceptScheme ] .
+
+<https://w3id.org/cdif/data_description/2.0/shapes#cdif_Identifier-stub> a sh:NodeShape ;
+    sh:name "Identifier (not selected)" ;
+    sh:description "cdif:Identifier: not selected by cdifDataDescription. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] .
+
+<https://w3id.org/cdif/data_description/2.0/shapes#cdif_LabeledLink-stub> a sh:NodeShape ;
+    sh:name "LabeledLink (not selected)" ;
+    sh:description "cdif:LabeledLink: not selected by cdifDataDescription. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] .
