@@ -89,7 +89,7 @@ Along the way, review batches 1, 1b, 2 and 3 settled the remaining rows using th
 - **D84 (open points of the second review, 9 Dec):** D52 (3) is implemented (`cdi:Statistics.statistic` [0..*], CategoryStatistics [0..1]); `schema:distribution` is [0..*] in Core and Manifest; the closed entry points close over the union of all profiles' selections, so records combining profiles outside one dependency chain pass; rules apply to the UML class and its subclasses, with defined semantics; a `dcat` package carries the prefix of `dcat:CatalogRecord` (ready for the planned dcat-based Discovery profile); the root check allows the model's back-links; D30's abstract-class rule is dropped; Pydantic gets every rule it can evaluate. The second independent review's other findings were corrected under existing decisions, with dated amendment notes on 30 decisions.
 - **D83 (validation options, 9 Dec):** a review of the model against what JSON Schema and SHACL can check: the lexical patterns of the xsd types are now in `xsd.PatternInformation`; the rule grammar can compare two properties (`less than`, `at most`) and test an IRI's namespace; two comparison rules (minValue at most maxValue, minimumLength at most maximumLength) and four numeric bounds where the IGs support them; every rule has a message text; strings are non-empty and unordered repeatable values unique by convention; the SHACL entry point checks for a single root node.
 
-On the local branch `toolkit-align-2.0` (CDIF 2.0 alignment), D85 to D93 follow; the rows are in `decisions.csv`:
+On the local branch `toolkit-align-2.0` (CDIF 2.0 alignment), D85 to D94 follow; the rows are in `decisions.csv`:
 
 - **D85 (ordered properties, decided by D87):** an ordered property accepts `{"@list": [...]}` or a plain array.
 - **D86 (authority, open):** whether the XMI or the workbook is normative for the artifacts.
@@ -100,6 +100,7 @@ On the local branch `toolkit-align-2.0` (CDIF 2.0 alignment), D85 to D93 follow;
 - **D91 (16 Dec):** the review report also lists undeclared profile content: keys another profile selects.
 - **D92 (16 Dec):** a Composites sheet lists 2.0's composite profiles (CoreDiscovery, DiscoveryDataDescription, DiscoveryDataDescriptionStructure, cdifComplete), each with an entry point.
 - **D93 (16 Dec):** Depends on is replaced by the composites: each profile stands alone, and the XMI carries the composites as packages in `CDIFComposites` (issue cdif-umlmodel#4).
+- **D94 (17 Dec):** the 2.0 changes of 16 Dec: URI values have a scheme (`patterns:AbsoluteUri`), a labelled link requires `schema:url`, `schema:affiliation` is repeatable, `dqv:isMeasurementOf` is single, and a dataset's `schema:conditionsOfAccess` may be an ODRL Offer (an open class `odrl:Offer` for now).
 
 ## How decisions reach the model
 

@@ -33,6 +33,7 @@ PREFIXES: dict[str, str] = {
     'dcterms': 'http://purl.org/dc/terms/',
     'dqv': 'http://www.w3.org/ns/dqv#',
     'geosparql': 'http://www.opengis.net/ont/geosparql#',
+    'odrl': 'http://www.w3.org/ns/odrl/2/',
     'prov': 'http://www.w3.org/ns/prov#',
     'schema': 'http://schema.org/',
     'sf': 'http://www.opengis.net/ont/sf#',
@@ -48,8 +49,8 @@ HttpMethod = Literal['GET', 'PUT', 'POST', 'PATCH', 'DELETE', 'COPY', 'HEAD', 'O
 date = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
 """A span of one day on the timeline, given by year, month and day, with an optional time zone offset (section 3.3.9). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#date]"""
 
-anyURI = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$'))]
-"""An Internationalized Resource Identifier reference (absolute or relative, possibly with a fragment); lexically any finite sequence of XML characters (section 3.3.17). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#anyURI]"""
+AbsoluteUri = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$')), AfterValidator(rt.pattern('^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'))]
+"""Pattern type (D36): a xsd:anyURI matching the regular expression PatternInformation.absoluteUri."""
 
 Email = Annotated[rt.Str, AfterValidator(rt.pattern('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'))]
 """Pattern type (D36): a String matching the regular expression PatternInformation.email."""
@@ -143,7 +144,7 @@ class Identifier(rt.Node):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     property_id: _V3 | None = Field(default=None, alias='schema:propertyID', description='A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
     value: rt.Str | None = Field(default=None, alias='schema:value', description="The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rec_core_identifier_property_id(self, info: ValidationInfo) -> Self:
@@ -171,7 +172,7 @@ class LabeledLink(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:CreativeWork', 'http://schema.org/CreativeWork')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri = Field(alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
     had_role: _V4 | None = Field(default=None, alias='dcat:hadRole', description='The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole).')
@@ -191,7 +192,7 @@ class LinkEntryPoint(rt.Node):
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     encoding_format: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:encodingFormat', description='Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rule_core16(self, info: ValidationInfo) -> Self:
@@ -268,7 +269,7 @@ class ContactPoint(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:ContactPoint', 'http://schema.org/ContactPoint')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     email: Email | None = Field(default=None, alias='schema:email', description='Email address. [schema.org: https://schema.org/email]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rule_core13(self, info: ValidationInfo) -> Self:
@@ -315,7 +316,7 @@ class DataCatalog(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:DataCatalog', 'http://schema.org/DataCatalog')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     name: rt.Str | None = Field(default=None, alias='schema:name', description='The name of the item. [schema.org: https://schema.org/name]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
     identifier: _V6 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
 
 class DataDownload(rt.Node):
@@ -336,7 +337,7 @@ class DataDownload(rt.Node):
     additional_type: Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
     width: QuantitativeValue | None = Field(default=None, alias='schema:width', description='The width of the item. [schema.org: https://schema.org/width]')
     height: QuantitativeValue | None = Field(default=None, alias='schema:height', description='The height of the item. [schema.org: https://schema.org/height]')
-    content_url: anyURI | None = Field(default=None, alias='schema:contentUrl', description='Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
+    content_url: AbsoluteUri | None = Field(default=None, alias='schema:contentUrl', description='Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
     conforms_to: Annotated[list[rt.IdRef], AfterValidator(rt.unique)] | None = Field(default=None, alias='dcterms:conformsTo', description="Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.\n\nAn established standard to which the described resource conforms. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/conformsTo]")
     provider: Annotated[list[_V1], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:provider', description='The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]')
 
@@ -354,26 +355,26 @@ class Dataset(rt.Node):
     identifier: _V6 = Field(alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     date_modified: gYear | gYearMonth | date | dateTime = Field(alias='schema:dateModified', description="The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
     conditions_of_access: Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:conditionsOfAccess', description='Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
-    license: Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
-    url: anyURI | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
-    distribution: Annotated[list[_V9], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
+    license: Annotated[list[_V9], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:license', description='A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
+    url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
+    distribution: Annotated[list[_V10], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:distribution', description='A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     subject_of: CatalogRecord = Field(alias='schema:subjectOf', description='A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
     additional_type: Annotated[list[_V7], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:additionalType', description='An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
-    same_as: Annotated[list[_V10], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:sameAs', description="URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]")
+    same_as: Annotated[list[_V11], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:sameAs', description="URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]")
     version: rt.Str | decimal | None = Field(default=None, alias='schema:version', description='The version of the CreativeWork embodied by a specified resource. [schema.org: https://schema.org/version]')
     in_language: rt.Str | None = Field(default=None, alias='schema:inLanguage', description='The language of the content or performance or used in an action. Please use one of the language codes from the IETF BCP 47 standard. See also availableLanguage. [schema.org: https://schema.org/inLanguage]')
     date_published: gYear | gYearMonth | date | dateTime | None = Field(default=None, alias='schema:datePublished', description='Date of first publication or broadcast. For example the date a CreativeWork was broadcast or a Certification was issued. [schema.org: https://schema.org/datePublished]')
     related_link: Annotated[list[LinkRole], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:relatedLink', description='A link related to this web page, for example to other related web pages. [schema.org: https://schema.org/relatedLink]')
-    publishing_principles: Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:publishingPrinciples', description='The publishingPrinciples property indicates (typically via URL) a document describing the editorial principles of an Organization (or individual, e.g. a Person writing a blog) that relate to their activities as a publisher, e.g. ethics or diversity policies. When applied to a CreativeWork (e.g. NewsArticle) the principles are those of the party primarily responsible for the creation of the CreativeWork. While such policies are most typically expressed in natural language, sometimes related information (e.g. indicating a funder) can be expressed using schema.org terminology. [schema.org: https://schema.org/publishingPrinciples]')
+    publishing_principles: Annotated[list[_V9], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:publishingPrinciples', description='The publishingPrinciples property indicates (typically via URL) a document describing the editorial principles of an Organization (or individual, e.g. a Person writing a blog) that relate to their activities as a publisher, e.g. ethics or diversity policies. When applied to a CreativeWork (e.g. NewsArticle) the principles are those of the party primarily responsible for the creation of the CreativeWork. While such policies are most typically expressed in natural language, sometimes related information (e.g. indicating a funder) can be expressed using schema.org terminology. [schema.org: https://schema.org/publishingPrinciples]')
     keywords: Annotated[list[_V2], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:keywords', description='Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]')
     creator: Annotated[rt.ListValue[_V1], AfterValidator(rt.list_len(1, None))] | Annotated[list[_V1], Field(min_length=1), AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:creator', description='The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]')
-    contributor: Annotated[list[_V11], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:contributor', description='A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]')
+    contributor: Annotated[list[_V12], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:contributor', description='A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]')
     publisher: _V1 | None = Field(default=None, alias='schema:publisher', description='The publisher of the article in question. [schema.org: https://schema.org/publisher]')
     provider: Annotated[list[_V1], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:provider', description='The service provider, service operator, or service performer; the goods producer. Another party (a seller) may offer those services or goods on behalf of the provider. A provider may also serve as the seller. [schema.org: https://schema.org/provider]')
     funding: Annotated[list[MonetaryGrant], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:funding', description='A Grant that directly or indirectly provide funding or sponsorship for this item. See also ownershipFundingInfo. [schema.org: https://schema.org/funding]')
     was_generated_by: Annotated[list[Activity], AfterValidator(rt.unique)] | None = Field(default=None, alias='prov:wasGeneratedBy', description='For Discovery profile provide brief information about instruments, software or experimental protocols used, using the value of prov:used either a string or object reference.\n\n(definition of the qualified class prov:Generation) Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation. [PROV-O 2013: http://www.w3.org/ns/prov#wasGeneratedBy]')
-    was_derived_from: Annotated[list[_V8], AfterValidator(rt.unique)] | None = Field(default=None, alias='prov:wasDerivedFrom', description='Brief information about sources of data used in aggregate datasets. String bibliographic citations, URIs as object references, or LabeledLink, implemented as schema:CreativeWork, to provide a title, description and URL.\n\nA derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. [PROV-O 2013: http://www.w3.org/ns/prov#wasDerivedFrom]')
+    was_derived_from: Annotated[list[_V9], AfterValidator(rt.unique)] | None = Field(default=None, alias='prov:wasDerivedFrom', description='Brief information about sources of data used in aggregate datasets. String bibliographic citations, URIs as object references, or LabeledLink, implemented as schema:CreativeWork, to provide a title, description and URL.\n\nA derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. [PROV-O 2013: http://www.w3.org/ns/prov#wasDerivedFrom]')
 
     @model_validator(mode='after')
     def _rec_core_dataset_creator(self, info: ValidationInfo) -> Self:
@@ -580,7 +581,7 @@ class Person(rt.Node):
     identifier: _V6 | None = Field(default=None, alias='schema:identifier', description='The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     description: rt.Str | None = Field(default=None, alias='schema:description', description='A description of the item. [schema.org: https://schema.org/description]')
     alternate_name: Annotated[list[rt.Str], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:alternateName', description='An alias for the item. [schema.org: https://schema.org/alternateName]')
-    affiliation: Organization | None = Field(default=None, alias='schema:affiliation', description='An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]')
+    affiliation: Annotated[list[Organization], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:affiliation', description='An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]')
     contact_point: ContactPoint | None = Field(default=None, alias='schema:contactPoint', description='A contact point for a person or organization. [schema.org: https://schema.org/contactPoint]')
     same_as: Annotated[list[_V3], AfterValidator(rt.unique)] | None = Field(default=None, alias='schema:sameAs', description="URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]")
 
@@ -678,9 +679,9 @@ class WebAPI(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:WebAPI', 'http://schema.org/WebAPI')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     service_type: Annotated[list[_V2], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:serviceType', description="The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]")
-    terms_of_service: Annotated[list[_V8], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:termsOfService', description='Human-readable terms of service documentation. [schema.org: https://schema.org/termsOfService]')
-    documentation: _V8 | None = Field(default=None, alias='schema:documentation', description='Further documentation describing the Web API in more detail. [schema.org: https://schema.org/documentation]')
-    potential_action: Annotated[list[_V12], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:potentialAction', description="Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]")
+    terms_of_service: Annotated[list[_V9], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:termsOfService', description='Human-readable terms of service documentation. [schema.org: https://schema.org/termsOfService]')
+    documentation: _V9 | None = Field(default=None, alias='schema:documentation', description='Further documentation describing the Web API in more detail. [schema.org: https://schema.org/documentation]')
+    potential_action: Annotated[list[_V13], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:potentialAction', description="Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]")
 
 class Checksum(rt.Node):
     """spdx:Checksum (Type values: spdx:Checksum)
@@ -717,18 +718,25 @@ class QuantitativeValue(rt.Node):
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:QuantitativeValue', 'http://schema.org/QuantitativeValue')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
 
+class Offer(rt.Node):
+    """odrl:Offer: not selected by cdifCore. Only its Type values and identity are checked here (JS-13, D93)."""
+
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('odrl:Offer', 'http://www.w3.org/ns/odrl/2/Offer')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
+
 _V1 = Annotated[Annotated[Person, Tag('Person')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Organization, Tag('Organization')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('IdRef', 'idref', ()), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')))))]
 _V2 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 _V3 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 _V4 = Annotated[Annotated[Role, Tag('Role')] | Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Role', 'node', ('dcat:Role', 'http://www.w3.org/ns/dcat#Role')), ('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V5 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[anyURI, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
+_V5 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[AbsoluteUri, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 _V6 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('literal', 'literal', ()))))]
 _V7 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V8 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V9 = Annotated[Annotated[DataDownload, Tag('DataDownload')] | Annotated[WebAPI, Tag('WebAPI')], Discriminator(rt.pick((('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('WebAPI', 'node', ('schema:WebAPI', 'http://schema.org/WebAPI')))))]
-_V10 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V11 = Annotated[Annotated[Person, Tag('Person')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Organization, Tag('Organization')] | Annotated[Contributor, Tag('Contributor')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('IdRef', 'idref', ()), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('Contributor', 'node', ('schema:Role', 'http://schema.org/Role')))))]
-_V12 = Annotated[Annotated[Action, Tag('Action')] | Annotated[AssessAction, Tag('AssessAction')] | Annotated[ConsumeAction, Tag('ConsumeAction')] | Annotated[ControlAction, Tag('ControlAction')] | Annotated[CreateAction, Tag('CreateAction')] | Annotated[DeleteAction, Tag('DeleteAction')] | Annotated[FindAction, Tag('FindAction')] | Annotated[InteractAction, Tag('InteractAction')] | Annotated[MoveAction, Tag('MoveAction')] | Annotated[PlayAction, Tag('PlayAction')] | Annotated[SearchAction, Tag('SearchAction')] | Annotated[TransferAction, Tag('TransferAction')] | Annotated[UpdateAction, Tag('UpdateAction')], Discriminator(rt.pick((('Action', 'node', ('schema:Action', 'http://schema.org/Action')), ('AssessAction', 'node', ('schema:AssessAction', 'http://schema.org/AssessAction')), ('ConsumeAction', 'node', ('schema:ConsumeAction', 'http://schema.org/ConsumeAction')), ('ControlAction', 'node', ('schema:ControlAction', 'http://schema.org/ControlAction')), ('CreateAction', 'node', ('schema:CreateAction', 'http://schema.org/CreateAction')), ('DeleteAction', 'node', ('schema:DeleteAction', 'http://schema.org/DeleteAction')), ('FindAction', 'node', ('schema:FindAction', 'http://schema.org/FindAction')), ('InteractAction', 'node', ('schema:InteractAction', 'http://schema.org/InteractAction')), ('MoveAction', 'node', ('schema:MoveAction', 'http://schema.org/MoveAction')), ('PlayAction', 'node', ('schema:PlayAction', 'http://schema.org/PlayAction')), ('SearchAction', 'node', ('schema:SearchAction', 'http://schema.org/SearchAction')), ('TransferAction', 'node', ('schema:TransferAction', 'http://schema.org/TransferAction')), ('UpdateAction', 'node', ('schema:UpdateAction', 'http://schema.org/UpdateAction')))))]
+_V8 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Offer, Tag('Offer')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('Offer', 'node', ('odrl:Offer', 'http://www.w3.org/ns/odrl/2/Offer')), ('literal', 'literal', ()))))]
+_V9 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
+_V10 = Annotated[Annotated[DataDownload, Tag('DataDownload')] | Annotated[WebAPI, Tag('WebAPI')], Discriminator(rt.pick((('DataDownload', 'node', ('schema:DataDownload', 'http://schema.org/DataDownload')), ('WebAPI', 'node', ('schema:WebAPI', 'http://schema.org/WebAPI')))))]
+_V11 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
+_V12 = Annotated[Annotated[Person, Tag('Person')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[Organization, Tag('Organization')] | Annotated[Contributor, Tag('Contributor')], Discriminator(rt.pick((('Person', 'node', ('schema:Person', 'http://schema.org/Person')), ('IdRef', 'idref', ()), ('Organization', 'node', ('schema:Organization', 'http://schema.org/Organization')), ('Contributor', 'node', ('schema:Role', 'http://schema.org/Role')))))]
+_V13 = Annotated[Annotated[Action, Tag('Action')] | Annotated[AssessAction, Tag('AssessAction')] | Annotated[ConsumeAction, Tag('ConsumeAction')] | Annotated[ControlAction, Tag('ControlAction')] | Annotated[CreateAction, Tag('CreateAction')] | Annotated[DeleteAction, Tag('DeleteAction')] | Annotated[FindAction, Tag('FindAction')] | Annotated[InteractAction, Tag('InteractAction')] | Annotated[MoveAction, Tag('MoveAction')] | Annotated[PlayAction, Tag('PlayAction')] | Annotated[SearchAction, Tag('SearchAction')] | Annotated[TransferAction, Tag('TransferAction')] | Annotated[UpdateAction, Tag('UpdateAction')], Discriminator(rt.pick((('Action', 'node', ('schema:Action', 'http://schema.org/Action')), ('AssessAction', 'node', ('schema:AssessAction', 'http://schema.org/AssessAction')), ('ConsumeAction', 'node', ('schema:ConsumeAction', 'http://schema.org/ConsumeAction')), ('ControlAction', 'node', ('schema:ControlAction', 'http://schema.org/ControlAction')), ('CreateAction', 'node', ('schema:CreateAction', 'http://schema.org/CreateAction')), ('DeleteAction', 'node', ('schema:DeleteAction', 'http://schema.org/DeleteAction')), ('FindAction', 'node', ('schema:FindAction', 'http://schema.org/FindAction')), ('InteractAction', 'node', ('schema:InteractAction', 'http://schema.org/InteractAction')), ('MoveAction', 'node', ('schema:MoveAction', 'http://schema.org/MoveAction')), ('PlayAction', 'node', ('schema:PlayAction', 'http://schema.org/PlayAction')), ('SearchAction', 'node', ('schema:SearchAction', 'http://schema.org/SearchAction')), ('TransferAction', 'node', ('schema:TransferAction', 'http://schema.org/TransferAction')), ('UpdateAction', 'node', ('schema:UpdateAction', 'http://schema.org/UpdateAction')))))]
 
 Root = Dataset
 """The root classes of the profile (profileRoot, PY-14)."""
@@ -1103,7 +1111,7 @@ CLOSED: rt.Closed = {
             'schema:name': ((), False, True),
             'schema:identifier': (('cdif.Identifier',), True, True),
             'schema:license': (('cdif.LabeledLink',), True, True),
-            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink', 'odrl.Offer'), True, True),
             'schema:url': ((), False, True),
             'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
             'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
@@ -1160,7 +1168,7 @@ CLOSED: rt.Closed = {
             'schema:name': ((), False, True),
             'schema:identifier': (('cdif.Identifier',), True, True),
             'schema:license': (('cdif.LabeledLink',), True, True),
-            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink', 'odrl.Offer'), True, True),
             'schema:url': ((), False, True),
             'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
             'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
@@ -1428,6 +1436,12 @@ CLOSED: rt.Closed = {
             'dqv:value': (('schema.DefinedTerm', 'skos.Concept'), True, True),
         },
     ),
+    'odrl.Offer': (
+        True,
+        True,
+        True,
+        {},
+    ),
     'prov.Activity': (
         True,
         True,
@@ -1614,7 +1628,7 @@ CLOSED: rt.Closed = {
             'schema:name': ((), False, True),
             'schema:identifier': (('cdif.Identifier',), True, True),
             'schema:license': (('cdif.LabeledLink',), True, True),
-            'schema:conditionsOfAccess': (('cdif.LabeledLink',), True, True),
+            'schema:conditionsOfAccess': (('cdif.LabeledLink', 'odrl.Offer'), True, True),
             'schema:url': ((), False, True),
             'schema:distribution': (('schema.DataDownload', 'schema.WebAPI'), True, False),
             'schema:provider': (('schema.Person', 'schema.Organization'), True, False),
@@ -2160,5 +2174,5 @@ def validate(data: str | bytes | Mapping[str, Any]) -> Root:
     return result
 
 
-for _model in (ActionEntryPoint, CatalogRecord, Contributor, Identifier, LabeledLink, LinkEntryPoint, Activity, Action, AssessAction, ConsumeAction, ContactPoint, ControlAction, CreateAction, DataCatalog, DataDownload, Dataset, DefinedTerm, DeleteAction, FindAction, InteractAction, LinkRole, MonetaryGrant, MoveAction, Organization, Person, PlayAction, PropertyValueSpecification, SearchAction, TransferAction, UpdateAction, WebAPI, Checksum, Concept, Role, Thing, QuantitativeValue,):
+for _model in (ActionEntryPoint, CatalogRecord, Contributor, Identifier, LabeledLink, LinkEntryPoint, Activity, Action, AssessAction, ConsumeAction, ContactPoint, ControlAction, CreateAction, DataCatalog, DataDownload, Dataset, DefinedTerm, DeleteAction, FindAction, InteractAction, LinkRole, MonetaryGrant, MoveAction, Organization, Person, PlayAction, PropertyValueSpecification, SearchAction, TransferAction, UpdateAction, WebAPI, Checksum, Concept, Role, Thing, QuantitativeValue, Offer,):
     _model.model_rebuild()

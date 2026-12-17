@@ -50,6 +50,9 @@ cdifCore.schema.json,#/$defs/dcat.Role,dcat.Role,
 cdifCore.schema.json,#/$defs/dcat.Role/properties/@context,"IS 4.2, IS 4.3, CTX-03","identity, Type values, context"
 cdifCore.schema.json,#/$defs/dcat.Role/properties/@id,"IS 4.2, IS 4.3, CTX-03","identity, Type values, context"
 cdifCore.schema.json,#/$defs/idRef,JS-02,
+cdifCore.schema.json,#/$defs/odrl.Offer,odrl.Offer,
+cdifCore.schema.json,#/$defs/odrl.Offer/properties/@context,"IS 4.2, IS 4.3, CTX-03","identity, Type values, context"
+cdifCore.schema.json,#/$defs/odrl.Offer/properties/@id,"IS 4.2, IS 4.3, CTX-03","identity, Type values, context"
 cdifCore.schema.json,#/$defs/prov.Activity,prov.Activity,
 cdifCore.schema.json,#/$defs/prov.Activity/properties/@context,"IS 4.2, IS 4.3, CTX-03","identity, Type values, context"
 cdifCore.schema.json,#/$defs/prov.Activity/properties/@id,"IS 4.2, IS 4.3, CTX-03","identity, Type values, context"
@@ -321,6 +324,7 @@ cdifCore.unselected.schema.json,#/$defs/closed-cdif.VariableMeasured,cdif.Variab
 cdifCore.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 cdifCore.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 cdifCore.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+cdifCore.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 cdifCore.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 cdifCore.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 cdifCore.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -415,6 +419,8 @@ cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#cdif_LinkEntryPoint sh:
 cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#cdif_LinkEntryPoint sh:path schema:url,cdif.LinkEntryPoint.url,
 cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#dcat_Role-stub,dcat.Role,"stub shape (JS-13, D93)"
 cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#dcat_Role-stub sh:path rdf:type,IS 4.2,Type values
+cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#odrl_Offer-stub,odrl.Offer,"stub shape (JS-13, D93)"
+cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#odrl_Offer-stub sh:path rdf:type,IS 4.2,Type values
 cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#prov_Activity,prov.Activity,class shape
 cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#prov_Activity sh:path rdf:type,IS 4.2,Type values
 cdifCore.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes#prov_Activity sh:path prov:used,prov.Activity.used,
@@ -898,6 +904,7 @@ cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-dcat
 cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 cdifCore.entry.shacl.ttl,https://w3id.org/cdif/core/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -1362,6 +1369,7 @@ cdifCore.context.jsonld,cdif,cdif,PackageInformation (CTX-01)
 cdifCore.context.jsonld,dcat,dcat,PackageInformation (CTX-01)
 cdifCore.context.jsonld,dcterms,dcterms,PackageInformation (CTX-01)
 cdifCore.context.jsonld,dqv,dqv,PackageInformation (CTX-01)
+cdifCore.context.jsonld,odrl,odrl,PackageInformation (CTX-01)
 cdifCore.context.jsonld,prov,prov,PackageInformation (CTX-01)
 cdifCore.context.jsonld,schema,schema,PackageInformation (CTX-01)
 cdifCore.context.jsonld,skos,skos,PackageInformation (CTX-01)
@@ -1374,7 +1382,7 @@ cdif_models/cdifCore.py,ROOTS,PY-14,
 cdif_models/cdifCore.py,PREFIXES,CTX-03,
 cdif_models/cdifCore.py,HttpMethod,cdif.HttpMethod,literal type
 cdif_models/cdifCore.py,date,xsd.date,literal type
-cdif_models/cdifCore.py,anyURI,xsd.anyURI,literal type
+cdif_models/cdifCore.py,AbsoluteUri,patterns.AbsoluteUri,literal type
 cdif_models/cdifCore.py,Email,patterns.Email,literal type
 cdif_models/cdifCore.py,gYear,xsd.gYear,literal type
 cdif_models/cdifCore.py,gYearMonth,xsd.gYearMonth,literal type
@@ -1672,6 +1680,9 @@ cdif_models/cdifCore.py,Thing.id,"IS 4.2, IS 4.3, IS 4.6, PY-04",
 cdif_models/cdifCore.py,QuantitativeValue,schema.QuantitativeValue,
 cdif_models/cdifCore.py,QuantitativeValue.type_,"IS 4.2, IS 4.3, IS 4.6, PY-04",
 cdif_models/cdifCore.py,QuantitativeValue.id,"IS 4.2, IS 4.3, IS 4.6, PY-04",
+cdif_models/cdifCore.py,Offer,odrl.Offer,
+cdif_models/cdifCore.py,Offer.type_,"IS 4.2, IS 4.3, IS 4.6, PY-04",
+cdif_models/cdifCore.py,Offer.id,"IS 4.2, IS 4.3, IS 4.6, PY-04",
 cdif_models/cdifCore.py,_V1,PY-04,union of value alternatives
 cdif_models/cdifCore.py,_V2,PY-04,union of value alternatives
 cdif_models/cdifCore.py,_V3,PY-04,union of value alternatives
@@ -1684,6 +1695,7 @@ cdif_models/cdifCore.py,_V9,PY-04,union of value alternatives
 cdif_models/cdifCore.py,_V10,PY-04,union of value alternatives
 cdif_models/cdifCore.py,_V11,PY-04,union of value alternatives
 cdif_models/cdifCore.py,_V12,PY-04,union of value alternatives
+cdif_models/cdifCore.py,_V13,PY-04,union of value alternatives
 cdif_models/cdifCore.py,Root,PY-14,
 cdif_models/cdifCore.py,_ROOT,PY-14,
 cdif_models/cdifCore.py,WALK,JS-14,
@@ -1855,6 +1867,7 @@ cdifDiscovery.unselected.schema.json,#/$defs/closed-cdif.VariableMeasured,cdif.V
 cdifDiscovery.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 cdifDiscovery.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 cdifDiscovery.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+cdifDiscovery.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 cdifDiscovery.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 cdifDiscovery.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 cdifDiscovery.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -2270,6 +2283,7 @@ cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#c
 cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 cdifDiscovery.entry.shacl.ttl,https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -2734,6 +2748,7 @@ cdifDiscovery.context.jsonld,cdif,cdif,PackageInformation (CTX-01)
 cdifDiscovery.context.jsonld,dcterms,dcterms,PackageInformation (CTX-01)
 cdifDiscovery.context.jsonld,dqv,dqv,PackageInformation (CTX-01)
 cdifDiscovery.context.jsonld,geosparql,geosparql,PackageInformation (CTX-01)
+cdifDiscovery.context.jsonld,odrl,odrl,PackageInformation (CTX-01)
 cdifDiscovery.context.jsonld,prov,prov,PackageInformation (CTX-01)
 cdifDiscovery.context.jsonld,schema,schema,PackageInformation (CTX-01)
 cdifDiscovery.context.jsonld,sf,sf,PackageInformation (CTX-01)
@@ -2745,7 +2760,7 @@ cdif_models/cdifDiscovery.py,COMPOSITION,PY-10,
 cdif_models/cdifDiscovery.py,ROOTS,PY-14,
 cdif_models/cdifDiscovery.py,PREFIXES,CTX-03,
 cdif_models/cdifDiscovery.py,decimal,xsd.decimal,literal type
-cdif_models/cdifDiscovery.py,anyURI,xsd.anyURI,literal type
+cdif_models/cdifDiscovery.py,AbsoluteUri,patterns.AbsoluteUri,literal type
 cdif_models/cdifDiscovery.py,gYear,xsd.gYear,literal type
 cdif_models/cdifDiscovery.py,gYearMonth,xsd.gYearMonth,literal type
 cdif_models/cdifDiscovery.py,date,xsd.date,literal type
@@ -3173,6 +3188,7 @@ cdifDataDescription.unselected.schema.json,#/$defs/closed-cdif.VariableMeasured,
 cdifDataDescription.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 cdifDataDescription.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 cdifDataDescription.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+cdifDataDescription.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 cdifDataDescription.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 cdifDataDescription.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 cdifDataDescription.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -3720,6 +3736,7 @@ cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/s
 cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 cdifDataDescription.entry.shacl.ttl,https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -4183,6 +4200,7 @@ cdifDataDescription.context.jsonld,cdi,cdi,PackageInformation (CTX-01)
 cdifDataDescription.context.jsonld,cdif,cdif,PackageInformation (CTX-01)
 cdifDataDescription.context.jsonld,dcterms,dcterms,PackageInformation (CTX-01)
 cdifDataDescription.context.jsonld,dqv,dqv,PackageInformation (CTX-01)
+cdifDataDescription.context.jsonld,odrl,odrl,PackageInformation (CTX-01)
 cdifDataDescription.context.jsonld,prov,prov,PackageInformation (CTX-01)
 cdifDataDescription.context.jsonld,schema,schema,PackageInformation (CTX-01)
 cdifDataDescription.context.jsonld,skos,skos,PackageInformation (CTX-01)
@@ -4202,7 +4220,7 @@ cdif_models/cdifDataDescription.py,TableDirection,cdif.TableDirection,literal ty
 cdif_models/cdifDataDescription.py,TextDirection,cdif.TextDirection,literal type
 cdif_models/cdifDataDescription.py,Trim,cdif.Trim,literal type
 cdif_models/cdifDataDescription.py,CategoryRelationCode,cdi.CategoryRelationCode,literal type
-cdif_models/cdifDataDescription.py,anyURI,xsd.anyURI,literal type
+cdif_models/cdifDataDescription.py,AbsoluteUri,patterns.AbsoluteUri,literal type
 cdif_models/cdifDataDescription.py,LanguageTaggedValue,common.LanguageTaggedValue,
 cdif_models/cdifDataDescription.py,LanguageTaggedValue.language,"IS 4.2, IS 4.3, IS 4.6, PY-04",
 cdif_models/cdifDataDescription.py,CategoryStatistics,cdi.CategoryStatistics,
@@ -4700,6 +4718,7 @@ cdifDataStructure.unselected.schema.json,#/$defs/closed-cdif.VariableMeasured,cd
 cdifDataStructure.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 cdifDataStructure.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 cdifDataStructure.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+cdifDataStructure.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 cdifDataStructure.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 cdifDataStructure.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 cdifDataStructure.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -5183,6 +5202,7 @@ cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shape
 cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 cdifDataStructure.entry.shacl.ttl,https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -5646,6 +5666,7 @@ cdifDataStructure.context.jsonld,cdi,cdi,PackageInformation (CTX-01)
 cdifDataStructure.context.jsonld,cdif,cdif,PackageInformation (CTX-01)
 cdifDataStructure.context.jsonld,dcterms,dcterms,PackageInformation (CTX-01)
 cdifDataStructure.context.jsonld,dqv,dqv,PackageInformation (CTX-01)
+cdifDataStructure.context.jsonld,odrl,odrl,PackageInformation (CTX-01)
 cdifDataStructure.context.jsonld,prov,prov,PackageInformation (CTX-01)
 cdifDataStructure.context.jsonld,schema,schema,PackageInformation (CTX-01)
 cdifDataStructure.context.jsonld,skos,skos,PackageInformation (CTX-01)
@@ -5656,7 +5677,7 @@ cdif_models/cdifDataStructure.py,CONFORMS_TO,cdifDataStructure,
 cdif_models/cdifDataStructure.py,COMPOSITION,PY-10,
 cdif_models/cdifDataStructure.py,ROOTS,PY-14,
 cdif_models/cdifDataStructure.py,PREFIXES,CTX-03,
-cdif_models/cdifDataStructure.py,anyURI,xsd.anyURI,literal type
+cdif_models/cdifDataStructure.py,AbsoluteUri,patterns.AbsoluteUri,literal type
 cdif_models/cdifDataStructure.py,LanguageTaggedValue,common.LanguageTaggedValue,
 cdif_models/cdifDataStructure.py,LanguageTaggedValue.language,"IS 4.2, IS 4.3, IS 4.6, PY-04",
 cdif_models/cdifDataStructure.py,DataStructureComponent,cdi.DataStructureComponent,
@@ -6131,7 +6152,7 @@ cdif_models/cdifCodelist.py,date,xsd.date,literal type
 cdif_models/cdifCodelist.py,gYear,xsd.gYear,literal type
 cdif_models/cdifCodelist.py,gYearMonth,xsd.gYearMonth,literal type
 cdif_models/cdifCodelist.py,dateTime,xsd.dateTime,literal type
-cdif_models/cdifCodelist.py,anyURI,xsd.anyURI,literal type
+cdif_models/cdifCodelist.py,AbsoluteUri,patterns.AbsoluteUri,literal type
 cdif_models/cdifCodelist.py,LanguageTaggedValue,common.LanguageTaggedValue,
 cdif_models/cdifCodelist.py,LanguageTaggedValue.language,"IS 4.2, IS 4.3, IS 4.6, PY-04",
 cdif_models/cdifCodelist.py,CatalogRecord,cdif.CatalogRecord,
@@ -6486,7 +6507,7 @@ cdif_models/cdifConceptScheme.py,date,xsd.date,literal type
 cdif_models/cdifConceptScheme.py,gYear,xsd.gYear,literal type
 cdif_models/cdifConceptScheme.py,gYearMonth,xsd.gYearMonth,literal type
 cdif_models/cdifConceptScheme.py,dateTime,xsd.dateTime,literal type
-cdif_models/cdifConceptScheme.py,anyURI,xsd.anyURI,literal type
+cdif_models/cdifConceptScheme.py,AbsoluteUri,patterns.AbsoluteUri,literal type
 cdif_models/cdifConceptScheme.py,decimal,xsd.decimal,literal type
 cdif_models/cdifConceptScheme.py,LanguageTaggedValue,common.LanguageTaggedValue,
 cdif_models/cdifConceptScheme.py,LanguageTaggedValue.language,"IS 4.2, IS 4.3, IS 4.6, PY-04",
@@ -6849,6 +6870,7 @@ cdifManifest.unselected.schema.json,#/$defs/closed-cdif.VariableMeasured,cdif.Va
 cdifManifest.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 cdifManifest.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 cdifManifest.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+cdifManifest.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 cdifManifest.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 cdifManifest.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 cdifManifest.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -7378,6 +7400,7 @@ cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#clo
 cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 cdifManifest.entry.shacl.ttl,https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -7841,6 +7864,7 @@ cdifManifest.context.jsonld,cdi,cdi,PackageInformation (CTX-01)
 cdifManifest.context.jsonld,cdif,cdif,PackageInformation (CTX-01)
 cdifManifest.context.jsonld,dcterms,dcterms,PackageInformation (CTX-01)
 cdifManifest.context.jsonld,dqv,dqv,PackageInformation (CTX-01)
+cdifManifest.context.jsonld,odrl,odrl,PackageInformation (CTX-01)
 cdifManifest.context.jsonld,prov,prov,PackageInformation (CTX-01)
 cdifManifest.context.jsonld,schema,schema,PackageInformation (CTX-01)
 cdifManifest.context.jsonld,skos,skos,PackageInformation (CTX-01)
@@ -7854,7 +7878,7 @@ cdif_models/cdifManifest.py,PREFIXES,CTX-03,
 cdif_models/cdifManifest.py,TableDirection,cdif.TableDirection,literal type
 cdif_models/cdifManifest.py,TextDirection,cdif.TextDirection,literal type
 cdif_models/cdifManifest.py,Trim,cdif.Trim,literal type
-cdif_models/cdifManifest.py,anyURI,xsd.anyURI,literal type
+cdif_models/cdifManifest.py,AbsoluteUri,patterns.AbsoluteUri,literal type
 cdif_models/cdifManifest.py,gYear,xsd.gYear,literal type
 cdif_models/cdifManifest.py,gYearMonth,xsd.gYearMonth,literal type
 cdif_models/cdifManifest.py,date,xsd.date,literal type
@@ -8161,6 +8185,7 @@ CoreDiscovery.unselected.schema.json,#/$defs/closed-cdif.VariableMeasured,cdif.V
 CoreDiscovery.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 CoreDiscovery.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 CoreDiscovery.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+CoreDiscovery.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 CoreDiscovery.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 CoreDiscovery.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 CoreDiscovery.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -8448,6 +8473,7 @@ CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/
 CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 CoreDiscovery.entry.shacl.ttl,https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -8957,6 +8983,7 @@ DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-cdif.VariableMeas
 DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 DiscoveryDataDescription.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -9244,6 +9271,7 @@ DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/Discove
 DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 DiscoveryDataDescription.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -9754,6 +9782,7 @@ DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-cdif.Var
 DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 DiscoveryDataDescriptionStructure.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -10041,6 +10070,7 @@ DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composit
 DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 DiscoveryDataDescriptionStructure.entry.shacl.ttl,https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)
@@ -10551,6 +10581,7 @@ cdifComplete.unselected.schema.json,#/$defs/closed-cdif.VariableMeasured,cdif.Va
 cdifComplete.unselected.schema.json,#/$defs/closed-common.LanguageTaggedValue,common.LanguageTaggedValue,closed entry (IS 7.3)
 cdifComplete.unselected.schema.json,#/$defs/closed-dcat.Role,dcat.Role,closed entry (IS 7.3)
 cdifComplete.unselected.schema.json,#/$defs/closed-dqv.QualityMeasurement,dqv.QualityMeasurement,closed entry (IS 7.3)
+cdifComplete.unselected.schema.json,#/$defs/closed-odrl.Offer,odrl.Offer,closed entry (IS 7.3)
 cdifComplete.unselected.schema.json,#/$defs/closed-prov.Activity,prov.Activity,closed entry (IS 7.3)
 cdifComplete.unselected.schema.json,#/$defs/closed-schema.Action,schema.Action,closed entry (IS 7.3)
 cdifComplete.unselected.schema.json,#/$defs/closed-schema.AssessAction,schema.AssessAction,closed entry (IS 7.3)
@@ -10838,6 +10869,7 @@ cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/sh
 cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-dqv_QualityMeasurement,dqv.QualityMeasurement,closed shape (IS 7.3)
 cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:isMeasurementOf,dqv.QualityMeasurement.isMeasurementOf,closed check: allowed key (IS 7.3)
 cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-dqv_QualityMeasurement sh:path dqv:value,dqv.QualityMeasurement.value,closed check: allowed key (IS 7.3)
+cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-odrl_Offer,odrl.Offer,closed shape (IS 7.3)
 cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-prov_Activity,prov.Activity,closed shape (IS 7.3)
 cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-prov_Activity sh:path prov:used,prov.Activity.used,closed check: allowed key (IS 7.3)
 cdifComplete.entry.shacl.ttl,https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-schema_Action,schema.Action,closed shape (IS 7.3)

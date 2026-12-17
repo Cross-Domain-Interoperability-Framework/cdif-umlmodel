@@ -303,9 +303,16 @@
               "$ref": "#/$defs/cdif.LabeledLink"
             },
             {
-              "minLength": 1,
-              "pattern": "^\\S*$",
-              "type": "string"
+              "allOf": [
+                {
+                  "minLength": 1,
+                  "pattern": "^\\S*$",
+                  "type": "string"
+                },
+                {
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
+                }
+              ]
             }
           ],
           "description": "URL of the item. [schema.org: https://schema.org/url]"
@@ -345,6 +352,9 @@
                 },
                 "geosparql": {
                   "const": "http://www.opengis.net/ont/geosparql#"
+                },
+                "odrl": {
+                  "const": "http://www.w3.org/ns/odrl/2/"
                 },
                 "prov": {
                   "const": "http://www.w3.org/ns/prov#"
@@ -398,6 +408,9 @@
                   },
                   "geosparql": {
                     "const": "http://www.opengis.net/ont/geosparql#"
+                  },
+                  "odrl": {
+                    "const": "http://www.w3.org/ns/odrl/2/"
                   },
                   "prov": {
                     "const": "http://www.w3.org/ns/prov#"
@@ -467,31 +480,26 @@
           "type": "string"
         },
         "dqv:isMeasurementOf": {
-          "description": "Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]",
-          "items": {
-            "anyOf": [
-              {
-                "$ref": "#/$defs/schema.DefinedTerm"
-              },
-              {
-                "anyOf": [
-                  {
-                    "$ref": "#/$defs/skos.Concept"
-                  },
-                  {
-                    "$ref": "#/$defs/idRef"
-                  }
-                ]
-              },
-              {
-                "minLength": 1,
-                "type": "string"
-              }
-            ]
-          },
-          "minItems": 1,
-          "type": "array",
-          "uniqueItems": true
+          "anyOf": [
+            {
+              "$ref": "#/$defs/schema.DefinedTerm"
+            },
+            {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/skos.Concept"
+                },
+                {
+                  "$ref": "#/$defs/idRef"
+                }
+              ]
+            },
+            {
+              "minLength": 1,
+              "type": "string"
+            }
+          ],
+          "description": "Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]"
         },
         "dqv:value": {
           "anyOf": [
@@ -2209,9 +2217,16 @@
               "$ref": "#/$defs/idRef"
             },
             {
-              "minLength": 1,
-              "pattern": "^\\S*$",
-              "type": "string"
+              "allOf": [
+                {
+                  "minLength": 1,
+                  "pattern": "^\\S*$",
+                  "type": "string"
+                },
+                {
+                  "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$"
+                }
+              ]
             }
           ],
           "default": "http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime",

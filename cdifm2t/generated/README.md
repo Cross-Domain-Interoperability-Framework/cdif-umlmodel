@@ -1,26 +1,26 @@
 # `generated/` – output of a cdifm2t run
 
 A committed snapshot of everything cdifm2t generates from the model release in `tests/data/cdif-model.xmi`
-(CDIF 2.0, toolkit branch `toolkit-align-2.0`, D87 groups A–N), with the reports and the test results of the same run. These
+(CDIF 2.0, toolkit branch `toolkit-align-2.0-d94`, D87 groups A–N, D93, D94), with the reports and the test results of the same run. These
 files are **generated: do not edit them by hand**. To change them, change the specification and the tool, then
 regenerate them (see below).
 
-- Run: 16 Dec 2026
+- Run: 17 Dec 2026
 - cdifm2t: 0.1.0
 - Specification: 0.18
-- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `18bb211c…6c339aad4`
-- Toolkit: branch `toolkit-align-2.0` (D87), used for the 1.1 comparison and the toolkit tests
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `815314c9…a9889af3b`
+- Toolkit: branch `toolkit-align-2.0-d94` (D87, D94), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
 
 | Check | Result |
 | --- | --- |
 | Generator | 83 files written; no errors; 14 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous output (CDIF 2.0, groups A–N with D91, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D93, profiles stand alone and composite profiles compose them. Entry points of a profile compose the profile only (`allOf` of its schema, `owl:imports` of its shapes graph; `entrypoints.json` without `dependsOn`); new entry points for the composites CoreDiscovery, DiscoveryDataDescription, DiscoveryDataDescriptionStructure and cdifComplete (`<composite>.entry.schema.json`, `.unselected.schema.json`, `.entry.shacl.ttl` with graph `<entryIri>/shapes/entry`, `cdif_models/<composite>.py`, `composites.json`); ruleDD09 (composed) only in the composites holding Discovery and Data Description. JS-04a removed: no route-only properties and no `$defs` or shapes for the reach, so each profile artifact checks only what the profile selects (classes per profile, before -> after: Core 92 -> 33, Discovery 91 -> 18, Data Description 100 -> 27, Data Structure 92 -> 23, Codelist 12 -> 4, Concept Scheme 12 -> 4, Manifest 95 -> 17), plus stub entries, `-stub` shapes and stub classes (Type values and identity only, JS-13) for 4 to 11 unselected value classes per profile; `$defs/walk` and Pydantic `WALK` apply the selected classes that no selected property leads to wherever their Type values occur, as SHACL does (JS-14: Discovery 1, Data Description 6, Data Structure 1 class); Core no longer checks `schema:variableMeasured`. The review reports are relative to the profile alone or to a composite's members: undeclared profile content listed for Core 37, Discovery 52, Data Description 71, Data Structure 96, Manifest 34, Codelist 2, Concept Scheme 0 keys; CoreDiscovery 53, DiscoveryDataDescription 32, DiscoveryDataDescriptionStructure 17, cdifComplete 0. Scope manifests without `dependsOn` and `composition`; JSON-LD contexts only with the prefixes the profile itself uses |
-| Comparison with CDIF 1.1 | 922 rows, all matched in the toolkit's `divergence.csv`. Schema 678/678, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
-| Test suite (with the toolkit) | 499 passed, 0 failed, 0 skipped |
+| Differences from the previous output (CDIF 2.0, D93 and JS-14, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D94, the 2.0 changes of 16 Dec. Every URI value (schema:url, schema:contentUrl, the URI alternative of time:hasTRS, dcterms:relation and a variable's schema:url) has a scheme: `patterns:AbsoluteUri`, pattern `^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$`, beside the xsd:anyURI lexical pattern. A dataset's schema:conditionsOfAccess (Core) may be an ODRL Offer (`unions:LabeledLinkOrOfferOrString`); odrl:Offer is an open class, a stub checking its Type values and identity only (JS-13), and the contexts that include it bind `odrl`. A labelled link requires schema:url; schema:affiliation of a person is an array; dqv:isMeasurementOf is a single value |
+| Comparison with CDIF 1.1 | 920 rows, all matched in the toolkit's `divergence.csv`. Schema 676/676, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
+| Test suite (with the toolkit) | 504 passed, 0 failed, 0 skipped |
 | ruff, mypy on the tool | clean |
-| Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 45 of 45 record checks as expected |
+| Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 47 of 47 record checks as expected |
 
 ## Files per profile
 
