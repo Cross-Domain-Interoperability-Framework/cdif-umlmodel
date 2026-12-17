@@ -1,0 +1,1238 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry> a owl:Ontology ;
+    rdfs:label "CDIF Core and Discovery 2.0 - shapes entry point" ;
+    rdfs:comment "Imports the shape graphs of the member profiles and of every profile they depend on (D92). Generated reference; the imported graphs come from the downstream generators." ;
+    owl:imports <https://w3id.org/cdif/core/2.0/shapes> ;
+    owl:imports <https://w3id.org/cdif/discovery/2.0/shapes> .
+
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> .
+@prefix cdif: <https://w3id.org/cdif/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix geosparql: <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix sf: <http://www.opengis.net/ont/sf#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix spdx: <http://spdx.org/rdf/terms#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_AttributeComponent> a sh:NodeShape ;
+    sh:targetClass cdi:AttributeComponent ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ] ;
+    sh:property [ sh:path cdif:qualifies ] ;
+    sh:property [ sh:path cdif:semantic ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_CategoryStatistics> a sh:NodeShape ;
+    sh:targetClass cdi:CategoryStatistics ;
+    sh:property [ sh:path cdif:appliesTo ] ;
+    sh:property [ sh:path cdif:for ] ;
+    sh:property [ sh:path cdif:hasWeight ] ;
+    sh:property [ sh:path cdif:statistic ; sh:severity sh:Info ; sh:node <https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_Statistic> ] ;
+    sh:property [ sh:path cdif:typeOfStatistic ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_ComponentPosition> a sh:NodeShape ;
+    sh:targetClass cdi:ComponentPosition ;
+    sh:property [ sh:path cdif:indexes ] ;
+    sh:property [ sh:path cdif:value ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_DescriptorValueDomain> a sh:NodeShape ;
+    sh:targetClass cdi:DescriptorValueDomain ;
+    sh:property [ sh:path cdif:takesValuesFrom ; sh:severity sh:Info ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] [sh:node <https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> ] ) ] ;
+    sh:property [ sh:path ( cdif:takesValuesFrom [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:severity sh:Info ; sh:node <https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_DescriptorVariable> a sh:NodeShape ;
+    sh:targetClass cdi:DescriptorVariable ;
+    sh:property [ sh:path cdif:definition ] ;
+    sh:property [ sh:path cdif:describedUnitOfMeasure ] ;
+    sh:property [ sh:path cdif:descriptiveText ] ;
+    sh:property [ sh:path cdif:displayLabel ] ;
+    sh:property [ sh:path cdif:externalDefinition ] ;
+    sh:property [ sh:path cdif:function ] ;
+    sh:property [ sh:path cdif:hasIntendedDataType ] ;
+    sh:property [ sh:path cdif:hasValuesFrom ] ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ] ;
+    sh:property [ sh:path cdif:isDescribedByStatisticsCollection ] ;
+    sh:property [ sh:path cdif:measures ] ;
+    sh:property [ sh:path cdif:physicalDataType ] ;
+    sh:property [ sh:path cdif:platformType ] ;
+    sh:property [ sh:path cdif:qualifies ] ;
+    sh:property [ sh:path cdif:role ] ;
+    sh:property [ sh:path cdif:simpleUnitOfMeasure ] ;
+    sh:property [ sh:path cdif:source ] ;
+    sh:property [ sh:path cdif:takesSentinelValuesFrom ] ;
+    sh:property [ sh:path cdif:takesSubstantiveValuesFrom ] ;
+    sh:property [ sh:path cdif:unitOfMeasureKind ] ;
+    sh:property [ sh:path cdif:usesConcept ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_DimensionComponent> a sh:NodeShape ;
+    sh:targetClass cdi:DimensionComponent ;
+    sh:property [ sh:path cdif:categoricalAdditivity ] ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_DimensionGroup> a sh:NodeShape ;
+    sh:targetClass cdi:DimensionGroup ;
+    sh:property [ sh:path cdif:hasDimensionComponent ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_DimensionalDataStructure> a sh:NodeShape ;
+    sh:targetClass cdi:DimensionalDataStructure ;
+    sh:property [ sh:path cdif:hasDataStructureComponent ] ;
+    sh:property [ sh:path cdif:hasForeignKey ] ;
+    sh:property [ sh:path cdif:hasPrimaryKey ] ;
+    sh:property [ sh:path cdif:usesDimensionGroup ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_IdentifierComponent> a sh:NodeShape ;
+    sh:targetClass cdi:IdentifierComponent ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_InstanceVariable> a sh:NodeShape ;
+    sh:targetClass cdi:InstanceVariable ;
+    sh:property [ sh:path cdif:definition ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:definition: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:describedUnitOfMeasure ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:describedUnitOfMeasure: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:descriptiveText ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:descriptiveText: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:displayLabel ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:displayLabel: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:externalDefinition ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:externalDefinition: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:function ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:function: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:hasIntendedDataType ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:hasIntendedDataType: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:isDefinedByRepresentedVariable: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:isDescribedByStatisticsCollection ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:isDescribedByStatisticsCollection: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:measures ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:measures: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:physicalDataType ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:physicalDataType: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:platformType ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:platformType: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:qualifies ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:qualifies: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:role ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:role: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:simpleUnitOfMeasure ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:simpleUnitOfMeasure: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:source ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:source: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:takesSentinelValuesFrom ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:takesSentinelValuesFrom: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:takesSubstantiveValuesFrom ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:takesSubstantiveValuesFrom: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:unitOfMeasureKind ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:unitOfMeasureKind: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:usesConcept ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:usesConcept: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:alternateName ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:identifier ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:identifier: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:maxValue ] ;
+    sh:property [ sh:path schema:measurementTechnique ] ;
+    sh:property [ sh:path schema:minValue ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:propertyID ] ;
+    sh:property [ sh:path schema:unitCode ] ;
+    sh:property [ sh:path schema:unitText ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_LongDataStructure> a sh:NodeShape ;
+    sh:targetClass cdi:LongDataStructure ;
+    sh:property [ sh:path cdif:hasDataStructureComponent ] ;
+    sh:property [ sh:path cdif:hasForeignKey ] ;
+    sh:property [ sh:path cdif:hasPrimaryKey ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_MeasureComponent> a sh:NodeShape ;
+    sh:targetClass cdi:MeasureComponent ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ] ;
+    sh:property [ sh:path cdif:semantic ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_RepresentedVariable> a sh:NodeShape ;
+    sh:targetClass cdi:RepresentedVariable ;
+    sh:property [ sh:path cdif:definition ] ;
+    sh:property [ sh:path cdif:describedUnitOfMeasure ] ;
+    sh:property [ sh:path cdif:descriptiveText ] ;
+    sh:property [ sh:path cdif:displayLabel ] ;
+    sh:property [ sh:path cdif:externalDefinition ] ;
+    sh:property [ sh:path cdif:hasIntendedDataType ] ;
+    sh:property [ sh:path cdif:measures ] ;
+    sh:property [ sh:path cdif:simpleUnitOfMeasure ] ;
+    sh:property [ sh:path cdif:takesSentinelValuesFrom ] ;
+    sh:property [ sh:path cdif:takesSubstantiveValuesFrom ] ;
+    sh:property [ sh:path cdif:unitOfMeasureKind ] ;
+    sh:property [ sh:path cdif:usesConcept ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_SentinelValueDomain> a sh:NodeShape ;
+    sh:targetClass cdi:SentinelValueDomain ;
+    sh:property [ sh:path cdif:displayLabel ] ;
+    sh:property [ sh:path cdif:isDescribedBy ] ;
+    sh:property [ sh:path cdif:recommendedDataType ] ;
+    sh:property [ sh:path cdif:takesValuesFrom ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_Statistics> a sh:NodeShape ;
+    sh:targetClass cdi:Statistics ;
+    sh:property [ sh:path cdif:appliesTo ] ;
+    sh:property [ sh:path cdif:hasWeight ] ;
+    sh:property [ sh:path cdif:statistic ; sh:severity sh:Info ; sh:node <https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_Statistic> ] ;
+    sh:property [ sh:path cdif:typeOfStatistic ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_StatisticsCollection> a sh:NodeShape ;
+    sh:targetClass cdi:StatisticsCollection ;
+    sh:property [ sh:path cdif:hasStatistics ] ;
+    sh:property [ sh:path cdif:hasWeight ] ;
+    sh:property [ sh:path cdif:indexedBy ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_SubstantiveValueDomain> a sh:NodeShape ;
+    sh:targetClass cdi:SubstantiveValueDomain ;
+    sh:property [ sh:path cdif:displayLabel ] ;
+    sh:property [ sh:path cdif:isDescribedBy ] ;
+    sh:property [ sh:path cdif:recommendedDataType ] ;
+    sh:property [ sh:path cdif:takesValuesFrom ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_UnitType> a sh:NodeShape ;
+    sh:targetClass cdi:UnitType ;
+    sh:property [ sh:path cdif:definition ] ;
+    sh:property [ sh:path cdif:descriptiveText ] ;
+    sh:property [ sh:path cdif:displayLabel ] ;
+    sh:property [ sh:path cdif:externalDefinition ] ;
+    sh:property [ sh:path cdif:usesConcept ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_ValueAndConceptDescription> a sh:NodeShape ;
+    sh:targetClass cdi:ValueAndConceptDescription ;
+    sh:property [ sh:path cdif:classificationLevel ] ;
+    sh:property [ sh:path cdif:description ] ;
+    sh:property [ sh:path cdif:formatPattern ] ;
+    sh:property [ sh:path cdif:logicalExpression ] ;
+    sh:property [ sh:path cdif:maximumValueExclusive ] ;
+    sh:property [ sh:path cdif:maximumValueInclusive ] ;
+    sh:property [ sh:path cdif:minimumValueExclusive ] ;
+    sh:property [ sh:path cdif:minimumValueInclusive ] ;
+    sh:property [ sh:path cdif:regularExpression ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_VariableDescriptorComponent> a sh:NodeShape ;
+    sh:targetClass cdi:VariableDescriptorComponent ;
+    sh:property [ sh:path cdif:isDefinedByDescriptorVariable ] ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ] ;
+    sh:property [ sh:path cdif:refersTo ] ;
+    sh:property [ sh:path cdif:semantic ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_VariableValueComponent> a sh:NodeShape ;
+    sh:targetClass cdi:VariableValueComponent ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ] ;
+    sh:property [ sh:path cdif:semantic ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_WideDataStructure> a sh:NodeShape ;
+    sh:targetClass cdi:WideDataStructure ;
+    sh:property [ sh:path cdif:hasDataStructureComponent ] ;
+    sh:property [ sh:path cdif:hasForeignKey ] ;
+    sh:property [ sh:path cdif:hasPrimaryKey ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_EnumerationDomain> a sh:NodeShape ;
+    sh:targetClass cdif:EnumerationDomain ;
+    sh:property [ sh:path cdif:purpose ] ;
+    sh:property [ sh:path cdif:references ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_ForeignKey> a sh:NodeShape ;
+    sh:targetClass cdif:ForeignKey ;
+    sh:property [ sh:path cdif:isComposedOf ] ;
+    sh:property [ sh:path cdif:references ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_LocatorMapping> a sh:NodeShape ;
+    sh:targetClass cdif:LocatorMapping ;
+    sh:property [ sh:path cdif:decimalPositions ] ;
+    sh:property [ sh:path cdif:defaultValue ] ;
+    sh:property [ sh:path cdif:format ] ;
+    sh:property [ sh:path cdif:formatsInstanceVariable ] ;
+    sh:property [ sh:path cdif:index ] ;
+    sh:property [ sh:path cdif:isRequired ] ;
+    sh:property [ sh:path cdif:locator ] ;
+    sh:property [ sh:path cdif:maximumLength ] ;
+    sh:property [ sh:path cdif:minimumLength ] ;
+    sh:property [ sh:path cdif:nullSequence ] ;
+    sh:property [ sh:path cdif:numberPattern ] ;
+    sh:property [ sh:path cdif:physicalDataType ] ;
+    sh:property [ sh:path cdif:scale ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_PhysicalMapping> a sh:NodeShape ;
+    sh:targetClass cdif:PhysicalMapping ;
+    sh:property [ sh:path cdif:decimalPositions ] ;
+    sh:property [ sh:path cdif:defaultValue ] ;
+    sh:property [ sh:path cdif:format ] ;
+    sh:property [ sh:path cdif:formatsInstanceVariable ] ;
+    sh:property [ sh:path cdif:index ] ;
+    sh:property [ sh:path cdif:isRequired ] ;
+    sh:property [ sh:path cdif:maximumLength ] ;
+    sh:property [ sh:path cdif:minimumLength ] ;
+    sh:property [ sh:path cdif:nullSequence ] ;
+    sh:property [ sh:path cdif:numberPattern ] ;
+    sh:property [ sh:path cdif:physicalDataType ] ;
+    sh:property [ sh:path cdif:scale ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_PrimaryKey> a sh:NodeShape ;
+    sh:targetClass cdif:PrimaryKey ;
+    sh:property [ sh:path cdif:isComposedOf ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_TextMapping> a sh:NodeShape ;
+    sh:targetClass cdif:TextMapping ;
+    sh:property [ sh:path cdif:decimalPositions ] ;
+    sh:property [ sh:path cdif:defaultDecimalSeparator ] ;
+    sh:property [ sh:path cdif:defaultDigitGroupSeparator ] ;
+    sh:property [ sh:path cdif:defaultValue ] ;
+    sh:property [ sh:path cdif:displayLabel ] ;
+    sh:property [ sh:path cdif:format ] ;
+    sh:property [ sh:path cdif:formatsInstanceVariable ] ;
+    sh:property [ sh:path cdif:index ] ;
+    sh:property [ sh:path cdif:isRequired ] ;
+    sh:property [ sh:path cdif:length ] ;
+    sh:property [ sh:path cdif:maximumLength ] ;
+    sh:property [ sh:path cdif:minimumLength ] ;
+    sh:property [ sh:path cdif:nullSequence ] ;
+    sh:property [ sh:path cdif:numberPattern ] ;
+    sh:property [ sh:path cdif:physicalDataType ] ;
+    sh:property [ sh:path cdif:scale ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-dcat_Role> a sh:NodeShape ;
+    sh:targetClass dcat:Role ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-dqv_QualityMeasurement> a sh:NodeShape ;
+    sh:targetClass dqv:QualityMeasurement ;
+    sh:property [ sh:path dqv:isMeasurementOf ] ;
+    sh:property [ sh:path dqv:value ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-prov_Activity> a sh:NodeShape ;
+    sh:targetClass prov:Activity ;
+    sh:property [ sh:path prov:used ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Action> a sh:NodeShape ;
+    sh:targetClass schema:Action ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_AssessAction> a sh:NodeShape ;
+    sh:targetClass schema:AssessAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_AudioObject> a sh:NodeShape ;
+    sh:targetClass schema:AudioObject ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_ConsumeAction> a sh:NodeShape ;
+    sh:targetClass schema:ConsumeAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_ContactPoint> a sh:NodeShape ;
+    sh:targetClass schema:ContactPoint ;
+    sh:property [ sh:path schema:email ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_ControlAction> a sh:NodeShape ;
+    sh:targetClass schema:ControlAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_CreateAction> a sh:NodeShape ;
+    sh:targetClass schema:CreateAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_CreativeWork> a sh:NodeShape ;
+    sh:targetClass schema:CreativeWork ;
+    sh:property [ sh:path dcat:hadRole ] ;
+    sh:property [ sh:path dcterms:relation ] ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_DataCatalog> a sh:NodeShape ;
+    sh:targetClass schema:DataCatalog ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_DataDownload> a sh:NodeShape ;
+    sh:targetClass schema:DataDownload ;
+    sh:property [ sh:path cdif:arrayBase ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:arrayBase: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:characterSet ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:characterSet: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:commentPrefix ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:commentPrefix: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:delimiter ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:delimiter: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:escapeCharacter ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:escapeCharacter: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:hasHeader ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:hasHeader: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:hasPhysicalMapping ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:hasPhysicalMapping: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:headerIsCaseSensitive ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:headerIsCaseSensitive: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:headerRowCount ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:headerRowCount: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:isDelimited ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:isDelimited: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:isFixedWidth ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:isFixedWidth: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:isStructuredBy ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:isStructuredBy: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:lineTerminator ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:lineTerminator: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:nullSequence ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:nullSequence: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:quoteCharacter ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:quoteCharacter: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:skipBlankRows ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:skipBlankRows: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:skipDataColumns ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:skipDataColumns: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:skipInitialSpace ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:skipInitialSpace: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:skipRows ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:skipRows: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:tableDirection ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:tableDirection: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:textDirection ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:textDirection: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:treatConsecutiveDelimitersAsOne ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:treatConsecutiveDelimitersAsOne: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:trim ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:trim: undeclared profile content (D91): selected by cdifDataDescription, cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path dcterms:conformsTo ] ;
+    sh:property [ sh:path schema:about ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:about: undeclared profile content (D91): selected by cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:additionalType ] ;
+    sh:property [ sh:path schema:contentSize ] ;
+    sh:property [ sh:path schema:contentUrl ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:hasPart: undeclared profile content (D91): selected by cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:height ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:size ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:size: undeclared profile content (D91): selected by cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:width ] ;
+    sh:property [ sh:path spdx:checksum ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Dataset> a sh:NodeShape ;
+    sh:targetClass schema:Dataset ;
+    sh:property [ sh:path cdif:hasPrimaryKey ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:hasPrimaryKey: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:statistics ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:statistics: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path dcterms:conformsTo ] ;
+    sh:property [ sh:path dqv:hasQualityMeasurement ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ] ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:additionalType ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:contentUrl ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:contentUrl: undeclared profile content (D91): selected by cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:contributor ] ;
+    sh:property [ sh:path schema:creator ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:datePublished ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:encodingFormat: undeclared profile content (D91): selected by cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:funding ] ;
+    sh:property [ sh:path schema:hasPart ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:hasPart: undeclared profile content (D91): selected by cdifManifest, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:inLanguage ] ;
+    sh:property [ sh:path schema:includedInDataCatalog ] ;
+    sh:property [ sh:path schema:keywords ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:maintainer ] ;
+    sh:property [ sh:path schema:measurementTechnique ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:publisher ] ;
+    sh:property [ sh:path schema:publishingPrinciples ] ;
+    sh:property [ sh:path schema:relatedLink ] ;
+    sh:property [ sh:path schema:sameAs ] ;
+    sh:property [ sh:path schema:sdDatePublished ] ;
+    sh:property [ sh:path schema:spatialCoverage ] ;
+    sh:property [ sh:path schema:subjectOf ] ;
+    sh:property [ sh:path schema:temporalCoverage ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:property [ sh:path schema:variableMeasured ] ;
+    sh:property [ sh:path schema:version ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_DefinedTerm> a sh:NodeShape ;
+    sh:targetClass schema:DefinedTerm ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:inDefinedTermSet ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:termCode ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_DeleteAction> a sh:NodeShape ;
+    sh:targetClass schema:DeleteAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_DigitalDocument> a sh:NodeShape ;
+    sh:targetClass schema:DigitalDocument ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_EntryPoint> a sh:NodeShape ;
+    sh:targetClass schema:EntryPoint ;
+    sh:property [ sh:path schema:contentType ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:httpMethod ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:property [ sh:path schema:urlTemplate ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_FindAction> a sh:NodeShape ;
+    sh:targetClass schema:FindAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_GeoCoordinates> a sh:NodeShape ;
+    sh:targetClass schema:GeoCoordinates ;
+    sh:property [ sh:path schema:latitude ] ;
+    sh:property [ sh:path schema:longitude ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_GeoShape> a sh:NodeShape ;
+    sh:targetClass schema:GeoShape ;
+    sh:property [ sh:path schema:box ] ;
+    sh:property [ sh:path schema:line ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_ImageObject> a sh:NodeShape ;
+    sh:targetClass schema:ImageObject ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_InteractAction> a sh:NodeShape ;
+    sh:targetClass schema:InteractAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_LinkRole> a sh:NodeShape ;
+    sh:targetClass schema:LinkRole ;
+    sh:property [ sh:path schema:linkRelationship ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Map> a sh:NodeShape ;
+    sh:targetClass schema:Map ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_MediaObject> a sh:NodeShape ;
+    sh:targetClass schema:MediaObject ;
+    sh:property [ sh:path cdif:arrayBase ] ;
+    sh:property [ sh:path cdif:commentPrefix ] ;
+    sh:property [ sh:path cdif:delimiter ] ;
+    sh:property [ sh:path cdif:escapeCharacter ] ;
+    sh:property [ sh:path cdif:hasHeader ] ;
+    sh:property [ sh:path cdif:headerIsCaseSensitive ] ;
+    sh:property [ sh:path cdif:headerRowCount ] ;
+    sh:property [ sh:path cdif:isDelimited ] ;
+    sh:property [ sh:path cdif:isFixedWidth ] ;
+    sh:property [ sh:path cdif:lineTerminator ] ;
+    sh:property [ sh:path cdif:nullSequence ] ;
+    sh:property [ sh:path cdif:quoteCharacter ] ;
+    sh:property [ sh:path cdif:skipBlankRows ] ;
+    sh:property [ sh:path cdif:skipDataColumns ] ;
+    sh:property [ sh:path cdif:skipInitialSpace ] ;
+    sh:property [ sh:path cdif:skipRows ] ;
+    sh:property [ sh:path cdif:tableDirection ] ;
+    sh:property [ sh:path cdif:textDirection ] ;
+    sh:property [ sh:path cdif:treatConsecutiveDelimitersAsOne ] ;
+    sh:property [ sh:path cdif:trim ] ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:additionalType ] ;
+    sh:property [ sh:path schema:contentSize ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:height ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:size ] ;
+    sh:property [ sh:path schema:width ] ;
+    sh:property [ sh:path spdx:checksum ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_MonetaryGrant> a sh:NodeShape ;
+    sh:targetClass schema:MonetaryGrant ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:funder ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_MoveAction> a sh:NodeShape ;
+    sh:targetClass schema:MoveAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Organization> a sh:NodeShape ;
+    sh:targetClass schema:Organization ;
+    sh:property [ sh:path schema:additionalType ] ;
+    sh:property [ sh:path schema:alternateName ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:sameAs ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Person> a sh:NodeShape ;
+    sh:targetClass schema:Person ;
+    sh:property [ sh:path schema:affiliation ] ;
+    sh:property [ sh:path schema:alternateName ] ;
+    sh:property [ sh:path schema:contactPoint ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:sameAs ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Place> a sh:NodeShape ;
+    sh:targetClass schema:Place ;
+    sh:property [ sh:path geosparql:hasGeometry ] ;
+    sh:property [ sh:path schema:additionalType ] ;
+    sh:property [ sh:path schema:alternateName ] ;
+    sh:property [ sh:path schema:geo ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:sameAs ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_PlayAction> a sh:NodeShape ;
+    sh:targetClass schema:PlayAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_PropertyValue> a sh:NodeShape ;
+    sh:targetClass schema:PropertyValue ;
+    sh:property [ sh:path cdif:definition ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:definition: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:describedUnitOfMeasure ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:describedUnitOfMeasure: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:descriptiveText ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:descriptiveText: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:displayLabel ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:displayLabel: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:externalDefinition ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:externalDefinition: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:function ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:function: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:hasIntendedDataType ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:hasIntendedDataType: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:isDefinedByRepresentedVariable ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:isDefinedByRepresentedVariable: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:isDescribedByStatisticsCollection ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:isDescribedByStatisticsCollection: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:measures ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:measures: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:physicalDataType ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:physicalDataType: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:platformType ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:platformType: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:qualifies ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:qualifies: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:role ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:role: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:simpleUnitOfMeasure ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:simpleUnitOfMeasure: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:source ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:source: undeclared profile content (D91): selected by cdifDataDescription, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:takesSentinelValuesFrom ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:takesSentinelValuesFrom: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:takesSubstantiveValuesFrom ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:takesSubstantiveValuesFrom: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:unitOfMeasureKind ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:unitOfMeasureKind: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path cdif:usesConcept ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "cdif:usesConcept: undeclared profile content (D91): selected by cdifDataDescription, cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:alternateName ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:identifier ; sh:maxCount 0 ; sh:severity sh:Info ; sh:message "schema:identifier: undeclared profile content (D91): selected by cdifDataStructure, which this entry point (cdifCore, cdifDiscovery) does not include. Review: declare the profile, or the key is outside CDIF." ] ;
+    sh:property [ sh:path schema:maxValue ] ;
+    sh:property [ sh:path schema:measurementTechnique ] ;
+    sh:property [ sh:path schema:minValue ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:propertyID ] ;
+    sh:property [ sh:path schema:unitCode ] ;
+    sh:property [ sh:path schema:unitText ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:property [ sh:path schema:value ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_PropertyValueSpecification> a sh:NodeShape ;
+    sh:targetClass schema:PropertyValueSpecification ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:valueName ] ;
+    sh:property [ sh:path schema:valuePattern ] ;
+    sh:property [ sh:path schema:valueRequired ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_QuantitativeValue> a sh:NodeShape ;
+    sh:targetClass schema:QuantitativeValue ;
+    sh:property [ sh:path schema:unitText ] ;
+    sh:property [ sh:path schema:value ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Role> a sh:NodeShape ;
+    sh:targetClass schema:Role ;
+    sh:property [ sh:path schema:agent ] ;
+    sh:property [ sh:path schema:contributor ] ;
+    sh:property [ sh:path schema:participant ] ;
+    sh:property [ sh:path schema:roleName ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_SearchAction> a sh:NodeShape ;
+    sh:targetClass schema:SearchAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_SoftwareSourceCode> a sh:NodeShape ;
+    sh:targetClass schema:SoftwareSourceCode ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_Thing> a sh:NodeShape ;
+    sh:targetClass schema:Thing ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_TransferAction> a sh:NodeShape ;
+    sh:targetClass schema:TransferAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_UpdateAction> a sh:NodeShape ;
+    sh:targetClass schema:UpdateAction ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:object ] ;
+    sh:property [ sh:path schema:query-input ] ;
+    sh:property [ sh:path schema:result ] ;
+    sh:property [ sh:path schema:target ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_VideoObject> a sh:NodeShape ;
+    sh:targetClass schema:VideoObject ;
+    sh:property [ sh:path schema:about ] ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path schema:distribution ] ;
+    sh:property [ sh:path schema:encodingFormat ] ;
+    sh:property [ sh:path schema:hasPart ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:provider ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-schema_WebAPI> a sh:NodeShape ;
+    sh:targetClass schema:WebAPI ;
+    sh:property [ sh:path schema:documentation ] ;
+    sh:property [ sh:path schema:potentialAction ] ;
+    sh:property [ sh:path schema:serviceType ] ;
+    sh:property [ sh:path schema:termsOfService ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-sf_GeometryCollection> a sh:NodeShape ;
+    sh:targetClass sf:GeometryCollection ;
+    sh:property [ sh:path geosparql:asWKT ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-sf_LineString> a sh:NodeShape ;
+    sh:targetClass sf:LineString ;
+    sh:property [ sh:path geosparql:asWKT ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-sf_MultiLineString> a sh:NodeShape ;
+    sh:targetClass sf:MultiLineString ;
+    sh:property [ sh:path geosparql:asWKT ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-sf_MultiPoint> a sh:NodeShape ;
+    sh:targetClass sf:MultiPoint ;
+    sh:property [ sh:path geosparql:asWKT ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-sf_MultiPolygon> a sh:NodeShape ;
+    sh:targetClass sf:MultiPolygon ;
+    sh:property [ sh:path geosparql:asWKT ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-sf_Point> a sh:NodeShape ;
+    sh:targetClass sf:Point ;
+    sh:property [ sh:path geosparql:asWKT ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-sf_Polygon> a sh:NodeShape ;
+    sh:targetClass sf:Polygon ;
+    sh:property [ sh:path geosparql:asWKT ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-skos_Concept> a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [ sh:path skos:altLabel ] ;
+    sh:property [ sh:path skos:broadMatch ] ;
+    sh:property [ sh:path skos:broader ] ;
+    sh:property [ sh:path skos:changeNote ] ;
+    sh:property [ sh:path skos:closeMatch ] ;
+    sh:property [ sh:path skos:definition ] ;
+    sh:property [ sh:path skos:editorialNote ] ;
+    sh:property [ sh:path skos:exactMatch ] ;
+    sh:property [ sh:path skos:example ] ;
+    sh:property [ sh:path skos:hiddenLabel ] ;
+    sh:property [ sh:path skos:historyNote ] ;
+    sh:property [ sh:path skos:inScheme ] ;
+    sh:property [ sh:path skos:narrowMatch ] ;
+    sh:property [ sh:path skos:narrower ] ;
+    sh:property [ sh:path skos:notation ] ;
+    sh:property [ sh:path skos:note ] ;
+    sh:property [ sh:path skos:prefLabel ] ;
+    sh:property [ sh:path skos:related ] ;
+    sh:property [ sh:path skos:relatedMatch ] ;
+    sh:property [ sh:path skos:scopeNote ] ;
+    sh:property [ sh:path skos:topConceptOf ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-skos_ConceptScheme> a sh:NodeShape ;
+    sh:targetClass skos:ConceptScheme ;
+    sh:property [ sh:path schema:conditionsOfAccess ] ;
+    sh:property [ sh:path schema:creator ] ;
+    sh:property [ sh:path schema:dateModified ] ;
+    sh:property [ sh:path schema:identifier ] ;
+    sh:property [ sh:path schema:license ] ;
+    sh:property [ sh:path schema:name ] ;
+    sh:property [ sh:path schema:subjectOf ] ;
+    sh:property [ sh:path schema:url ] ;
+    sh:property [ sh:path schema:version ] ;
+    sh:property [ sh:path skos:altLabel ] ;
+    sh:property [ sh:path skos:definition ] ;
+    sh:property [ sh:path skos:hasTopConcept ] ;
+    sh:property [ sh:path skos:notation ] ;
+    sh:property [ sh:path skos:note ] ;
+    sh:property [ sh:path skos:prefLabel ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-spdx_Checksum> a sh:NodeShape ;
+    sh:targetClass spdx:Checksum ;
+    sh:property [ sh:path spdx:algorithm ] ;
+    sh:property [ sh:path spdx:checksumValue ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-time_Instant> a sh:NodeShape ;
+    sh:targetClass time:Instant ;
+    sh:property [ sh:path time:inTimePosition ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-time_ProperInterval> a sh:NodeShape ;
+    sh:targetClass time:ProperInterval ;
+    sh:property [ sh:path schema:description ] ;
+    sh:property [ sh:path time:hasBeginning ] ;
+    sh:property [ sh:path time:hasEnd ] ;
+    sh:property [ sh:path time:intervalFinishedBy ] ;
+    sh:property [ sh:path time:intervalStartedBy ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-time_TimePosition> a sh:NodeShape ;
+    sh:targetClass time:TimePosition ;
+    sh:property [ sh:path time:hasTRS ] ;
+    sh:property [ sh:path time:numericPosition ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_Statistic> a sh:NodeShape ;
+    sh:property [ sh:path cdif:computationBase ] ;
+    sh:property [ sh:path cdif:content ] ;
+    sh:property [ sh:path cdif:isWeighted ] ;
+    sh:property [ sh:path cdif:typeOfNumericValue ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> a sh:NodeShape ;
+    sh:property [ sh:path cdif:isDefinedBy ] ;
+    sh:property [ sh:path cdif:value ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-common_LanguageTaggedValue> a sh:NodeShape ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#singleRoot> a sh:NodeShape ;
+    sh:targetClass <http://schema.org/Dataset> ;
+    sh:sparql [ a sh:SPARQLConstraint ;
+        sh:message "A record has at most one root node (D83 (8), D84 (5))." ;
+        sh:select """SELECT $this WHERE { FILTER NOT EXISTS { ?s ?p $this FILTER (?p NOT IN (<http://schema.org/about>, <http://www.w3.org/2004/02/skos/core#inScheme>, <http://www.w3.org/2004/02/skos/core#topConceptOf>)) } ?other a ?t . FILTER (?t IN (<http://schema.org/Dataset>)) FILTER (?other != $this) FILTER NOT EXISTS { ?s2 ?p2 ?other FILTER (?p2 NOT IN (<http://schema.org/about>, <http://www.w3.org/2004/02/skos/core#inScheme>, <http://www.w3.org/2004/02/skos/core#topConceptOf>)) } }""" ] .
