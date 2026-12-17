@@ -223,10 +223,14 @@ class CdiSentinelValueDomain(rt.CdifNode):
         return self
 
 
-class CdiStatistic(rt.CdifModel):
+class CdiStatistic(rt.CdifNode):
     """Source definition: The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]"""
 
     CLASS: ClassVar[str] = 'cdi:Statistic'
+    TYPE_VALUES: ClassVar[tuple] = ('cdi:Statistic',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     computationBase: Optional[Literal['MissingOnly', 'Total', 'ValidOnly']] = Field(None, alias='cdif:computationBase', description='Source definition: Defines the cases included in determining the statistic. The options are total = all cases, valid and missing (invalid); validOnly = Only valid values, missing (invalid) are not included in the calculation; missingOnly = Only missing (invalid) cases included in the calculation. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-computationBase]')
     content: Optional[Decimal] = Field(None, alias='cdif:content', description='Source definition: The value of the statistic expressed as a real number. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-content]')
     isWeighted: StrictBool = Field(False, alias='cdif:isWeighted', description='Source definition: Set to True if the statistic is weighted. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-isWeighted]')

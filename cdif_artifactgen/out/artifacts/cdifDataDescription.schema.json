@@ -2023,7 +2023,31 @@
       "type": "object",
       "description": "Source definition: The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]",
       "properties": {
-        "@id": false,
+        "@type": {
+          "anyOf": [
+            {
+              "const": "cdi:Statistic"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "allOf": [
+                {
+                  "contains": {
+                    "const": "cdi:Statistic"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "@id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!_:)"
+        },
         "cdif:computationBase": {
           "description": "Source definition: Defines the cases included in determining the statistic. The options are total = all cases, valid and missing (invalid); validOnly = Only valid values, missing (invalid) are not included in the calculation; missingOnly = Only missing (invalid) cases included in the calculation. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic-computationBase]",
           "type": "string",
@@ -2047,7 +2071,10 @@
           "type": "string",
           "minLength": 1
         }
-      }
+      },
+      "required": [
+        "@type"
+      ]
     },
     "cdi.Statistics": {
       "$comment": "class cdi:Statistics (Classes row 61)",
