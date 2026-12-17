@@ -11,7 +11,8 @@ Check codes:
   C07 U4 no inheritance of unions (D73)            C17 xmi:id unique, no suffix names (D42)
   C08 U7 acyclic union nesting (D73)               C18 range values (D66)
   C09 U8 distinguishability (D73, D46, D63)        C19 profiles: roots, dependencies, value form (D65, D66)
-  C10 catalogue conformance and max (D15, D63)     W01 open rows; W02 D32 pending
+  C10 catalogue conformance and max (D15, D63)     C20 required Universe properties selected (D84)
+  C21 composites: members and IRIs (D92)           W01 open rows; W02 D32 pending
 """
 from __future__ import annotations
 import re
@@ -36,6 +37,7 @@ TITLES = {
     'C17': ('xmi:id unique, no suffix names', 'D42, D74'), 'C18': ('Range values', 'D66'),
     'C19': ('Profiles: roots, dependencies, value form', 'D57, D65, D66'),
     'C20': ('Profiles: required Universe properties selected', 'D57, D84 (review 2 F52)'),
+    'C21': ('Composites: members and IRIs', 'D92'),
     'W01': ('Open rows', 'D01'), 'W02': ('Pending decision', 'D32'),
 }
 
@@ -419,6 +421,20 @@ class Checker:
                     self.err('C19', pr, f'root {r} is not selected in the profile')
             if pr.repeatable_value_form not in ('array', 'single-or-array'):
                 self.err('C19', pr, f'Repeatable value form {pr.repeatable_value_form!r} not array / single-or-array (D66)')
+
+    # ------------------------------------------------------------ C21 composites (D92)
+    def c21_composites(self):
+        wb = self.wb
+        ids = Counter(c.id for c in wb.composite_list if c.active)
+        for c in wb.composites.values():
+            if not IDENT.match(c.id): self.err('C21', c, f'ID {c.id!r} is not an identifier')
+            if ids[c.id] > 1 or c.id in wb.profiles: self.err('C21', c, f'ID {c.id} is not unique among profiles and composites')
+            if len(c.members) < 2: self.err('C21', c, 'a composite has two or more Members')
+            for m in c.members:
+                if m not in wb.profiles: self.err('C21', c, f'member {m} is not a profile'); continue
+                for d in wb.deps(m):        # a record of the composite declares every member's conformsTo
+                    if d not in c.members: self.err('C21', c, f'member {m} depends on {d}, which is not a member')
+            if not c.iri.startswith('https://'): self.err('C21', c, 'Entry IRI is not an https IRI')
 
     # ------------------------------------------------------------ C13
     def c13_identity_forbidden(self):

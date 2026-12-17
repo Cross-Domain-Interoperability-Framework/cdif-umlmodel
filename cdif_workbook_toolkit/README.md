@@ -4,7 +4,7 @@ This folder holds everything behind the **CDIF UML model**, the single normative
 Cross-Domain Interoperability Framework (CDIF): Core, Discovery, Manifest, Data Description, Data Structure, Concept
 Scheme and Codelist.
 
-- **The source:** ten CSV files (`workbook_src/`) and rST documentation (`docs/`).
+- **The source:** eleven CSV files (`workbook_src/`) and rST documentation (`docs/`).
 - **The tools:** a checked Excel workbook built from the CSVs, scripts that derive and check the profile composition,
   and a generator (`generator/`) that will write the model as XMI for UCMIS, Enterprise Architect and Papyrus.
 - **The design record:** the review of the published CDIF 1.1 files that started the work (`review-1.1/`), the
@@ -58,7 +58,7 @@ Each folder has its own README with the details.
 
 | Folder / file | Content |
 |---|---|
-| [`workbook_src/`](workbook_src/README.md) | **The source**: one CSV per workbook sheet (classes, properties, catalogue, unions, enumerations, patterns, profiles, profile selection, rules, namespaces) |
+| [`workbook_src/`](workbook_src/README.md) | **The source**: one CSV per workbook sheet (classes, properties, catalogue, unions, enumerations, patterns, profiles, composites, profile selection, rules, namespaces) |
 | [`docs/`](docs/README.md) | **The source of definitions**: one rST file per class and per package |
 | [`sources/`](sources/README.md) | Pinned releases of schema.org, DDI-CDI and the other vocabularies; the requirements document |
 | [`generator/`](generator/README.md) | The model generator: checks C01–C19, the Universe model, the profile packages, the comments, the XMI writer and its validation, the divergence report; Stages 1–6 done |
@@ -216,5 +216,8 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   with the rule grammar's new `( one or more of PATH )` and `PATH has type X`), and a dataset or part with parts is
   typed `schema:Collection`, as in 2.0. D91 (16 Dec): the review report also lists undeclared profile content, a
   property another CDIF profile selects but the entry point's profiles do not, naming the profiles that select it.
+  D92 (16 Dec): a Composites sheet (`workbook_src/composites.csv`) lists 2.0's composite profiles (CoreDiscovery,
+  DiscoveryDataDescription, DiscoveryDataDescriptionStructure, cdifComplete without Provenance); the reference entry
+  points compose each one's members (`out/entrypoints/<composite>.*`, `composites.json`). Not in the XMI; Depends on stays.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.

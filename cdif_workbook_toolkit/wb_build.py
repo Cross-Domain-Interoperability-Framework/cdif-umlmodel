@@ -115,6 +115,7 @@ def as_rows(dicts, cols):
 D_PROFILES, D_NS, D_CL, D_PR = load('Profiles'), load('Namespaces'), load('Classes'), load('Properties')
 D_CAT, D_UN, D_EN, D_PAT = load('Property catalogue'), load('Unions'), load('Enumerations'), load('Patterns')
 D_PS, D_RU = load('Profile selection'), load('Rules')
+D_COMP = load('Composites')                         # D92
 
 from schemaorg_info import SchemaOrg
 SO = SchemaOrg()
@@ -269,6 +270,9 @@ readme.column_dimensions['A'].width = 120
 
 ws_p = sheet('Profiles', PRO_COLS, PROFILES, 30,
              widths=[22, 26, 9, 44, 44, 10, 40, 10, 30, 40, 40, 18], notes={'Repeatable value form': 'D66: array (default) or single-or-array: how properties with max > 1 may be written in JSON in this profile (Codelist and Concept Scheme IGs: single value or array). PackageInformation repeatableValueForm of the profile package; JSON Schema anyOf [item, array]; SHACL and RDF unaffected.', 'Profile root': 'D12, D65: the profile\'s entry classes as CURIEs, comma-separated (one or more); PackageInformation profileRoot [1..*], written as the Universe class\'s qualified name (schema.Dataset, D75); one entry point each for JSON Schema and SHACL.', 'Acronym': 'D65: PackageInformation.acronym; optional.', 'Subtitle': 'D65: PackageInformation.subtitle; optional.', 'Documentation URI': 'D65: PackageInformation.documentationUri (for a profile: the IG); optional.', 'Field-level documentation URI': 'D65: PackageInformation.fieldLevelDocumentationUri; optional.'})
+ws_comp = sheet('Composites', SHEETS['Composites'][1], as_rows(D_COMP, SHEETS['Composites'][1]), 20, widths=[34, 44, 9, 60, 60, 10, 60],
+                notes={'Members': 'D92: the member profiles (IDs, comma-separated, two or more), including every profile a member depends on (C21). A record of the composite declares each member\'s conformsTo. The reference entry points (out/entrypoints/) compose the members (allOf; owl:imports); composites are not in the XMI.',
+                       'Entry IRI': 'D92: the base IRI of the composite\'s SHACL entry graph (<Entry IRI>/shapes/entry); awaits confirmation by the CDIF authors.'})
 ws_n = sheet('Namespaces', ['Prefix', 'Title', 'Namespace IRI', 'XMI prefix', 'XMI namespace IRI', 'Source release', 'Source file', 'Status', 'Notes', 'Acronym', 'Subtitle', 'Documentation URI', 'Field-level documentation URI'], NS, 60, widths=[12, 34, 44, 12, 38, 44, 30, 10, 60, 10, 30, 40, 40],
              notes={'Prefix': 'PackageInformation.rdfNamespacePrefix (D31) and the UML package name (D48). Empty Namespace IRI = package without RDF namespace.', 'Acronym': 'D65: PackageInformation.acronym; optional.', 'Subtitle': 'D65: PackageInformation.subtitle; optional.', 'Documentation URI': 'D65: PackageInformation.documentationUri; optional.', 'Field-level documentation URI': 'D65: PackageInformation.fieldLevelDocumentationUri; optional.',
                     'Title': 'PackageInformation.title (D48): the long name of the vocabulary or reserved package.',
@@ -414,7 +418,7 @@ for h, l in [('Included', 'YesNo'), ('Requirement', 'Requirement'), ('Status', '
     dv_list(ws_ps, h, l, PS_MAX)
 for h, l in [('Kind', 'RuleKind'), ('Severity', 'Severity'), ('Status', 'Status')]:
     dv_list(ws_r, h, l, RULE_MAX)
-dv_list(ws_p, 'Status', 'Status', 30); dv_list(ws_n, 'Status', 'Status', 60); dv_list(ws_cat, 'Status', 'Status', CAT_MAX)
+dv_list(ws_p, 'Status', 'Status', 30); dv_list(ws_comp, 'Status', 'Status', 20); dv_list(ws_n, 'Status', 'Status', 60); dv_list(ws_cat, 'Status', 'Status', CAT_MAX)
 for ws, mx in [(ws_ps, PS_MAX)]:
     dv = DataValidation(type='list', formula1="=Profiles!$A$2:$A$30", allow_blank=True, showErrorMessage=True,
                         errorTitle='Unknown profile', error='Choose a profile ID from the Profiles sheet.')
@@ -600,7 +604,7 @@ for c in 'BCD':
 
 for ws, h, mx in [(ws_c, 'Check', CLASS_MAX), (ws_pr, 'Check', PROP_MAX), (ws_u, 'Check', UN_MAX), (ws_ps, 'Check', PS_MAX), (ws_r, 'Check', RULE_MAX), (ws_cat, 'Check', CAT_MAX), (ws_en, 'Check', EN_MAX), (ws_pat, 'Check', PAT_MAX)]:
     flag_check(ws, h, mx)
-for ws, mx in [(ws_c, CLASS_MAX), (ws_pr, PROP_MAX), (ws_u, UN_MAX), (ws_ps, PS_MAX), (ws_r, RULE_MAX), (ws_p, 30), (ws_n, 60), (ws_cat, CAT_MAX), (ws_en, EN_MAX), (ws_pat, PAT_MAX)]:
+for ws, mx in [(ws_c, CLASS_MAX), (ws_pr, PROP_MAX), (ws_u, UN_MAX), (ws_ps, PS_MAX), (ws_r, RULE_MAX), (ws_p, 30), (ws_comp, 20), (ws_n, 60), (ws_cat, CAT_MAX), (ws_en, EN_MAX), (ws_pat, PAT_MAX)]:
     status_fmt(ws, 'Status', mx)
 
 # ---------------------------------------------------------------- final column layout (D43 drops, new A2 columns placed)

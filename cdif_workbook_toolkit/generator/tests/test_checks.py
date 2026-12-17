@@ -215,5 +215,10 @@ class Negative(unittest.TestCase):
         self.fx.write('Profile selection', rows)
         self.expect('C20', 'cdif:value')
 
+    def test_c21_composite_members(self):                                   # D92
+        self.fx.edit('Composites', {'ID': 'CoreDiscovery'}, Members='cdifDiscovery, cdifNothing')
+        self.expect('C21', 'cdifNothing is not a profile')
+        self.expect('C21', 'depends on cdifCore, which is not a member')
+
 if __name__ == '__main__':
     unittest.main()

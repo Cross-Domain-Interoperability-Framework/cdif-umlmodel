@@ -80,6 +80,14 @@ class Profile(Rec):
 
 
 @dataclass
+class Composite(Rec):
+    """D92: a composite profile, the conjunction of member profiles (2.0 cdifCompositeProfile); an entry point only."""
+    id: str = ''
+    members: list = field(default_factory=list)
+    iri: str = ''
+
+
+@dataclass
 class Namespace(Rec):
     prefix: str = ''
     iri: str = ''
@@ -195,6 +203,8 @@ class Workbook:
         self.profile_list = [Profile('Profiles', n, r, id=r['ID'], roots=split_list(r['Profile root']),
                                      depends_on=split_list(r['Depends on']), repeatable_value_form=r['Repeatable value form'])
                              for n, r in rd('Profiles')]
+        self.composite_list = [Composite('Composites', n, r, id=r['ID'], members=split_list(r['Members']), iri=r['Entry IRI'])
+                               for n, r in rd('Composites')]
         self.namespace_list = [Namespace('Namespaces', n, r, prefix=r['Prefix'], iri=r['Namespace IRI'], xmi_prefix=r['XMI prefix'],
                                          xmi_iri=r['XMI namespace IRI']) for n, r in rd('Namespaces')]
         self.class_list = []
@@ -232,6 +242,8 @@ class Workbook:
         act = lambda lst: [x for x in lst if x.active]
         self.profiles = {}
         for p in act(self.profile_list): self.profiles.setdefault(p.id, p)
+        self.composites = {}
+        for c in act(self.composite_list): self.composites.setdefault(c.id, c)
         self.namespaces = {}
         for ns in act(self.namespace_list): self.namespaces.setdefault(ns.prefix, ns)
         self.classes = {}

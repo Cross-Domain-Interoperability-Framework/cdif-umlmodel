@@ -179,6 +179,30 @@ class ClosedEntryPoints(unittest.TestCase):
         self.assertNotIn('D91', errs[()].schema.get('description', ''))       # schema:bogus: additionalProperties
 
 
+class Composites(unittest.TestCase):
+    """D92: a composite profile's entry points compose its members; its review report lists only content no member selects."""
+    @classmethod
+    def setUpClass(cls):
+        cls.wb = load(os.path.join(ROOT, 'workbook_src'))
+
+    def test_composite_entry_composes_members(self):
+        import rdflib
+        self.assertEqual([r['$ref'] for r in schema_entry(self.wb, 'cdifComplete')['allOf']],
+                         ['cdifCore.schema.json', 'cdifDiscovery.schema.json', 'cdifDataDescription.schema.json',
+                          'cdifDataStructure.schema.json', 'cdifManifest.schema.json'])
+        g = rdflib.Graph().parse(data=shacl_entry(self.wb, 'CoreDiscovery'), format='turtle')
+        imports = {str(o) for o in g.objects(None, rdflib.OWL.imports)}
+        self.assertEqual(imports, {'https://w3id.org/cdif/core/2.0/shapes', 'https://w3id.org/cdif/discovery/2.0/shapes'})
+
+    def test_composite_report_lists_only_other_profiles(self):
+        rec = {**ClosedEntryPoints.RECORD, 'schema:spatialCoverage': [{'@type': 'schema:Place', 'schema:name': 'Hamburg'}]}
+        import jsonschema
+        self.assertEqual(list(jsonschema.Draft202012Validator(unselected_schema(self.wb, 'DiscoveryDataDescription')).iter_errors(rec)), [])
+        rec['cdif:hasPrimaryKey'] = {'@id': '#pk'}                         # Data Description's alone: undeclared (D91)
+        errs = {tuple(e.absolute_path) for e in jsonschema.Draft202012Validator(unselected_schema(self.wb, 'CoreDiscovery')).iter_errors(rec)}
+        self.assertEqual(errs, {('cdif:hasPrimaryKey',)})
+
+
 class SingleRoot(unittest.TestCase):
     """D83 (8): the SHACL entry point rejects a record with two root nodes."""
     def test_two_roots_rejected(self):
