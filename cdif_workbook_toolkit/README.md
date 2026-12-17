@@ -8,7 +8,7 @@ Scheme and Codelist.
 - **The tools:** a checked Excel workbook built from the CSVs, scripts that derive and check the profile composition,
   and a generator (`generator/`) that will write the model as XMI for UCMIS, Enterprise Architect and Papyrus.
 - **The design record:** the review of the published CDIF 1.1 files that started the work (`review-1.1/`), the
-  decisions D01–D93 (`decisions/`), and the reports of the workbook phase (`reports/`).
+  decisions D01–D94 (`decisions/`), and the reports of the workbook phase (`reports/`).
 
 The model follows UCMIS (plain UML without stereotypes or tagged values, single inheritance) extended by four
 items that are not in the UCMIS item list (D81, a UCMIS extension proposal): Dependency (rdfType, coType, uses,

@@ -1,6 +1,6 @@
 # Divergence from the previous run (REP-06)
 
-Previous output: `generated/` as committed before this run (model release CDIF 2.0, D93 and JS-14, 16 Dec 2026); this run follows D96 (issue cdif-umlmodel#6, 17 Dec 2026): cdi:Statistic is a typed class (@type required, @id optional), no longer an untyped data type
+Previous output: `generated/` of `toolkit-align-2.0` (model release CDIF 2.0, D94, 17 Dec 2026); this run follows D96 (issue cdif-umlmodel#6, 17 Dec 2026): cdi:Statistic is a typed class (@type required, @id optional), no longer an untyped data type
 
 ## JS-01 to JS-09: JSON Schema profile schemas
 

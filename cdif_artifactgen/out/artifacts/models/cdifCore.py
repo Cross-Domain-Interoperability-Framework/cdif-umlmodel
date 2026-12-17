@@ -22,11 +22,11 @@ PROFILE = 'cdifCore'
 CONFORMS_TO = 'https://w3id.org/cdif/core/2.0'
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
+AbsoluteUri = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'), AfterValidator(rt.base_pattern('^\\S*$'))]
 Decimal = Union[StrictInt, StrictFloat]
 Email = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$')]
 HexBinary = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^([0-9A-Fa-f]{2})*$')]
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
-XsdAnyURI = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^\\S*$')]
 XsdDate = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
 XsdDateTime = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
 XsdGYear = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
@@ -116,7 +116,7 @@ class CdifIdentifier(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     value: Optional[NonEmpty] = Field(None, alias='schema:value', description="Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
-    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     propertyID: Optional[Union[rt.IdRef, NonEmpty]] = Field(None, alias='schema:propertyID', description='Source definition: A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
 
     @model_validator(mode='after')
@@ -152,11 +152,11 @@ class CdifLabeledLink(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: AbsoluteUri = Field(alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
     hadRole: Optional[Union[DcatRole, SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='dcat:hadRole', description='The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole).')
-    relation: Optional[Union[rt.IdRef, XsdAnyURI]] = Field(None, alias='dcterms:relation', description='Source definition: A related resource. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/relation]')
+    relation: Optional[Union[rt.IdRef, AbsoluteUri]] = Field(None, alias='dcterms:relation', description='Source definition: A related resource. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/relation]')
 
 
 class CdifLinkEntryPoint(rt.CdifNode):
@@ -174,7 +174,7 @@ class CdifLinkEntryPoint(rt.CdifNode):
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rule_R_CORE_16(self):
@@ -261,7 +261,7 @@ class SchemaContactPoint(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     email: Optional[Email] = Field(None, alias='schema:email', description='Source definition: Email address. [schema.org: https://schema.org/email]')
-    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rule_R_CORE_13(self):
@@ -314,7 +314,7 @@ class SchemaDataCatalog(rt.CdifNode):
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
-    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
 
 
@@ -329,7 +329,7 @@ class SchemaDataDownload(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    contentUrl: Optional[XsdAnyURI] = Field(None, alias='schema:contentUrl', description='Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
+    contentUrl: Optional[AbsoluteUri] = Field(None, alias='schema:contentUrl', description='Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]\n\nProfile note (cdifCore): String to identify this download option in user interface')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]\n\nProfile note (cdifCore): string providing information to document this download option in user interface')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]\n\nProfile note (cdifCore): Identifier for format from a registry')
@@ -356,9 +356,9 @@ class SchemaDataset(rt.CdifNode):
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     identifier: Union[CdifIdentifier, NonEmpty] = Field(alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     dateModified: Union[XsdGYear, XsdGYearMonth, XsdDate, XsdDateTime] = Field(alias='schema:dateModified', description="Source definition: The date on which the CreativeWork was most recently modified or when the item's entry was modified within a DataFeed. [schema.org: https://schema.org/dateModified]")
-    conditionsOfAccess: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:conditionsOfAccess', description='Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
+    conditionsOfAccess: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, OdrlOffer, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:conditionsOfAccess', description='Source definition: Conditions that affect the availability of, or method(s) of access to, an item. Typically used for real world items such as an ArchiveComponent held by an ArchiveOrganization. This property is not suitable for use as a general Web access control mechanism. It is expressed only in natural language. For example "Available by appointment from the Reading Room" or "Accessible only from logged-in accounts ". [schema.org: https://schema.org/conditionsOfAccess]')
     license: Optional[Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:license', description='Source definition: A license document that applies to this content, typically indicated by URL. [schema.org: https://schema.org/license]')
-    url: Optional[XsdAnyURI] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     distribution: Optional[Annotated[List[Union[SchemaDataDownload, SchemaWebAPI]], AfterValidator(rt.unique)]] = Field(None, alias='schema:distribution', description='Source definition: A downloadable form of this dataset, at a specific location, in a specific format. This property can be repeated if different variations are available. There is no expectation that different downloadable distributions must contain exactly equivalent information (see also DCAT on this point). Different distributions might include or exclude different subsets of the entire dataset, for example. [schema.org: https://schema.org/distribution]')
     subjectOf: CdifCatalogRecord = Field(alias='schema:subjectOf', description='Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -621,7 +621,7 @@ class SchemaPerson(rt.CdifNode):
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
     alternateName: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:alternateName', description='Source definition: An alias for the item. [schema.org: https://schema.org/alternateName]')
-    affiliation: Optional[SchemaOrganization] = Field(None, alias='schema:affiliation', description='Source definition: An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]')
+    affiliation: Optional[Annotated[List[SchemaOrganization], AfterValidator(rt.unique)]] = Field(None, alias='schema:affiliation', description='Source definition: An organization that this person is affiliated with. For example, a school/university, a club, or a team. [schema.org: https://schema.org/affiliation]')
     contactPoint: Optional[SchemaContactPoint] = Field(None, alias='schema:contactPoint', description='Source definition: A contact point for a person or organization. [schema.org: https://schema.org/contactPoint]')
     sameAs: Optional[Annotated[List[Union[rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:sameAs', description="Source definition: URL of a reference Web page that unambiguously indicates the item's identity. E.g. the URL of the item's Wikipedia page, Wikidata entry, or official website. [schema.org: https://schema.org/sameAs]")
 
@@ -756,6 +756,14 @@ class DcatRole(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
 
 
+class OdrlOffer(rt.CdifNode):
+    """odrl:Offer: not selected by cdifCore. Only its Type values and identity are checked here (A3)."""
+
+    CLASS: ClassVar[str] = 'odrl:Offer'
+    TYPE_VALUES: ClassVar[tuple] = ('odrl:Offer',)
+    IDENTITY: ClassVar[str] = 'optional'
+
+
 class SchemaQuantitativeValue(rt.CdifNode):
     """schema:QuantitativeValue: not selected by cdifCore. Only its Type values and identity are checked here (A3)."""
 
@@ -780,7 +788,7 @@ class SkosConcept(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'required'
 
 
-_MODELS = [CdifActionEntryPoint, CdifCatalogRecord, CdifContributor, CdifIdentifier, CdifLabeledLink, CdifLinkEntryPoint, ProvActivity, SchemaAction, SchemaAssessAction, SchemaConsumeAction, SchemaContactPoint, SchemaControlAction, SchemaCreateAction, SchemaDataCatalog, SchemaDataDownload, SchemaDataset, SchemaDefinedTerm, SchemaDeleteAction, SchemaFindAction, SchemaInteractAction, SchemaLinkRole, SchemaMonetaryGrant, SchemaMoveAction, SchemaOrganization, SchemaPerson, SchemaPlayAction, SchemaPropertyValueSpecification, SchemaSearchAction, SchemaTransferAction, SchemaUpdateAction, SchemaWebAPI, SpdxChecksum, DcatRole, SchemaQuantitativeValue, SchemaThing, SkosConcept]
+_MODELS = [CdifActionEntryPoint, CdifCatalogRecord, CdifContributor, CdifIdentifier, CdifLabeledLink, CdifLinkEntryPoint, ProvActivity, SchemaAction, SchemaAssessAction, SchemaConsumeAction, SchemaContactPoint, SchemaControlAction, SchemaCreateAction, SchemaDataCatalog, SchemaDataDownload, SchemaDataset, SchemaDefinedTerm, SchemaDeleteAction, SchemaFindAction, SchemaInteractAction, SchemaLinkRole, SchemaMonetaryGrant, SchemaMoveAction, SchemaOrganization, SchemaPerson, SchemaPlayAction, SchemaPropertyValueSpecification, SchemaSearchAction, SchemaTransferAction, SchemaUpdateAction, SchemaWebAPI, SpdxChecksum, DcatRole, OdrlOffer, SchemaQuantitativeValue, SchemaThing, SkosConcept]
 for _m in _MODELS:
     _m.model_rebuild()
 

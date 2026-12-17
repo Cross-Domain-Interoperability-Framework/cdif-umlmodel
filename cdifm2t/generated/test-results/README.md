@@ -1,7 +1,7 @@
 # `generated/test-results/` – test and check logs
 
 Logs of the checks run on 17 Dec 2026 against the repository and the output in `generated/` (model release CDIF 2.0,
-toolkit branch `toolkit-align-2.0-issue6`, with D93, JS-14 and D96). All passed.
+toolkit branch `toolkit-align-2.0-issue6`, with D93, JS-14, D94 and D96). All passed.
 
 | File | Content | Result |
 | --- | --- | --- |

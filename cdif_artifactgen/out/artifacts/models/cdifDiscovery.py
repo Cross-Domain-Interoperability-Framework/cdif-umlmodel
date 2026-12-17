@@ -22,10 +22,10 @@ PROFILE = 'cdifDiscovery'
 CONFORMS_TO = 'https://w3id.org/cdif/discovery/2.0'
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
+AbsoluteUri = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'), AfterValidator(rt.base_pattern('^\\S*$'))]
 Decimal = Union[StrictInt, StrictFloat]
 Iso8601Interval = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^([1-2][0-9]{3}(-(0[1-9]|1[0-2])(-([0-2][0-9]|3[0-1]))?)?|\\.\\.)/([1-2][0-9]{3}(-(0[1-9]|1[0-2])(-([0-2][0-9]|3[0-1]))?)?|\\.\\.)$')]
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
-XsdAnyURI = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^\\S*$')]
 XsdDate = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
 XsdDateTime = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
 XsdGYear = Annotated[StrictStr, StringConstraints(min_length=1, pattern='^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$')]
@@ -51,7 +51,7 @@ class CdifVariableMeasured(rt.CdifNode):
     unitCode: Optional[Union[SchemaDefinedTerm, NonEmpty]] = Field(None, alias='schema:unitCode', description='Source definition: The unit of measurement given using the UN/CEFACT Common Code (3 characters) or a URL. Other codes than the UN/CEFACT Common Code may be used with a prefix followed by a colon. [schema.org: https://schema.org/unitCode]')
     minValue: Optional[Decimal] = Field(None, alias='schema:minValue', description='Source definition: The lower value of some characteristic or property. [schema.org: https://schema.org/minValue]')
     maxValue: Optional[Decimal] = Field(None, alias='schema:maxValue', description='Source definition: The upper value of some characteristic or property. [schema.org: https://schema.org/maxValue]')
-    url: Optional[Union[CdifLabeledLink, XsdAnyURI]] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
+    url: Optional[Union[CdifLabeledLink, AbsoluteUri]] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
 
     @model_validator(mode='after')
     def _rule_R_CORE_10b(self):
@@ -86,7 +86,7 @@ class DqvQualityMeasurement(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    isMeasurementOf: Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='dqv:isMeasurementOf', description='Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]')
+    isMeasurementOf: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='dqv:isMeasurementOf', description='Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]')
     value: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='dqv:value', description='Source definition: Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]')
 
 
@@ -422,7 +422,7 @@ class TimeTimePosition(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
     type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
-    hasTRS: Union[rt.IdRef, XsdAnyURI] = Field(rt.IdRef(**{"@id": 'http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime'}), alias='time:hasTRS', description='identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\n\nSource definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]')
+    hasTRS: Union[rt.IdRef, AbsoluteUri] = Field(rt.IdRef(**{"@id": 'http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime'}), alias='time:hasTRS', description='identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\n\nSource definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]')
     numericPosition: Decimal = Field(alias='time:numericPosition', description='Number that locates a temporal position in the reference frame defined by the hasTRS property.\n\nSource definition: The (numeric) value indicating position within a temporal coordinate system [OWL-Time 2016 (published version): http://www.w3.org/2006/time#numericPosition]')
 
 

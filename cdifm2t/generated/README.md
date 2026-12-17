@@ -1,23 +1,23 @@
 # `generated/` – output of a cdifm2t run
 
 A committed snapshot of everything cdifm2t generates from the model release in `tests/data/cdif-model.xmi`
-(CDIF 2.0, toolkit branch `toolkit-align-2.0-issue6`, D87 groups A–N, D93, D96), with the reports and the test results of the same run. These
+(CDIF 2.0, toolkit branch `toolkit-align-2.0-issue6`, D87 groups A–N, D93, D94, D96), with the reports and the test results of the same run. These
 files are **generated: do not edit them by hand**. To change them, change the specification and the tool, then
 regenerate them (see below).
 
 - Run: 17 Dec 2026
 - cdifm2t: 0.1.0
 - Specification: 0.18
-- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `2a23ac7d…c80c517ab`
-- Toolkit: branch `toolkit-align-2.0-issue6` (D87, D96), used for the 1.1 comparison and the toolkit tests
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `b2c1558c…023f0eda2`
+- Toolkit: branch `toolkit-align-2.0-issue6` (D87, D94, D96), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
 
 | Check | Result |
 | --- | --- |
 | Generator | 83 files written; no errors; 14 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous output (CDIF 2.0, D93 and JS-14, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D96 (issue cdif-umlmodel#6), `cdi:Statistic` is a typed class: `@type` `cdi:Statistic` required, `@id` optional; it was an untyped data type without `@id` ("@id": false), still embedded in `cdif:statistic` |
-| Comparison with CDIF 1.1 | 924 rows, all matched in the toolkit's `divergence.csv`. Schema 680/680, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
+| Differences from the previous output (CDIF 2.0, D94, 17 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D96 (issue cdif-umlmodel#6), `cdi:Statistic` is a typed class: `@type` `cdi:Statistic` required, `@id` optional; it was an untyped data type without `@id` ("@id": false), still embedded in `cdif:statistic` |
+| Comparison with CDIF 1.1 | 922 rows, all matched in the toolkit's `divergence.csv`. Schema 678/678, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
 | Test suite (with the toolkit) | 504 passed, 0 failed, 0 skipped |
 | ruff, mypy on the tool | clean |
 | Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 47 of 47 record checks as expected |

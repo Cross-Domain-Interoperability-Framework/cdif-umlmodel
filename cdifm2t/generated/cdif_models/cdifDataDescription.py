@@ -38,6 +38,7 @@ PREFIXES: dict[str, str] = {
     'dcterms': 'http://purl.org/dc/terms/',
     'dqv': 'http://www.w3.org/ns/dqv#',
     'geosparql': 'http://www.opengis.net/ont/geosparql#',
+    'odrl': 'http://www.w3.org/ns/odrl/2/',
     'prov': 'http://www.w3.org/ns/prov#',
     'schema': 'http://schema.org/',
     'sf': 'http://www.opengis.net/ont/sf#',
@@ -77,8 +78,8 @@ CategoryRelationCode = Literal['Continuous', 'Interval', 'Nominal', 'Ordinal', '
 Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryRelationCode]
 """
 
-anyURI = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$'))]
-"""An Internationalized Resource Identifier reference (absolute or relative, possibly with a fragment); lexically any finite sequence of XML characters (section 3.3.17). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#anyURI]"""
+AbsoluteUri = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$')), AfterValidator(rt.pattern('^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'))]
+"""Pattern type (D36): a xsd:anyURI matching the regular expression PatternInformation.absoluteUri."""
 
 class LanguageTaggedValue(rt.LangString):
     """An RDF literal with a language tag, serialized as a JSON-LD value object."""
@@ -762,7 +763,7 @@ _V10 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[rt.IdRef, 
 _V11 = Annotated[Annotated[ConceptScheme, Tag('ConceptScheme')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ConceptScheme', 'node', ('skos:ConceptScheme', 'http://www.w3.org/2004/02/skos/core#ConceptScheme')), ('IdRef', 'idref', ()))))]
 _V12 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('literal', 'literal', ()))))]
 _V13 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('literal', 'literal', ()))))]
-_V14 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[anyURI, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('literal', 'literal', ()))))]
+_V14 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[AbsoluteUri, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('literal', 'literal', ()))))]
 _V15 = Annotated[Annotated[PhysicalMapping, Tag('PhysicalMapping')] | Annotated[TextMapping, Tag('TextMapping')] | Annotated[LocatorMapping, Tag('LocatorMapping')], Discriminator(rt.pick((('PhysicalMapping', 'node', ('cdif:PhysicalMapping', 'https://w3id.org/cdif/PhysicalMapping')), ('TextMapping', 'node', ('cdif:TextMapping', 'https://w3id.org/cdif/TextMapping')), ('LocatorMapping', 'node', ('cdif:LocatorMapping', 'https://w3id.org/cdif/LocatorMapping')))))]
 _V16 = Annotated[Annotated[PrimaryKey, Tag('PrimaryKey')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('PrimaryKey', 'node', ('cdif:PrimaryKey', 'https://w3id.org/cdif/PrimaryKey')), ('IdRef', 'idref', ()))))]
 _V17 = Annotated[Annotated[Statistics, Tag('Statistics')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[CategoryStatistics, Tag('CategoryStatistics')] | Annotated[StatisticsCollection, Tag('StatisticsCollection')], Discriminator(rt.pick((('Statistics', 'node', ('cdi:Statistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics')), ('IdRef', 'idref', ()), ('CategoryStatistics', 'node', ('cdi:CategoryStatistics', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics')), ('StatisticsCollection', 'node', ('cdi:StatisticsCollection', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection')))))]
@@ -1486,6 +1487,12 @@ CLOSED: rt.Closed = {
             'dqv:isMeasurementOf': (('schema.DefinedTerm', 'skos.Concept'), True, True),
             'dqv:value': (('schema.DefinedTerm', 'skos.Concept'), True, True),
         },
+    ),
+    'odrl.Offer': (
+        True,
+        True,
+        True,
+        {},
     ),
     'prov.Activity': (
         True,

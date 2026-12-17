@@ -27,6 +27,7 @@ PREFIXES: dict[str, str] = {
     'dcterms': 'http://purl.org/dc/terms/',
     'dqv': 'http://www.w3.org/ns/dqv#',
     'geosparql': 'http://www.opengis.net/ont/geosparql#',
+    'odrl': 'http://www.w3.org/ns/odrl/2/',
     'prov': 'http://www.w3.org/ns/prov#',
     'schema': 'http://schema.org/',
     'sf': 'http://www.opengis.net/ont/sf#',
@@ -39,8 +40,8 @@ PREFIXES: dict[str, str] = {
 decimal = rt.Number
 """Numbers that can be written as an integer divided by a non-negative power of ten; precision is not part of the value, so 2.0 and 2.00 are the same value (section 3.3.3). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#decimal]"""
 
-anyURI = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$'))]
-"""An Internationalized Resource Identifier reference (absolute or relative, possibly with a fragment); lexically any finite sequence of XML characters (section 3.3.17). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#anyURI]"""
+AbsoluteUri = Annotated[rt.Str, AfterValidator(rt.pattern('^\\S*$')), AfterValidator(rt.pattern('^[a-zA-Z][a-zA-Z0-9+.-]*:[^\\s]*$'))]
+"""Pattern type (D36): a xsd:anyURI matching the regular expression PatternInformation.absoluteUri."""
 
 gYear = Annotated[rt.Str, AfterValidator(rt.pattern('^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$'))]
 """A year in the Gregorian calendar, with an optional time zone offset (section 3.3.11). [XSD 1.1 Part 2 (CDIF paraphrase): http://www.w3.org/2001/XMLSchema#gYear]"""
@@ -109,7 +110,7 @@ class QualityMeasurement(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('dqv:QualityMeasurement', 'http://www.w3.org/ns/dqv#QualityMeasurement')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    is_measurement_of: Annotated[list[_V1], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='dqv:isMeasurementOf', description='Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]')
+    is_measurement_of: _V1 = Field(alias='dqv:isMeasurementOf', description='Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]')
     value: _V1 = Field(alias='dqv:value', description='Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]')
 
 class Dataset(rt.Node):
@@ -412,14 +413,14 @@ class Identifier(rt.Node):
 
 _V1 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[Concept, Tag('Concept')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('Concept', 'node', ('skos:Concept', 'http://www.w3.org/2004/02/skos/core#Concept')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 _V2 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('literal', 'literal', ()))))]
-_V3 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[anyURI, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('literal', 'literal', ()))))]
+_V3 = Annotated[Annotated[LabeledLink, Tag('LabeledLink')] | Annotated[AbsoluteUri, Tag('literal')], Discriminator(rt.pick((('LabeledLink', 'node', ('schema:CreativeWork', 'http://schema.org/CreativeWork')), ('literal', 'literal', ()))))]
 _V4 = Annotated[Annotated[ProperInterval, Tag('ProperInterval')] | Annotated[Instant, Tag('Instant')] | Annotated[gYear | gYearMonth | date | dateTime | Iso8601Interval, Tag('literal')], Discriminator(rt.pick((('ProperInterval', 'node', ('time:ProperInterval', 'http://www.w3.org/2006/time#ProperInterval')), ('Instant', 'node', ('time:Instant', 'http://www.w3.org/2006/time#Instant')), ('literal', 'literal', ()))))]
 _V5 = Annotated[Annotated[Identifier, Tag('Identifier')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('Identifier', 'node', ('schema:PropertyValue', 'http://schema.org/PropertyValue')), ('literal', 'literal', ()))))]
 _V6 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 _V7 = Annotated[Annotated[DefinedTerm, Tag('DefinedTerm')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('DefinedTerm', 'node', ('schema:DefinedTerm', 'http://schema.org/DefinedTerm')), ('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 _V8 = Annotated[Annotated[GeoCoordinates, Tag('GeoCoordinates')] | Annotated[GeoShape, Tag('GeoShape')], Discriminator(rt.pick((('GeoCoordinates', 'node', ('schema:GeoCoordinates', 'http://schema.org/GeoCoordinates')), ('GeoShape', 'node', ('schema:GeoShape', 'http://schema.org/GeoShape')))))]
 _V9 = Annotated[Annotated[Point, Tag('Point')] | Annotated[LineString, Tag('LineString')] | Annotated[Polygon, Tag('Polygon')] | Annotated[MultiPoint, Tag('MultiPoint')] | Annotated[MultiLineString, Tag('MultiLineString')] | Annotated[MultiPolygon, Tag('MultiPolygon')] | Annotated[GeometryCollection, Tag('GeometryCollection')], Discriminator(rt.pick((('Point', 'node', ('sf:Point', 'http://www.opengis.net/ont/sf#Point')), ('LineString', 'node', ('sf:LineString', 'http://www.opengis.net/ont/sf#LineString')), ('Polygon', 'node', ('sf:Polygon', 'http://www.opengis.net/ont/sf#Polygon')), ('MultiPoint', 'node', ('sf:MultiPoint', 'http://www.opengis.net/ont/sf#MultiPoint')), ('MultiLineString', 'node', ('sf:MultiLineString', 'http://www.opengis.net/ont/sf#MultiLineString')), ('MultiPolygon', 'node', ('sf:MultiPolygon', 'http://www.opengis.net/ont/sf#MultiPolygon')), ('GeometryCollection', 'node', ('sf:GeometryCollection', 'http://www.opengis.net/ont/sf#GeometryCollection')))))]
-_V10 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[anyURI, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
+_V10 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[AbsoluteUri, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
 
 Root = Dataset
 """The root classes of the profile (profileRoot, PY-14)."""
@@ -1112,6 +1113,12 @@ CLOSED: rt.Closed = {
             'dqv:isMeasurementOf': (('schema.DefinedTerm', 'skos.Concept'), True, True),
             'dqv:value': (('schema.DefinedTerm', 'skos.Concept'), True, True),
         },
+    ),
+    'odrl.Offer': (
+        True,
+        True,
+        True,
+        {},
     ),
     'prov.Activity': (
         True,
