@@ -32278,7 +32278,7 @@ Primitive type common:RuleText (D46).</body>
         <body>Definition
 ==========
 
-One package per CDIF profile, in Profiles order (D48 (2), D75).</body>
+One package per CDIF profile, in Profiles order (D48 (2), D75). Each profile stands alone (D93).</body>
       </ownedComment>
       <name>CDIFProfiles</name>
       <packagedElement xmi:id="cdifCore" xmi:uuid="https://w3id.org/cdif/cdifCore/xmi/#cdifCore" xmi:type="uml:Package">
@@ -35108,11 +35108,6 @@ TimePosition: the properties cdifDiscovery selects (D75 (2)).</body>
             <type xmi:idref="cdifDiscovery.VariableMeasuredOrInstanceVariable"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdifDiscovery.cdifDiscovery_dependsOn_cdifCore" xmi:uuid="https://w3id.org/cdif/cdifDiscovery/xmi/#cdifDiscovery.cdifDiscovery_dependsOn_cdifCore" xmi:type="uml:Dependency">
-          <name>cdifDiscovery_dependsOn_cdifCore</name>
-          <client xmi:idref="cdifDiscovery"/>
-          <supplier xmi:idref="cdifCore"/>
-        </packagedElement>
       </packagedElement>
       <packagedElement xmi:id="cdifDataDescription" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription" xmi:type="uml:Package">
         <ownedComment xmi:id="cdifDataDescription.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.ownedComment" xmi:type="uml:Comment">
@@ -36527,11 +36522,6 @@ A Data Description record adds the following properties on the root schema:Datas
             <type xmi:idref="cdifDataDescription.VariableMeasuredOrInstanceVariable"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdifDataDescription.cdifDataDescription_dependsOn_cdifCore" xmi:uuid="https://w3id.org/cdif/cdifDataDescription/xmi/#cdifDataDescription.cdifDataDescription_dependsOn_cdifCore" xmi:type="uml:Dependency">
-          <name>cdifDataDescription_dependsOn_cdifCore</name>
-          <client xmi:idref="cdifDataDescription"/>
-          <supplier xmi:idref="cdifCore"/>
-        </packagedElement>
       </packagedElement>
       <packagedElement xmi:id="cdifDataStructure" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure" xmi:type="uml:Package">
         <ownedComment xmi:id="cdifDataStructure.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.ownedComment" xmi:type="uml:Comment">
@@ -37824,6 +37814,24 @@ DataDownload: the properties cdifDataStructure selects (D75 (2)).</body>
             </defaultValue>
             <type xmi:idref="schema.DataDownload"/>
           </ownedAttribute>
+          <ownedAttribute xmi:id="cdifDataStructure.SelectionInformation.schemaDataset" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.schemaDataset" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.SelectionInformation.schemaDataset.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.schemaDataset.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.SelectionInformation.schemaDataset"/>
+              <body>Definition
+==========
+
+Dataset: the properties cdifDataStructure selects (D75 (2)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifDataStructure.SelectionInformation.schemaDataset.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.schemaDataset.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifDataStructure.SelectionInformation.schemaDataset.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.SelectionInformation.schemaDataset.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>schemaDataset</name>
+            <isReadOnly>true</isReadOnly>
+            <type xmi:idref="schema.Dataset"/>
+          </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable" xmi:type="uml:Association">
           <name>DimensionComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable</name>
@@ -37850,21 +37858,6 @@ DataDownload: the properties cdifDataStructure selects (D75 (2)).</body>
             <association xmi:idref="cdifDataStructure.IdentifierComponent_isDefinedByRepresentedVariable_RepresentedOrInstanceVariable"/>
             <type xmi:idref="cdifDataStructure.IdentifierComponent"/>
           </ownedEnd>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataStructure.cdifDataStructure_dependsOn_cdifCore" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.cdifDataStructure_dependsOn_cdifCore" xmi:type="uml:Dependency">
-          <name>cdifDataStructure_dependsOn_cdifCore</name>
-          <client xmi:idref="cdifDataStructure"/>
-          <supplier xmi:idref="cdifCore"/>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataStructure.cdifDataStructure_dependsOn_cdifDataDescription" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.cdifDataStructure_dependsOn_cdifDataDescription" xmi:type="uml:Dependency">
-          <name>cdifDataStructure_dependsOn_cdifDataDescription</name>
-          <client xmi:idref="cdifDataStructure"/>
-          <supplier xmi:idref="cdifDataDescription"/>
-        </packagedElement>
-        <packagedElement xmi:id="cdifDataStructure.cdifDataStructure_dependsOn_cdifDiscovery" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.cdifDataStructure_dependsOn_cdifDiscovery" xmi:type="uml:Dependency">
-          <name>cdifDataStructure_dependsOn_cdifDiscovery</name>
-          <client xmi:idref="cdifDataStructure"/>
-          <supplier xmi:idref="cdifDiscovery"/>
         </packagedElement>
       </packagedElement>
       <packagedElement xmi:id="cdifCodelist" xmi:uuid="https://w3id.org/cdif/cdifCodelist/xmi/#cdifCodelist" xmi:type="uml:Package">
@@ -40695,10 +40688,717 @@ checksumValue
             <type xmi:idref="spdx.Checksum"/>
           </ownedAttribute>
         </packagedElement>
-        <packagedElement xmi:id="cdifManifest.cdifManifest_dependsOn_cdifCore" xmi:uuid="https://w3id.org/cdif/cdifManifest/xmi/#cdifManifest.cdifManifest_dependsOn_cdifCore" xmi:type="uml:Dependency">
-          <name>cdifManifest_dependsOn_cdifCore</name>
-          <client xmi:idref="cdifManifest"/>
+      </packagedElement>
+    </packagedElement>
+    <packagedElement xmi:id="CDIFComposites" xmi:uuid="https://w3id.org/cdif/xmi/#CDIFComposites" xmi:type="uml:Package">
+      <ownedComment xmi:id="CDIFComposites.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CDIFComposites.ownedComment" xmi:type="uml:Comment">
+        <annotatedElement xmi:idref="CDIFComposites"/>
+        <body>Definition
+==========
+
+One package per composite profile, in Composites order (D92, D93): the conjunction of its member profiles, named by its dependencies.</body>
+      </ownedComment>
+      <name>CDIFComposites</name>
+      <packagedElement xmi:id="CoreDiscovery" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery" xmi:type="uml:Package">
+        <ownedComment xmi:id="CoreDiscovery.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.ownedComment" xmi:type="uml:Comment">
+          <annotatedElement xmi:idref="CoreDiscovery"/>
+          <body>Definition
+==========
+
+Composite profile CDIF Core and Discovery: a record valid for it is valid for each of cdifCore, cdifDiscovery and declares their conformsTo IRIs (D93).</body>
+        </ownedComment>
+        <name>CoreDiscovery</name>
+        <packagedElement xmi:id="CoreDiscovery.PackageInformation" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation" xmi:type="uml:DataType">
+          <ownedComment xmi:id="CoreDiscovery.PackageInformation.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="CoreDiscovery.PackageInformation"/>
+            <body>Definition
+==========
+
+Metadata of the package: titles, versions and namespaces (D48, D65); read-only default values.</body>
+          </ownedComment>
+          <name>PackageInformation</name>
+          <ownedAttribute xmi:id="CoreDiscovery.PackageInformation.entryIri" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.entryIri" xmi:type="uml:Property">
+            <lowerValue xmi:id="CoreDiscovery.PackageInformation.entryIri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.entryIri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="CoreDiscovery.PackageInformation.entryIri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.entryIri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>entryIri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="CoreDiscovery.PackageInformation.entryIri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.entryIri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/composite/CoreDiscovery/2.0</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="CoreDiscovery.PackageInformation.language" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.language" xmi:type="uml:Property">
+            <ownedComment xmi:id="CoreDiscovery.PackageInformation.language.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.language.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="CoreDiscovery.PackageInformation.language"/>
+              <body>Definition
+==========
+
+Language of the documentation texts.</body>
+            </ownedComment>
+            <lowerValue xmi:id="CoreDiscovery.PackageInformation.language.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.language.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="CoreDiscovery.PackageInformation.language.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.language.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>language</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="CoreDiscovery.PackageInformation.language.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.language.defaultValue" xmi:type="uml:LiteralString">
+              <value>en</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="CoreDiscovery.PackageInformation.majorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.majorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="CoreDiscovery.PackageInformation.majorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.majorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="CoreDiscovery.PackageInformation.majorVersion"/>
+              <body>Definition
+==========
+
+Major version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="CoreDiscovery.PackageInformation.majorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.majorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="CoreDiscovery.PackageInformation.majorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.majorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>majorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="CoreDiscovery.PackageInformation.majorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.majorVersion.defaultValue" xmi:type="uml:LiteralInteger">
+              <value>2</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="CoreDiscovery.PackageInformation.minorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.minorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="CoreDiscovery.PackageInformation.minorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.minorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="CoreDiscovery.PackageInformation.minorVersion"/>
+              <body>Definition
+==========
+
+Minor version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="CoreDiscovery.PackageInformation.minorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.minorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="CoreDiscovery.PackageInformation.minorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.minorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>minorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="CoreDiscovery.PackageInformation.minorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.minorVersion.defaultValue" xmi:type="uml:LiteralInteger"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="CoreDiscovery.PackageInformation.title" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.title" xmi:type="uml:Property">
+            <ownedComment xmi:id="CoreDiscovery.PackageInformation.title.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.title.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="CoreDiscovery.PackageInformation.title"/>
+              <body>Definition
+==========
+
+Title of the package.</body>
+            </ownedComment>
+            <lowerValue xmi:id="CoreDiscovery.PackageInformation.title.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.title.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="CoreDiscovery.PackageInformation.title.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.title.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>title</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="CoreDiscovery.PackageInformation.title.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.title.defaultValue" xmi:type="uml:LiteralString">
+              <value>CDIF Core and Discovery</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="CoreDiscovery.PackageInformation.xmiNamespacePrefix" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespacePrefix" xmi:type="uml:Property">
+            <ownedComment xmi:id="CoreDiscovery.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="CoreDiscovery.PackageInformation.xmiNamespacePrefix"/>
+              <body>Definition
+==========
+
+Prefix of the package's xmi:ids (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="CoreDiscovery.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="CoreDiscovery.PackageInformation.xmiNamespacePrefix.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespacePrefix.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespacePrefix</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="CoreDiscovery.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:type="uml:LiteralString">
+              <value>CoreDiscovery</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="CoreDiscovery.PackageInformation.xmiNamespaceUri" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespaceUri" xmi:type="uml:Property">
+            <ownedComment xmi:id="CoreDiscovery.PackageInformation.xmiNamespaceUri.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespaceUri.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="CoreDiscovery.PackageInformation.xmiNamespaceUri"/>
+              <body>Definition
+==========
+
+XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="CoreDiscovery.PackageInformation.xmiNamespaceUri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespaceUri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="CoreDiscovery.PackageInformation.xmiNamespaceUri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespaceUri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespaceUri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="CoreDiscovery.PackageInformation.xmiNamespaceUri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.PackageInformation.xmiNamespaceUri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/CoreDiscovery/xmi/</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:id="CoreDiscovery.CoreDiscovery_hasMember_cdifCore" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.CoreDiscovery_hasMember_cdifCore" xmi:type="uml:Dependency">
+          <name>CoreDiscovery_hasMember_cdifCore</name>
+          <client xmi:idref="CoreDiscovery"/>
           <supplier xmi:idref="cdifCore"/>
+        </packagedElement>
+        <packagedElement xmi:id="CoreDiscovery.CoreDiscovery_hasMember_cdifDiscovery" xmi:uuid="https://w3id.org/cdif/xmi/#CoreDiscovery.CoreDiscovery_hasMember_cdifDiscovery" xmi:type="uml:Dependency">
+          <name>CoreDiscovery_hasMember_cdifDiscovery</name>
+          <client xmi:idref="CoreDiscovery"/>
+          <supplier xmi:idref="cdifDiscovery"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:id="DiscoveryDataDescription" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription" xmi:type="uml:Package">
+        <ownedComment xmi:id="DiscoveryDataDescription.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.ownedComment" xmi:type="uml:Comment">
+          <annotatedElement xmi:idref="DiscoveryDataDescription"/>
+          <body>Definition
+==========
+
+Composite profile CDIF Core, Discovery and Data Description: a record valid for it is valid for each of cdifCore, cdifDiscovery, cdifDataDescription and declares their conformsTo IRIs (D93).</body>
+        </ownedComment>
+        <name>DiscoveryDataDescription</name>
+        <packagedElement xmi:id="DiscoveryDataDescription.PackageInformation" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation" xmi:type="uml:DataType">
+          <ownedComment xmi:id="DiscoveryDataDescription.PackageInformation.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="DiscoveryDataDescription.PackageInformation"/>
+            <body>Definition
+==========
+
+Metadata of the package: titles, versions and namespaces (D48, D65); read-only default values.</body>
+          </ownedComment>
+          <name>PackageInformation</name>
+          <ownedAttribute xmi:id="DiscoveryDataDescription.PackageInformation.entryIri" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.entryIri" xmi:type="uml:Property">
+            <lowerValue xmi:id="DiscoveryDataDescription.PackageInformation.entryIri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.entryIri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescription.PackageInformation.entryIri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.entryIri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>entryIri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescription.PackageInformation.entryIri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.entryIri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescription.PackageInformation.language" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.language" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescription.PackageInformation.language.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.language.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescription.PackageInformation.language"/>
+              <body>Definition
+==========
+
+Language of the documentation texts.</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescription.PackageInformation.language.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.language.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescription.PackageInformation.language.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.language.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>language</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescription.PackageInformation.language.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.language.defaultValue" xmi:type="uml:LiteralString">
+              <value>en</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescription.PackageInformation.majorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.majorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescription.PackageInformation.majorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.majorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescription.PackageInformation.majorVersion"/>
+              <body>Definition
+==========
+
+Major version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescription.PackageInformation.majorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.majorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescription.PackageInformation.majorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.majorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>majorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescription.PackageInformation.majorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.majorVersion.defaultValue" xmi:type="uml:LiteralInteger">
+              <value>2</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescription.PackageInformation.minorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.minorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescription.PackageInformation.minorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.minorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescription.PackageInformation.minorVersion"/>
+              <body>Definition
+==========
+
+Minor version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescription.PackageInformation.minorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.minorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescription.PackageInformation.minorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.minorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>minorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescription.PackageInformation.minorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.minorVersion.defaultValue" xmi:type="uml:LiteralInteger"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescription.PackageInformation.title" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.title" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescription.PackageInformation.title.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.title.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescription.PackageInformation.title"/>
+              <body>Definition
+==========
+
+Title of the package.</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescription.PackageInformation.title.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.title.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescription.PackageInformation.title.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.title.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>title</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescription.PackageInformation.title.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.title.defaultValue" xmi:type="uml:LiteralString">
+              <value>CDIF Core, Discovery and Data Description</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix"/>
+              <body>Definition
+==========
+
+Prefix of the package's xmi:ids (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespacePrefix</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:type="uml:LiteralString">
+              <value>DiscoveryDataDescription</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespaceUri" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespaceUri" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescription.PackageInformation.xmiNamespaceUri"/>
+              <body>Definition
+==========
+
+XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespaceUri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.PackageInformation.xmiNamespaceUri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/DiscoveryDataDescription/xmi/</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:id="DiscoveryDataDescription.DiscoveryDataDescription_hasMember_cdifCore" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.DiscoveryDataDescription_hasMember_cdifCore" xmi:type="uml:Dependency">
+          <name>DiscoveryDataDescription_hasMember_cdifCore</name>
+          <client xmi:idref="DiscoveryDataDescription"/>
+          <supplier xmi:idref="cdifCore"/>
+        </packagedElement>
+        <packagedElement xmi:id="DiscoveryDataDescription.DiscoveryDataDescription_hasMember_cdifDataDescription" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.DiscoveryDataDescription_hasMember_cdifDataDescription" xmi:type="uml:Dependency">
+          <name>DiscoveryDataDescription_hasMember_cdifDataDescription</name>
+          <client xmi:idref="DiscoveryDataDescription"/>
+          <supplier xmi:idref="cdifDataDescription"/>
+        </packagedElement>
+        <packagedElement xmi:id="DiscoveryDataDescription.DiscoveryDataDescription_hasMember_cdifDiscovery" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescription.DiscoveryDataDescription_hasMember_cdifDiscovery" xmi:type="uml:Dependency">
+          <name>DiscoveryDataDescription_hasMember_cdifDiscovery</name>
+          <client xmi:idref="DiscoveryDataDescription"/>
+          <supplier xmi:idref="cdifDiscovery"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:id="DiscoveryDataDescriptionStructure" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure" xmi:type="uml:Package">
+        <ownedComment xmi:id="DiscoveryDataDescriptionStructure.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.ownedComment" xmi:type="uml:Comment">
+          <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure"/>
+          <body>Definition
+==========
+
+Composite profile CDIF Core, Discovery, Data Description and Data Structure: a record valid for it is valid for each of cdifCore, cdifDiscovery, cdifDataDescription, cdifDataStructure and declares their conformsTo IRIs (D93).</body>
+        </ownedComment>
+        <name>DiscoveryDataDescriptionStructure</name>
+        <packagedElement xmi:id="DiscoveryDataDescriptionStructure.PackageInformation" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation" xmi:type="uml:DataType">
+          <ownedComment xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure.PackageInformation"/>
+            <body>Definition
+==========
+
+Metadata of the package: titles, versions and namespaces (D48, D65); read-only default values.</body>
+          </ownedComment>
+          <name>PackageInformation</name>
+          <ownedAttribute xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.entryIri" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.entryIri" xmi:type="uml:Property">
+            <lowerValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.entryIri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.entryIri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.entryIri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.entryIri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>entryIri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.entryIri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.entryIri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.language" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.language" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.language.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.language.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure.PackageInformation.language"/>
+              <body>Definition
+==========
+
+Language of the documentation texts.</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.language.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.language.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.language.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.language.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>language</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.language.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.language.defaultValue" xmi:type="uml:LiteralString">
+              <value>en</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.majorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.majorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure.PackageInformation.majorVersion"/>
+              <body>Definition
+==========
+
+Major version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>majorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.majorVersion.defaultValue" xmi:type="uml:LiteralInteger">
+              <value>2</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.minorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.minorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure.PackageInformation.minorVersion"/>
+              <body>Definition
+==========
+
+Minor version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>minorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.minorVersion.defaultValue" xmi:type="uml:LiteralInteger"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.title" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.title" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.title.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.title.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure.PackageInformation.title"/>
+              <body>Definition
+==========
+
+Title of the package.</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.title.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.title.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.title.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.title.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>title</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.title.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.title.defaultValue" xmi:type="uml:LiteralString">
+              <value>CDIF Core, Discovery, Data Description and Data Structure</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix"/>
+              <body>Definition
+==========
+
+Prefix of the package's xmi:ids (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespacePrefix</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:type="uml:LiteralString">
+              <value>DiscoveryDataDescriptionStructure</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri" xmi:type="uml:Property">
+            <ownedComment xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri"/>
+              <body>Definition
+==========
+
+XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespaceUri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.PackageInformation.xmiNamespaceUri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/DiscoveryDataDescriptionStructure/xmi/</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:id="DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifCore" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifCore" xmi:type="uml:Dependency">
+          <name>DiscoveryDataDescriptionStructure_hasMember_cdifCore</name>
+          <client xmi:idref="DiscoveryDataDescriptionStructure"/>
+          <supplier xmi:idref="cdifCore"/>
+        </packagedElement>
+        <packagedElement xmi:id="DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifDataDescription" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifDataDescription" xmi:type="uml:Dependency">
+          <name>DiscoveryDataDescriptionStructure_hasMember_cdifDataDescription</name>
+          <client xmi:idref="DiscoveryDataDescriptionStructure"/>
+          <supplier xmi:idref="cdifDataDescription"/>
+        </packagedElement>
+        <packagedElement xmi:id="DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifDataStructure" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifDataStructure" xmi:type="uml:Dependency">
+          <name>DiscoveryDataDescriptionStructure_hasMember_cdifDataStructure</name>
+          <client xmi:idref="DiscoveryDataDescriptionStructure"/>
+          <supplier xmi:idref="cdifDataStructure"/>
+        </packagedElement>
+        <packagedElement xmi:id="DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifDiscovery" xmi:uuid="https://w3id.org/cdif/xmi/#DiscoveryDataDescriptionStructure.DiscoveryDataDescriptionStructure_hasMember_cdifDiscovery" xmi:type="uml:Dependency">
+          <name>DiscoveryDataDescriptionStructure_hasMember_cdifDiscovery</name>
+          <client xmi:idref="DiscoveryDataDescriptionStructure"/>
+          <supplier xmi:idref="cdifDiscovery"/>
+        </packagedElement>
+      </packagedElement>
+      <packagedElement xmi:id="cdifComplete" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete" xmi:type="uml:Package">
+        <ownedComment xmi:id="cdifComplete.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.ownedComment" xmi:type="uml:Comment">
+          <annotatedElement xmi:idref="cdifComplete"/>
+          <body>Definition
+==========
+
+Composite profile CDIF complete: a record valid for it is valid for each of cdifCore, cdifDiscovery, cdifDataDescription, cdifDataStructure, cdifManifest and declares their conformsTo IRIs (D93).</body>
+        </ownedComment>
+        <name>cdifComplete</name>
+        <packagedElement xmi:id="cdifComplete.PackageInformation" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation" xmi:type="uml:DataType">
+          <ownedComment xmi:id="cdifComplete.PackageInformation.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.ownedComment" xmi:type="uml:Comment">
+            <annotatedElement xmi:idref="cdifComplete.PackageInformation"/>
+            <body>Definition
+==========
+
+Metadata of the package: titles, versions and namespaces (D48, D65); read-only default values.</body>
+          </ownedComment>
+          <name>PackageInformation</name>
+          <ownedAttribute xmi:id="cdifComplete.PackageInformation.entryIri" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.entryIri" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdifComplete.PackageInformation.entryIri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.entryIri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifComplete.PackageInformation.entryIri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.entryIri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>entryIri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifComplete.PackageInformation.entryIri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.entryIri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/composite/cdifComplete/2.0</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifComplete.PackageInformation.language" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.language" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifComplete.PackageInformation.language.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.language.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifComplete.PackageInformation.language"/>
+              <body>Definition
+==========
+
+Language of the documentation texts.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifComplete.PackageInformation.language.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.language.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifComplete.PackageInformation.language.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.language.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>language</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifComplete.PackageInformation.language.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.language.defaultValue" xmi:type="uml:LiteralString">
+              <value>en</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifComplete.PackageInformation.majorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.majorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifComplete.PackageInformation.majorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.majorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifComplete.PackageInformation.majorVersion"/>
+              <body>Definition
+==========
+
+Major version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifComplete.PackageInformation.majorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.majorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifComplete.PackageInformation.majorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.majorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>majorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifComplete.PackageInformation.majorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.majorVersion.defaultValue" xmi:type="uml:LiteralInteger">
+              <value>2</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifComplete.PackageInformation.minorVersion" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.minorVersion" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifComplete.PackageInformation.minorVersion.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.minorVersion.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifComplete.PackageInformation.minorVersion"/>
+              <body>Definition
+==========
+
+Minor version of the CDIF release (D48 (4)).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifComplete.PackageInformation.minorVersion.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.minorVersion.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifComplete.PackageInformation.minorVersion.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.minorVersion.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>minorVersion</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifComplete.PackageInformation.minorVersion.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.minorVersion.defaultValue" xmi:type="uml:LiteralInteger"/>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#Integer" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifComplete.PackageInformation.title" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.title" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifComplete.PackageInformation.title.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.title.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifComplete.PackageInformation.title"/>
+              <body>Definition
+==========
+
+Title of the package.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifComplete.PackageInformation.title.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.title.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifComplete.PackageInformation.title.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.title.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>title</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifComplete.PackageInformation.title.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.title.defaultValue" xmi:type="uml:LiteralString">
+              <value>CDIF complete</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifComplete.PackageInformation.xmiNamespacePrefix" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespacePrefix" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifComplete.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespacePrefix.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifComplete.PackageInformation.xmiNamespacePrefix"/>
+              <body>Definition
+==========
+
+Prefix of the package's xmi:ids (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifComplete.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespacePrefix.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifComplete.PackageInformation.xmiNamespacePrefix.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespacePrefix.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespacePrefix</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifComplete.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespacePrefix.defaultValue" xmi:type="uml:LiteralString">
+              <value>cdifComplete</value>
+            </defaultValue>
+            <type href="http://www.omg.org/spec/UML/20131001/PrimitiveTypes.xmi#String" xmi:type="uml:PrimitiveType"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifComplete.PackageInformation.xmiNamespaceUri" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespaceUri" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifComplete.PackageInformation.xmiNamespaceUri.ownedComment" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespaceUri.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifComplete.PackageInformation.xmiNamespaceUri"/>
+              <body>Definition
+==========
+
+XMI namespace IRI; xmi:uuid = this IRI + "#" + xmi:id (D42).</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifComplete.PackageInformation.xmiNamespaceUri.lowerValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespaceUri.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifComplete.PackageInformation.xmiNamespaceUri.upperValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespaceUri.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>xmiNamespaceUri</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifComplete.PackageInformation.xmiNamespaceUri.defaultValue" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.PackageInformation.xmiNamespaceUri.defaultValue" xmi:type="uml:LiteralString">
+              <value>https://w3id.org/cdif/cdifComplete/xmi/</value>
+            </defaultValue>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:id="cdifComplete.cdifComplete_hasMember_cdifCore" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.cdifComplete_hasMember_cdifCore" xmi:type="uml:Dependency">
+          <name>cdifComplete_hasMember_cdifCore</name>
+          <client xmi:idref="cdifComplete"/>
+          <supplier xmi:idref="cdifCore"/>
+        </packagedElement>
+        <packagedElement xmi:id="cdifComplete.cdifComplete_hasMember_cdifDataDescription" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.cdifComplete_hasMember_cdifDataDescription" xmi:type="uml:Dependency">
+          <name>cdifComplete_hasMember_cdifDataDescription</name>
+          <client xmi:idref="cdifComplete"/>
+          <supplier xmi:idref="cdifDataDescription"/>
+        </packagedElement>
+        <packagedElement xmi:id="cdifComplete.cdifComplete_hasMember_cdifDataStructure" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.cdifComplete_hasMember_cdifDataStructure" xmi:type="uml:Dependency">
+          <name>cdifComplete_hasMember_cdifDataStructure</name>
+          <client xmi:idref="cdifComplete"/>
+          <supplier xmi:idref="cdifDataStructure"/>
+        </packagedElement>
+        <packagedElement xmi:id="cdifComplete.cdifComplete_hasMember_cdifDiscovery" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.cdifComplete_hasMember_cdifDiscovery" xmi:type="uml:Dependency">
+          <name>cdifComplete_hasMember_cdifDiscovery</name>
+          <client xmi:idref="cdifComplete"/>
+          <supplier xmi:idref="cdifDiscovery"/>
+        </packagedElement>
+        <packagedElement xmi:id="cdifComplete.cdifComplete_hasMember_cdifManifest" xmi:uuid="https://w3id.org/cdif/xmi/#cdifComplete.cdifComplete_hasMember_cdifManifest" xmi:type="uml:Dependency">
+          <name>cdifComplete_hasMember_cdifManifest</name>
+          <client xmi:idref="cdifComplete"/>
+          <supplier xmi:idref="cdifManifest"/>
         </packagedElement>
       </packagedElement>
     </packagedElement>

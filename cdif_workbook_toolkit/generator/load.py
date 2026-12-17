@@ -10,7 +10,7 @@ Derived facts (each cites the decision it implements):
   union flattening              nested unions contribute their alternatives (U7, D73)
   primitive narrowing           pattern -> Base type, xsd lexical types -> String (D63)
   conformance                   D63 definition (union membership, narrowing chain)
-  profile composition           intersection of the depended-on profiles (D57), parent rows to subclasses (D72 GQ-29)
+  profile composition           intersection of composed profiles (D57, D93), parent rows to subclasses (D72 GQ-29)
 """
 from __future__ import annotations
 import re
@@ -75,7 +75,6 @@ class Rec:
 class Profile(Rec):
     id: str = ''
     roots: list = field(default_factory=list)
-    depends_on: list = field(default_factory=list)
     repeatable_value_form: str = ''
 
 
@@ -201,7 +200,7 @@ class Workbook:
         rd = lambda s: list(enumerate(_read(self.src, s), start=2))
 
         self.profile_list = [Profile('Profiles', n, r, id=r['ID'], roots=split_list(r['Profile root']),
-                                     depends_on=split_list(r['Depends on']), repeatable_value_form=r['Repeatable value form'])
+                                     repeatable_value_form=r['Repeatable value form'])
                              for n, r in rd('Profiles')]
         self.composite_list = [Composite('Composites', n, r, id=r['ID'], members=split_list(r['Members']), iri=r['Entry IRI'])
                                for n, r in rd('Composites')]
@@ -382,14 +381,6 @@ class Workbook:
 
     # ------------------------------------------------------------ profiles (D57)
 
-    def deps(self, p: str, _seen: list | None = None) -> list[str]:
-        seen = [] if _seen is None else _seen
-        for d in self.profiles[p].depends_on if p in self.profiles else []:
-            if d not in seen:
-                seen.append(d)
-                self.deps(d, seen)
-        return seen
-
     def expand(self, profile: str) -> list[Selection]:
         """D72 (GQ-29): a profile's property rows on a class apply to its Universe subclasses unless the subclass has its own row."""
         own = [s for s in self.selections if s.profile == profile and s.prop]
@@ -454,11 +445,12 @@ class Workbook:
                     out.add(f'{b} (+{a})')
         return out
 
-    def compose(self, profile: str) -> tuple[dict, list]:
-        """D57: merge the rows of every depended-on profile by intersection, then check the profile's own rows lie within.
-        Returns ({(class, property): merged}, [(key, message, selection rows)])."""
+    def compose(self, profile: str, others: list | tuple = ()) -> tuple[dict, list]:
+        """D57: merge the rows of the profiles `others` by intersection, then check the rows of `profile` lie within (D93:
+        profiles stand alone; a composite composes its members, the 1.1 comparison the 1.1 chains). Returns
+        ({(class, property): merged}, [(key, message, selection rows)])."""
         rows: dict = {}
-        for d in self.deps(profile):
+        for d in others:
             for s in self.expand(d):
                 rows.setdefault((s.cls, s.prop), []).append(self.effective(s))
         own = {(s.cls, s.prop): self.effective(s) for s in self.expand(profile)}

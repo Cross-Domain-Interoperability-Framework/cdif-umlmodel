@@ -2,7 +2,7 @@
 Errors stop the generator; warnings are listed in the report.
 
 Check codes:
-  C01 names are identifiers (D41 (1))              C11 profile composition (D57)
+  C01 names are identifiers (D41 (1))              C11 composite composition (D57, D93)
   C02 prefixes in Namespaces (D10, D31, D42 (4))   C12 redefinition conformance per profile (D12 (7))
   C03 every Value type defined (D46, D72 GQ-20)    C13 references to identity-forbidden classes (D71)
   C04 sheet integrity (D27: values, duplicates)    C14 rules parse and resolve (D22, D56, D62, D66, D72 GQ-36)
@@ -10,9 +10,9 @@ Check codes:
   C06 U1 union alternatives (D73)                  C16 relationship names unique per package (D13, D41 (2), D58)
   C07 U4 no inheritance of unions (D73)            C17 xmi:id unique, no suffix names (D42)
   C08 U7 acyclic union nesting (D73)               C18 range values (D66)
-  C09 U8 distinguishability (D73, D46, D63)        C19 profiles: roots, dependencies, value form (D65, D66)
-  C10 catalogue conformance and max (D15, D63)     C20 required Universe properties selected (D84)
-  C21 composites: members and IRIs (D92)           W01 open rows; W02 D32 pending
+  C09 U8 distinguishability (D73, D46, D63)        C19 profiles: roots, value form (D65, D66)
+  C10 catalogue conformance and max (D15, D63)     C21 composites: members and IRIs (D92)
+  W01 open rows; W02 D32 pending (C20 retired by D93)
 """
 from __future__ import annotations
 import re
@@ -31,12 +31,11 @@ TITLES = {
     'C05': ('Hierarchy, co-types, Type values', 'D17, D18, D40, D81, D82'), 'C06': ('U1 union alternatives', 'D73 U1, U5'),
     'C07': ('U4 no inheritance of unions', 'D73 U4'), 'C08': ('U7 acyclic union nesting', 'D73 U7'),
     'C09': ('U8 distinguishability', 'D73 U8, D46, D63, D74'), 'C10': ('Catalogue conformance and max', 'D15, D63'),
-    'C11': ('Profile composition', 'D57, D72 GQ-29'), 'C12': ('Selection rows resolve and only narrow', 'D12 (7), D75'),
+    'C11': ('Composite composition', 'D57, D72 GQ-29, D93'), 'C12': ('Selection rows resolve and only narrow', 'D12 (7), D75'),
     'C13': ('References to identity-forbidden classes', 'D71'), 'C14': ('Rules parse and resolve', 'D22, D56, D62, D66, D72'),
     'C15': ('Member names distinguishable', 'D13, D41 (3)'), 'C16': ('Relationship names unique per package', 'D13, D41 (2), D58'),
     'C17': ('xmi:id unique, no suffix names', 'D42, D74'), 'C18': ('Range values', 'D66'),
-    'C19': ('Profiles: roots, dependencies, value form', 'D57, D65, D66'),
-    'C20': ('Profiles: required Universe properties selected', 'D57, D84 (review 2 F52)'),
+    'C19': ('Profiles: roots, value form', 'D65, D66'),
     'C21': ('Composites: members and IRIs', 'D92'),
     'W01': ('Open rows', 'D01'), 'W02': ('Pending decision', 'D32'),
 }
@@ -358,13 +357,11 @@ class Checker:
     # ------------------------------------------------------------ C11, C12, C19 profiles
     def c11_composition(self):
         wb = self.wb
-        for pr in wb.profiles.values():
-            for d in pr.depends_on:
-                if d not in wb.profiles: self.err('C11', pr, f'Depends on {d} is not a profile')
-            if pr.id in wb.deps(pr.id): self.err('C11', pr, 'Depends on forms a cycle'); continue
-            _, conflicts = wb.compose(pr.id)
+        for co in wb.composites.values():            # D93: the members' rows must have a non-empty intersection
+            members = [m for m in co.members if m in wb.profiles]
+            _, conflicts = wb.compose('', members)
             for (c, p), msg, rows in conflicts:
-                self.err('C11', rows[-1], f'{pr.id}: {c} {p}: {msg}')
+                self.err('C11', rows[-1], f'{co.id}: {c} {p}: {msg}')
 
     def c12_redefinition(self):
         wb = self.wb
@@ -388,36 +385,13 @@ class Checker:
             except ValueError:
                 pass
 
-    def c20_required_selected(self):
-        """Review 2 (F52): a profile that selects a class selects every property the Universe requires of it (own or
-        inherited, Min > 0); otherwise a closed record of that profile cannot hold a required value."""
-        wb = self.wb
-        for prof in wb.profiles:
-            comp: dict[str, set] = {}
-            for d in dict.fromkeys(wb.deps(prof) + [prof]):      # D57: a profile selects what its dependencies select
-                for c, ps in wb.selected(d).items():
-                    comp.setdefault(c, set()).update(ps)
-            for cls in wb.selected(prof):
-                props = comp[cls]
-                if cls not in wb.classes:
-                    continue
-                for name, u in wb.class_props(cls).items():
-                    try:
-                        need = card(u.min, 0) > 0
-                    except ValueError:
-                        need = False
-                    if need and name not in props:
-                        self.err('C20', f'Profile selection {prof} {cls}',
-                                 f'{prof}: selects {cls} but not {name}, which the Universe requires ({u.min}..{u.max})')
-
     def c19_profiles(self):
         wb = self.wb
         for pr in wb.profiles.values():
             if not pr.roots: self.err('C19', pr, 'Profile root is empty (D65: [1..*])')
             for r in pr.roots:
                 if r not in wb.classes: self.err('C19', pr, f'root {r} is not an active class')
-                elif not any(s.profile == pr.id and s.cls == r and s.included != 'no' for s in wb.selections) and \
-                        not any(s.profile in wb.deps(pr.id) and s.cls == r for s in wb.selections):
+                elif not any(s.profile == pr.id and s.cls == r and s.included != 'no' for s in wb.selections):
                     self.err('C19', pr, f'root {r} is not selected in the profile')
             if pr.repeatable_value_form not in ('array', 'single-or-array'):
                 self.err('C19', pr, f'Repeatable value form {pr.repeatable_value_form!r} not array / single-or-array (D66)')
@@ -431,9 +405,7 @@ class Checker:
             if ids[c.id] > 1 or c.id in wb.profiles: self.err('C21', c, f'ID {c.id} is not unique among profiles and composites')
             if len(c.members) < 2: self.err('C21', c, 'a composite has two or more Members')
             for m in c.members:
-                if m not in wb.profiles: self.err('C21', c, f'member {m} is not a profile'); continue
-                for d in wb.deps(m):        # a record of the composite declares every member's conformsTo
-                    if d not in c.members: self.err('C21', c, f'member {m} depends on {d}, which is not a member')
+                if m not in wb.profiles: self.err('C21', c, f'member {m} is not a profile')
             if not c.iri.startswith('https://'): self.err('C21', c, 'Entry IRI is not an https IRI')
 
     # ------------------------------------------------------------ C13

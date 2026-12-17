@@ -2,19 +2,26 @@
   "id": "X-dd-violates-core",
   "kind": "invalid",
   "entryPoints": [
-    "cdifDataDescription"
+    "cdifDataDescription",
+    "DiscoveryDataDescription"
   ],
   "expect": {
     "cdifDataDescription": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
+    },
+    "DiscoveryDataDescription": {
       "jsonSchema": "fail",
       "shacl": "Violation",
       "pydantic": "error"
     }
   },
   "covers": [
-    "TST-05 (1)"
+    "TST-05 (1)",
+    "D93"
   ],
-  "why": "Satisfies Data Description but not Core, on which it depends: schema:name is missing. Rejected through the cdifCore.schema.json member of allOf and the Core shapes graph; the closed check alone accepts it. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
+  "why": "Satisfies Data Description but not Core, on which it depends: schema:name is missing. Rejected through the cdifCore.schema.json member of allOf and the Core shapes graph; the closed check alone accepts it. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array. D93: Data Description stands alone, so cdifDataDescription accepts the record; the composite DiscoveryDataDescription rejects it through its cdifCore.schema.json member and the Core shapes graph (its member Discovery also rejects the InstanceVariable that is not a PropertyValue).",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",

@@ -8,7 +8,7 @@ Everything here is already resolved:
                 Type values (D40), identity (D38, D76 (6)), co-types (D18, D58), flattened properties (D16)
   properties    CURIE, JSON key and IRI (D41 (4)), multiplicity, ordered (D35), the flattened value alternatives with
                 their embedding (U7, D19, D47), default (D72 GQ-05)
-  profiles      conformsTo, roots, repeated-value form (D66), dependencies (D57), own selection with the subclass
+  profiles      conformsTo, roots, repeated-value form (D66), own selection (a profile stands alone, D93) with the subclass
                 expansion (D72 GQ-29) and the narrowings in place of the Universe properties (D75 (3), D78)
   rules         workbook rules, recommended rules (D56), range rules (D66), conformance rules (D78 (5)), each parsed by
                 the CDIF rule grammar (D22, D84 (3)) and with its message (D83 (7))
@@ -128,7 +128,6 @@ class RProfile:
     conforms_to: str
     roots: tuple
     repeated_value_form: str  # array | single-or-array (D66)
-    depends_on: tuple         # transitive, D57 order
     selection: dict           # class CURIE -> RSelection (own rows + subclass expansion)
     code: str                 # rule-ID code (CORE, DISC, DD, DS, CL, CS, MF)
     row: object = field(default=None, repr=False)
@@ -269,7 +268,7 @@ class ResolvedModel:
         out = {}
         for p, pr in self.wb.profiles.items():
             out[p] = RProfile(p, pr.raw.get('Title', p), pr.raw.get('Version', ''), pr.raw.get('conformsTo', ''), tuple(pr.roots),
-                              pr.repeatable_value_form or 'array', tuple(self.wb.deps(p)), self._selection(p),
+                              pr.repeatable_value_form or 'array', self._selection(p),
                               profile_code(self.wb, p), pr)
         return out
 

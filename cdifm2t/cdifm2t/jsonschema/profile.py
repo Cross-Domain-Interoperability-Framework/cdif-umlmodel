@@ -6,21 +6,51 @@ from typing import Any
 
 from ..model import Classifier, Model, Profile, Property, Rule
 from ..rules import JsonRules, Untranslatable
-from ..scope import narrowing, reach
+from ..scope import narrowing
 from .common import DIALECT, ID_REF, TYPED_LITERAL, ref
 
 NODE = ('ordinary', 'value')
 
 
 def entry_classes(m: Model, pr: Profile) -> list[str]:
-    """Selected classes, the roots, the classes the profile's rules are placed on, and every class the entry point
-    reaches, so that the checks of nested classes are reached from the root; abstract classes excluded (copy-down)."""
-    ids = set(pr.selection) | set(pr.roots) | set(reach(m, pr))
+    """The classes the profile checks (JS-02, D93): its selected classes, the roots and the classes its rules are placed
+    on; abstract classes excluded (copy-down). A profile checks only what it selects: no reach, no route-only
+    properties (JS-04a, removed by D93)."""
+    ids = set(pr.selection) | set(pr.roots)
     for rid in pr.rules:
         r = m.rules[rid]
         if not r.composed:
             ids |= set(r.places)
     return sorted(c for c in ids if m.classifiers[c].kind in NODE + ('datatype',))
+
+
+def unreached(m: Model, pr: Profile, entries: list[str]) -> list[str]:
+    """JS-14 (D93): the checked classes with Type values that no path of the profile's own selected properties leads to
+    from the roots (embedded or shared values, co-types included). Only the head of an unreached chain is listed: the
+    classes it leads to are checked through its entry. They are applied wherever a node carrying all their Type values
+    occurs, as SHACL's targets do (cdif_artifactgen's walk, its assumption A2)."""
+    seen: set[str] = set()
+
+    def visit(todo: list[str]) -> None:
+        while todo:
+            cid = todo.pop()
+            if cid in seen:
+                continue
+            seen.add(cid)
+            nxt = [s for s in m.classifiers[cid].co_types if s in entries]
+            for up in selected(m, pr, cid):
+                p = effective(m, pr, up.id, cid)
+                if p.upper != 0:
+                    nxt += [a.type for a in p.alternatives if a.embedding != 'none' and a.type in entries]
+            todo += [x for x in nxt if x not in seen]
+
+    visit([r for r in pr.roots if r in entries])
+    gaps = []
+    for c in entries:
+        if c not in seen and m.classifiers[c].kind in NODE and m.classifiers[c].type_values:
+            gaps.append(c)
+            visit([c])
+    return gaps
 
 
 def effective(m: Model, pr: Profile, pid: str, cid: str) -> Property:
@@ -47,6 +77,7 @@ class ProfileSchema:
         self.m, self.pr = m, pr
         self.defs: dict[str, Any] = {}
         self.entries = entry_classes(m, pr)
+        self.stubs: list[str] = []                               # JS-13: reached value classes the profile does not select
         self.rules = JsonRules(m)
         self.coverage: list[tuple[str, str, str, str]] = []     # (rule, place, outcome, construct) for REP-03
 
@@ -91,7 +122,9 @@ class ProfileSchema:
         if c.kind == 'reference':
             return ref('idRef')
         if c.kind in NODE:
-            node = ref(tid) if tid in self.entries else {'type': 'object'}     # a class this profile does not constrain
+            if tid not in self.entries and tid not in self.stubs and embedding != 'none':
+                self.stubs.append(tid)                   # JS-13: Type values and identity only
+            node = ref(tid)
             if embedding == 'none':
                 return ref('idRef')
             if embedding == 'shared':
@@ -103,20 +136,6 @@ class ProfileSchema:
                 self.defs[tid] = self.entry(tid)
             return ref(tid)
         return self.literal(tid)
-
-    def route(self, p: Property) -> dict[str, Any] | None:
-        """A property this profile does not select: no multiplicity or type constraint of its own, any value form, but
-        nested nodes are checked against their class entries (so rules and selections deeper in the tree apply)."""
-        nodes = [a.type for a in p.alternatives if a.type in self.entries]
-        if not nodes:
-            return None
-        one: list[dict[str, Any]] = [ref(n) for n in nodes] + [ref('idRef')]
-        if any(a.type not in self.entries for a in p.alternatives):
-            one.append({'not': {'type': 'object'}})                          # literal alternatives, any form
-            one.append({'type': 'object', 'required': ['@value']})
-        x: dict[str, Any] = one[0] if len(one) == 1 else {'anyOf': one}
-        return {'anyOf': [x, {'type': 'array', 'items': x},
-                          {'type': 'object', 'required': ['@list'], 'properties': {'@list': {'type': 'array', 'items': x}}}]}
 
     def value(self, p: Property) -> dict[str, Any]:
         alts = [self.alternative(a.type, a.embedding) for a in p.alternatives]
@@ -152,6 +171,37 @@ class ProfileSchema:
     def type_check(self, c: Classifier) -> list[dict[str, Any]]:
         return [self.rules.type_contains(tv) for tv in c.type_values]
 
+    def identity(self, c: Classifier, props: dict[str, Any], required: list[str], all_of: list[dict[str, Any]]) -> None:
+        """IS 4.2, 4.3: identity and Type values of a node."""
+        if c.identity == 'required':
+            props['@id'] = {'type': 'string', 'pattern': '^(?!_:)'}
+            required.append('@id')
+        elif c.identity == 'optional':
+            props['@id'] = {'type': 'string', 'pattern': '^(?!_:)'}
+        else:
+            props['@id'] = False
+        if c.type_values:
+            required.append('@type')
+            all_of += self.type_check(c)
+        props['@context'] = {}
+
+    def stub(self, cid: str) -> dict[str, Any]:
+        """JS-13 (D93): a class a selected property leads to that the profile does not select. Only its Type values and
+        identity are checked; its properties are open (as cdif_artifactgen's stub entries, its assumption A3)."""
+        c = self.m.classifiers[cid]
+        props: dict[str, Any] = {}
+        required: list[str] = []
+        all_of: list[dict[str, Any]] = []
+        self.identity(c, props, required, all_of)
+        e: dict[str, Any] = {'title': c.name, 'type': 'object', 'properties': props,
+                             'description': f'{c.curie or c.name}: not selected by {self.pr.id}. Only its Type values and '
+                                            'identity are checked here; its properties are open (JS-13, D93).'}
+        if required:
+            e['required'] = required
+        if all_of:
+            e['allOf'] = all_of
+        return e
+
     def entry(self, cid: str) -> dict[str, Any]:
         m, c = self.m, self.m.classifiers[cid]
         props: dict[str, Any] = {}
@@ -159,17 +209,7 @@ class ProfileSchema:
         all_of: list[dict[str, Any]] = []
         notes: list[str] = []
         if c.kind in NODE:
-            if c.identity == 'required':
-                props['@id'] = {'type': 'string', 'pattern': '^(?!_:)'}
-                required.append('@id')
-            elif c.identity == 'optional':
-                props['@id'] = {'type': 'string', 'pattern': '^(?!_:)'}
-            else:
-                props['@id'] = False
-            if c.type_values:
-                required.append('@type')
-                all_of += self.type_check(c)
-            props['@context'] = {}
+            self.identity(c, props, required, all_of)
         sel = selected(m, self.pr, cid)
         for up in sel:
             p = effective(m, self.pr, up.id, cid)
@@ -179,12 +219,6 @@ class ProfileSchema:
             props[up.key] = self.value(p)
             if p.lower >= 1:
                 required.append(up.key)
-        keys = {p.key for p in sel}
-        for p in c.properties:                         # route-only: not selected here, leads to checked classes
-            if p.key not in keys and not p.key.startswith('@'):
-                route = self.route(p)
-                if route is not None:
-                    props[p.key] = route
         for sup in c.co_types:                         # IS 6: if @type contains the supplier's type, then its schema
             if sup in self.entries and m.classifiers[sup].type_values:
                 all_of.append({'if': self.rules.type_contains(m.classifiers[sup].type_values[0]), 'then': ref(sup)})
@@ -206,6 +240,16 @@ class ProfileSchema:
         if ex:
             e['examples'] = ex
         return e
+
+    def walk(self, gaps: list[str]) -> dict[str, Any]:
+        """JS-14 (D93): applies the entries of the unreached classes to every node that carries all their Type values."""
+        cond = [{'if': {'allOf': self.type_check(self.m.classifiers[c])}, 'then': ref(c)} for c in gaps]
+        return {'description': 'Applies the entries of ' + ', '.join(gaps) + f' to every node carrying all their Type '
+                               f'values: {self.pr.id} selects these classes, but no property it selects leads to them '
+                               '(JS-14, D93; as SHACL targets them).',
+                'anyOf': [{'type': ['string', 'number', 'boolean', 'null']},
+                          {'type': 'array', 'items': ref('walk')},
+                          {'type': 'object', 'allOf': cond, 'additionalProperties': ref('walk')}]}
 
     def placed(self, cid: str) -> list[Rule]:
         """Rules of this profile, and Universe rules, placed on the class (RT-01); composed rules go to entry points (RT-04)."""
@@ -253,6 +297,11 @@ class ProfileSchema:
         for cid in list(self.entries):
             if cid not in self.defs:
                 self.defs[cid] = self.entry(cid)
+        for cid in self.stubs:
+            self.defs[cid] = self.stub(cid)
+        gaps = unreached(m, pr, self.entries)
+        if gaps:
+            self.defs['walk'] = self.walk(gaps)
         self.defs['idRef'] = ID_REF
         self.defs['typedLiteral'] = TYPED_LITERAL
         self.defs['context'] = context_schema(m)
@@ -261,6 +310,8 @@ class ProfileSchema:
             'description': (pr.comment.plain.get('Definition', '') if pr.comment else '') or pr.title,
             'type': 'object', 'required': ['@context'], 'properties': {'@context': ref('context')},
             'anyOf': [ref(r) for r in pr.roots], '$defs': dict(sorted(self.defs.items()))}
+        if gaps:
+            doc['allOf'] = [ref('walk')]
         return doc
 
 

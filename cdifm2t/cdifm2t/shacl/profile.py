@@ -1,8 +1,9 @@
 """SHACL profile shapes `<profile>.shacl.ttl` (spec section 5, SH-01 to SH-09; RT-08; IS 4 to 7).
 
-The shapes graph is `<conformsTo>/shapes`. Every class the entry point reaches gets a shape, so that untargeted classes
-(context, value and DataType classes) are checked where they occur; properties the profile does not select are
-route-only (no constraint of their own beyond leading to the class shapes).
+The shapes graph is `<conformsTo>/shapes`. Every class the profile checks gets a shape (jsonschema.profile.entry_classes:
+its selected classes, roots and rule places, D93); untargeted classes are checked by sh:node from the selected properties
+that lead to them. A value class the profile does not select gets a stub shape: Type values and identity only (SH-04,
+JS-13). Properties the profile does not select are not constrained (JS-04a removed by D93).
 """
 from __future__ import annotations
 
@@ -104,9 +105,8 @@ class Recursive:
         ents = set(entries)
         edges: dict[str, set[tuple[str, str]]] = {}
         for cid in entries:
-            sel = {p.key for p in selected(m, pr, cid)}
-            edges[cid] = {(p.key, a.type) for p in m.classifiers[cid].properties if not p.key.startswith('@')
-                          for a in (effective(m, pr, p.id, cid) if p.key in sel else p).alternatives
+            edges[cid] = {(p.key, a.type) for p in selected(m, pr, cid)
+                          for a in effective(m, pr, p.id, cid).alternatives
                           if a.type in ents and a.embedding != 'none' and m.classifiers[a.type].kind in NODE + ('datatype',)}
         reach: dict[str, set[str]] = {}
         for cid in entries:
@@ -130,6 +130,7 @@ class ProfileShapes:
         self.m, self.pr = m, pr
         self.g = graph_iri(pr)
         self.entries = entry_classes(m, pr)
+        self.stubs: list[str] = []                     # SH-04, JS-13: reached value classes the profile does not select
         self.coverage: list[tuple[str, str, str, str]] = []
         self.recursive = Recursive(m, pr, self.entries)
         self.own_target = {cid for cid in self.entries if self.has_own_target(m.classifiers[cid])}
@@ -179,8 +180,14 @@ class ProfileShapes:
         if c.kind in NODE or c.kind == 'datatype':
             if (flat or tid in self.own_target) and c.type_values:
                 node = [('sh:class', c.type_values[0])]
-            else:
-                node = [('sh:node', self.shape(tid))] if tid in self.entries else [('sh:nodeKind', 'sh:BlankNodeOrIRI')]
+            elif tid in self.entries:
+                node = [('sh:node', self.shape(tid))]
+            elif c.kind == 'datatype':
+                node = [('sh:nodeKind', 'sh:BlankNodeOrIRI')]
+            else:                                      # JS-13: a class the profile does not select
+                if tid not in self.stubs and embedding != 'none':
+                    self.stubs.append(tid)
+                node = [('sh:node', t.iri(f'{self.g}#{local(tid)}-stub'))]
             if embedding == 'none':
                 return [('sh:nodeKind', 'sh:IRI')]
             if embedding == 'shared':
@@ -195,21 +202,6 @@ class ProfileShapes:
             if x not in alts:
                 alts.append(x)
         return alts[0] if len(alts) == 1 else [('sh:or', t.lst(t.bnode(a) for a in alts))]
-
-    def route(self, cid: str, p: Property) -> list[tuple[str, str]] | None:
-        """Route-only: values of untargeted classes are checked by sh:node; any other value passes. A recursive
-        property gets no route (D89)."""
-        m = self.m
-        if (cid, p.key) in self.recursive:
-            return None
-        inner = [a.type for a in p.alternatives if a.type in self.entries and not targeted(m.classifiers[a.type])]
-        if not inner:
-            return None
-        alts = [t.bnode([('sh:node', self.shape(x))]) for x in inner]
-        others = [a.type for a in p.alternatives if a.type not in inner]
-        if others:
-            alts.append(t.bnode([('sh:not', t.bnode([('sh:or', t.lst(t.bnode([('sh:node', self.shape(x))]) for x in inner))]))]))
-        return [('sh:or', t.lst(alts))] if len(alts) > 1 else [('sh:node', self.shape(inner[0]))]
 
     def property_shapes(self, up: Property, p: Property, flat: bool = False) -> list[tuple[str, str]]:
         """SH-04, IS 5.2/5.3: one property shape; an ordered property gets the list head and the member shape."""
@@ -246,12 +238,6 @@ class ProfileShapes:
         sel = selected(m, self.pr, cid)
         for up in sel:
             body += self.property_shapes(up, effective(m, self.pr, up.id, cid), (cid, up.key) in self.recursive)
-        keys = {p.key for p in sel}
-        for p in c.properties:
-            if p.key not in keys and not p.key.startswith('@'):
-                r = self.route(cid, p)
-                if r:
-                    body.append(('sh:property', t.bnode([('sh:path', member_or_plain(p))] + r)))
         out = [t.subject(self.shape(cid), body)]
         sc = scope(m, c, self.pr.closure)
         if targeted(c):
@@ -266,6 +252,19 @@ class ProfileShapes:
             out.append(t.subject(t.iri(f'{self.g}#{local(cid)}-target'),
                                  [('sh:target', sparql_target(m, c, scope_filters(m, c, sc))), ('sh:node', self.shape(cid))]))
         return '\n'.join(out)
+
+    def stub_shape(self, cid: str) -> str:
+        """SH-04, JS-13 (D93): a class a selected property leads to that the profile does not select: its Type values
+        and identity only (as cdif_artifactgen's stub shapes, its assumption A3)."""
+        c = self.m.classifiers[cid]
+        body: list[tuple[str, str]] = [
+            ('sh:name', t.lit(f'{c.name} (not selected)')),
+            ('sh:description', t.lit(f'{c.curie or c.name}: not selected by {self.pr.id}. Only its Type values and identity '
+                                     'are checked here (JS-13, D93).')),
+            ('sh:nodeKind', {'required': 'sh:IRI', 'optional': 'sh:BlankNodeOrIRI', 'forbidden': 'sh:BlankNode'}[c.identity])]
+        for tv in c.type_values:
+            body.append(('sh:property', t.bnode([('sh:path', 'rdf:type'), ('sh:hasValue', tv)])))
+        return t.subject(t.iri(f'{self.g}#{local(cid)}-stub'), body)
 
     # ------------------------------------------------------------------ rule shapes (RT-01 to RT-12)
     def rule_shapes(self, r: Rule, places: list[str] | None = None) -> list[str]:
@@ -290,16 +289,13 @@ class ProfileShapes:
                 self.coverage += [(r.name, place, 'note', 'scope') for place in r.places if place in self.entries]
                 continue
             parts += self.rule_shapes(r)
+        parts += [self.stub_shape(cid) for cid in self.stubs]
         return '\n'.join(parts)
 
 
 def list_head() -> str:
     """IS 5.3: a value that is a non-empty RDF list (an empty @list is rdf:nil and has no rdf:first)."""
     return t.bnode([('sh:property', t.bnode([('sh:path', 'rdf:first'), ('sh:minCount', '1')]))])
-
-
-def member_or_plain(p: Property) -> str:
-    return f'( {p.key} [ sh:zeroOrMorePath rdf:rest ] rdf:first )' if p.ordered else p.key
 
 
 def rule_shape(m: Model, r: Rule, place: str, iri: str, closure: list[str] | None = None) -> str:

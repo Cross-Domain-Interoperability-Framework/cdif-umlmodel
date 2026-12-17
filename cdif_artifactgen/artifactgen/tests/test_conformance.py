@@ -3,13 +3,17 @@
   1 coverage       every selected class and property, every rule, every value of a used enumeration in each target;
                    every artifact element traces to a workbook row or a decision
   2 well-formed    JSON Schema meta-schema; SHACL parses and passes the SHACL-SHACL meta shapes; Pydantic imports
-  3 entry points   dependency violated -> rejected; combined record outside one chain -> accepted; unknown property at
-                   the root and nested -> accepted and reported (D88: <profile>.unselected.schema.json, sh:Info); two
-                   roots -> rejected; empty record -> rejected (JSON Schema)
-  4 instances      one valid record per profile passes all targets without warnings; the rule counter-examples give
-                   the expected outcome per target (records.MUTATIONS)
+  3 entry points   a profile's entry point applies the profile alone (D93); a composite's (D92) applies each member: a
+                   member violated -> rejected by the composite, accepted by the other member alone; a combined record
+                   -> accepted by its composite with no review items; unknown property at the root and nested ->
+                   accepted and reported (D88: <entry>.unselected.schema.json, sh:Info); two roots -> rejected; empty
+                   record -> rejected (JSON Schema)
+  4 instances      one valid record per profile and per composite passes all targets without warnings; the rule
+                   counter-examples give the expected outcome per target (records.MUTATIONS); the CDIF 2.0 composite
+                   examples of metadataBuildingBlocks validate against their composite entry points (CDIF_MBB)
   5 agreement      JSON Schema and SHACL agree on every test record except the listed exceptions
-  6 divergence     every difference from 1.1 is a line of out/divergence.csv; the artifacts equal the composed workbook
+  6 divergence     every difference from 1.1 is a line of out/divergence.csv (each profile composed as in 1.1,
+                   CHAIN_1_1); the artifacts equal the workbook (profiles alone, composites composed)
 Plus: deterministic output; the entry points written next to the artifacts equal out/entrypoints/; package parts (D89):
 Core skips them, Manifest validates a deep part tree with pyshacl's default depth limit; D90: files inside a download
 bundle are not dataset parts, parts need schema:Collection, a blank-node member is reported once; D91: undeclared profile
@@ -31,6 +35,9 @@ from artifactgen.harness import Harness  # noqa: E402
 from artifactgen.tests import records as R  # noqa: E402
 
 PROFILES = ['cdifCore', 'cdifDiscovery', 'cdifDataDescription', 'cdifDataStructure', 'cdifCodelist', 'cdifConceptScheme', 'cdifManifest']
+COMPOSITES = ['CoreDiscovery', 'DiscoveryDataDescription', 'DiscoveryDataDescriptionStructure', 'cdifComplete']     # D92
+# the entry points whose valid record carries only content of the entry point's profiles (no review items, D91)
+SELF_CONTAINED = ['cdifCore', 'cdifCodelist', 'cdifConceptScheme'] + COMPOSITES
 
 
 @pytest.fixture(scope='session')
@@ -103,26 +110,39 @@ def test_2_pydantic_imports(h, p):
 
 # ---------------------------------------------------------------- 3 entry points
 
-DEPENDENT = [p for p in PROFILES if p not in ('cdifCore', 'cdifCodelist', 'cdifConceptScheme')]
+def test_3_profile_entry_points_stand_alone(rm, out):
+    """D93: a profile's entry point references the profile's schema and imports its shapes graph only; a composite's
+    references and imports those of its members (D92)."""
+    import rdflib
+    for e in PROFILES + COMPOSITES:
+        want = list(rm.wb.composites[e].members) if e in rm.wb.composites else [e]
+        js = json.load(open(os.path.join(out, f'{e}.entry.schema.json')))
+        assert js['allOf'] == [{'$ref': f'{p}.schema.json'} for p in want], (e, js['allOf'])
+        g = rdflib.Graph().parse(os.path.join(out, f'{e}.entry.shacl.ttl'), format='turtle')
+        assert {str(x) for x in g.objects(None, rdflib.OWL.imports)} == {rm.profiles[p].shapes_iri for p in want}, e
+    assert 'dependsOn' not in json.dumps(json.load(open(os.path.join(out, 'entrypoints.json'))))
+    assert set(json.load(open(os.path.join(out, 'composites.json')))) == set(COMPOSITES)
 
 
-@pytest.mark.parametrize('p', DEPENDENT)
-def test_3_dependency_violation_rejected(h, p):
-    """A record that satisfies the profile but not Core (schema:dateModified, required by Core) is rejected."""
-    doc = R.valid(p)
+@pytest.mark.parametrize('c', COMPOSITES)
+def test_3_member_violation_rejected(h, rm, c):
+    """A record that violates Core (schema:dateModified, required by Core) but satisfies every other member, each alone,
+    is rejected by the composite (D92) on every target, and accepted by those members' own entry points (D93)."""
+    doc = R.valid(c)
     del doc['schema:dateModified']
-    assert not h.json(p, doc)[0]
-    assert not h.shacl(p, doc)[0]
-    assert not h.pydantic(p, doc)[0]
-    assert h.json('cdifCore', doc)[0] is False
+    for m in rm.wb.composites[c].members:
+        if m != 'cdifCore':
+            res = h.check(m, doc)
+            assert res['json'] and res['shacl'] and res['pydantic'], (m, res['json_errors'][:2], res['shacl_errors'][:2], res['pydantic_errors'][:1])
+    assert not h.json('cdifCore', doc)[0]
+    assert not h.json(c, doc)[0]
+    assert not h.shacl(c, doc)[0]
+    assert not h.pydantic(c, doc)[0]
 
 
 def combined() -> dict:
-    """Discovery and Data Description together: neither depends on the other (D84 (2))."""
-    r = R.discovery()
-    r['schema:subjectOf'] = R.record_node(R.DS, ['cdifCore', 'cdifDiscovery', 'cdifDataDescription'])
-    r['schema:variableMeasured'] = [R.iv('sst', R.DS + '#sst', True)]
-    return r
+    """Discovery and Data Description together: neither profile composes the other (D84 (2), D93)."""
+    return R.combined()
 
 
 @pytest.mark.parametrize('p', ['cdifDiscovery', 'cdifDataDescription'])
@@ -131,7 +151,7 @@ def test_3_combined_record_accepted(h, p):
     assert res['json'] and res['shacl'] and res['pydantic'], res
 
 
-@pytest.mark.parametrize('p', PROFILES)
+@pytest.mark.parametrize('p', SELF_CONTAINED)
 def test_3_unknown_property_reported(h, p):
     """D88: a property no CDIF profile selects leaves the record valid; the unselected report lists it (JSON Schema) and
     the closed shapes report it as sh:Info only (SHACL)."""
@@ -149,13 +169,14 @@ def test_3_unknown_property_reported(h, p):
 def test_3_unselected_names_each_property(h):
     """The report names each unselected property where it occurs: through anyOf alternatives (several roots, value
     alternatives), arrays and {"@list"} members; SHACL gives one sh:Info per property."""
-    doc = R.valid('cdifDataStructure')
+    e = 'DiscoveryDataDescriptionStructure'
+    doc = R.valid(e)
     doc['schema:distribution'][0]['schema:bogus'] = 1
     doc['schema:distribution'][0]['cdif:isStructuredBy']['cdif:typo'] = 'x'
     doc['schema:creator']['@list'][0]['schema:nme'] = 'x'
-    assert h.unselected('cdifDataStructure', doc) == [('schema:creator/@list/0', 'schema:nme'), ('schema:distribution/0', 'schema:bogus'),
-                                                      ('schema:distribution/0/cdif:isStructuredBy', 'cdif:typo')]
-    res = h.check('cdifDataStructure', doc)
+    assert h.unselected(e, doc) == [('schema:creator/@list/0', 'schema:nme'), ('schema:distribution/0', 'schema:bogus'),
+                                    ('schema:distribution/0/cdif:isStructuredBy', 'cdif:typo')]
+    res = h.check(e, doc)
     assert res['json'] and res['shacl'] and res['pydantic'], res
     assert len(res['shacl_infos']) == 3, res['shacl_infos']
 
@@ -178,22 +199,28 @@ def test_3_undeclared_profile_content(h):
 
 
 def test_3_combined_record_undeclared(h):
-    """D91: in a combined Discovery and Data Description record each entry point lists, as undeclared, only the keys the
-    other profile selects; no key is listed by both, and none is a D88 item."""
+    """D91: in a combined Core, Discovery and Data Description record each profile's entry point (the profile alone,
+    D93) lists as undeclared the keys the other profiles select: apart from Core's keys, only the other profile's; no
+    such key is listed by both, and none is a D88 item. The composite lists nothing (D92)."""
     got, other = {}, {'cdifDiscovery': 'cdifDataDescription', 'cdifDataDescription': 'cdifDiscovery'}
     for p in other:
         res = h.check(p, combined())
         assert res['unselected'] == [], res['unselected']
-        assert res['undeclared'] and all(qs == [other[p]] for _, _, qs in res['undeclared']), res['undeclared']
-        got[p] = {k for _, k, _ in res['undeclared']}
-        assert all('undeclared profile content (D91)' in x and f'selected by {other[p]},' in x for x in res['shacl_infos']), res['shacl_infos']
-        assert {x.split(' ')[1].rstrip(':').rsplit('/', 1)[-1] for x in res['shacl_infos']} == {k.split(':')[1] for k in got[p]}, res['shacl_infos']
+        und = [(k, qs) for _, k, qs in res['undeclared'] if 'cdifCore' not in qs]
+        assert und and all(qs == [other[p]] for _, qs in und), res['undeclared']
+        got[p] = {k for k, _ in und}
+        assert all('undeclared profile content (D91)' in x for x in res['shacl_infos']), res['shacl_infos']
+        mine = [x for x in res['shacl_infos'] if f'selected by {other[p]},' in x]
+        assert {x.split(' ')[1].rstrip(':').rsplit('/', 1)[-1] for x in mine} == {k.split(':')[1] for k in got[p]}, res['shacl_infos']
     assert got['cdifDiscovery'] == {'cdif:physicalDataType', 'cdif:role'}
     assert got['cdifDataDescription'] == {'schema:spatialCoverage', 'schema:temporalCoverage'}
     assert not got['cdifDiscovery'] & got['cdifDataDescription']
+    res = h.check('DiscoveryDataDescription', combined())
+    assert res['json'] and res['shacl'] and res['pydantic'], res
+    assert res['unselected'] == [] and res['undeclared'] == [] and res['shacl_infos'] == [], res
 
 
-@pytest.mark.parametrize('p', PROFILES)
+@pytest.mark.parametrize('p', SELF_CONTAINED)
 def test_3_valid_record_reports_nothing(h, p):
     infos = []
     assert h.report(p, R.valid(p)) == []
@@ -227,7 +254,7 @@ def test_3_duplicate_id_rejected_by_pydantic(h):
 
 # ---------------------------------------------------------------- 4 instances
 
-@pytest.mark.parametrize('p', PROFILES)
+@pytest.mark.parametrize('p', PROFILES + COMPOSITES)
 def test_4_valid_record(h, p):
     res = h.check(p, R.valid(p))
     assert res['json'], res['json_errors']
@@ -243,6 +270,46 @@ def test_4_counter_examples(h, m):
     got = dict(json=outcome(res['json'], []), shacl=outcome(res['shacl'], res['shacl_warnings']),
                pydantic=outcome(res['pydantic'], res['pydantic_warnings']))
     assert got == exp, (got, res['json_errors'][:3], res['shacl_errors'][:3], res['pydantic_errors'][:1])
+
+
+MBB_EXAMPLES = [('CoreDiscovery', 'CoreDiscovery/exampleCDIFDiscoveryMinimal.json'),
+                ('DiscoveryDataDescription', 'DiscoveryDataDescription/exampleCDIFDataDescriptionMinimal.json'),
+                ('DiscoveryDataDescriptionStructure', 'DiscoveryDataDescriptionStructure/exampleCDIFDataStructureMinimal.json')]
+
+
+def mbb_example(path: str):
+    """A CDIF 2.0 composite example from origin/main of metadataBuildingBlocks (git checkout named by CDIF_MBB, else a
+    sibling of a parent folder); None if not found."""
+    import subprocess
+    cands = [os.environ.get('CDIF_MBB', '')] + [os.path.join(os.path.dirname(d), 'metadataBuildingBlocks')
+                                                 for d in [ROOT, os.path.dirname(ROOT), os.path.dirname(os.path.dirname(ROOT))]]
+    for c in [c for c in cands if c and os.path.isdir(os.path.join(c, '.git'))]:
+        r = subprocess.run(['git', '-C', c, 'show', f'origin/main:_sources/profiles/cdifCompositeProfile/{path}'],
+                           capture_output=True, text=True, encoding='utf-8')
+        if r.returncode == 0:
+            return json.loads(r.stdout)
+    return None
+
+
+@pytest.mark.parametrize('e', MBB_EXAMPLES, ids=[e[0] for e in MBB_EXAMPLES])
+def test_4_mbb_composite_examples(h, e):
+    """The 2.0 composite examples validate against their composite entry points (D92) and list no review items. They
+    omit recommended properties, so warnings are allowed."""
+    c, path = e
+    doc = mbb_example(path)
+    if doc is None:
+        pytest.skip('metadataBuildingBlocks not found (set CDIF_MBB)')
+    assert h.json(c, doc)[0], h.json(c, doc)[1][:3]
+    assert h.pydantic(c, doc)[0], h.pydantic(c, doc)[1][:1]
+    assert h.report(c, doc) == []
+    import pyshacl
+    try:
+        ok, viol, _ = h.shacl(c, doc)
+    except pyshacl.errors.ReportableRuntimeError as x:
+        if 'too deep' in str(x):
+            pytest.xfail('pyshacl: validation path too deep (Data Structure shapes; not caused by D93)')
+        raise
+    assert ok, viol
 
 
 # ---------------------------------------------------------------- 5 agreement
@@ -272,7 +339,7 @@ def test_6_divergence(out, summary):
     rows = list(csv.DictReader(open(os.path.join(out, 'artifact_divergence.csv'))))
     unlisted = [r for r in rows if r['Listed in out/divergence.csv'] != 'yes']
     assert not unlisted, unlisted[:5]
-    assert 'A. artifacts vs composed workbook: 0 differences' in summary
+    assert 'A. artifacts vs workbook (profiles alone, composites composed): 0 differences' in summary
     assert '0 listed lines not reproduced' in summary
 
 

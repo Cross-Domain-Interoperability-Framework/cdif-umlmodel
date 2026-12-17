@@ -9,7 +9,7 @@ from typing import Any
 
 from . import text
 from ._vendor import rule_grammar as grammar  # GEN-05: vendored reference parser
-from .model import Alternative, Classifier, Comment, Model, Package, Profile, Property, Rule
+from .model import Alternative, Classifier, Comment, Composite, Model, Package, Profile, Property, Rule
 from .reader import Document, Element, default_value, multiplicity, read
 
 RESERVED = ('unions', 'patterns', 'common')
@@ -68,6 +68,7 @@ class Resolver:
         self.rules: dict[str, Rule] = {}
         self._rules()
         self.profiles = self._profiles()
+        self.composites = self._composites()
         for r in self.rules.values():
             if r.profile:
                 self.profiles[r.profile].rules.append(r.id)
@@ -75,7 +76,8 @@ class Resolver:
             raise ModelError(f'{len(self.errors)} model error(s):\n  ' + '\n  '.join(self.errors[:60]))
         return Model(str(doc.path), (str(mi.get('majorVersion')), str(mi.get('minorVersion'))), str(mi.get('title')),
                      self.packages, dict(sorted(self.classifiers.items())), dict(sorted(self.props.items())),
-                     dict(sorted(self.rules.items())), self.profiles, dict(sorted(self.prefixes.items())), self.warnings)
+                     dict(sorted(self.rules.items())), self.profiles, dict(sorted(self.prefixes.items())), self.warnings,
+                     self.composites)
 
     # ------------------------------------------------------------------ packages (IS 3)
     def _packages(self) -> dict[str, Package]:
@@ -86,14 +88,14 @@ class Resolver:
                 if c.type != 'uml:Package':
                     continue
                 name = c.name or c.id
-                if name in ('CDIFUniverse', 'CDIFProfiles'):
+                if name in ('CDIFUniverse', 'CDIFProfiles', 'CDIFComposites'):
                     role = 'container'
-                elif role_of_children == 'profile':
-                    role = 'profile'
+                elif role_of_children in ('profile', 'composite'):
+                    role = role_of_children
                 else:
                     role = 'reserved' if name in RESERVED else 'vocabulary'
                 out[c.id] = self._package(c, role)
-                visit(c, 'profile' if name == 'CDIFProfiles' else None)
+                visit(c, {'CDIFProfiles': 'profile', 'CDIFComposites': 'composite'}.get(name))
         out[self.doc.model.id] = self._package(self.doc.model, 'model')
         visit(self.doc.model, None)
         return out
@@ -146,10 +148,10 @@ class Resolver:
                 self.classifiers[client].rdf_types.append(supplier)  # type: ignore[arg-type]
             elif '_coType_' in n and client in self.classifiers:
                 self.classifiers[client].co_types.append(supplier)  # type: ignore[arg-type]
-            elif '_uses_' in n or '_dependsOn_' in n:
+            elif '_uses_' in n or '_hasMember_' in n:
                 pass
-            else:
-                self.errors.append(f'{el.id}: dependency name {n!r} is not rdfType, coType, uses or dependsOn (IS 6)')
+            else:                                   # D93: profiles have no dependencies (no dependsOn)
+                self.errors.append(f'{el.id}: dependency name {n!r} is not rdfType, coType, uses or hasMember (IS 6)')
 
     def _finish_classifier(self, c: Classifier) -> None:
         pkg = self.packages[c.package]
@@ -343,10 +345,6 @@ class Resolver:
     # ------------------------------------------------------------------ profiles (IS 7, RM-06)
     def _profiles(self) -> dict[str, Profile]:
         out: dict[str, Profile] = {}
-        deps: dict[str, list[str]] = {}
-        for el in self.doc.by_id.values():
-            if el.type == 'uml:Dependency' and '_dependsOn_' in (el.name or ''):
-                deps.setdefault(el.ref('client') or '', []).append(el.ref('supplier') or '')
         for pkg in self.packages.values():
             if pkg.role != 'profile':
                 continue
@@ -387,20 +385,42 @@ class Resolver:
                     break
             out[pkg.id] = Profile(pkg.id, str(pi.get('title') or pkg.name), conf, str(pi.get('profileRoot') or '').split(),
                                   pi.get('repeatableValueForm') or 'array',  # type: ignore[arg-type]
-                                  deps.get(pkg.id, []), [], selection, narrowed, pclasses, punions,
-                                  property_notes=notes, comment=pkg.comment)
+                                  selection, narrowed, pclasses, punions, property_notes=notes, comment=pkg.comment)
         for prof in out.values():
-            seen, order, todo = {prof.id}, [prof.id], list(prof.depends_on)
-            while todo:
-                x = todo.pop(0)
-                if x not in seen:
-                    seen.add(x)
-                    order.append(x)
-                    todo.extend(out[x].depends_on)
-            rank = {k: i for i, k in enumerate(out)}       # IS 3: generators keep the model's profile order
-            prof.closure = [order[0]] + sorted(order[1:], key=rank.__getitem__)
             if not prof.conforms_to:
                 self.errors.append(f'{prof.id}: no conformance rule with `has value <IRI>` (IS 7.3)')
+        return out
+
+    # ------------------------------------------------------------------ composites (IS 3, IS 6, IS 7.3; D92, D93)
+    def _composites(self) -> dict[str, Composite]:
+        """One composite per package in CDIFComposites, model order: its PackageInformation (title, entryIri) and its
+        members, the suppliers of its `<Composite>_hasMember_<Profile>` Dependencies, in the model's profile order (IS 3:
+        generators keep it; the canonical XMI sorts the Dependencies by xmi:id). Its roots are the members' roots in
+        member order, each once."""
+        out: dict[str, Composite] = {}
+        for pkg in self.packages.values():
+            if pkg.role != 'composite':
+                continue
+            pi = pkg.info.get('PackageInformation', {})
+            members = []
+            for el in self.doc.get(pkg.id).owned('packagedElement'):
+                if el.type == 'uml:Dependency' and '_hasMember_' in (el.name or ''):
+                    sup = el.ref('supplier') or ''
+                    if el.ref('client') != pkg.id or sup not in self.profiles:
+                        self.errors.append(f'{el.id}: hasMember must lead from the composite to a profile package (IS 6)')
+                    elif sup not in members:
+                        members.append(sup)
+            rank = list(self.profiles)
+            members.sort(key=rank.index)
+            if len(members) < 2:
+                self.errors.append(f'{pkg.id}: a composite has two or more members (IS 7.3), found {len(members)}')
+            if not pi.get('entryIri'):
+                self.errors.append(f'{pkg.id}: PackageInformation without entryIri (IS 3)')
+            roots: list[str] = []
+            for p in members:
+                roots += [r for r in self.profiles[p].roots if r not in roots]
+            out[pkg.id] = Composite(pkg.id, str(pi.get('title') or pkg.name), str(pi.get('entryIri') or '').rstrip('/'),
+                                    members, roots, pkg.comment)
         return out
 
 

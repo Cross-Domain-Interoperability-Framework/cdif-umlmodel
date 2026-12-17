@@ -2,7 +2,7 @@
 properties, profiles. Each difference carries its decision refs (alias table, workbook row, kind rule)."""
 from __future__ import annotations
 from ..load import Workbook, local, prefix, PRIMITIVES
-from .common import Diff, classify, aliases, property_aliases, card, norm_local
+from .common import Diff, classify, aliases, property_aliases, card, norm_local, CHAIN_1_1
 from .draft import Draft
 
 DRAFT_PROFILE = {'CDIFCodelist': 'cdifCodelist', 'CDIFConceptScheme': 'cdifConceptScheme', 'CDIFCore': 'cdifCore',
@@ -177,7 +177,7 @@ class ModelDiff:
 
     def composed_classes(self, profile: str) -> set[str]:
         out = set()
-        for p in [profile] + self.wb.deps(profile):
+        for p in [profile] + CHAIN_1_1.get(profile, []):
             out |= set(self.wb.selected(p))
         return out
 
@@ -189,7 +189,7 @@ class ModelDiff:
                 continue
             mine = self.composed_classes(gp)
             reach = set()
-            for p in [gp] + self.wb.deps(gp):
+            for p in [gp] + CHAIN_1_1.get(gp, []):
                 for c, props in self.wb.selected(p).items():
                     for x in props:
                         u = self.wb.universe_prop(c, x)
@@ -212,7 +212,7 @@ class ModelDiff:
             for c, (i, attrs) in sorted(theirs.items()):
                 if attrs and c in mine:
                     sp = set()
-                    for p in [gp] + self.wb.deps(gp):
+                    for p in [gp] + CHAIN_1_1.get(gp, []):
                         sp |= set(self.wb.selected(p).get(c, []))
                     da = {a if ':' in a else f'{self.d.classes[i].prefix}:{a}' for a in attrs}
                     miss = sorted(a for a in da if not any(norm_local(a) == norm_local(x) for x in sp))

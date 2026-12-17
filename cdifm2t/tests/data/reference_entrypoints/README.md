@@ -7,15 +7,17 @@ with these files:
   reports apart from description texts.
 - **SHACL:** RDF graph isomorphism, apart from comments, the Q-27 shape and composed-rule shapes.
 
-`tests/test_profiles.py` takes the expected reach of each profile from the closed entries of the unselected reports. Do not edit; replace them as a whole with
+`tests/test_profiles.py` takes the expected reach of each profile and composite from the closed entries of the unselected reports. Do not edit; replace them as a whole with
 a new release.
 
 | File | Purpose |
 | --- | --- |
-| `entrypoints.json` | index: per profile its conformance IRI, dependencies, entry files, profile schemas, roots, shapes graphs, title, unselected report, version |
-| `<profile>.entry.schema.json` | JSON Schema entry point of the profile, open world (D88) (7 files) |
-| `<profile>.unselected.schema.json` | unselected properties report: the closed check, not a validity test (D88) (7 files) |
-| `<profile>.entry.shacl.ttl` | SHACL entry graph of the profile (7 files) |
+| `entrypoints.json` | index: per profile its conformance IRI, entry files, profile schemas, roots, shapes graphs, title, unselected report, version (no dependencies since D93: each profile stands alone) |
+| `composites.json` | index of the composite profiles (D92, D93): per composite its members, entry IRI, conformance IRIs, entry files, member schemas, roots, shapes graphs, title, unselected report, version |
+| `<profile>.entry.schema.json` | JSON Schema entry point of the profile or composite, open world (D88) (7 + 4 files) |
+| `<profile>.unselected.schema.json` | unselected properties report: the closed check, not a validity test (D88) (7 + 4 files) |
+| `<profile>.entry.shacl.ttl` | SHACL entry graph of the profile or composite (7 + 4 files) |
 
 Profiles: cdifCore, cdifDiscovery, cdifManifest, cdifDataDescription, cdifDataStructure, cdifConceptScheme,
-cdifCodelist.
+cdifCodelist. Composite profiles (D93): CoreDiscovery, DiscoveryDataDescription, DiscoveryDataDescriptionStructure,
+cdifComplete.

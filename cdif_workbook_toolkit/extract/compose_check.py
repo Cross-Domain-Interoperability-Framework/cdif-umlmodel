@@ -1,5 +1,5 @@
-"""D57 composition check: for each profile, merge the rows of the profiles it depends on (transitively) by intersection,
-then apply its own rows (which may only narrow). Writes reports/composition_report.md; exit code 1 on conflicts.
+"""D57 composition check: for each composite profile (D92, D93: profiles stand alone), merge the rows of its members by
+intersection. Writes reports/composition_report.md; exit code 1 on conflicts.
 Semantics (D57): Min = highest, Max = lowest, Requirement = strictest, value types = those every source allows
 (union alternatives expanded; t and u meet if equal, if u is a subclass alternative already, or if one lists the other as co-type);
 Included = no anywhere vs a required row elsewhere = conflict; an own row must lie within the merged row."""
@@ -11,7 +11,9 @@ def rd(s): return list(csv.DictReader(open(os.path.join(SRC, SHEETS[s][0]), enco
 C = {c['Class']: c for c in rd('Classes')}; P = {(r['Class'], r['Property']): r for r in rd('Properties')}
 U = {}
 for u in rd('Unions'): U.setdefault(u['Union'], []).append(u['Alternative type'])
-PS = rd('Profile selection'); PR = {p['ID']: p for p in rd('Profiles')}
+PS = [s for s in rd('Profile selection') if s['Status'] != 'dropped'];   # dropped rows are ignored (as by the generator)
+PR = {p['ID']: p for p in rd('Profiles')}
+CO = {c['ID']: [x.strip() for x in c['Members'].split(',') if x.strip()] for c in rd('Composites') if c['Status'] != 'dropped'}
 REQ = {'': 0, 'optional': 0, 'conditional': 0, 'recommended': 1, 'required': 2}
 def parents(c):
     out = []
@@ -34,11 +36,6 @@ def meet(A, B):
             elif a in cot(b): out.add(f'{b} (+{a})')
     return out
 def n(x): return float('inf') if x in ('*', '') else int(x)
-def deps(p, seen=None):
-    seen = seen or []
-    for d in [x.strip() for x in PR[p]['Depends on'].split(',') if x.strip()]:
-        if d not in seen: seen.append(d); deps(d, seen)
-    return seen
 def eff(s):
     u = universe(s['Class'], s['Property'])
     t = s['Value type'] or (u['Value type'] if u else '')
@@ -59,13 +56,11 @@ def expand(prof):                     # D72 (GQ-29): a profile's rows on a class
     return out
 EXP = {p: expand(p) for p in PR}
 lines, conflicts = [], 0
-for p in PR:
-    ds = deps(p)
-    if not ds: continue
+for p, ds in CO.items():
     rows = {}
     for d in ds:
         for s in EXP[d]: rows.setdefault((s['Class'], s['Property']), []).append(eff(s))
-    own = {(s['Class'], s['Property']): eff(s) for s in EXP[p]}
+    own = {}
     out = []
     for k, es in sorted(rows.items()):
         m = dict(es[0]); m['types'] = set(es[0]['types']); note = []
@@ -82,8 +77,8 @@ for p in PR:
         if len(es) > 1 and any(fmt(e) != fmt(es[0]) for e in es[1:]) or note:
             out.append(f"| {k[0]} {k[1]} | {srcs} | {' ; '.join(fmt(e) for e in es)} | {fmt(m)} | {'; '.join(note)} |")
             conflicts += sum('CONFLICT' in x for x in note)
-    lines.append(f"\n## {p} (depends on {', '.join(ds)})\n")
+    lines.append(f"\n## {p} (members {', '.join(ds)})\n")
     lines += ['| Property | From | Rows | Merged | Note |', '|---|---|---|---|---|'] + (out or ['| – | | | no differing rows | |'])
 with open(os.path.join(ROOT, 'reports', 'composition_report.md'), 'w', encoding='utf-8') as fh:
-    fh.write('# Profile composition (D57)\n\nRows that appear in more than one depended-on profile with different values, the merged (intersected) row, and conflicts.\n' + '\n'.join(lines) + f'\n\nConflicts: {conflicts}\n')
+    fh.write('# Composite profile composition (D57, D93)\n\nRows that appear in more than one member profile with different values, the merged (intersected) row, and conflicts.\n' + '\n'.join(lines) + f'\n\nConflicts: {conflicts}\n')
 print('conflicts', conflicts); sys.exit(1 if conflicts else 0)

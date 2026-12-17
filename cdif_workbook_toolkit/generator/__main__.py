@@ -40,7 +40,7 @@ def universe_section(wb, model, trace) -> list[str]:
         if pk in per:
             L.append(f'| {pk} | ' + ' | '.join(str(per[pk].get(k, '')) for k in kinds) + ' |')
     L.append('| **total** | ' + ' | '.join(str(sum(per[p].get(k, 0) for p in per)) for k in kinds) + ' |')
-    plan = {e.xmi_id for e in Namer(wb).plan() if e.package != 'CDIFProfiles' and e.package not in wb.profiles}
+    plan = {e.xmi_id for e in Namer(wb).plan() if e.package not in ('CDIFProfiles', 'CDIFComposites') and e.package not in wb.profiles and e.package not in wb.composites}
     built = {i for i in model.index if not i.endswith('.ownedEnd')}
     L += ['', f'Planned Universe ids (Stage 1): {len(plan)}; built: {len(built)}; planned but not built: '
               f'{", ".join(sorted(plan - built)) or "none"}; built but not planned: {", ".join(sorted(built - plan)) or "none"}.', '']
@@ -59,7 +59,7 @@ def profiles_section(wb, model, trace) -> list[str]:
     L = ['## Stage 4: profile packages', '']
     if model is None:
         return L + ['Not built: Stage 1 reported errors.', '']
-    L += ['| Package | Depends on | SelectionInformation entries | Profile classes | Profile unions (D78) | Redefinitions | Associations | Rules | Recommended | Conformance rule |',
+    L += ['| Package | In composites (D93) | SelectionInformation entries | Profile classes | Profile unions (D78) | Redefinitions | Associations | Rules | Recommended | Conformance rule |',
           '|---|---|---|---|---|---|---|---|---|---|']
     for pr in wb.profiles.values():
         pk = model.get(pr.id)
@@ -69,7 +69,7 @@ def profiles_section(wb, model, trace) -> list[str]:
         sel = model.index.get(f'{pr.id}.SelectionInformation')
         ri = model.index.get(f'{pr.id}.RuleInformation')
         names = [a.name for a in ri.attributes] if ri else []
-        L.append(f'| {pr.id} | {", ".join(pr.depends_on) or "–"} | {len(sel.attributes) if sel else 0} | {len(cls)} | '
+        L.append(f'| {pr.id} | {", ".join(c for c, co in wb.composites.items() if pr.id in co.members) or "–"} | {len(sel.attributes) if sel else 0} | {len(cls)} | '
                  f'{", ".join(u.name for u in unions) or "–"} | {sum(len(c.attributes) for c in allc)} | {sum(1 for e in pk.members if e.kind == "Association")} | '
                  f'{sum(1 for n in names if n.startswith("rule") and not n.endswith("Conformance"))} | {sum(1 for n in names if n.startswith("rec"))} | '
                  f'{next((n for n in names if n.endswith("Conformance")), "in own rules")} |')
@@ -133,7 +133,7 @@ def report(wb, findings, checker) -> str:
               '*redefined end* a profile class member that narrows a Universe property (D12, D75); *selection* an attribute of a '
               'profile\'s SelectionInformation, one per selected class (D75); *dependency* named UML Dependencies (rdfType, '
               'coType, uses, dependsOn); *literal* enumeration literals; *datatype* the information data types and Universe data '
-              'types; *package* includes the model-level packages CDIFModels, CDIFUniverse, CDIFProfiles.', '']
+              'types; *package* includes the model-level packages CDIFModels, CDIFUniverse, CDIFProfiles, CDIFComposites.', '']
         per = defaultdict(Counter)
         for e in plan:
             per[e.package or '(model)'][e.kind] += 1
@@ -151,14 +151,14 @@ def report(wb, findings, checker) -> str:
     L += ['## Profile packages (D75)', '',
           'A profile package holds its own rows only. SelectionInformation lists the selected classes and properties; a profile '
           'class exists only where a row narrows its Universe property.', '',
-          '| Profile | Depends on | Selected classes | Selected properties | Profile classes | Narrowing redefinitions |', '|---|---|---|---|---|---|']
+          '| Profile | In composites (D93) | Selected classes | Selected properties | Profile classes | Narrowing redefinitions |', '|---|---|---|---|---|---|']
     for pr in wb.profiles.values():
         sel = wb.selected(pr.id); nar = [s for s in wb.expand(pr.id) if wb.narrows(s)]
-        L.append(f'| {pr.id} | {", ".join(pr.depends_on) or "–"} | {len(sel)} | {sum(len(v) for v in sel.values())} | '
+        L.append(f'| {pr.id} | {", ".join(c for c, co in wb.composites.items() if pr.id in co.members) or "–"} | {len(sel)} | {sum(len(v) for v in sel.values())} | '
                  f'{len({s.cls for s in nar})} | {"; ".join(f"{s.cls} {s.prop}" for s in nar) or "–"} |')
 
-    L += ['', '## Universe properties outside the composed profile (D12 (7))', '',
-          'Properties of a composed profile\'s classes that neither the profile nor its dependencies select: not part of the '
+    L += ['', '## Universe properties outside the profile (D12 (7))', '',
+          'Properties of a profile\'s classes that the profile does not select (profiles stand alone, D93): not part of the '
           'profile (open world), not documented by it.', '']
     for pr in wb.profiles.values():
         merged, _ = wb.compose(pr.id)

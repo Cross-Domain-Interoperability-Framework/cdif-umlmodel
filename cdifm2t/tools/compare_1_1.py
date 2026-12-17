@@ -3,7 +3,10 @@
     python tools/compare_1_1.py --toolkit <toolkit release> --out <cdifm2t output directory>
 
 Generated side (CMP-02): cdifm2t's own output. Profile membership comes from the scope manifests, multiplicities
-from the profile JSON Schemas and the profile shapes graphs, both composed over the profile's dependsOn closure.
+from the profile JSON Schemas and the profile shapes graphs, both composed as 1.1 composed the profiles: since D93
+the profiles stand alone, so the comparison composes them over the toolkit's 1.1 chain (CHAIN_1_1 in
+generator/divergence/common.py: Discovery, Data Description and Manifest on Core; Data Structure on Core, Discovery
+and Data Description), as the toolkit's own comparison does.
 1.1 side (CMP-03): the toolkit's procedure (generator/divergence: artifacts.py with extract/schema_index.py, and
 model_diff.py for the draft profiles), run with the generated side swapped in. GEN-04 binds the tool, not this
 script, which is why the comparison is not part of `python -m cdifm2t` (GEN-01: the tool reads only the XMI).
@@ -34,8 +37,9 @@ KEY = ('Area', 'Kind', 'Subject', 'Before (draft / 1.1)', 'Generated')
 # ---------------------------------------------------------------------------------------------- generated side
 
 class Generated:
-    def __init__(self, out: Path):
+    def __init__(self, out: Path, chain: dict[str, list[str]]):
         self.out = out
+        self.chain = chain                               # CMP-02: the 1.1 composition (D93: profiles stand alone)
         self.index = json.loads((out / 'entrypoints.json').read_text())
         self.manifests = {p: json.loads((out / 'scope' / f'{p}.scope.json').read_text()) for p in self.index}
         self.curie = {cid: c['curie'] for man in self.manifests.values() for cid, c in man['classes'].items()}
@@ -43,7 +47,7 @@ class Generated:
         self.shacl_tables = {p: self._shacl(p) for p in self.index}
 
     def deps(self, p: str) -> list[str]:
-        return list(self.manifests[p]['composition'][1:])
+        return list(self.chain.get(p, []))
 
     def selected(self, p: str) -> dict[str, list[str]]:
         """(own selection of one profile) class CURIE -> keys, from the scope manifest."""
@@ -127,6 +131,7 @@ def run(toolkit: Path, out: Path) -> tuple[list[dict[str, str]], list[dict[str, 
     sys.path.insert(0, str(toolkit))
     import generator.divergence.artifacts as artifacts_module
     from generator.divergence.artifacts import Artifacts
+    from generator.divergence.common import CHAIN_1_1
     from generator.divergence.draft import read
     from generator.divergence.model_diff import ModelDiff
     from generator.divergence.report import DRAFT
@@ -135,19 +140,16 @@ def run(toolkit: Path, out: Path) -> tuple[list[dict[str, str]], list[dict[str, 
     # CMP-03: 1.1 keys are translated by the "1.1 key" column and the D05 OWL-Time renames only. The toolkit's table
     # also renames schema:query-input, which IS 5.1 (KeyInformation) keeps as the serialized key.
     artifacts_module.RENAMES = {k: v for k, v in artifacts_module.RENAMES.items() if k.startswith('time:')}
-    gen = Generated(out)
+    gen = Generated(out, CHAIN_1_1)
     wb = Workbook()
 
     class Wb:
-        """The workbook for everything on the 1.1 and draft side; selection and dependencies from cdifm2t's output."""
+        """The workbook for everything on the 1.1 and draft side; the selection from cdifm2t's output."""
         def __getattr__(self, name: str) -> Any:
             return getattr(wb, name)
 
         def selected(self, p: str) -> dict[str, list[str]]:
             return gen.selected(p)
-
-        def deps(self, p: str, _seen: Any = None) -> list[str]:
-            return gen.deps(p)
     proxy = Wb()
 
     class Art(Artifacts):

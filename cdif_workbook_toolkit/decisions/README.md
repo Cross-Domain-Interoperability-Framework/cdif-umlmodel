@@ -1,6 +1,6 @@
 # Decisions
 
-Every design decision behind the CDIF UML model is recorded as one row of the **CDIF UML Model – Decision Sheet**: D01–D92 at the time of writing (16 Dec 2026; the xlsx and CSV here are a snapshot of the live sheet up to D86, plus D87, the alignment with CDIF 2.0, D88, the closed check as a report, D89, Core ignores package parts, D90, the checks on package parts, D91, undeclared profile content in the review report, and D92, the composite profile table, from the local alignment branch; `live_sheet_update_D87.md` has D87's text for the live sheet, and the rows of D88 to D92 are in `decisions.csv`). D85 and D86 are open; D32 (TabularTextDataSet) is settled by D87.
+Every design decision behind the CDIF UML model is recorded as one row of the **CDIF UML Model – Decision Sheet**: D01–D93 at the time of writing (16 Dec 2026; the xlsx and CSV here are a snapshot of the live sheet up to D86, plus D87, the alignment with CDIF 2.0, D88, the closed check as a report, D89, Core ignores package parts, D90, the checks on package parts, D91, undeclared profile content in the review report, D92, the composite profile table, and D93, standalone profiles, from the local alignment branch; `live_sheet_update_D87.md` has D87's text for the live sheet, and the rows of D88 to D93 are in `decisions.csv`). D85 and D86 are open; D32 (TabularTextDataSet) is settled by D87.
 
 | File | Content |
 |---|---|

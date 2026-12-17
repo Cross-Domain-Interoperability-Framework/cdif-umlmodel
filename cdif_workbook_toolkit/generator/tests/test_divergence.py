@@ -87,10 +87,10 @@ class Divergence(unittest.TestCase):
         import rdflib
         for p in self.wb.profiles:
             js = json.load(open(os.path.join(self.tmp, 'entrypoints', f'{p}.entry.schema.json')))
-            self.assertEqual([x['$ref'] for x in js['allOf']], [f'{x}.schema.json' for x in [p] + self.wb.deps(p)])   # D88: open
+            self.assertEqual([x['$ref'] for x in js['allOf']], [f'{p}.schema.json'])   # D88: open; D93: standalone
             self.assertTrue(os.path.exists(os.path.join(self.tmp, 'entrypoints', f'{p}.unselected.schema.json')))
             g = rdflib.Graph(); g.parse(data=shacl_entry(self.wb, p), format='turtle')
-            self.assertEqual(len(list(g.objects(None, rdflib.OWL.imports))), 1 + len(self.wb.deps(p)))
+            self.assertEqual(len(list(g.objects(None, rdflib.OWL.imports))), 1)
         self.assertEqual(schema_entry(self.wb, 'cdifCore')['allOf'][0], {'$ref': 'cdifCore.schema.json'})
 
 
@@ -113,7 +113,7 @@ class ClosedEntryPoints(unittest.TestCase):
                                    'schema:about': {'@id': '#ds'}, 'dcterms:conformsTo': [{'@id': 'https://w3id.org/cdif/core/1.1'}]}}
 
     def test_combined_record_passes_and_unknown_keys_fail(self):
-        v = self.validator('cdifDataStructure')
+        v = self.validator('DiscoveryDataDescriptionStructure')       # D93: a composite
         self.assertTrue(v.is_valid(self.RECORD), [e.message[:120] for e in v.iter_errors(self.RECORD)])
         self.assertFalse(v.is_valid({**self.RECORD, 'schema:bogus': 1}))
         nested = json.loads(json.dumps(self.RECORD)); nested['schema:distribution'][0]['schema:bogus'] = 1
@@ -121,7 +121,7 @@ class ClosedEntryPoints(unittest.TestCase):
 
     def test_shacl_closed(self):
         import pyshacl, rdflib
-        sh = rdflib.Graph().parse(data=shacl_entry(self.wb, 'cdifDataStructure'), format='turtle')
+        sh = rdflib.Graph().parse(data=shacl_entry(self.wb, 'DiscoveryDataDescriptionStructure'), format='turtle')
         pre = '@prefix schema: <http://schema.org/> . <https://doi.org/x> a schema:Dataset ; schema:name "x"'
         data = rdflib.Graph().parse(data=pre + ' ; schema:bogus 1 .', format='turtle')
         conforms, rg, _ = pyshacl.validate(data, shacl_graph=sh)
@@ -135,7 +135,7 @@ class ClosedEntryPoints(unittest.TestCase):
 
     def shacl_ok(self, data):
         import pyshacl, rdflib
-        sh = rdflib.Graph().parse(data=shacl_entry(self.wb, 'cdifDataStructure'), format='turtle')
+        sh = rdflib.Graph().parse(data=shacl_entry(self.wb, 'DiscoveryDataDescriptionStructure'), format='turtle')
         pre = ('@prefix schema: <http://schema.org/> . @prefix cdi: <http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/> . '
                '@prefix cdif: <https://w3id.org/cdif/> . ')
         return pyshacl.validate(rdflib.Graph().parse(data=pre + data, format='turtle'), shacl_graph=sh)[0]
@@ -158,9 +158,9 @@ class ClosedEntryPoints(unittest.TestCase):
         self.assertFalse(self.shacl_ok(one % '; schema:bogus 1'))
 
     def test_combined_profiles_outside_one_chain(self):
-        """D84 (2), D91: a record declaring Discovery and Data Description: each entry point's report lists only the
-        other profile's keys (undeclared for that entry point), so the keys every declared entry point lists, the
-        report for the record, are none."""
+        """D84 (2), D91, D93: a record declaring Discovery and Data Description: each standalone entry point's report lists
+        only undeclared content (the other profile's keys and Core's); what both list is Core's, which is why such a record
+        is checked against a composite (Composites)."""
         rec = {**self.RECORD, 'schema:spatialCoverage': [{'@type': 'schema:Place', 'schema:name': 'Hamburg'}]}
         listed = []
         for p in ('cdifDataDescription', 'cdifDiscovery'):
@@ -168,7 +168,9 @@ class ClosedEntryPoints(unittest.TestCase):
             self.assertTrue(all('D91' in e.schema.get('description', '') for e in errs), (p, [e.message[:120] for e in errs][:3]))
             listed.append({tuple(e.absolute_path) for e in errs})
         self.assertIn(('schema:spatialCoverage',), listed[0])
-        self.assertEqual(listed[0] & listed[1], set())
+        both = {e.absolute_path[0]: e.schema['description'] for e in self.validator('cdifDiscovery').iter_errors(rec)
+                if tuple(e.absolute_path) in listed[0] & listed[1]}
+        self.assertTrue(both and all('cdifCore' in d for d in both.values()), both)
 
     def test_undeclared_profile_content(self):
         """D91: a key another profile selects is listed, naming the profiles; a key no profile selects stays a D88 error."""

@@ -69,8 +69,9 @@ def render(diffs: list[Diff], md: ModelDiff, art: Artifacts, files: list[str]) -
     for area, title in AREAS:
         L += [f'## {title}', '']
         if area in ('schema', 'shacl'):
-            L += ['Both sides composed: the generated profile with the profiles it depends on (D57, D75 (1)); the 1.1 files of the '
-                  'profile and its dependencies together (a property is present if any of them has it, required if any requires it). '
+            L += ['Both sides composed as in 1.1: the generated profile with the profiles 1.1 built it on (D57; D93: profiles '
+                  'now stand alone, so the 1.1 chain is fixed in common.CHAIN_1_1); the 1.1 files of the profile and its chain '
+                  'together (a property is present if any of them has it, required if any requires it). '
                   'This is the checklist for the downstream generators (D28): each line is an intended change from 1.1 or a gap to '
                   'review. JSON keys are translated with the Properties column 1.1 key (D29, D41).', '']
             if area == 'shacl':
@@ -92,10 +93,11 @@ def render(diffs: list[Diff], md: ModelDiff, art: Artifacts, files: list[str]) -
     for k, v in sorted(art.unassigned.items()):
         L.append(f'- {k} ({len(v)}): ' + ', '.join(f'`{x}`' for x in v))
     L += ['', '## Entry points (D75 (1))', '',
-          'Written to `out/entrypoints/` as a skeleton reference set: per profile a JSON Schema whose allOf references '
-          '`<profile>.schema.json` of the profile and each dependency, a Turtle file whose owl:Ontology '
-          '`<conformsTo>/shapes/entry` imports `<conformsTo>/shapes` of each, and `entrypoints.json` with roots and the '
-          'dependency closure. The referenced schemas and shape graphs are produced by the downstream generators.', '',
+          'Written to `out/entrypoints/` as a skeleton reference set: per profile (standing alone, D93) and per composite '
+          '(D92) a JSON Schema whose allOf references `<profile>.schema.json` of the profile or of each member, a Turtle '
+          'file whose owl:Ontology `<IRI>/shapes/entry` imports `<conformsTo>/shapes` of each, the review report, and '
+          '`entrypoints.json` / `composites.json` with roots and members. The referenced schemas and shape graphs are '
+          'produced by the downstream generators.', '',
           'Files: ' + ', '.join(f'`{f}`' for f in files) + '.', '']
     return '\n'.join(L)
 

@@ -2,10 +2,16 @@
   "id": "R-dd-09",
   "kind": "invalid",
   "entryPoints": [
-    "cdifDataStructure"
+    "cdifDataStructure",
+    "DiscoveryDataDescriptionStructure"
   ],
   "expect": {
     "cdifDataStructure": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
+    },
+    "DiscoveryDataDescriptionStructure": {
       "jsonSchema": "fail",
       "shacl": "Violation",
       "pydantic": "error"
@@ -13,9 +19,10 @@
   },
   "covers": [
     "ruleDD09",
-    "RT-04"
+    "RT-04",
+    "D93"
   ],
-  "why": "Discovery and Data Description composed, variable not co-typed PropertyValue. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
+  "why": "Discovery and Data Description composed, variable not co-typed PropertyValue. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array. D93: Data Structure stands alone, so ruleDD09 (Discovery and Data Description composed) is not applied there and cdifDataStructure accepts the record; the composite DiscoveryDataDescriptionStructure applies it (RT-04) and rejects the record (its member Discovery also rejects the variable that is not a PropertyValue).",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",

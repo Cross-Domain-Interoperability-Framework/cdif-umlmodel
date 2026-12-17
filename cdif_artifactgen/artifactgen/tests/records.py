@@ -1,7 +1,8 @@
 """Test records (conformance tests 3 to 5). The implementation guides hold no complete CDIF records in the compacted form
 with CURIE keys (README section 4), so these are written for the tests: one valid record per profile, built up from Core,
-and named mutations that each break one rule or constraint. Every valid record satisfies its profile and every profile it
-depends on, and triggers no warning.
+one per composite profile (D92), and named mutations that each break one rule or constraint. Every valid record satisfies
+its profile (which stands alone, D93) and every profile it declares, and triggers no warning; a composite's record
+satisfies each member and reports no undeclared profile content (D91).
 """
 from __future__ import annotations
 import copy
@@ -105,16 +106,43 @@ def manifest() -> dict:
     return r
 
 
+def combined() -> dict:
+    """Core, Discovery and Data Description together (composite DiscoveryDataDescription): the variables are co-typed."""
+    r = discovery()
+    r['schema:subjectOf'] = record_node(DS, ['cdifCore', 'cdifDiscovery', 'cdifDataDescription'])
+    r['schema:variableMeasured'] = [iv('sst', DS + '#sst', True)]
+    return r
+
+
+def complete() -> dict:
+    """Every profile on schema:Dataset (composite cdifComplete): the Data Structure record whose distribution is also a
+    Manifest bundle."""
+    r = data_structure()
+    r['schema:subjectOf'] = record_node(DS, ['cdifCore', 'cdifDiscovery', 'cdifDataDescription', 'cdifDataStructure', 'cdifManifest'])
+    d = r['schema:distribution'][0]
+    d['@type'] = ['schema:DataDownload', 'schema:Collection']
+    d['schema:name'] = 'bundle.zip'
+    d['cdif:hasPhysicalMapping'] = [{'@type': ['cdif:PhysicalMapping'], 'cdif:index': 0, 'cdif:formatsInstanceVariable': {'@id': DS + '#sst'}}]
+    d['schema:hasPart'] = [{'@type': ['schema:MediaObject'], 'schema:name': 'data.csv'}]
+    return r
+
+
+COMPOSITE_VALID = {'CoreDiscovery': discovery, 'DiscoveryDataDescription': combined,
+                   'DiscoveryDataDescriptionStructure': data_structure, 'cdifComplete': complete}     # D92
+
 VALID = {'cdifCore': core, 'cdifDiscovery': discovery, 'cdifDataDescription': data_description,
          'cdifDataStructure': data_structure, 'cdifCodelist': lambda: scheme('cdifCodelist'),
          'cdifConceptScheme': lambda: scheme('cdifConceptScheme'), 'cdifManifest': manifest}
 
 
 def valid(profile: str) -> dict:
-    return copy.deepcopy(VALID[profile]())
+    """The valid record of a profile or of a composite profile (an entry point)."""
+    return copy.deepcopy({**VALID, **COMPOSITE_VALID}[profile]())
 
 
 # ---------------------------------------------------------------- mutations: (profile, name, function, expectation)
+# The first item is the entry point: a profile (it stands alone, D93), or a composite profile (D92) where the mutation
+# breaks a member the profile does not compose with (composition belongs to the composites).
 # expectation per target: 'reject', 'accept', 'warn' (accepted with a warning). A target that cannot see the construct
 # (graph only, warning) is marked with its expected outcome and the reason.
 
@@ -193,8 +221,8 @@ MUTATIONS = [
      dict(json='reject', shacl='reject', pydantic='reject'), 'D83 (8) root check'),
     ('cdifCore', 'empty record', lambda r: {},
      dict(json='reject', shacl='accept', pydantic='reject'), 'empty graph: no target in SHACL'),
-    ('cdifDiscovery', 'violates Core (no dateModified)', _set(['schema:dateModified'], DELETE),
-     dict(json='reject', shacl='reject', pydantic='reject'), 'dependency violated'),
+    ('CoreDiscovery', 'violates Core (no dateModified)', _set(['schema:dateModified'], DELETE),
+     dict(json='reject', shacl='reject', pydantic='reject'), 'member violated (D92)'),
     ('cdifDiscovery', 'R-DISC-12 minValue above maxValue', lambda r: (r['schema:variableMeasured'][0].__setitem__('schema:minValue', 50), r)[-1],
      dict(json='accept', shacl='reject', pydantic='reject'), 'comparison: no JSON Schema form'),
     ('cdifDiscovery', 'latitude out of range', lambda r: (r['schema:spatialCoverage'][0]['schema:geo'].__setitem__('schema:latitude', 95), r)[-1],
@@ -228,7 +256,7 @@ MUTATIONS = [
      dict(json='reject', shacl='reject', pydantic='reject'), 'restrict-values'),
     ('cdifDataStructure', 'R-DS-01 no structure on the distribution', lambda r: (r['schema:distribution'][0].pop('cdif:isStructuredBy'), r)[-1],
      dict(json='reject', shacl='reject', pydantic='reject'), 'some item of ... where'),
-    ('cdifDataStructure', 'R-DD-09 variable not co-typed', lambda r: (r['schema:variableMeasured'][1].__setitem__('@type', ['cdi:InstanceVariable']), r)[-1],
+    ('DiscoveryDataDescriptionStructure', 'R-DD-09 variable not co-typed', lambda r: (r['schema:variableMeasured'][1].__setitem__('@type', ['cdi:InstanceVariable']), r)[-1],
      dict(json='reject', shacl='reject', pydantic='reject'), 'composition (Discovery narrows to PropertyValue); R-DD-09 itself needs the entry point'),
     ('cdifCodelist', 'R-CL-01 no license', _set(['schema:license'], DELETE),
      dict(json='accept', shacl='warn', pydantic='warn'), 'at-least-one-of, a warning since mBB #207 (D87 group M)'),

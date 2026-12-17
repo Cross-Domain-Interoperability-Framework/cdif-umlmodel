@@ -5,6 +5,12 @@ from dataclasses import dataclass, field
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+# D93: profiles stand alone; the comparisons with CDIF 1.1 and the draft compose each profile as 1.1 did (the profile and
+# the 1.1 profiles it built on, formerly Profiles: Depends on), so that both sides are composed alike.
+CHAIN_1_1: dict[str, list[str]] = {'cdifDiscovery': ['cdifCore'], 'cdifDataDescription': ['cdifCore'],
+                                   'cdifDataStructure': ['cdifCore', 'cdifDiscovery', 'cdifDataDescription'],
+                                   'cdifManifest': ['cdifCore']}
+
 # Difference kind -> (decision refs used when the workbook row gives none, short meaning). One rule per kind.
 KIND_RULES: dict[str, tuple[str, str]] = {
     # draft model -> generated model

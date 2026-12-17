@@ -16,7 +16,7 @@ from typing import Any
 from rdflib import RDF, BNode, Graph, Namespace, URIRef
 
 from .jsonschema.profile import effective, selected
-from .model import Classifier, Model, Profile
+from .model import Classifier, Entry, Model, Profile
 from .reader import Document
 from .scope import allowed_properties, reach, selected_anywhere
 
@@ -65,8 +65,8 @@ def unmapped(doc: Document, m: Model) -> list[list[str]]:
         elif el.tag == 'ownedEnd':
             reason = 'association-owned (non-navigable) end, with its multiplicity: no JSON key, no SHACL path (IS 5)'
         elif el.type == 'uml:Dependency':
-            if '_rdfType_' in name or '_coType_' in name or '_dependsOn_' in name:
-                continue                                            # Type values, co-types (IS 6), dependsOn (IS 7)
+            if '_rdfType_' in name or '_coType_' in name or '_hasMember_' in name:
+                continue                                            # Type values, co-types (IS 6), composite members (IS 7.3, D93)
             reason = '«uses» dependency: documentation only (IS 6; phase 2)'
         else:
             reason = 'not mapped'
@@ -126,7 +126,7 @@ class Tracer:
             return p.id, ('narrows ' + sel[key].id if p.id != sel[key].id else '')
         own = next((p for p in c.properties if p.key == key), None)
         if own is not None:
-            return own.id, 'route-only (JS-04a) or inherited'
+            return own.id, 'inherited'
         for sup in c.co_types:
             q = next((p for p in self.m.classifiers[sup].properties if p.key == key), None)
             if q is not None:
@@ -149,12 +149,12 @@ class Tracer:
                         src, note = self.prop(pr, name, key)
                         self.row(f, f'{ptr}/properties/{key}', src, note)
             else:
-                self.row(f, ptr, {'idRef': 'JS-02', 'typedLiteral': 'JS-02', 'context': 'CTX-03'}.get(name, UNTRACED))
+                self.row(f, ptr, {'idRef': 'JS-02', 'typedLiteral': 'JS-02', 'context': 'CTX-03', 'walk': 'JS-14'}.get(name, UNTRACED))
 
-    def json_entry(self, pr: Profile) -> None:
+    def json_entry(self, pr: Entry) -> None:
         self.row(self.out / f'{pr.id}.entry.schema.json', '#', pr.id, 'entry point (JS-10, D88)')
 
-    def json_unselected(self, pr: Profile) -> None:
+    def json_unselected(self, pr: Entry) -> None:
         f = self.out / f'{pr.id}.unselected.schema.json'
         doc = json.loads(f.read_text())
         self.row(f, '#', pr.id, 'unselected properties report (JS-12, IS 7.3, D88)')
@@ -164,7 +164,7 @@ class Tracer:
                      {'idRef': 'JS-02', 'typedLiteral': 'JS-02'}.get(name, UNTRACED), 'closed entry (IS 7.3)' if cid else '')
 
     # SHACL
-    def shacl(self, f: Path, pr: Profile) -> None:
+    def shacl(self, f: Path, pr: Entry) -> None:
         g = Graph().parse(f, format='turtle')
         for s in sorted({s for s in g.subjects() if isinstance(s, URIRef)}, key=str):
             frag = str(s).split('#', 1)[1] if '#' in str(s) else ''
@@ -179,8 +179,8 @@ class Tracer:
                         self.row(f, f'{s} sh:path rdf:type', 'IS 4.2', 'Type values')
                     elif isinstance(path, URIRef):
                         key = self.curie(str(path))
-                        psrc, pnote = (self.closed_prop(self.closed_classes(frag, cid), key) if closed else
-                                       self.prop(pr, cid, key)) if key else (UNTRACED, '')
+                        psrc, pnote = (self.closed_prop(self.closed_classes(frag, cid), key) if closed or not isinstance(pr, Profile)
+                                       else self.prop(pr, cid, key)) if key else (UNTRACED, '')
                         self.row(f, f'{s} sh:path {key or path}', psrc, pnote)
                     elif isinstance(path, BNode):
                         self.row(f, f'{s} sh:path (list)', 'IS 5.3, SH-04', 'ordered property: list members')
@@ -206,7 +206,7 @@ class Tracer:
                 return f'{p}:{iri[len(ns):]}'
         return None
 
-    def shape_source(self, frag: str, s: URIRef, g: Graph, pr: Profile) -> tuple[str, str]:
+    def shape_source(self, frag: str, s: URIRef, g: Graph, pr: Entry) -> tuple[str, str]:
         if not frag:
             if (s, RDF.type, OWL.Ontology) in g:
                 return pr.id, 'shapes graph (SH-01)'
@@ -216,10 +216,11 @@ class Tracer:
         if frag == 'atLeastOneRoot':
             return 'Q-27', 'at least one root node'
         base = re.sub(r'^closed-', '', frag)
-        base = re.sub(r'-target$', '', base)
+        base = re.sub(r'-(target|stub)$', '', base)
         if base in self.by_local:
             return self.by_local[base][0], ('closed shape (IS 7.3)' if frag.startswith('closed') else
-                                            'target wrapper (SH-02, D59)' if frag.endswith('-target') else 'class shape')
+                                            'target wrapper (SH-02, D59)' if frag.endswith('-target') else
+                                            'stub shape (JS-13, D93)' if frag.endswith('-stub') else 'class shape')
         name = frag.split('-', 1)[0]
         if name in self.rule_names:
             return self.rule_names[name], 'rule shape (RT-08)' + (f', copied down to {frag.split("-", 1)[1]}' if '-' in frag else '')
@@ -231,7 +232,7 @@ class Tracer:
         return UNTRACED, ''
 
     # Pydantic
-    def python(self, f: Path, pr: Profile) -> None:
+    def python(self, f: Path, pr: Entry) -> None:
         tree = ast.parse(f.read_text())
         for node in tree.body:
             if isinstance(node, ast.ClassDef):
@@ -242,7 +243,7 @@ class Tracer:
                         key = self.alias(st.value)
                         if key in ('@id', '@type', '@context', '@language', '@value'):
                             self.row(f, f'{node.name}.{st.target.id}', 'IS 4.2, IS 4.3, IS 4.6, PY-04')
-                        elif key and cid:
+                        elif key and cid and isinstance(pr, Profile):
                             src, note = self.prop(pr, cid, key)
                             self.row(f, f'{node.name}.{st.target.id}', src, note)
                         else:
@@ -262,9 +263,9 @@ class Tracer:
                 elif name.startswith('_V'):
                     self.row(f, name, 'PY-04', 'union of value alternatives')
                 else:
-                    self.row(f, name, {'PROFILE': pr.id, 'CONFORMS_TO': pr.id, 'COMPOSITION': 'PY-10', 'ROOTS': 'PY-14',
+                    self.row(f, name, {'PROFILE': pr.id, 'CONFORMS_TO': pr.id, 'ENTRY_IRI': pr.id, 'COMPOSITION': 'PY-10', 'ROOTS': 'PY-14',
                                        'PREFIXES': 'CTX-03', 'Root': 'PY-14', '_ROOT': 'PY-14', 'RULES': 'PY-06',
-                                       'COMPOSED': 'RT-04', 'CLOSED': 'Q-29, PY-18'}.get(name, UNTRACED))
+                                       'COMPOSED': 'RT-04', 'CLOSED': 'Q-29, PY-18', 'WALK': 'JS-14'}.get(name, UNTRACED))
             elif isinstance(node, ast.FunctionDef):
                 self.row(f, node.name + '()', {'load': 'PY-14', 'validate': 'PY-10'}.get(node.name, UNTRACED))
 
@@ -294,6 +295,14 @@ class Tracer:
                 self.python(self.out / 'cdif_models' / f'{pr.id}.py', pr)
             if 'scope' in targets:
                 self.row(self.out / 'scope' / f'{pr.id}.scope.json', '#', pr.id, 'RM-10')
+        for co in self.m.composites.values():          # D93: the composite profiles' entry points and modules
+            if 'jsonschema' in targets:
+                self.json_entry(co)
+                self.json_unselected(co)
+            if 'shacl' in targets:
+                self.shacl(self.out / f'{co.id}.entry.shacl.ttl', co)
+            if 'pydantic' in targets:
+                self.python(self.out / 'cdif_models' / f'{co.id}.py', co)
         return self.rows
 
 
@@ -318,6 +327,7 @@ FAMILIES = [
     (r'\.shacl\.ttl$', 'SH-01 to SH-09', 'SHACL profile shapes'),
     (r'\.context\.jsonld$', 'CTX-01', 'JSON-LD contexts'),
     (r'^entrypoints\.json$', 'OUT catalogue', 'entry point index'),
+    (r'^composites\.json$', 'OUT catalogue', 'composite profile index'),
     (r'^scope/', 'RM-10', 'scope manifests'),
     (r'^cdif_models/_runtime\.py$', 'PY-02', 'Pydantic runtime'),
     (r'^cdif_models/', 'PY-01 to PY-19', 'Pydantic modules'),

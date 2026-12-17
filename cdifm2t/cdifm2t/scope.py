@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from .model import Classifier, Model, Profile, Property
+from .model import Classifier, Entry, Model, Profile, Property
 
 NODE_KINDS = ('ordinary', 'value', 'datatype', 'langstring')     # classifiers that get a closed entry (IS 7.3)
 
@@ -74,9 +74,9 @@ def _selected_in(m: Model, pr: Profile, cid: str) -> set[str] | None:
     return {m.properties[p].key for a in hit for p in pr.selection[a]}
 
 
-def undeclared(m: Model, pr: Profile, cid: str) -> dict[str, list[str]]:
+def undeclared(m: Model, pr: Entry, cid: str) -> dict[str, list[str]]:
     """D91 (IS 7.3): the allowed keys of the class that another CDIF profile selects but no profile of the entry point
-    (`pr` and its dependsOn closure) does, each with the profiles that select it. Only for a class the entry point's
+    (the profile alone, or a composite's members, D93) does, each with the profiles that select it. Only for a class the entry point's
     profiles select: a class reached only through undeclared content is reported at its parent's key."""
     mine = [x for q in pr.closure if (x := _selected_in(m, m.profiles[q], cid)) is not None]
     if not mine:
@@ -91,18 +91,18 @@ def undeclared(m: Model, pr: Profile, cid: str) -> dict[str, list[str]]:
     return {k: sorted(v) for k, v in out.items() if k in allowed}
 
 
-def selected_by_entry(m: Model, pr: Profile, cid: str) -> bool:
+def selected_by_entry(m: Model, pr: Entry, cid: str) -> bool:
     """A profile of the entry point selects the class (or an ancestor or co-type of it), D91."""
     return any(_selected_in(m, m.profiles[q], cid) is not None for q in pr.closure)
 
 
-def undeclared_message(key: str, profiles: list[str], pr: Profile) -> str:
+def undeclared_message(key: str, profiles: list[str], pr: Entry) -> str:
     """D91: the review message of undeclared profile content (IS 7.3), the same in all three report forms."""
     return (f'{key}: undeclared profile content (D91): selected by {", ".join(profiles)}, which this entry point '
             f'({", ".join(pr.closure)}) does not include. Review: declare the profile, or the key is outside CDIF.')
 
 
-def reach(m: Model, profile: Profile) -> list[str]:
+def reach(m: Model, profile: Entry) -> list[str]:
     """IS 7.3: classes a record can reach from profileRoot, following the Universe types of the allowed properties,
     reference ends included, without subclass expansion, ignoring profile unions. Sorted by xmi:id (RM-11)."""
     sel = selected_anywhere(m)
@@ -158,7 +158,7 @@ def manifest(m: Model, pr: Profile) -> dict[str, Any]:
         classes[cid] = {'curie': cls.curie, 'kind': cls.kind, 'typeValues': cls.type_values, 'identity': cls.identity,
                         'properties': [prop_entry(cls, pid) for pid in pr.selection[cid]]}
     return {'profile': pr.id, 'title': pr.title, 'conformsTo': pr.conforms_to, 'modelRelease': '.'.join(m.release),
-            'roots': pr.roots, 'repeatableValueForm': pr.form, 'dependsOn': pr.depends_on, 'composition': pr.closure,
+            'roots': pr.roots, 'repeatableValueForm': pr.form,
             'classes': classes, 'profileClasses': dict(sorted(pr.profile_classes.items())),
             'profileUnions': dict(sorted(pr.profile_unions.items())), 'rules': sorted(m.rules[r].name for r in pr.rules),
             'entryReach': reach(m, pr)}

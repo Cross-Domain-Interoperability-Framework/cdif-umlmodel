@@ -218,6 +218,8 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   property another CDIF profile selects but the entry point's profiles do not, naming the profiles that select it.
   D92 (16 Dec): a Composites sheet (`workbook_src/composites.csv`) lists 2.0's composite profiles (CoreDiscovery,
   DiscoveryDataDescription, DiscoveryDataDescriptionStructure, cdifComplete without Provenance); the reference entry
-  points compose each one's members (`out/entrypoints/<composite>.*`, `composites.json`). Not in the XMI; Depends on stays.
+  points compose each one's members (`out/entrypoints/<composite>.*`, `composites.json`). D93 (16 Dec): Depends on is
+  replaced by the composites: profiles stand alone, as in 2.0; composites are packages in `CDIFComposites` in the XMI
+  (`<Composite>_hasMember_<Profile>`); check C11 checks each composite's members, C20 is retired.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.

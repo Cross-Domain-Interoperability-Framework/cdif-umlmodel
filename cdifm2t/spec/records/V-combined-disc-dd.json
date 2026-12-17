@@ -3,7 +3,8 @@
   "kind": "valid",
   "entryPoints": [
     "cdifDiscovery",
-    "cdifDataDescription"
+    "cdifDataDescription",
+    "DiscoveryDataDescription"
   ],
   "expect": {
     "cdifDiscovery": {
@@ -15,14 +16,20 @@
       "jsonSchema": "pass",
       "shacl": "conforms",
       "pydantic": "ok"
+    },
+    "DiscoveryDataDescription": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
     }
   },
   "covers": [
     "TST-05 (2)",
     "D57 (1)",
-    "D84 (2)"
+    "D84 (2)",
+    "D93"
   ],
-  "why": "Declares Discovery and Data Description (two profiles outside one dependency chain); a co-typed variable satisfies both narrowings. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
+  "why": "Declares Discovery and Data Description (two profiles outside one dependency chain); a co-typed variable satisfies both narrowings. CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array. D93: also valid for the composite DiscoveryDataDescription (Core, Discovery and Data Description).",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",

@@ -1,7 +1,7 @@
 """JSON Schema 2020-12 profile artifacts: <profile>.schema.json (artifact specification, sections 4 to 9).
 
-Open (D82 (3)): a property the profile does not select passes. The root check and the composition with the depended-on
-profiles are the entry point's (out/entrypoints/, D75 (1), D84 (2)); the properties no CDIF profile selects are listed by
+Open (D82 (3)): a property the profile does not select passes. The root check is the entry point's, and so is the
+composition of a composite profile's members (out/entrypoints/, D75 (1), D84 (2), D92; a profile stands alone, D93); the properties no CDIF profile selects are listed by
 <profile>.unselected.schema.json, a report for review, not a validity test (D88).
 
 Layout of one file:
@@ -131,8 +131,9 @@ class JsonSchemaWriter:
         p = self.p
         d = self.docs.text(self.docs.package(p.id), with_source=False)
         head = (f'Profile artifact of {p.id} ({p.conforms_to}). Open (D82 (3)): properties the profile does not select pass. '
-                f'Validate records through the entry point {p.id}.entry.schema.json, which adds the profiles this one depends on '
-                f'({", ".join(p.depends_on) or "none"}) and the root check (D75 (1), D84 (2)); {p.id}.unselected.schema.json lists '
+                f'Validate records through the entry point {p.id}.entry.schema.json, which adds the root check (D75 (1), D84 (2)); '
+                f'the profile stands alone (D93), and a composite profile\'s entry point composes it with others (D92); '
+                f'{p.id}.unselected.schema.json lists '
                 f'the properties no CDIF profile selects, for review, not as a validity test (D88). '
                 f'Repeated values: {p.repeated_value_form} (D66). Generated from the resolved workbook model; do not edit.')
         return head + ('\n\n' + d if d else '')
@@ -223,8 +224,8 @@ class JsonSchemaWriter:
             if k.targeted:
                 cond.append({'if': type_contains(list(k.type_values)), 'then': ref(c)})
         return {'description': 'Applies the entries of ' + ', '.join(sorted(self.gaps)) + ' to every node of their Type values '
-                               '(assumption A2: selected by this profile, or carrying its rules, but reached only through properties '
-                               'of the profiles it depends on).',
+                               '(assumption A2: selected by this profile, or carrying its rules, but reached by no property '
+                               'the profile selects).',
                 'anyOf': [{'type': ['string', 'number', 'boolean', 'null']},
                           {'type': 'array', 'items': {'$ref': '#/$defs/walk'}},
                           {'type': 'object', 'allOf': cond, 'additionalProperties': {'$ref': '#/$defs/walk'}}]}

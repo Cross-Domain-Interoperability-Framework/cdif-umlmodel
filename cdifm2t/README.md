@@ -16,7 +16,7 @@ Every requirement has an ID (for example `JS-07`). Each ID is cited in the code 
 [`spec/traceability.csv`](spec/traceability.csv) is generated and shows the state of each requirement. Changes start in the
 specification, not in the code (section *After a specification change* below).
 
-- Specification version: **0.17** (16 Dec 2026)
+- Specification version: **0.18** (16 Dec 2026)
 - Tool version: **0.1.0**
 - Model release covered: **CDIF 2.0** (toolkit branch `toolkit-align-2.0`, D87)
 
@@ -53,7 +53,9 @@ Design principles:
   generator's code (GEN-04), except a vendored copy of the rule grammar that a test keeps identical (GEN-05). The XMI is
   therefore the only interface, and the toolkit and cdifm2t check each other.
 - **Same purpose as the published 1.1 files.** Each profile gets an open profile artifact and an entry point, in
-  JSON Schema and in SHACL, under the file names of the toolkit's reference set (`out/entrypoints/`). All schemas are
+  JSON Schema and in SHACL, under the file names of the toolkit's reference set (`out/entrypoints/`). Each profile
+  stands alone and checks only what it selects; composition belongs to the composite profiles of the model, which get
+  entry points of their own (D93). All schemas are
   open world (D88): properties no CDIF profile selects, and properties of a profile the record's entry point does not
   include (undeclared profile content, D91), are listed for review, not rejected.
 - **Nothing dropped without notice.** Every run writes reports:
@@ -78,7 +80,8 @@ Design principles:
   - Type values, identity and co-types;
   - serialized JSON keys (KeyInformation);
   - multiplicity, ordering, embedding and union alternatives;
-  - profile selection, narrowing (`redefinedProperty`), `dependsOn` closure, roots and value form;
+  - profile selection, narrowing (`redefinedProperty`), roots and value form (each profile stands alone, D93);
+  - composite profiles (`CDIFComposites`): title, entry IRI, members (`hasMember`) and roots (D93);
   - the 90 rules, parsed with the vendored grammar.
 - Comments are converted from reStructuredText to plain text with docutils (TXT).
 
@@ -88,9 +91,13 @@ Design principles:
   - Narrowed properties, single-or-array and `@list` forms, `{"@id"}` references, language-tagged strings, enumerations
     and patterns.
   - Rules as subschemas.
-  - Route-only properties, so that nested checks are reached (JS-04a).
+  - Only what the profile selects (D93, JS-04a removed); a class a selected property leads to but the profile does
+    not select gets a stub entry: Type values and identity only (JS-13).
+  - A selected class that no selected property leads to is applied to every node of its Type values (`$defs/walk`;
+    `WALK` in Pydantic; JS-14).
 - `<profile>.entry.schema.json`: entry point, open world (D88).
-  - `allOf` of the profile schemas of the `dependsOn` closure, plus the composed rules (RT-04).
+  - `allOf` of the profile's schema alone; for a composite profile, of its members' schemas plus the composed rules
+    (RT-04, D93).
   - Equal to the toolkit's reference entry points, except the additions agreed in the spec.
 - `<profile>.unselected.schema.json`: the unselected properties report (JS-12, D88).
   - The closed check of IS 7.3: its errors list the properties no CDIF profile selects, for a reviewer to tell a typo
@@ -105,7 +112,7 @@ Design principles:
   - The D59 catalog-record exclusion.
   - One rule shape per rule (`sh:or`, `sh:xone`, `sh:not`, comparisons, SHACL-SPARQL), with severity and message.
 - `<profile>.entry.shacl.ttl`: entry graph.
-  - `owl:imports` of the shapes graphs, closed shapes of severity `sh:Info` (the unselected properties report, D88, with
+  - `owl:imports` of the profile's shapes graph (a composite's: its members'), closed shapes of severity `sh:Info` (the unselected properties report, D88, with
     undeclared profile content as `sh:Info` results naming the profiles, D91;
     validate with Info allowed, pyshacl `allow_infos=True`), `singleRoot`, and the at-least-one-root shape (Q-27).
   - Isomorphic to the reference set, except the agreed additions.
@@ -116,13 +123,14 @@ Design principles:
   JSON Schema.
 
 **Pydantic (section 6, PY)**
-- `cdif_models/`: one self-contained module per profile, plus a hand-written runtime (`_runtime.py`).
+- `cdif_models/`: one self-contained module per profile, one module without classes per composite profile (D93), plus
+  a hand-written runtime (`_runtime.py`).
   - Pydantic v2 and Python 3.11.
   - Typed classes with CURIE aliases.
   - Callable `@type` discriminators.
   - Open models (`load`).
   - `validate_entry`:
-    - the conjunction over the `dependsOn` closure;
+    - the profile's module, or the conjunction over a composite's member modules (D93);
     - record-level checks (one tree, no duplicate `@id`);
     - properties no CDIF profile selects, as `CdifUnselectedWarning` (Q-29, D88; listed by `unselected_properties`);
     - undeclared profile content, as `CdifUndeclaredWarning` naming the profiles (D91; listed by `undeclared_properties`);
@@ -142,7 +150,7 @@ Design principles:
 - `divergence_vs_1.1.md` / `.csv`, written by `tools/compare_1_1.py`, which needs the toolkit.
 
 **Results for CDIF 1.1**
-- The entry points equal the reference set for all 7 profiles (JSON) and are isomorphic to it (RDF), apart from the
+- The entry points equal the reference set for all 7 profiles and 4 composites (JSON) and are isomorphic to it (RDF), apart from the
   agreed additions.
 - The 29 test records give the expected result in all three targets.
 - The 68 rule fixture instances give the expected result in all targets.
@@ -208,11 +216,17 @@ Per profile (`cdifCore`, `cdifDiscovery`, `cdifManifest`, `cdifDataDescription`,
 | `scope/<profile>.scope.json` | resolved scope: classes, selected properties, narrowings, rules, reach | RM-10 |
 | `cdif_models/<profile>.py` | Pydantic module | PY-01 to PY-19 |
 
+Per composite profile (`CoreDiscovery`, `DiscoveryDataDescription`, `DiscoveryDataDescriptionStructure`,
+`cdifComplete`; D93): `<composite>.entry.schema.json`, `<composite>.unselected.schema.json`,
+`<composite>.entry.shacl.ttl` (graph `<entryIri>/shapes/entry`) and `cdif_models/<composite>.py` (composition, roots,
+composed rules and review data for `validate_entry`).
+
 Shared files:
 
 | File | Content |
 | --- | --- |
-| `entrypoints.json` | index of the entry points, same structure as the reference set |
+| `entrypoints.json` | index of the profiles' entry points, same structure as the reference set |
+| `composites.json` | index of the composite profiles' entry points, same structure as the reference set (D93) |
 | `cdif_models/_runtime.py`, `__init__.py`, `py.typed`, `pyproject.toml` | the rest of the Pydantic package |
 | `reports/run.md` | release, versions, counts, errors, warnings (`profile::Class::item`, REP-07) |
 | `reports/unmapped.csv` | XMI elements not mapped, and Universe classes no phase-1 artifact uses (REP-02) |
@@ -233,8 +247,8 @@ from cdif_models import validate_entry, unselected_properties, undeclared_proper
 from cdif_models import CdifUnselectedWarning, CdifUndeclaredWarning
 from cdif_models import cdifCore
 
-dataset = validate_entry(record, 'cdifDataDescription')
-# the whole entry point: every profile in the dependsOn closure, record-level checks, composed rules;
+dataset = validate_entry(record, 'DiscoveryDataDescription')
+# the whole entry point: the profile alone, or every member of a composite (D93), record-level checks, composed rules;
 # raises EntryError with (profile, location, message) items; warnings are CdifRuleWarning, and a
 # CdifUnselectedWarning per property no CDIF profile selects (a typo or an extension; the record stays valid, D88)
 # and a CdifUndeclaredWarning per property another profile selects but this entry point's profiles do not (D91)
@@ -260,7 +274,7 @@ python tools/traceability.py                  # regenerates spec/traceability.cs
 | Input check, resolved model, profile reach equal to the reference | `tests/test_reader.py`, `test_resolve.py`, `test_profiles.py` |
 | Entry points and unselected properties reports equal / isomorphic to the reference set; unknown keys and undeclared profile content reported, not rejected (D88, D91) | `tests/test_entry_points.py` |
 | Rule translation per construct; the 31 fixtures in all three targets | `tests/test_rules.py`, `test_rule_fixtures.py` |
-| Generated files: meta-schema, SHACL-for-SHACL, the 32 records in JSON Schema and SHACL, determinism | `tests/test_artifacts.py`, `test_determinism.py` |
+| Generated files: meta-schema, SHACL-for-SHACL, the 34 records in JSON Schema and SHACL, determinism | `tests/test_artifacts.py`, `test_determinism.py` |
 | Pydantic: mypy --strict, ruff, records, round trip, runtime behaviour | `tests/test_pydantic.py` |
 | Reports: run, unmapped, trace complete, previous-run diff, run time | `tests/test_reports.py` |
 | Comparison with 1.1 reproduces divergence.csv (needs the toolkit) | `tests/test_compare_1_1.py` |

@@ -1,7 +1,9 @@
 """Pydantic profile modules `cdif_models/<profile>.py` (spec section 6, PY-01 to PY-17, Q-29).
 
 Each module mirrors the profile's `$defs` (PY-11): the same classes (jsonschema.profile.entry_classes), the same
-selected and narrowed properties, route-only properties (JS-04a) and the same rule placement (RT-01).
+selected and narrowed properties, the same stub classes for value classes the profile does not select (JS-13) and
+the same rule placement (RT-01). Each composite profile gets a module without classes, `cdif_models/<composite>.py`,
+holding its composition, roots, composed rules and review data for `validate_entry` (PY-10, D93).
 Pydantic v2, Python 3.11 (PY-01); descriptions from Definition and Source definition (PY-07); value forms keep the
 input's shape so the round trip holds (PY-08); `model_json_schema()` is not used (PY-16); the generated package is
 checked with `mypy --strict` and ruff (PY-09).
@@ -17,8 +19,8 @@ from typing import Any
 from pydantic import BaseModel
 
 from .. import __version__
-from ..jsonschema.profile import effective, entry_classes, selected
-from ..model import Classifier, Model, Profile, Property, Rule
+from ..jsonschema.profile import effective, entry_classes, selected, unreached
+from ..model import Classifier, Composite, Model, Profile, Property, Rule
 from ..rules import JsonRules
 from ..scope import (
     allowed_properties,
@@ -69,6 +71,7 @@ class ProfileModule:
     def __init__(self, m: Model, pr: Profile):
         self.m, self.pr = m, pr
         self.entries = entry_classes(m, pr)
+        self.stubs: list[str] = []                    # JS-13: value classes the profile does not select
         self.jr = JsonRules(m)
         self.compiler = Compiler(m)
         self.aliases: dict[str, str] = {}             # type expression -> alias name
@@ -184,10 +187,9 @@ class ProfileModule:
                 out.append(('rt.IdRef', 'idref', ()))
             elif c.kind in NODE:
                 if a.embedding != 'none':
-                    if tid in self.entries:
-                        out.append(self.node_alt(c))
-                    else:
-                        out.append(('dict[str, Any]', 'anynode', ()))
+                    if tid not in self.entries and tid not in self.stubs:
+                        self.stubs.append(tid)         # JS-13: Type values and identity only
+                    out.append(self.node_alt(c))
                 if a.embedding in ('shared', 'none'):
                     out.append(('rt.IdRef', 'idref', ()))
             elif c.kind == 'datatype':
@@ -259,16 +261,6 @@ class ProfileModule:
             return f'{e} | {arr}'
         return arr
 
-    def route(self, p: Property, where: str) -> str | None:
-        nodes = [a.type for a in p.alternatives if a.type in self.entries]
-        if not nodes:
-            return None
-        alts = [self.node_alt(self.m.classifiers[n]) for n in nodes] + [('rt.IdRef', 'idref', ())]
-        if any(a.type not in self.entries for a in p.alternatives):
-            alts.append(('Any', 'other', ()))
-        alts = list(dict.fromkeys(alts))
-        return f'rt.Route[{self.element(alts, where)}]'
-
     def default(self, p: Property) -> str:
         t = self.m.classifiers.get(p.type)
         if t is not None and t.kind == 'reference':
@@ -286,7 +278,7 @@ class ProfileModule:
         return f'    {name}: {ann} | None = Field(default=None, alias={p.key!r}{d})\n'
 
     def fields(self, cid: str) -> dict[str, str]:
-        """key -> field line of the class, as the profile sees it (selected, narrowed, route-only)."""
+        """key -> field line of the class, as the profile sees it (selected, narrowed)."""
         m, c = self.m, self.m.classifiers[cid]
         out: dict[str, str] = {}
         sel = selected(m, self.pr, cid) if c.kind != 'abstract' else self.selected_abstract(cid)
@@ -298,15 +290,6 @@ class ProfileModule:
                 continue
             desc = p.comment.description() if p.comment else ''
             out[up.key] = self.field_line(p, self.annotation(p, f'{c.name}.{up.key}'), p.lower >= 1, desc)
-        if c.kind == 'abstract':
-            return out
-        keys = {p.key for p in sel}
-        for p in c.properties:
-            if p.key not in keys and not p.key.startswith('@'):
-                r = self.route(p, f'{c.name}.{p.key} (route)')
-                if r is not None:
-                    name = self.field_names.get(p.key) or snake(p.name)
-                    out[p.key] = f'    {name}: {r} | None = Field(default=None, alias={p.key!r})\n'
         return out
 
     def selected_abstract(self, cid: str) -> list[Property]:
@@ -396,6 +379,14 @@ class ProfileModule:
                     + docstring(f'{r.name} ({r.severity}): {r.line}', '        ')
                     + f'        rt.check(self, info, RULES[{key!r}])\n        return self\n')
         return out
+
+    def stub_code(self, cid: str) -> str:
+        """JS-13 (D93): a class a selected property leads to that the profile does not select: Type values and identity
+        only, its properties open (the module is open, PY-05)."""
+        c = self.m.classifiers[cid]
+        name = self.claim(c.name, cid)
+        doc = f'{c.curie or c.name}: not selected by {self.pr.id}. Only its Type values and identity are checked here (JS-13, D93).'
+        return f'class {name}(rt.Node):\n' + docstring(doc, '    ') + '\n' + self.identity_lines(c)
 
     # ------------------------------------------------------------------ unselected properties (Q-29, D88, D91)
     def closed_table(self) -> dict[str, Any]:
@@ -515,7 +506,7 @@ class ProfileModule:
     # ------------------------------------------------------------------ module
     def build(self) -> str:
         m, pr = self.m, self.pr
-        for n in ('RULES', 'CLOSED', 'ROOTS', 'COMPOSED', 'COMPOSITION', 'PREFIXES', 'PROFILE', 'CONFORMS_TO', 'Root',
+        for n in ('RULES', 'CLOSED', 'WALK', 'ROOTS', 'COMPOSED', 'COMPOSITION', 'PREFIXES', 'PROFILE', 'CONFORMS_TO', 'Root',
                   'load', 'validate', 'rt', 'Any', 'Annotated', 'Literal', 'Union', 'Self', 'Field', 'Tag',
                   'Discriminator', 'AfterValidator', 'TypeAdapter', 'ValidationInfo', 'model_validator', 'Mapping'):
             self.claim(n, 'module name')
@@ -527,6 +518,7 @@ class ProfileModule:
             if cid not in order:
                 order.append(cid)
                 classes.append(self.class_code(cid, abstract_fields))
+        classes += [self.stub_code(cid) for cid in self.stubs]
         values = [self.value_class_code(t) for t in self.value_classes]
         roots = [m.classifiers[r] for r in pr.roots]
         root_alts = [self.node_alt(c) for c in roots]
@@ -534,8 +526,8 @@ class ProfileModule:
         definition = pr.comment.plain.get('Definition', '') if pr.comment else ''
         head = (f'{pr.title} {".".join(m.release)}: Pydantic models (PY-01 to PY-17).\n\n{definition}\n\n'
                 f'Generated by cdifm2t {__version__} from the CDIF UML model; do not edit. Conformance IRI: {pr.conforms_to}.\n'
-                f'Validate a record with `validate_entry(record)`, which also checks the profiles this one depends on, '
-                f'the record-level rules and lists properties no CDIF profile selects (D88) and undeclared profile content (D91) as '
+                f'Validate a record with `validate(record)` (`validate_entry`), which also runs '
+                f'the record-level checks and lists properties no CDIF profile selects (D88) and undeclared profile content (D91) as '
                 f'warnings; `load(record)` checks this '
                 f'module only.')
         if self.graph_only:
@@ -546,7 +538,7 @@ class ProfileModule:
         out = [docstring(head, ''),
                ('@@IMPORTS@@'
                f'PROFILE = {pr.id!r}\nCONFORMS_TO = {pr.conforms_to!r}\n'
-               f'COMPOSITION = {tuple(pr.closure)!r}\n"""This profile, then the profiles it depends on (PY-10)."""\n'
+               f'COMPOSITION = {tuple(pr.closure)!r}\n"""The profiles of the entry point: this profile, which stands alone (PY-10, D93)."""\n'
                f'ROOTS = {tuple(pr.roots)!r}\n'
                f'PREFIXES: dict[str, str] = {pyrepr(prefixes)}\n')]
         out += [x + '\n' for x in self.literal_lines]
@@ -555,6 +547,11 @@ class ProfileModule:
         out.append('\n'.join(self.alias_lines) + '\n\n' if self.alias_lines else '')
         out.append(f'Root = {root}\n"""The root classes of the profile (profileRoot, PY-14)."""\n'
                    f'_ROOT: TypeAdapter[Root] = TypeAdapter(Root)\n\n')
+        walk = tuple((m.classifiers[c].name, tuple(tuple(self.jr.forms(tv)) for tv in m.classifiers[c].type_values))
+                     for c in unreached(m, pr, self.entries))
+        out.append('WALK: rt.Walk = (' + ''.join(f'({n}, {pyrepr(f)}), ' for n, f in walk).rstrip(' ') + ')\n'
+                   '"""Selected classes no selected property leads to, each applied to every node carrying all its Type '
+                   'values, as SHACL targets them (JS-14, D93): (class, Type value forms)."""\n\n')
         out.append(f'RULES: dict[str, tuple[Any, ...]] = {pyrepr(dict(sorted(self.rules.items())))}\n'
                    '"""The rules placed on the classes of this module, as data for the runtime interpreter (PY-06)."""\n\n')
         out.append(f'COMPOSED: tuple[tuple[tuple[Any, ...], tuple[str, ...]], ...] = {pyrepr(tuple(self.composed()))}\n'
@@ -564,12 +561,12 @@ class ProfileModule:
                    'review message of undeclared profile content (D91); other keys are reported, not rejected (D88)."""\n\n')
         out.append('\ndef load(data: str | bytes | Mapping[str, Any]) -> Root:\n'
                    '    """PY-14: validate a record against this module and return the typed root."""\n'
-                   '    return rt.load(_ROOT, data, PREFIXES, PROFILE)\n\n\n'
+                   '    return rt.load(_ROOT, data, PREFIXES, PROFILE, WALK)\n\n\n'
                    'def validate(data: str | bytes | Mapping[str, Any]) -> Root:\n'
                    '    """PY-10: `validate_entry` for this profile."""\n'
                    '    result: Root = rt.validate_entry(data, PROFILE)\n'
                    '    return result\n\n\n'
-                   f'for _model in ({", ".join(m.classifiers[c].name for c in order + self.value_classes)},):\n'
+                   f'for _model in ({", ".join(m.classifiers[c].name for c in order + self.stubs + self.value_classes)},):\n'
                    '    _model.model_rebuild()\n')
         text = '\n'.join(x.rstrip('\n') + '\n' for x in out if x).replace('\n\n\n\n', '\n\n\n')
         return text.replace('@@IMPORTS@@', imports(text))
@@ -591,6 +588,40 @@ class ProfileModule:
         return out
 
 
+class CompositeModule(ProfileModule):
+    """PY-10, D93: the module of a composite profile. No classes: `validate_entry(record, composite)` validates the record
+    against each member's module; the module holds the composition, the roots, the composed rules (RT-04) and the review
+    data (PY-18) of the composite's entry point."""
+
+    def __init__(self, m: Model, co: Composite):          # not super().__init__, which needs a profile's selection
+        self.m, self.pr = m, co                             # type: ignore[assignment]
+        self.jr = JsonRules(m)
+        self.compiler = Compiler(m)
+
+    def build(self) -> str:
+        m, co = self.m, self.pr
+        definition = co.comment.plain.get('Definition', '') if co.comment else ''
+        head = (f'{co.title} {".".join(m.release)}: composite profile (PY-10, D93).\n\n{definition}\n\n'
+                f'Generated by cdifm2t {__version__} from the CDIF UML model; do not edit. Entry IRI: {co.base}.\n'
+                'Validate a record with `validate(record)` (`validate_entry`): the record against the module of each member '
+                'profile, the record-level checks and the composed rules; properties no CDIF profile selects (D88) and '
+                'undeclared profile content (D91) are warnings.')
+        text = (docstring(head, '') + '\nfrom __future__ import annotations\n\nfrom collections.abc import Mapping\nfrom typing import Any\n\n'
+                'from . import _runtime as rt\n\n'
+                f'PROFILE = {co.id!r}\nENTRY_IRI = {co.base!r}\n'
+                f'COMPOSITION = {tuple(co.closure)!r}\n"""The member profiles, each checked by its own module (PY-10, D93)."""\n'
+                f'ROOTS = {tuple(co.roots)!r}\n\n'
+                f'COMPOSED: tuple[tuple[tuple[Any, ...], tuple[str, ...]], ...] = {pyrepr(tuple(self.composed()))}\n'
+                '"""Rules applied when two profiles are composed (RT-04): (rule, root Type value forms)."""\n\n'
+                f'CLOSED: rt.Closed = {pyrepr(dict(sorted(self.closed_table().items())))}\n'
+                '"""The keys some CDIF profile selects and their members, per reached class (IS 7.3, Q-29), or the review '
+                'message of undeclared profile content (D91); other keys are reported, not rejected (D88)."""\n\n\n'
+                'def validate(data: str | bytes | Mapping[str, Any]) -> Any:\n'
+                '    """PY-10: `validate_entry` for this composite; returns the typed root of the first member\'s module."""\n'
+                '    return rt.validate_entry(data, PROFILE)\n')
+        return text
+
+
 def write_package(m: Model, out: Path) -> tuple[list[Path], list[list[str]], dict[str, list[str]], list[str]]:
     """`cdif_models/` with one module per profile, `_runtime.py`, `__init__.py`, `py.typed` and `pyproject.toml`
     (PY-02, PY-17). Returns the files, coverage rows (REP-03) and notes per profile (smart unions, graph-only)."""
@@ -608,6 +639,9 @@ def write_package(m: Model, out: Path) -> tuple[list[Path], list[list[str]], dic
         warnings += pm.warnings
         notes[pr.id] = [f'smart union (Type values do not decide): {w}' for w in pm.smart_unions] + \
                        [f'graph-only: {g}' for g in pm.graph_only]
+    for co in m.composites.values():                      # PY-10, D93
+        (pkg / f'{co.id}.py').write_text(CompositeModule(m, co).build(), encoding='utf-8')
+        files.append(pkg / f'{co.id}.py')
     shutil.copyfile(RUNTIME, pkg / '_runtime.py')
     version = f'{".".join(m.release)}.{PACKAGE_PATCH}'
     names = sorted(m.profiles)
@@ -615,8 +649,8 @@ def write_package(m: Model, out: Path) -> tuple[list[Path], list[list[str]], dic
         f'"""CDIF {".".join(m.release)} Pydantic models, one module per profile (generated by cdifm2t {__version__})."""\n\n'
         f'from ._runtime import (\n    CdifRuleWarning,\n    CdifUndeclaredWarning,\n    CdifUnselectedWarning,\n    EntryError,\n'
         f'    as_list,\n    resolve,\n    undeclared_properties,\n    unselected_properties,\n    validate_entry,\n)\n\n'
-        f'__version__ = {version!r}\nPROFILES = {tuple(names)!r}\n\n'
-        f"__all__ = [\n    'PROFILES',\n    'CdifRuleWarning',\n    'CdifUndeclaredWarning',\n    'CdifUnselectedWarning',\n"
+        f'__version__ = {version!r}\nPROFILES = {tuple(names)!r}\nCOMPOSITES = {tuple(m.composites)!r}\n\n'
+        f"__all__ = [\n    'COMPOSITES',\n    'PROFILES',\n    'CdifRuleWarning',\n    'CdifUndeclaredWarning',\n    'CdifUnselectedWarning',\n"
         f"    'EntryError',\n    'as_list',\n    'resolve',\n    'undeclared_properties',\n    'unselected_properties',\n"
         f"    'validate_entry',\n]\n", encoding='utf-8')
     (pkg / 'py.typed').write_text('', encoding='utf-8')

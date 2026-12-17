@@ -2,7 +2,6 @@
 
 D75: a profile package holds its own rows only:
   PackageInformation        D48 (4), D65, D66, D75 (profileRoot = Universe qualified names), D78 (2)
-  dependsOn dependencies    D72 GQ-04: <Client>_dependsOn_<Supplier> between profile packages
   SelectionInformation      D75 (2), D78 (3): one attribute per selected class, typed by the Universe class, default value
                             the selected property CURIEs, space-separated (subclass expansion GQ-29 included)
   profile unions            D12 (5), D41 (6), D73 U4, D78: a narrowed union, specializing the Universe union, dropped
@@ -12,11 +11,13 @@ D75: a profile package holds its own rows only:
                             union-typed (D47, D77)
   RuleInformation           D22, GQ-07, GQ-10: the profile's rules; D56, D78 (4): recommended rows; D78 (5): the conformance
                             rule from Profiles: conformsTo where the profile's own rules do not state it
-Composition is not materialized (D75 (1)); the entry points that combine a profile with its dependencies are Stage 6.
+Profiles stand alone (D93). A composite profile (Composites sheet, D92) is a package in CDIFComposites with a
+PackageInformation and a dependency <Composite>_hasMember_<Profile> per member; composition is not materialized
+(D75 (1)): the entry points that combine the members are Stage 6.
 """
 from __future__ import annotations
 from .load import Workbook, card, INF, local, prefix
-from .names import Namer, selection_attr, rule_attr, rec_attr, profile_code, conformance_attr, profile_unions
+from .names import Namer, COMPOSITE_PI_ATTRS, selection_attr, rule_attr, rec_attr, profile_code, conformance_attr, profile_unions
 from .model import Model, Package, Class, Property, Dependency, Generalization, STAR
 from .build_universe import UniverseBuilder, rule_text, AGGREGATION, upper
 
@@ -39,12 +40,21 @@ class ProfileBuilder:
             self.selection(pkg, pr)
             self.profile_classes(pkg, pr)
             self.rules(pkg, pr)
-        for pr in self.wb.profile_list:                                  # after all packages exist
-            if pr.active:
-                for d in pr.depends_on:
-                    n = f'{pr.id}_dependsOn_{d}'
-                    dep = self.m.add(self.m.get(pr.id), Dependency(id=f'{pr.id}.{n}', name=n, client=pr.id, supplier=d))
-                    self.note(pr, dep.id)
+        composites = self.m.get('CDIFComposites')
+        for co in self.wb.composite_list:                                # D93, after all profile packages exist
+            if not co.active:
+                continue
+            pkg = self.m.add(composites, Package(id=co.id, name=co.id)); self.note(co, pkg.id)
+            dt = self.ub.info_type(pkg, 'PackageInformation'); r = co.raw
+            vals = {'title': r.get('Title'), 'language': 'en', 'majorVersion': self.ub.major, 'minorVersion': self.ub.minor,
+                    'xmiNamespacePrefix': co.id, 'xmiNamespaceUri': f'https://w3id.org/cdif/{co.id}/xmi/', 'entryIri': co.iri}
+            for n in COMPOSITE_PI_ATTRS:
+                t = {'majorVersion': 'Integer', 'minorVersion': 'Integer', 'xmiNamespaceUri': 'xsd:anyURI', 'entryIri': 'xsd:anyURI'}.get(n, 'String')
+                self.ub.info_attr(dt, n, t, vals[n], 1, 1)
+            for m in co.members:
+                n = f'{co.id}_hasMember_{m}'
+                dep = self.m.add(pkg, Dependency(id=f'{co.id}.{n}', name=n, client=co.id, supplier=m))
+                self.note(co, dep.id)
         self.m.sort()
         return self.m
 
