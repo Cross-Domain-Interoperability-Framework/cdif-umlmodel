@@ -3,7 +3,7 @@
 Per selected class a model (flattened fields, aliased to the keys; type_ aliased to @type, id to @id), stub models for
 reached classes the profile does not select (A3), the rules as model validators (violations raise, warnings warn,
 D84 (8)), co-types as validators (D18; A8), and validate(document) for a record: the root classes, the duplicate-@id
-check and the A2 targets. Pydantic entry modules (a profile with its dependencies) are left out (README assumption).
+check and the A2 targets. Pydantic entry modules (a composite profile's members, D92) are left out (README assumption).
 """
 from __future__ import annotations
 import keyword, re
@@ -110,8 +110,8 @@ class PydanticWriter:
         targets = ', '.join(f'{tuple(self.rm.classes[c].type_values)!r}: {cname(c)}' for c in sorted(self.js.gaps)
                             if self.rm.classes[c].targeted)
         doc = (f'CDIF profile {p.id} ({p.conforms_to}): Pydantic models generated from the resolved workbook model; do not edit.\n\n'
-               f'Open (D82 (3)): properties the profile does not select are kept as extra fields. A record of this profile must also\n'
-               f'satisfy the profiles it depends on ({", ".join(p.depends_on) or "none"}); validate it with each of their modules\n'
+               f'Open (D82 (3)): properties the profile does not select are kept as extra fields. The profile stands alone (D93);\n'
+               f'a record of a composite profile (D92) is validated with the module of each member\n'
                f'(Pydantic entry modules are not generated in this prototype).\n\n'
                f'Rules evaluated: violations raise ValidationError, warnings issue CdifRuleWarning (D84 (8)).\n'
                f'Rules not evaluated on the JSON document (graph only, or needing the entry point):\n'
@@ -129,7 +129,6 @@ class PydanticWriter:
                 '',
                 f'PROFILE = {p.id!r}',
                 f'CONFORMS_TO = {p.conforms_to!r}',
-                f'DEPENDS_ON = {tuple(p.depends_on)!r}',
                 'COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)',
                 '']
         head += [f'{n} = {e}' for n, e in sorted(self.aliases.items())] + ['', '']

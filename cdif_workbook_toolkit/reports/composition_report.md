@@ -1,30 +1,29 @@
-# Profile composition (D57)
+# Composite profile composition (D57, D93)
 
-Rows that appear in more than one depended-on profile with different values, the merged (intersected) row, and conflicts.
+Rows that appear in more than one member profile with different values, the merged (intersected) row, and conflicts.
 
-## cdifDiscovery (depends on cdifCore)
-
-| Property | From | Rows | Merged | Note |
-|---|---|---|---|---|
-| – | | | no differing rows | |
-
-## cdifDataDescription (depends on cdifCore)
+## CoreDiscovery (members cdifCore, cdifDiscovery)
 
 | Property | From | Rows | Merged | Note |
 |---|---|---|---|---|
 | – | | | no differing rows | |
 
-## cdifDataStructure (depends on cdifCore, cdifDiscovery, cdifDataDescription)
+## DiscoveryDataDescription (members cdifCore, cdifDiscovery, cdifDataDescription)
 
 | Property | From | Rows | Merged | Note |
 |---|---|---|---|---|
-| cdi:CategoryStatistics cdif:statistic | cdifDataDescription, cdifDataDescription | 1..1 cdi:Statistic ; 1..* cdi:Statistic | 1..1 cdi:Statistic |  |
 | schema:Dataset schema:variableMeasured | cdifDiscovery, cdifDataDescription | 0..* cdif:VariableMeasured ; 1..* cdi:InstanceVariable | 1..* cdi:InstanceVariable (+cdif:VariableMeasured) |  |
 
-## cdifManifest (depends on cdifCore)
+## DiscoveryDataDescriptionStructure (members cdifCore, cdifDiscovery, cdifDataDescription, cdifDataStructure)
 
 | Property | From | Rows | Merged | Note |
 |---|---|---|---|---|
-| – | | | no differing rows | |
+| schema:Dataset schema:variableMeasured | cdifDiscovery, cdifDataDescription | 0..* cdif:VariableMeasured ; 1..* cdi:InstanceVariable | 1..* cdi:InstanceVariable (+cdif:VariableMeasured) |  |
+
+## cdifComplete (members cdifCore, cdifDiscovery, cdifDataDescription, cdifDataStructure, cdifManifest)
+
+| Property | From | Rows | Merged | Note |
+|---|---|---|---|---|
+| schema:Dataset schema:variableMeasured | cdifDiscovery, cdifDataDescription | 0..* cdif:VariableMeasured ; 1..* cdi:InstanceVariable | 1..* cdi:InstanceVariable (+cdif:VariableMeasured) |  |
 
 Conflicts: 0

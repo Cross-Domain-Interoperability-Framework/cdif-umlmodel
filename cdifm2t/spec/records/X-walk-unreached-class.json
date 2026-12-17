@@ -1,0 +1,89 @@
+{
+  "id": "X-walk-unreached-class",
+  "kind": "invalid",
+  "entryPoints": [
+    "cdifDiscovery",
+    "CoreDiscovery"
+  ],
+  "expect": {
+    "cdifDiscovery": {
+      "jsonSchema": "fail",
+      "shacl": "Violation",
+      "pydantic": "error"
+    },
+    "CoreDiscovery": {
+      "jsonSchema": "fail",
+      "shacl": "Violation",
+      "pydantic": "error"
+    }
+  },
+  "covers": [
+    "JS-14",
+    "D93"
+  ],
+  "why": "V-discovery with a schema:PropertyValueSpecification node that lacks the required schema:valueName, under schema:potentialAction, which cdifDiscovery does not select. Discovery selects the class but no property of its own leads to it, so its entry is applied to every node of its Type value (JS-14, the walk), as SHACL targets it: all three reject the record.",
+  "document": {
+    "@context": {
+      "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
+      "cdif": "https://w3id.org/cdif/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "dqv": "http://www.w3.org/ns/dqv#",
+      "geosparql": "http://www.opengis.net/ont/geosparql#",
+      "prov": "http://www.w3.org/ns/prov#",
+      "schema": "http://schema.org/",
+      "sf": "http://www.opengis.net/ont/sf#",
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "spdx": "http://spdx.org/rdf/terms#",
+      "time": "http://www.w3.org/2006/time#",
+      "xsd": "http://www.w3.org/2001/XMLSchema#"
+    },
+    "@id": "https://example.org/dataset/42",
+    "@type": "schema:Dataset",
+    "schema:name": "Sea surface temperature, Baltic Sea, 2020",
+    "schema:identifier": "https://doi.org/10.5555/example.42",
+    "schema:dateModified": "2026-11-30",
+    "schema:url": "https://example.org/dataset/42.html",
+    "schema:license": [
+      "https://creativecommons.org/licenses/by/4.0/"
+    ],
+    "schema:subjectOf": {
+      "@id": "https://example.org/dataset/42/record",
+      "@type": "schema:Dataset",
+      "schema:additionalType": [
+        {
+          "@id": "dcat:CatalogRecord"
+        }
+      ],
+      "schema:about": {
+        "@id": "https://example.org/dataset/42"
+      },
+      "dcterms:conformsTo": [
+        {
+          "@id": "https://w3id.org/cdif/core/2.0"
+        },
+        {
+          "@id": "https://w3id.org/cdif/discovery/2.0"
+        }
+      ]
+    },
+    "schema:variableMeasured": [
+      {
+        "@type": "schema:PropertyValue",
+        "schema:name": "sea surface temperature",
+        "schema:unitText": "degC"
+      }
+    ],
+    "schema:potentialAction": {
+      "@type": "schema:SearchAction",
+      "schema:target": {
+        "@type": "schema:EntryPoint",
+        "schema:urlTemplate": "https://example.org/search?q={q}"
+      },
+      "schema:query-input": {
+        "@type": "schema:PropertyValueSpecification",
+        "schema:description": "search terms"
+      }
+    }
+  }
+}

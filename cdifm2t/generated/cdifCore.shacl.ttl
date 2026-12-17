@@ -20,288 +20,6 @@
 <https://w3id.org/cdif/core/2.0/shapes> a owl:Ontology ;
     rdfs:label "CDIF Core 2.0 - shapes" .
 
-<https://w3id.org/cdif/core/2.0/shapes#cdi_AttributeComponent> a sh:NodeShape ;
-    sh:name "AttributeComponent" ;
-    sh:description """Role given to a represented variable in the context of a data structure to qualify observations or provide other supplementary information. Permitted in all three concrete DataStructure subtypes.
-
-Role given to a represented variable in the context of a data structure to qualify observations or provide other types of supplementary information. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/AttributeComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:AttributeComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_AttributeComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:AttributeComponent ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_AttributeComponent> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_CategoryStatistics> a sh:NodeShape ;
-    sh:name "CategoryStatistics" ;
-    sh:description """Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).
-
-Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:CategoryStatistics ] ;
-    sh:property [ sh:path cdif:statistic ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_Statistic> ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_CategoryStatistics-target> a sh:NodeShape ;
-    sh:targetClass cdi:CategoryStatistics ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_CategoryStatistics> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_ComponentPosition> a sh:NodeShape ;
-    sh:name "ComponentPosition" ;
-    sh:description "Indexes the components in a data structure using integers with a position indicated by incrementing upward from 0 or 1. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:ComponentPosition ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_ComponentPosition-target> a sh:NodeShape ;
-    sh:targetClass cdi:ComponentPosition ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_ComponentPosition> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DescriptorValueDomain> a sh:NodeShape ;
-    sh:name "DescriptorValueDomain" ;
-    sh:description """The set of permissible values for a variable playing the role of a variable descriptor component. Each entry pairs a code (cdif:value) with the represented variable that the code identifies (cdif:isDefinedBy).
-
-Set of permissible values for a variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorValueDomain]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DescriptorValueDomain ] ;
-    sh:property [ sh:path ( cdif:takesValuesFrom [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DescriptorValueEntry> ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DescriptorValueDomain-target> a sh:NodeShape ;
-    sh:targetClass cdi:DescriptorValueDomain ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_DescriptorValueDomain> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DescriptorVariable> a sh:NodeShape ;
-    sh:name "DescriptorVariable" ;
-    sh:description """A presentational variable found only in long-format datasets. Its values reference the variables whose values populate the row: a descriptor variable answers "which represented variable's value is in this row's value column?". Referenced from cdif:isDefinedByDescriptorVariable on a variable descriptor component.
-
-Variable that provides codes for variable identification in the context of a data structure. Variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DescriptorVariable ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DescriptorVariable-target> a sh:NodeShape ;
-    sh:targetClass cdi:DescriptorVariable ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_DescriptorVariable> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionComponent> a sh:NodeShape ;
-    sh:name "DimensionComponent" ;
-    sh:description """Role given to a represented variable that acts as a coordinate axis in a multidimensional structure. Used only in cdi:DimensionalDataStructure. Dimensions are typically categorical (codelist-valued) or quantized continuous variables (e.g., time bins). The value domain for the represented variable associated with this component defines the dimension space.
-
-Role given to a represented variable in the context of a dimensional data structure to identify the universes associated with data points. The variable acts as a field in the compound identifier (the key structure) to disambiguate the cells in the multi-dimensional "cube". [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DimensionComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:DimensionComponent ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionComponent> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionGroup> a sh:NodeShape ;
-    sh:name "DimensionGroup" ;
-    sh:description """A collection of dimension components that can be reused across multiple dimensional data structures (for example Sex, Province, Marital Status). Definition from DDI-CDI 1.1b (D06); the IG's year/month/day example describes another concept and is not used.
-
-Collection of dimensions that can be reused across multiple dimensional structures. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DimensionGroup ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionGroup-target> a sh:NodeShape ;
-    sh:targetClass cdi:DimensionGroup ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionGroup> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionalDataStructure> a sh:NodeShape ;
-    sh:name "DimensionalDataStructure" ;
-    sh:description """Structure of a multidimensional ("cube") dataset, described by dimension, measure and attribute components. Subtype of cdi:DataStructure.
-
-Structure of a dimensional data set (organized collection of multidimensional data). It is described by dimension, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:DimensionalDataStructure ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionalDataStructure-target> a sh:NodeShape ;
-    sh:targetClass cdi:DimensionalDataStructure ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_DimensionalDataStructure> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_IdentifierComponent> a sh:NodeShape ;
-    sh:name "IdentifierComponent" ;
-    sh:description """Role given to a represented variable that identifies the unit (individual) that is the subject of properties specified in the record. Used in cdi:WideDataStructure and cdi:LongDataStructure.
-
-Role given to a represented variable in the context of a long or wide data structure to identify the units associated to data points, and in dimensional and key value data structures to provide identifying fields for the instance values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/IdentifierComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:IdentifierComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_IdentifierComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:IdentifierComponent ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_IdentifierComponent> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_InstanceVariable> a sh:NodeShape ;
-    sh:name "InstanceVariable" ;
-    sh:description "Use of a represented variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:InstanceVariable ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_InstanceVariable-target> a sh:NodeShape ;
-    sh:targetClass cdi:InstanceVariable ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_InstanceVariable> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_LongDataStructure> a sh:NodeShape ;
-    sh:name "LongDataStructure" ;
-    sh:description """Structure of a long ("entity-attribute-value") dataset, described by identifier, measure, attribute, variable-descriptor and variable-value components. Subtype of cdi:DataStructure.
-
-Structure of a long dataset (organized collection of long data). It is described by identifier, measure, attribute, variable descriptor and variable value components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:LongDataStructure ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_LongDataStructure-target> a sh:NodeShape ;
-    sh:targetClass cdi:LongDataStructure ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_LongDataStructure> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_MeasureComponent> a sh:NodeShape ;
-    sh:name "MeasureComponent" ;
-    sh:description """Role given to a represented variable that holds the observed or derived values of the dataset. Permitted in cdi:DimensionalDataStructure and cdi:WideDataStructure. (In cdi:LongDataStructure the measured value is carried by cdi:VariableValueComponent instead.)
-
-Role given to a represented variable in the context of a data structure to hold the observed/derived values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/MeasureComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:MeasureComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_MeasureComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:MeasureComponent ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_MeasureComponent> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_RepresentedVariable> a sh:NodeShape ;
-    sh:name "RepresentedVariable" ;
-    sh:description """A conceptual variable bound to a substantive value domain — logical in the sense that it is not tied to a particular physical data type or column position. Components in a DataStructure reference RepresentedVariables to indicate which logical variable plays which role. RepresentedVariables are the same thing across wide / long / dimensional structures, which is what lets the same dataset be presented in more than one layout.
-
-Conceptual variable with a substantive value domain specified. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:RepresentedVariable ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_RepresentedVariable-target> a sh:NodeShape ;
-    sh:targetClass cdi:RepresentedVariable ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_RepresentedVariable> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_SentinelValueDomain> a sh:NodeShape ;
-    sh:name "SentinelValueDomain" ;
-    sh:description """The value domain of a variable's sentinel values: codes that stand for missing, not applicable or otherwise special values rather than for substantive data. It has the same shape as cdi:SubstantiveValueDomain (both specialize the abstract cdi:ValueDomain, D17); the two are distinguished by their @type, cdi:SentinelValueDomain or cdi:SubstantiveValueDomain (D11).
-
-Value domain for a sentinel conceptual domain. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SentinelValueDomain]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:SentinelValueDomain ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_SentinelValueDomain-target> a sh:NodeShape ;
-    sh:targetClass cdi:SentinelValueDomain ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_SentinelValueDomain> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_Statistic> a sh:NodeShape ;
-    sh:name "Statistic" ;
-    sh:description "The value of the statistic expressed as a decimal, float and/or double. Indicates whether it is weighted value and the computation base. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistic]" .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_Statistics> a sh:NodeShape ;
-    sh:name "Statistics" ;
-    sh:description """A named bundle of one or more Statistic value objects for an instance variable, optionally weighted, optionally broken down by Category.
-
-Statistics related to an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:Statistics ] ;
-    sh:property [ sh:path cdif:statistic ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_Statistic> ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_Statistics-target> a sh:NodeShape ;
-    sh:targetClass cdi:Statistics ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_Statistics> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_StatisticsCollection> a sh:NodeShape ;
-    sh:name "StatisticsCollection" ;
-    sh:description """Groups one or more Statistics nodes for an instance variable. A typical use is a dataset-level collection holding row-count / mean / stddev Statistics for each measured variable.
-
-Collection of summary and category statistics for an instance variable [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:StatisticsCollection ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_StatisticsCollection-target> a sh:NodeShape ;
-    sh:targetClass cdi:StatisticsCollection ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_StatisticsCollection> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_SubstantiveValueDomain> a sh:NodeShape ;
-    sh:name "SubstantiveValueDomain" ;
-    sh:description """The substantive (meaningful-value) domain of a represented variable. It has the same shape as cdi:SentinelValueDomain; the two are distinguished by their @type (D11). May be an enumerated codelist or a value space described by cdi:ValueAndConceptDescription.
-
-Value domain for a substantive conceptual domain. Typically a description and/or enumeration of allowed values of interest. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:SubstantiveValueDomain ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_SubstantiveValueDomain-target> a sh:NodeShape ;
-    sh:targetClass cdi:SubstantiveValueDomain ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_SubstantiveValueDomain> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_UnitType> a sh:NodeShape ;
-    sh:name "UnitType" ;
-    sh:description """A type or class of objects of interest (units). Used as the structured value of cdif:measures on a represented variable's unit description.
-
-Unit type is a type or class of objects of interest (units). [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/UnitType]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:UnitType ] ;
-    sh:property [ sh:path cdif:externalDefinition ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_UnitType-target> a sh:NodeShape ;
-    sh:targetClass cdi:UnitType ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_UnitType> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_ValueAndConceptDescription> a sh:NodeShape ;
-    sh:name "ValueAndConceptDescription" ;
-    sh:description """A Formal description of a set of values.
-
-Formal description of a set of values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:ValueAndConceptDescription ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_ValueAndConceptDescription-target> a sh:NodeShape ;
-    sh:targetClass cdi:ValueAndConceptDescription ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_ValueAndConceptDescription> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_VariableDescriptorComponent> a sh:NodeShape ;
-    sh:name "VariableDescriptorComponent" ;
-    sh:description """Role given to a represented variable that holds codes identifying which logical variable a given row in a long-format dataset is recording. Used only in cdi:LongDataStructure.
-
-Role given to a represented variable in the context of a data structure to provide codes for variable identification. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableDescriptorComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableDescriptorComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_VariableDescriptorComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:VariableDescriptorComponent ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_VariableDescriptorComponent> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_VariableValueComponent> a sh:NodeShape ;
-    sh:name "VariableValueComponent" ;
-    sh:description """Role given to a represented variable that carries the value of whichever logical variable the row's VariableDescriptorComponent identifies. Used only in cdi:LongDataStructure.
-
-Role given to a represented variable in the context of a data structure to record values of multiple variables. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/VariableValueComponent]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:VariableValueComponent ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_VariableValueComponent-target> a sh:NodeShape ;
-    sh:targetClass cdi:VariableValueComponent ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_VariableValueComponent> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_WideDataStructure> a sh:NodeShape ;
-    sh:name "WideDataStructure" ;
-    sh:description """Structure of a wide (one-row-per-unit) dataset, described by identifier, measure and attribute components. Each record represents properties of one unit in the population. Subtype of cdi:DataStructure.
-
-Structure of a wide dataset (organized collection of wide data). It is described by identifier, measure and attribute components. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdi:WideDataStructure ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdi_WideDataStructure-target> a sh:NodeShape ;
-    sh:targetClass cdi:WideDataStructure ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdi_WideDataStructure> .
-
 <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> a sh:NodeShape ;
     sh:name "ActionEntryPoint" ;
     sh:description """The target of a schema:Action: the URL template for invoking the action, with HTTP method and content type (D33). Serialized as schema:EntryPoint.
@@ -338,47 +56,10 @@ An established standard to which the described resource conforms. [DCMI Metadata
 Represents additional information about a relationship or property. For example a Role can be used to say that a 'member' role linking some SportsTeam to a player occurred during a particular time period. Or that a Person's 'actor' role in a Movie was for some particular characterName. Such properties can be attached to a Role entity, which is then associated with the main entities using ordinary properties like 'member' or 'actor'. See also blog post. [schema.org: https://schema.org/Role]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:Role ] ;
-    sh:property [ sh:path schema:roleName ; sh:name "schema:roleName" ; sh:description "A role played, performed or filled by a person or organization. For example, the team of creators for a comic book might fill the roles named 'inker', 'penciller', and 'letterer'; or an athlete in a SportsTeam might play in the position named 'Quarterback'. [schema.org: https://schema.org/roleName]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:roleName ; sh:name "schema:roleName" ; sh:description "A role played, performed or filled by a person or organization. For example, the team of creators for a comic book might fill the roles named 'inker', 'penciller', and 'letterer'; or an athlete in a SportsTeam might play in the position named 'Quarterback'. [schema.org: https://schema.org/roleName]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:contributor ; sh:name "schema:contributor" ; sh:description "A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path schema:agent ; sh:name "schema:agent" ; sh:description "The direct performer or driver of the action (animate or inanimate). E.g. *John* wrote a book. [schema.org: https://schema.org/agent]" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path schema:participant ; sh:name "schema:participant" ; sh:description "Other co-agents that participated in the action indirectly. E.g. John wrote a book with *Steve*. [schema.org: https://schema.org/participant]" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> a sh:NodeShape ;
-    sh:name "DatasetPart" ;
-    sh:description """A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its own address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of access (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document describes, it carries no catalog record (schema:subjectOf). The description of a part inside another dataset may be lighter: the package's own description and catalog record supply the context. A part may have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part described in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).
-
-A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Dataset ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_DescriptorValueEntry> a sh:NodeShape ;
-    sh:name "DescriptorValueEntry" ;
-    sh:description "One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom." ;
-    sh:nodeKind sh:BlankNode .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_EnumerationDomain> a sh:NodeShape ;
-    sh:name "EnumerationDomain" ;
-    sh:description "A wrapper acting as an extension point to allow a cdif Codelist to be documented as enumerated value domain." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdif:EnumerationDomain ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_EnumerationDomain-target> a sh:NodeShape ;
-    sh:targetClass cdif:EnumerationDomain ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_EnumerationDomain> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_ForeignKey> a sh:NodeShape ;
-    sh:name "ForeignKey" ;
-    sh:description "A set of represented variables whose values match a primary key in another dataset, expressing a cross-dataset reference." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdif:ForeignKey ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_ForeignKey-target> a sh:NodeShape ;
-    sh:targetClass cdif:ForeignKey ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ForeignKey> .
 
 <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> a sh:NodeShape ;
     sh:name "Identifier" ;
@@ -401,7 +82,7 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ;
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:description ; sh:name "schema:description" ; sh:description "A description of the item. [schema.org: https://schema.org/description]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
-    sh:property [ sh:path dcat:hadRole ; sh:name "dcat:hadRole" ; sh:description "The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole)." ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#dcat_Role> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path dcat:hadRole ; sh:name "dcat:hadRole" ; sh:description "The function of an entity or agent with respect to another entity or resource (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Property:relationship_hadRole)." ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#dcat_Role-stub> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path dcterms:relation ; sh:name "dcterms:relation" ; sh:description "A related resource. [DCMI Metadata Terms 2020-01-20: http://purl.org/dc/terms/relation]" ; sh:maxCount 1 ; sh:or ( [ sh:nodeKind sh:IRI ] [ sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ) ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#cdif_LinkEntryPoint> a sh:NodeShape ;
@@ -416,75 +97,6 @@ An entry point, within some Web-based protocol. [schema.org: https://schema.org/
     sh:property [ sh:path schema:encodingFormat ; sh:name "schema:encodingFormat" ; sh:description "Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]" ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:url ; sh:name "schema:url" ; sh:description "URL of the item. [schema.org: https://schema.org/url]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_LocatorMapping> a sh:NodeShape ;
-    sh:name "LocatorMapping" ;
-    sh:description "extends cdif:PhysicalMapping. Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdif:LocatorMapping ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_LocatorMapping-target> a sh:NodeShape ;
-    sh:targetClass cdif:LocatorMapping ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LocatorMapping> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_PhysicalMapping> a sh:NodeShape ;
-    sh:name "PhysicalMapping" ;
-    sh:description "Defines implementation-specific properties for the representation of a variable in a dataset. Uses 2026 DDI-CDI update flat per-column mapping structure." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdif:PhysicalMapping ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_PhysicalMapping-target> a sh:NodeShape ;
-    sh:targetClass cdif:PhysicalMapping ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_PhysicalMapping> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_PrimaryKey> a sh:NodeShape ;
-    sh:name "PrimaryKey" ;
-    sh:description "An ordered set of represented variables whose values uniquely identify a record in the dataset. Array order in cdif:isComposedOf is the key position; no intermediate ComponentPosition wrapper is used." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdif:PrimaryKey ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_PrimaryKey-target> a sh:NodeShape ;
-    sh:targetClass cdif:PrimaryKey ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_PrimaryKey> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_TextMapping> a sh:NodeShape ;
-    sh:name "TextMapping" ;
-    sh:description "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue cdif:TextMapping ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_TextMapping-target> a sh:NodeShape ;
-    sh:targetClass cdif:TextMapping ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_TextMapping> .
-
-<https://w3id.org/cdif/core/2.0/shapes#cdif_VariableMeasured> a sh:NodeShape ;
-    sh:name "VariableMeasured" ;
-    sh:description """A variable described with the schema.org PropertyValue shape at schema:variableMeasured (Core IG, "Polymorphism of PropertyValue"). Serialized as schema:PropertyValue; a cdi:InstanceVariable may carry it as a co-type when Discovery and Data Description are composed (D58).
-
-A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:PropertyValue ] ;
-    sh:property [ sh:path schema:url ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#dcat_Role> a sh:NodeShape ;
-    sh:name "Role" ;
-    sh:description "A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships (DCAT 3, https://www.w3.org/TR/vocab-dcat-3/#Class:Role)." ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue dcat:Role ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#dcat_Role-target> a sh:NodeShape ;
-    sh:targetClass dcat:Role ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#dcat_Role> .
-
-<https://w3id.org/cdif/core/2.0/shapes#dqv_QualityMeasurement> a sh:NodeShape ;
-    sh:name "QualityMeasurement" ;
-    sh:description "Represents the evaluation of a given dataset (or dataset distribution) against a specific quality metric. [DQV 2016: http://www.w3.org/ns/dqv#QualityMeasurement]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue dqv:QualityMeasurement ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#dqv_QualityMeasurement-target> a sh:NodeShape ;
-    sh:targetClass dqv:QualityMeasurement ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#dqv_QualityMeasurement> .
 
 <https://w3id.org/cdif/core/2.0/shapes#prov_Activity> a sh:NodeShape ;
     sh:name "Activity" ;
@@ -505,7 +117,7 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_Action-target> a sh:NodeShape ;
@@ -520,25 +132,12 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_AssessAction-target> a sh:NodeShape ;
     sh:targetClass schema:AssessAction ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_AssessAction> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_AudioObject> a sh:NodeShape ;
-    sh:name "AudioObject" ;
-    sh:description "An audio file. [schema.org: https://schema.org/AudioObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:AudioObject ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_AudioObject-target> a sh:NodeShape ;
-    sh:targetClass schema:AudioObject ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_AudioObject> .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_ConsumeAction> a sh:NodeShape ;
     sh:name "ConsumeAction" ;
@@ -548,7 +147,7 @@ A property-value pair, e.g. representing a feature of a product or place. Use th
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_ConsumeAction-target> a sh:NodeShape ;
@@ -577,7 +176,7 @@ A contact point&#x2014;for example, a Customer Complaints department. [schema.or
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_ControlAction-target> a sh:NodeShape ;
@@ -592,25 +191,12 @@ A contact point&#x2014;for example, a Customer Complaints department. [schema.or
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_CreateAction-target> a sh:NodeShape ;
     sh:targetClass schema:CreateAction ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_CreateAction> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_CreativeWork> a sh:NodeShape ;
-    sh:name "CreativeWork" ;
-    sh:description "The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:CreativeWork ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_CreativeWork-target> a sh:NodeShape ;
-    sh:targetClass schema:CreativeWork ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_CreativeWork> .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_DataCatalog> a sh:NodeShape ;
     sh:name "DataCatalog" ;
@@ -642,8 +228,8 @@ All or part of a Dataset in downloadable form. [schema.org: https://schema.org/D
 The checksum property provides a mechanism that can be used to verify that the contents of a File or Package have not changed. [SPDX 2.3: http://spdx.org/rdf/terms#checksum]""" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#spdx_Checksum> ] ;
     sh:property [ sh:path schema:contentSize ; sh:name "schema:contentSize" ; sh:description "File size in (mega/kilo)bytes. [schema.org: https://schema.org/contentSize]" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:additionalType ; sh:name "schema:additionalType" ; sh:description """An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]""" ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path schema:width ; sh:name "schema:width" ; sh:description "The width of the item. [schema.org: https://schema.org/width]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue> ] ;
-    sh:property [ sh:path schema:height ; sh:name "schema:height" ; sh:description "The height of the item. [schema.org: https://schema.org/height]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue> ] ;
+    sh:property [ sh:path schema:width ; sh:name "schema:width" ; sh:description "The width of the item. [schema.org: https://schema.org/width]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue-stub> ] ;
+    sh:property [ sh:path schema:height ; sh:name "schema:height" ; sh:description "The height of the item. [schema.org: https://schema.org/height]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue-stub> ] ;
     sh:property [ sh:path schema:contentUrl ; sh:name "schema:contentUrl" ; sh:description "Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:anyURI ] [ sh:datatype xsd:string ; sh:pattern "^\\S*$" ] ) ] ;
     sh:property [ sh:path dcterms:conformsTo ; sh:name "dcterms:conformsTo" ; sh:description """Identifiers for conformance classes/profiles that the metadata record follows. For CDIF Core this must include 'https://w3id.org/cdif/core/1.1'; a record that also conforms to a higher-level profile (e.g. Discovery) lists that profile's identifier as well.
 
@@ -677,7 +263,7 @@ A body of structured information describing some topic(s) of interest. [schema.o
     sh:property [ sh:path schema:datePublished ; sh:name "schema:datePublished" ; sh:description "Date of first publication or broadcast. For example the date a CreativeWork was broadcast or a Certification was issued. [schema.org: https://schema.org/datePublished]" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:datatype xsd:gYear ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:gYearMonth ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:date ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] [ sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:string ; sh:pattern "^-?([1-9][0-9]{3,}|0[0-9]{3})-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T(([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\\.[0-9]+)?|24:00:00(\\.0+)?)(Z|[+-]((0[0-9]|1[0-3]):[0-5][0-9]|14:00))?$" ] ) ] ) ] ;
     sh:property [ sh:path schema:relatedLink ; sh:name "schema:relatedLink" ; sh:description "A link related to this web page, for example to other related web pages. [schema.org: https://schema.org/relatedLink]" ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_LinkRole> ] ;
     sh:property [ sh:path schema:publishingPrinciples ; sh:name "schema:publishingPrinciples" ; sh:description "The publishingPrinciples property indicates (typically via URL) a document describing the editorial principles of an Organization (or individual, e.g. a Person writing a blog) that relate to their activities as a publisher, e.g. ethics or diversity policies. When applied to a CreativeWork (e.g. NewsArticle) the principles are those of the party primarily responsible for the creation of the CreativeWork. While such policies are most typically expressed in natural language, sometimes related information (e.g. indicating a funder) can be expressed using schema.org terminology. [schema.org: https://schema.org/publishingPrinciples]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path schema:keywords ; sh:name "schema:keywords" ; sh:description "Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]" ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:keywords ; sh:name "schema:keywords" ; sh:description "Keywords or tags used to describe some item. Multiple textual entries in a keywords list are typically delimited by commas, or by repeating the property. [schema.org: https://schema.org/keywords]" ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:creator ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] [ sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ) ; sh:not [ sh:hasValue rdf:nil ] ] ;
     sh:property [ sh:path ( schema:creator [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:name "schema:creator" ; sh:description "The creator/author of this CreativeWork. This is the same as the Author property for CreativeWork. [schema.org: https://schema.org/creator]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] ) ] ;
     sh:property [ sh:path schema:contributor ; sh:name "schema:contributor" ; sh:description "A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Person> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Organization> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Contributor> ] ) ] ;
@@ -689,9 +275,7 @@ A body of structured information describing some topic(s) of interest. [schema.o
 (definition of the qualified class prov:Generation) Generation is the completion of production of a new entity by an activity. This entity did not exist before generation and becomes available for usage after this generation. [PROV-O 2013: http://www.w3.org/ns/prov#wasGeneratedBy]""" ; sh:node <https://w3id.org/cdif/core/2.0/shapes#prov_Activity> ] ;
     sh:property [ sh:path prov:wasDerivedFrom ; sh:name "prov:wasDerivedFrom" ; sh:description """Brief information about sources of data used in aggregate datasets. String bibliographic citations, URIs as object references, or LabeledLink, implemented as schema:CreativeWork, to provide a title, description and URL.
 
-A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. [PROV-O 2013: http://www.w3.org/ns/prov#wasDerivedFrom]""" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
-    sh:property [ sh:path schema:variableMeasured ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_VariableMeasured> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_VariableMeasured> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:hasPart ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_DatasetPart> ] ) ] ] ) ] .
+A derivation is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity. [PROV-O 2013: http://www.w3.org/ns/prov#wasDerivedFrom]""" ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_Dataset-target> a sh:NodeShape ;
     sh:targetClass schema:Dataset ;
@@ -722,25 +306,12 @@ A word, name, acronym, phrase, etc. with a formal definition. Often used in the 
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_DeleteAction-target> a sh:NodeShape ;
     sh:targetClass schema:DeleteAction ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DeleteAction> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_DigitalDocument> a sh:NodeShape ;
-    sh:name "DigitalDocument" ;
-    sh:description "An electronic file or document. [schema.org: https://schema.org/DigitalDocument]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:DigitalDocument ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_DigitalDocument-target> a sh:NodeShape ;
-    sh:targetClass schema:DigitalDocument ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DigitalDocument> .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_FindAction> a sh:NodeShape ;
     sh:name "FindAction" ;
@@ -750,49 +321,12 @@ A word, name, acronym, phrase, etc. with a formal definition. Often used in the 
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_FindAction-target> a sh:NodeShape ;
     sh:targetClass schema:FindAction ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_FindAction> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_GeoCoordinates> a sh:NodeShape ;
-    sh:name "GeoCoordinates" ;
-    sh:description """A point location specified with latitude and longitude in decimal degrees, using the WGS84 spatial reference system.
-
-The geographic coordinates of a place or event. [schema.org: https://schema.org/GeoCoordinates]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:GeoCoordinates ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_GeoCoordinates-target> a sh:NodeShape ;
-    sh:targetClass schema:GeoCoordinates ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_GeoCoordinates> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_GeoShape> a sh:NodeShape ;
-    sh:name "GeoShape" ;
-    sh:description """CDIF limits schema:GeoShape to a box or line (schema.org includes other options). Point locations are tuples of {latitude east-longitude} (y x). (documentation from Science on Schema.org (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#spatial-coverage) see details there)
-
-The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude pairs. Either whitespace or commas can be used to separate latitude and longitude; whitespace should be used when writing a list of several such points. [schema.org: https://schema.org/GeoShape]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:GeoShape ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_GeoShape-target> a sh:NodeShape ;
-    sh:targetClass schema:GeoShape ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_GeoShape> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_ImageObject> a sh:NodeShape ;
-    sh:name "ImageObject" ;
-    sh:description "An image file. [schema.org: https://schema.org/ImageObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:ImageObject ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_ImageObject-target> a sh:NodeShape ;
-    sh:targetClass schema:ImageObject ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_ImageObject> .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_InteractAction> a sh:NodeShape ;
     sh:name "InteractAction" ;
@@ -802,7 +336,7 @@ The geographic shape of a place. A GeoShape can be described using several prope
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_InteractAction-target> a sh:NodeShape ;
@@ -816,35 +350,12 @@ The geographic shape of a place. A GeoShape can be described using several prope
 A Role that represents a Web link, e.g. as expressed via the 'url' property. Its linkRelationship property can indicate URL-based and plain textual link types, e.g. those in IANA link registry or others such as 'amphtml'. This structure provides a placeholder where details from HTML's link element can be represented outside of HTML, e.g. in JSON-LD feeds. [schema.org: https://schema.org/LinkRole]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:LinkRole ] ;
-    sh:property [ sh:path schema:linkRelationship ; sh:name "schema:linkRelationship" ; sh:description "Indicates the relationship type of a Web link. [schema.org: https://schema.org/linkRelationship]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:linkRelationship ; sh:name "schema:linkRelationship" ; sh:description "Indicates the relationship type of a Web link. [schema.org: https://schema.org/linkRelationship]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LinkEntryPoint> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_LinkRole-target> a sh:NodeShape ;
     sh:targetClass schema:LinkRole ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_LinkRole> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_Map> a sh:NodeShape ;
-    sh:name "Map" ;
-    sh:description "A map. [schema.org: https://schema.org/Map]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Map ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_Map-target> a sh:NodeShape ;
-    sh:targetClass schema:Map ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Map> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_MediaObject> a sh:NodeShape ;
-    sh:name "MediaObject" ;
-    sh:description "A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable dataset i.e. DataDownload. Note that a creative work may have many media objects associated with it on the same web page. For example, a page about a single song (MusicRecording) may have a music video (VideoObject), and a high and low bandwidth audio stream (2 AudioObject's). [schema.org: https://schema.org/MediaObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:MediaObject ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_MediaObject-target> a sh:NodeShape ;
-    sh:targetClass schema:MediaObject ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_MediaObject> .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_MonetaryGrant> a sh:NodeShape ;
     sh:name "MonetaryGrant" ;
@@ -868,7 +379,7 @@ A Role that represents a Web link, e.g. as expressed via the 'url' property. Its
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_MoveAction-target> a sh:NodeShape ;
@@ -910,17 +421,6 @@ A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Pe
     sh:targetClass schema:Person ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Person> .
 
-<https://w3id.org/cdif/core/2.0/shapes#schema_Place> a sh:NodeShape ;
-    sh:name "Place" ;
-    sh:description "Entities that have a somewhat fixed, physical extension. [schema.org: https://schema.org/Place]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Place ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_Place-target> a sh:NodeShape ;
-    sh:targetClass schema:Place ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Place> .
-
 <https://w3id.org/cdif/core/2.0/shapes#schema_PlayAction> a sh:NodeShape ;
     sh:name "PlayAction" ;
     sh:description "The act of playing/exercising/training/performing for enjoyment, leisure, recreation, competition or exercise. Related actions: * ListenAction: Unlike ListenAction (which is under ConsumeAction), PlayAction refers to performing for an audience or at an event, rather than consuming music. * WatchAction: Unlike WatchAction (which is under ConsumeAction), PlayAction refers to showing/displaying for an audience or at an event, rather than consuming visual content. [schema.org: https://schema.org/PlayAction]" ;
@@ -929,7 +429,7 @@ A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Pe
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_PlayAction-target> a sh:NodeShape ;
@@ -952,18 +452,6 @@ A Property value specification. [schema.org: https://schema.org/PropertyValueSpe
     sh:targetClass schema:PropertyValueSpecification ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> .
 
-<https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue> a sh:NodeShape ;
-    sh:name "QuantitativeValue" ;
-    sh:description """object that specifies a numeric value and units of measure
-
-A point value or interval for product characteristics and other purposes. [schema.org: https://schema.org/QuantitativeValue]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:QuantitativeValue ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue-target> a sh:NodeShape ;
-    sh:targetClass schema:QuantitativeValue ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue> .
-
 <https://w3id.org/cdif/core/2.0/shapes#schema_SearchAction> a sh:NodeShape ;
     sh:name "SearchAction" ;
     sh:description "The act of searching for an object. Related actions: * FindAction: SearchAction generally leads to a FindAction, but not necessarily. [schema.org: https://schema.org/SearchAction]" ;
@@ -972,35 +460,12 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_SearchAction-target> a sh:NodeShape ;
     sh:targetClass schema:SearchAction ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_SearchAction> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_SoftwareSourceCode> a sh:NodeShape ;
-    sh:name "SoftwareSourceCode" ;
-    sh:description "Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:SoftwareSourceCode ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_SoftwareSourceCode-target> a sh:NodeShape ;
-    sh:targetClass schema:SoftwareSourceCode ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_SoftwareSourceCode> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_Thing> a sh:NodeShape ;
-    sh:name "Thing" ;
-    sh:description "The most generic type of item. [schema.org: https://schema.org/Thing]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:Thing ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_Thing-target> a sh:NodeShape ;
-    sh:targetClass schema:Thing ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_TransferAction> a sh:NodeShape ;
     sh:name "TransferAction" ;
@@ -1010,7 +475,7 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_TransferAction-target> a sh:NodeShape ;
@@ -1025,25 +490,12 @@ A point value or interval for product characteristics and other purposes. [schem
     sh:property [ sh:path schema:name ; sh:name "schema:name" ; sh:description "The name of the item. [schema.org: https://schema.org/name]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path schema:target ; sh:name "schema:target" ; sh:description "Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]" ; sh:minCount 1 ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_ActionEntryPoint> ] ;
     sh:property [ sh:path schema:result ; sh:name "schema:result" ; sh:description "The result produced in the action. E.g. John wrote *a book*. [schema.org: https://schema.org/result]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload> ] ;
-    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing> ] ;
+    sh:property [ sh:path schema:object ; sh:name "schema:object" ; sh:description "The object upon which the action is carried out, whose state is kept intact or changed. Also known as the semantic roles patient, affected or undergoer (which change their state) or theme (which doesn't). E.g. John read *a book*. [schema.org: https://schema.org/object]" ; sh:maxCount 1 ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> ] ;
     sh:property [ sh:path schema:query-input ; sh:name "schema:query-input" ; sh:description "set of explanations of the parameters in the URL template for the target EntryPoint." ; sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PropertyValueSpecification> ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_UpdateAction-target> a sh:NodeShape ;
     sh:targetClass schema:UpdateAction ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_UpdateAction> .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_VideoObject> a sh:NodeShape ;
-    sh:name "VideoObject" ;
-    sh:description "A video file. [schema.org: https://schema.org/VideoObject]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue schema:VideoObject ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#schema_VideoObject-target> a sh:NodeShape ;
-    sh:targetClass schema:VideoObject ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_VideoObject> .
 
 <https://w3id.org/cdif/core/2.0/shapes#schema_WebAPI> a sh:NodeShape ;
     sh:name "WebAPI" ;
@@ -1052,7 +504,7 @@ A point value or interval for product characteristics and other purposes. [schem
 An application programming interface accessible over Web/Internet technologies. [schema.org: https://schema.org/WebAPI]""" ;
     sh:nodeKind sh:BlankNodeOrIRI ;
     sh:property [ sh:path rdf:type ; sh:hasValue schema:WebAPI ] ;
-    sh:property [ sh:path schema:serviceType ; sh:name "schema:serviceType" ; sh:description "The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]" ; sh:minCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+    sh:property [ sh:path schema:serviceType ; sh:name "schema:serviceType" ; sh:description "The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]" ; sh:minCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:termsOfService ; sh:name "schema:termsOfService" ; sh:description "Human-readable terms of service documentation. [schema.org: https://schema.org/termsOfService]" ; sh:minCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:documentation ; sh:name "schema:documentation" ; sh:description "Further documentation describing the Web API in more detail. [schema.org: https://schema.org/documentation]" ; sh:maxCount 1 ; sh:or ( [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path schema:potentialAction ; sh:name "schema:potentialAction" ; sh:description "Indicates a potential Action, which describes an idealized action in which this thing would play an 'object' role. [schema.org: https://schema.org/potentialAction]" ; sh:minCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_Action> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_AssessAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_ConsumeAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_ControlAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_CreateAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DeleteAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_FindAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_InteractAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_MoveAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_PlayAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_SearchAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_TransferAction> ] [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_UpdateAction> ] ) ] .
@@ -1061,104 +513,6 @@ An application programming interface accessible over Web/Internet technologies. 
     sh:targetClass schema:WebAPI ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_WebAPI> .
 
-<https://w3id.org/cdif/core/2.0/shapes#sf_GeometryCollection> a sh:NodeShape ;
-    sh:name "GeometryCollection" ;
-    sh:description "A GeometryCollection is a geometric object that is a collection of some number of geometric objects. All the elements in a GeometryCollection shall be in the same Spatial Reference System. This is also the Spatial Reference System for the GeometryCollection. GeometryCollection places no other constraints on its elements. Subclasses of GeometryCollection may restrict membership based on dimension and may also place other constraints on the degree of spatial overlap between elements. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#GeometryCollection]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:GeometryCollection ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_GeometryCollection-target> a sh:NodeShape ;
-    sh:targetClass sf:GeometryCollection ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#sf_GeometryCollection> .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_LineString> a sh:NodeShape ;
-    sh:name "LineString" ;
-    sh:description "A LineString is a Curve with linear interpolation between Points. Each consecutive pair of Points defines a Line segment. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#LineString]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:LineString ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_LineString-target> a sh:NodeShape ;
-    sh:targetClass sf:LineString ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#sf_LineString> .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_MultiLineString> a sh:NodeShape ;
-    sh:name "MultiLineString" ;
-    sh:description "A MultiLineString is a MultiCurve whose elements are LineStrings. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiLineString]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiLineString ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_MultiLineString-target> a sh:NodeShape ;
-    sh:targetClass sf:MultiLineString ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#sf_MultiLineString> .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_MultiPoint> a sh:NodeShape ;
-    sh:name "MultiPoint" ;
-    sh:description "A MultiPoint is a 0-dimensional GeometryCollection. The elements of a MultiPoint are restricted to Points. ThePoints are not connected or ordered in any semantically important way. A MultiPoint is simple if no two Points in the MultiPoint are equal (have identical coordinate values in X and Y). Every MultiPoint is spatially equal to a simple Multipoint. The boundary of a MultiPoint is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPoint]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiPoint ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_MultiPoint-target> a sh:NodeShape ;
-    sh:targetClass sf:MultiPoint ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#sf_MultiPoint> .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_MultiPolygon> a sh:NodeShape ;
-    sh:name "MultiPolygon" ;
-    sh:description "A MultiPolygon is a MultiSurface whose elements are Polygons. The assertions for MultiPolygons are as follows. a) The interiors of 2 Polygons that are elements of a MultiPolygon may not intersect. b) The boundaries of any 2 Polygons that are elements of a MultiPolygon may not cross and may touch at only a finite number of Points. c) A MultiPolygon is defined as topologically closed. d) A MultiPolygon may not have cut lines, spikes or punctures, a MultiPolygon is a regular closed Point set, e) The interior of a MultiPolygon with more than 1 Polygon is not connected; the number of connected components of the interior of a MultiPolygon is equal to the number of Polygons in the MultiPolygon. The boundary of a MultiPolygon is a set of closed Curves (LineStrings) corresponding to the boundaries of its element Polygons. Each Curve in the boundary of the MultiPolygon is in the boundary of exactly 1 element Polygon, and every Curve in the boundary of an element Polygon is in the boundary of the MultiPolygon. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPolygon]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:MultiPolygon ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_MultiPolygon-target> a sh:NodeShape ;
-    sh:targetClass sf:MultiPolygon ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#sf_MultiPolygon> .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_Point> a sh:NodeShape ;
-    sh:name "Point" ;
-    sh:description "A Point is a 0-dimensional geometric object and represents a single location in coordinate space. A Point has an x-coordinate value, a y-coordinate value. If called for by the associated Spatial Reference System, it may also have coordinate values for z and m. The boundary of a Point is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Point]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:Point ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_Point-target> a sh:NodeShape ;
-    sh:targetClass sf:Point ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#sf_Point> .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_Polygon> a sh:NodeShape ;
-    sh:name "Polygon" ;
-    sh:description "A Polygon is a planar Surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior boundary defines a hole in the Polygon. The exterior boundary LinearRing defines the top of the surface which is the side of the surface from which the exterior boundary appears to traverse the boundary in a counter clockwise direction. The interior LinearRings will have the opposite orientation, and appear as clockwise when viewed from the top, The assertions for Polygons (the rules that define valid Polygons) are as follows: a) Polygons are topologically closed; b) The boundary of a Polygon consists of a set of LinearRings that make up its exterior and interior boundaries; c) No two Rings in the boundary cross and the Rings in the boundary of a Polygon may intersect at a Point but only as a tangent. d) A Polygon may not have cut lines, spikes or punctures. e) The interior of every Polygon is a connected point set; f) The exterior of a Polygon with 1 or more holes is not connected. Each hole defines a connected component of the exterior. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Polygon]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue sf:Polygon ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#sf_Polygon-target> a sh:NodeShape ;
-    sh:targetClass sf:Polygon ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#sf_Polygon> .
-
-<https://w3id.org/cdif/core/2.0/shapes#skos_Concept> a sh:NodeShape ;
-    sh:name "Concept" ;
-    sh:description """SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.
-
-An idea or notion; a unit of thought. [SKOS 2009: http://www.w3.org/2004/02/skos/core#Concept]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue skos:Concept ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#skos_Concept-target> a sh:NodeShape ;
-    sh:targetClass skos:Concept ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept> .
-
-<https://w3id.org/cdif/core/2.0/shapes#skos_ConceptScheme> a sh:NodeShape ;
-    sh:name "ConceptScheme" ;
-    sh:description """The root object representing the concept scheme.
-
-A set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]""" ;
-    sh:nodeKind sh:IRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue skos:ConceptScheme ] ;
-    sh:property [ sh:path schema:identifier ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:license ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:conditionsOfAccess ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] [ sh:not [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink> ] ) ] ] ) ] ;
-    sh:property [ sh:path schema:subjectOf ; sh:node <https://w3id.org/cdif/core/2.0/shapes#cdif_CatalogRecord> ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#skos_ConceptScheme-target> a sh:NodeShape ;
-    sh:targetClass skos:ConceptScheme ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_ConceptScheme> .
-
 <https://w3id.org/cdif/core/2.0/shapes#spdx_Checksum> a sh:NodeShape ;
     sh:name "Checksum" ;
     sh:description "A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]" ;
@@ -1166,7 +520,7 @@ A set of concepts, optionally including statements about semantic relationships 
     sh:property [ sh:path rdf:type ; sh:hasValue spdx:Checksum ] ;
     sh:property [ sh:path spdx:algorithm ; sh:name "spdx:algorithm" ; sh:description """Name or identifier for the algorithm used to calculate the checksum.
 
-Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
+Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#schema_DefinedTerm> ] [ sh:or ( [ sh:node <https://w3id.org/cdif/core/2.0/shapes#skos_Concept-stub> ] [ sh:nodeKind sh:IRI ] ) ] [ sh:datatype xsd:string ; sh:minLength 1 ] ) ] ;
     sh:property [ sh:path spdx:checksumValue ; sh:name "spdx:checksumValue" ; sh:description """the checksum string.
 
 The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]""" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:pattern "^([0-9A-Fa-f]{2})*$" ] .
@@ -1174,122 +528,6 @@ The checksumValue property provides a lower case hexidecimal encoded digest valu
 <https://w3id.org/cdif/core/2.0/shapes#spdx_Checksum-target> a sh:NodeShape ;
     sh:targetClass spdx:Checksum ;
     sh:node <https://w3id.org/cdif/core/2.0/shapes#spdx_Checksum> .
-
-<https://w3id.org/cdif/core/2.0/shapes#time_Instant> a sh:NodeShape ;
-    sh:name "Instant" ;
-    sh:description "A temporal entity with zero extent or duration [OWL-Time 2016 (published version): http://www.w3.org/2006/time#Instant]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue time:Instant ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#time_Instant-target> a sh:NodeShape ;
-    sh:targetClass time:Instant ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#time_Instant> .
-
-<https://w3id.org/cdif/core/2.0/shapes#time_ProperInterval> a sh:NodeShape ;
-    sh:name "ProperInterval" ;
-    sh:description """Intervals can be bounded by named ordinal eras (e.g. Jurassic, Tang dynasty, Paleolithic) identified by URI, or by numeric bounds that are time coordinates in a specified reference system (implemented by the TimePosition data type). This implementation is a simplified profile based on the W3C OWL time specification (https://www.w3.org/TR/owl-time/), using the http://www.w3.org/2006/time# namespace, which is included in the default context for this profile.
-
-A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different [OWL-Time 2016 (published version): http://www.w3.org/2006/time#ProperInterval]""" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue time:ProperInterval ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#time_ProperInterval-target> a sh:NodeShape ;
-    sh:targetClass time:ProperInterval ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#time_ProperInterval> .
-
-<https://w3id.org/cdif/core/2.0/shapes#time_TimePosition> a sh:NodeShape ;
-    sh:name "TimePosition" ;
-    sh:description "A temporal position described using either a (nominal) value from an ordinal reference system, or a (numeric) value in a temporal coordinate system. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#TimePosition]" ;
-    sh:nodeKind sh:BlankNodeOrIRI ;
-    sh:property [ sh:path rdf:type ; sh:hasValue time:TimePosition ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#time_TimePosition-target> a sh:NodeShape ;
-    sh:targetClass time:TimePosition ;
-    sh:node <https://w3id.org/cdif/core/2.0/shapes#time_TimePosition> .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangeComponentPositionValue> a sh:NodeShape ;
-    sh:targetClass cdi:ComponentPosition ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66)." ; sh:path cdif:value ; sh:minInclusive 1 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingDecimalPositions-cdif_LocatorMapping> a sh:NodeShape ;
-    sh:targetClass cdif:LocatorMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:decimalPositions ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingDecimalPositions-cdif_PhysicalMapping> a sh:NodeShape ;
-    sh:targetClass cdif:PhysicalMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:decimalPositions ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingDecimalPositions-cdif_TextMapping> a sh:NodeShape ;
-    sh:targetClass cdif:TextMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:decimalPositions ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingIndex-cdif_LocatorMapping> a sh:NodeShape ;
-    sh:targetClass cdif:LocatorMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:index ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingIndex-cdif_PhysicalMapping> a sh:NodeShape ;
-    sh:targetClass cdif:PhysicalMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:index ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingIndex-cdif_TextMapping> a sh:NodeShape ;
-    sh:targetClass cdif:TextMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:index ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingMaximumLength-cdif_LocatorMapping> a sh:NodeShape ;
-    sh:targetClass cdif:LocatorMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:maximumLength ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingMaximumLength-cdif_PhysicalMapping> a sh:NodeShape ;
-    sh:targetClass cdif:PhysicalMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:maximumLength ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingMaximumLength-cdif_TextMapping> a sh:NodeShape ;
-    sh:targetClass cdif:TextMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:maximumLength ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingMinimumLength-cdif_LocatorMapping> a sh:NodeShape ;
-    sh:targetClass cdif:LocatorMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:minimumLength ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingMinimumLength-cdif_PhysicalMapping> a sh:NodeShape ;
-    sh:targetClass cdif:PhysicalMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:minimumLength ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangePhysicalMappingMinimumLength-cdif_TextMapping> a sh:NodeShape ;
-    sh:targetClass cdif:TextMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66)." ; sh:path cdif:minimumLength ; sh:minInclusive 0 ] .
-
-<https://w3id.org/cdif/core/2.0/shapes#rangeTextMappingLength> a sh:NodeShape ;
-    sh:targetClass cdif:TextMapping ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of cdif:length on cdif:TextMapping must be at least 0 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of cdif:length on cdif:TextMapping must be at least 0 (D66)." ; sh:path cdif:length ; sh:minInclusive 0 ] .
 
 <https://w3id.org/cdif/core/2.0/shapes#recCOREActivityUsed> a sh:NodeShape ;
     sh:targetClass prov:Activity ;
@@ -1435,14 +673,26 @@ A temporal entity with non-zero extent or duration, i.e. for which the value of 
     sh:message "R-CORE-16: A link target needs a url or a name." ;
     sh:or ( [ sh:property [ sh:path schema:url ; sh:minCount 1 ] ] [ sh:property [ sh:path schema:name ; sh:minCount 1 ] ] ) .
 
-<https://w3id.org/cdif/core/2.0/shapes#rangeGeoCoordinatesLatitude> a sh:NodeShape ;
-    sh:targetClass schema:GeoCoordinates ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66)." ; sh:path schema:latitude ; sh:minInclusive -90 ; sh:maxInclusive 90 ] .
+<https://w3id.org/cdif/core/2.0/shapes#skos_Concept-stub> a sh:NodeShape ;
+    sh:name "Concept (not selected)" ;
+    sh:description "skos:Concept: not selected by cdifCore. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue skos:Concept ] .
 
-<https://w3id.org/cdif/core/2.0/shapes#rangeGeoCoordinatesLongitude> a sh:NodeShape ;
-    sh:targetClass schema:GeoCoordinates ;
-    sh:severity sh:Violation ;
-    sh:message "Every value of schema:longitude on schema:GeoCoordinates must be between -180 and 180 (D66)." ;
-    sh:property [ sh:severity sh:Violation ; sh:message "Every value of schema:longitude on schema:GeoCoordinates must be between -180 and 180 (D66)." ; sh:path schema:longitude ; sh:minInclusive -180 ; sh:maxInclusive 180 ] .
+<https://w3id.org/cdif/core/2.0/shapes#dcat_Role-stub> a sh:NodeShape ;
+    sh:name "Role (not selected)" ;
+    sh:description "dcat:Role: not selected by cdifCore. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue dcat:Role ] .
+
+<https://w3id.org/cdif/core/2.0/shapes#schema_Thing-stub> a sh:NodeShape ;
+    sh:name "Thing (not selected)" ;
+    sh:description "schema:Thing: not selected by cdifCore. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:Thing ] .
+
+<https://w3id.org/cdif/core/2.0/shapes#schema_QuantitativeValue-stub> a sh:NodeShape ;
+    sh:name "QuantitativeValue (not selected)" ;
+    sh:description "schema:QuantitativeValue: not selected by cdifCore. Only its Type values and identity are checked here (JS-13, D93)." ;
+    sh:nodeKind sh:BlankNodeOrIRI ;
+    sh:property [ sh:path rdf:type ; sh:hasValue schema:QuantitativeValue ] .

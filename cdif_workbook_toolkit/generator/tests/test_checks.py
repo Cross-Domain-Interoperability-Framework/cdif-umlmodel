@@ -138,11 +138,6 @@ class Negative(unittest.TestCase):
         self.fx.edit('Property catalogue', {'Property': 'schema:name'}, Widest_type='Integer')
         self.expect('C10', 'does not conform')
 
-    def test_c11_composition(self):
-        self.fx.edit('Profile selection', {'Profile': 'cdifCore', 'Class': 'schema:Dataset', 'Property': 'schema:name'}, Min='1', Max='1', Requirement='required')
-        self.fx.add('Profile selection', Profile='cdifDiscovery', Class='schema:Dataset', Property='schema:name', Included='yes', Min='0', Max='1', Status='decided')
-        self.expect('C11', 'widens')
-
     def test_c04_included_no(self):
         self.fx.edit('Profile selection', {'Profile': 'cdifCore', 'Class': 'cdif:LinkEntryPoint', 'Property': 'schema:name'}, Included='no')
         self.expect('C04', 'D75')
@@ -204,16 +199,14 @@ class Negative(unittest.TestCase):
         self.fx.edit('Profiles', {'ID': 'cdifCore'}, Profile_root='schema:Nothing')
         self.expect('C19', 'schema:Nothing')
 
-    def test_c19_dependency_cycle(self):
-        self.fx.edit('Profiles', {'ID': 'cdifCore'}, Depends_on='cdifDiscovery')
-        self.expect('C11', 'cycle')
+    def test_c11_composite_conflict(self):                                  # D93: members' rows must intersect
+        self.fx.edit('Profile selection', {'Profile': 'cdifManifest', 'Class': 'schema:Dataset', 'Property': 'schema:subjectOf'}, Min='0', Max='0')
+        self.fx.edit('Composites', {'ID': 'CoreDiscovery'}, Members='cdifCore, cdifManifest')
+        self.expect('C11', 'CoreDiscovery')
 
-
-    def test_c20_required_not_selected(self):
-        rows = [r for r in self.fx.rows('Profile selection')
-                if not (r['Profile'] == 'cdifDataStructure' and r['Class'] == 'cdif:DescriptorValueEntry' and r['Property'] == 'cdif:value')]
-        self.fx.write('Profile selection', rows)
-        self.expect('C20', 'cdif:value')
+    def test_c21_composite_members(self):                                   # D92
+        self.fx.edit('Composites', {'ID': 'CoreDiscovery'}, Members='cdifDiscovery, cdifNothing')
+        self.expect('C21', 'cdifNothing is not a profile')
 
 if __name__ == '__main__':
     unittest.main()

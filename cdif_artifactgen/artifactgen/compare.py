@@ -4,10 +4,12 @@ Three comparisons, all read from the written files (not from the writers' memory
 
   A. Artifacts against the resolved model. The multiplicity facts of each generated profile artifact (JSON Schema:
      required, minItems, maxItems, array / single / @list; SHACL: sh:minCount, sh:maxCount on the plain path or on the
-     list-member path), composed with the artifacts of the depended-on profiles, must equal the composed workbook
-     (generator/divergence/artifacts.Composed, D57). A difference is a generator error.
+     list-member path) must equal the workbook: each profile's artifact alone equals the profile's rows (profiles stand
+     alone, D93), and the artifacts of a composite's members, composed as a conjunction, equal the members composed in
+     the workbook (Workbook.compose, D57, D92). A difference is a generator error.
   B. Artifacts against CDIF 1.1. The same facts go through the 1.1 comparison of generator/divergence/artifacts.py (the
-     checker the bundle provides), and every resulting difference must be a line of out/divergence.csv (same area,
+     checker the bundle provides), each profile composed as 1.1 composed it (common.CHAIN_1_1, D93) on both sides, and
+     every resulting difference must be a line of out/divergence.csv (same area,
      kind, subject, before and generated value). An unlisted difference is a generator error or a missing decision
      (artifact specification, section 11, test 6).
   C. Coverage (test 1): every selected class and property, every rule, every enumeration value of a used enumeration
@@ -20,7 +22,7 @@ import rdflib
 
 from generator.load import INF, local
 from generator.divergence.artifacts import Artifacts, Composed
-from generator.divergence.common import Diff, KIND_RULES
+from generator.divergence.common import Diff, KIND_RULES, CHAIN_1_1
 from .resolved import ResolvedModel
 
 SH = rdflib.Namespace('http://www.w3.org/ns/shacl#')
@@ -89,11 +91,11 @@ def shacl_facts(rm: ResolvedModel, path: str) -> dict:
     return out
 
 
-def composed_facts(rm, per_profile: dict, profile: str) -> dict:
-    """The facts of a profile with its dependencies, as a conjunction (D57): present if any artifact has it, the highest
+def composed_facts(per_profile: dict, profiles: list) -> dict:
+    """The facts of the artifacts of `profiles` as a conjunction (D57): present if any artifact has it, the highest
     minimum, the lowest maximum."""
     out: dict = {}
-    for p in [profile] + list(rm.profiles[profile].depends_on):
+    for p in profiles:
         for c, f in per_profile[p].items():
             for k, (lo, hi) in f.items():
                 cur = out.setdefault(c, {}).get(k)
@@ -122,7 +124,7 @@ class FromArtifacts(Artifacts):
         self.mode = 'json'
 
     def compose(self, prof):                                # overrides the Composed instance attribute
-        facts = composed_facts(self.rm, self.fj if self.mode == 'json' else self.fs, prof)
+        facts = composed_facts(self.fj if self.mode == 'json' else self.fs, [prof] + CHAIN_1_1.get(prof, []))   # as 1.1 (D93)
         wcomp, classes = self.wcomp(prof)
         out = {}
         for c, f in facts.items():
@@ -149,16 +151,16 @@ def run_compare(rm: ResolvedModel, outdir: str, divergence_csv: str | None = Non
     fj = {p: json_facts(rm, os.path.join(outdir, f'{p}.schema.json')) for p in rm.profiles}
     fs = {p: shacl_facts(rm, os.path.join(outdir, f'{p}.shacl.ttl')) for p in rm.profiles}
 
-    # A. against the composed workbook --------------------------------------------------------------
+    # A. against the workbook: each profile alone (D93), each composite's members composed (D92) ------------
     kc = key2curie(rm)
-    comp = Composed(wb)
     model_diffs = []
-    for p in rm.profiles:
-        want, _ = comp(p)
+    entries = [(p, p, []) for p in rm.profiles] + [(c, '', list(co.members)) for c, co in wb.composites.items()]
+    for p, own, members in entries:
+        want, _ = wb.compose(own, members)
         want = {(c, k): (int(m['min']), m['max']) for (c, k), m in want.items()
-                if c in rm.classes and rm.classes[c].role != 'abstract'}
+                if m['max'] != 0 and c in rm.classes and rm.classes[c].role != 'abstract'}
         for target, facts in (('JSON Schema', fj), ('SHACL', fs)):
-            got = {(c, kc.get(k, k)): v for c, f in composed_facts(rm, facts, p).items() for k, v in f.items()}
+            got = {(c, kc.get(k, k)): v for c, f in composed_facts(facts, members or [p]).items() for k, v in f.items()}
             for key in sorted(set(want) | set(got)):
                 if want.get(key) != got.get(key):
                     model_diffs.append({'Profile': p, 'Target': target, 'Class': key[0], 'Property': key[1],
@@ -190,7 +192,7 @@ def run_compare(rm: ResolvedModel, outdir: str, divergence_csv: str | None = Non
 
     write_reports(rm, outdir, model_diffs, rows, not_reproduced, cov, fa.unassigned)
     unl = sum(1 for r in rows if r['Listed in out/divergence.csv'] == 'NO')
-    return (f'A. artifacts vs composed workbook: {len(model_diffs)} differences\n'
+    return (f'A. artifacts vs workbook (profiles alone, composites composed): {len(model_diffs)} differences\n'
             f'B. artifacts vs 1.1: {len(rows)} differences, {len(rows) - unl} listed in out/divergence.csv, {unl} unlisted; '
             f'{len(not_reproduced)} listed lines not reproduced\n'
             f'C. coverage problems: {sum(len(v) for v in cov["problems"].values())}')
@@ -276,7 +278,8 @@ def write_reports(rm, outdir, model_diffs, rows, not_reproduced, cov, unassigned
          'Generated by `python3 -m artifactgen`; every line is also in `artifact_divergence.csv`.', '',
          'The facts are read from the written files: JSON Schema `required`, `minItems`, `maxItems` and the array, single and '
          '`@list` forms; SHACL `sh:minCount` and `sh:maxCount` on the plain path, or on the list-member path for an ordered '
-         'property. Each profile is composed with the profiles it depends on, on both sides, and compared with the published '
+         'property. Profiles stand alone (D93); for this comparison each is composed as 1.1 composed it (the profiles 1.1 '
+         'built it on, `generator/divergence/common.CHAIN_1_1`), on both sides, and compared with the published '
          '1.1 files by the checker in `generator/divergence/artifacts.py` (classes, keys, requirement, arrays, counts). '
          'Each difference is then looked up in `out/divergence.csv`, the list of intended differences with their decisions '
          '(artifact specification, section 11, test 6).', '']
@@ -284,7 +287,7 @@ def write_reports(rm, outdir, model_diffs, rows, not_reproduced, cov, unassigned
     L += ['## Result', '',
           f'- Differences found: {len(rows)}; listed in `out/divergence.csv`: {len(rows) - len(unl)}; **unlisted: {len(unl)}**.',
           f'- Lines of `out/divergence.csv` (areas schema and shacl) that the artifacts do not reproduce: {len(not_reproduced)}.',
-          f'- Artifacts against the composed workbook (multiplicity facts): {len(model_diffs)} differences.', '']
+          f'- Artifacts against the workbook (multiplicity facts; profiles alone, composites composed): {len(model_diffs)} differences.', '']
     L += ['## By kind', '', '| Area | Kind | Meaning | Lines | Listed | Unlisted |', '|---|---|---|---|---|---|']
     cnt = Counter((r['Area'], r['Kind']) for r in rows)
     for (a, k), n in sorted(cnt.items()):
@@ -313,7 +316,7 @@ def write_reports(rm, outdir, model_diffs, rows, not_reproduced, cov, unassigned
             [{'Area': r['Area'], 'Kind': r['Kind'], 'Subject': r['Subject'], 'Before': r['Before (draft / 1.1)'], 'Generated': r['Generated']}
              for r in not_reproduced], ['Area', 'Kind', 'Subject', 'Before', 'Generated']) + ['']
     if model_diffs:
-        L += ['## Artifacts against the composed workbook', ''] + md_table(model_diffs, list(model_diffs[0].keys())) + ['']
+        L += ['## Artifacts against the workbook', ''] + md_table(model_diffs, list(model_diffs[0].keys())) + ['']
     L += ['## All differences, by kind', '']
     for (a, k) in sorted(cnt):
         sub = [r for r in rows if (r['Area'], r['Kind']) == (a, k)]

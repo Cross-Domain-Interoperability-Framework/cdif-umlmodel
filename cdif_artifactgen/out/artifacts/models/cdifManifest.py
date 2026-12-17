@@ -1,7 +1,7 @@
 """CDIF profile cdifManifest (https://w3id.org/cdif/manifest/2.0): Pydantic models generated from the resolved workbook model; do not edit.
 
-Open (D82 (3)): properties the profile does not select are kept as extra fields. A record of this profile must also
-satisfy the profiles it depends on (cdifCore); validate it with each of their modules
+Open (D82 (3)): properties the profile does not select are kept as extra fields. The profile stands alone (D93);
+a record of a composite profile (D92) is validated with the module of each member
 (Pydantic entry modules are not generated in this prototype).
 
 Rules evaluated: violations raise ValidationError, warnings issue CdifRuleWarning (D84 (8)).
@@ -28,7 +28,6 @@ except ImportError:
 
 PROFILE = 'cdifManifest'
 CONFORMS_TO = 'https://w3id.org/cdif/manifest/2.0'
-DEPENDS_ON = ('cdifCore',)
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
 Decimal = Union[StrictInt, StrictFloat]

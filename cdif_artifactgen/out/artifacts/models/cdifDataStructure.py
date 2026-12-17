@@ -1,7 +1,7 @@
 """CDIF profile cdifDataStructure (https://w3id.org/cdif/data_structure/2.0): Pydantic models generated from the resolved workbook model; do not edit.
 
-Open (D82 (3)): properties the profile does not select are kept as extra fields. A record of this profile must also
-satisfy the profiles it depends on (cdifCore, cdifDiscovery, cdifDataDescription); validate it with each of their modules
+Open (D82 (3)): properties the profile does not select are kept as extra fields. The profile stands alone (D93);
+a record of a composite profile (D92) is validated with the module of each member
 (Pydantic entry modules are not generated in this prototype).
 
 Rules evaluated: violations raise ValidationError, warnings issue CdifRuleWarning (D84 (8)).
@@ -25,7 +25,6 @@ except ImportError:
 
 PROFILE = 'cdifDataStructure'
 CONFORMS_TO = 'https://w3id.org/cdif/data_structure/2.0'
-DEPENDS_ON = ('cdifCore', 'cdifDiscovery', 'cdifDataDescription')
 COMPOSED: set = {PROFILE}          # profiles composed in the record (rules with "profiles A and B composed", A7)
 
 NonEmpty = Annotated[StrictStr, StringConstraints(min_length=1)]
@@ -530,6 +529,35 @@ class SchemaDataDownload(rt.CdifNode):
     isStructuredBy: Optional[Union[CdiDimensionalDataStructure, rt.IdRef, CdiLongDataStructure, CdiWideDataStructure]] = Field(None, alias='cdif:isStructuredBy', description='Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataSet_isStructuredBy_DataStructure]')
 
 
+class SchemaDataset(rt.CdifNode):
+    """A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.
+    
+    Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]
+    """
+
+    CLASS: ClassVar[str] = 'schema:Dataset'
+    TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
+    IDENTITY: ClassVar[str] = 'required'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
+
+    @model_validator(mode='after')
+    def _rule_ruleDSConformance(self):
+        """[violation] A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))."""
+        n = rt.raw(self)
+        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/data_structure/2.0', 'cdif:data_structure/2.0')))):
+            rt.report('ruleDSConformance', 'violation', 'A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).')
+        return self
+
+    @model_validator(mode='after')
+    def _rule_R_DS_01(self):
+        """[violation] R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure."""
+        n = rt.raw(self)
+        if not ((not (rt.some([x for v2 in rt.get(n, 'schema:subjectOf') for x in rt.get(v2, 'dcterms:conformsTo')], lambda v3: rt.has_value(v3, ('https://w3id.org/cdif/data_structure/2.0', 'cdif:data_structure/2.0'))))) or (rt.some(rt.get(n, 'schema:distribution'), lambda v1: (rt.type_contains(v1, ('schema:DataDownload',))) and (bool(rt.get(v1, 'cdif:isStructuredBy')))))):
+            rt.report('R-DS-01', 'violation', 'R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure.')
+        return self
+
+
 class CdiSentinelValueDomain(rt.CdifNode):
     """cdi:SentinelValueDomain: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)."""
 
@@ -554,30 +582,6 @@ class CdifLabeledLink(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'optional'
 
 
-class SchemaDataset(rt.CdifNode):
-    """schema:Dataset: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)."""
-
-    CLASS: ClassVar[str] = 'schema:Dataset'
-    TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
-    IDENTITY: ClassVar[str] = 'required'
-
-    @model_validator(mode='after')
-    def _rule_ruleDSConformance(self):
-        """[violation] A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5))."""
-        n = rt.raw(self)
-        if not (rt.some([x for v1 in rt.get(n, 'schema:subjectOf') for x in rt.get(v1, 'dcterms:conformsTo')], lambda v2: rt.has_value(v2, ('https://w3id.org/cdif/data_structure/2.0', 'cdif:data_structure/2.0')))):
-            rt.report('ruleDSConformance', 'violation', 'A record of cdifDataStructure declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)).')
-        return self
-
-    @model_validator(mode='after')
-    def _rule_R_DS_01(self):
-        """[violation] R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure."""
-        n = rt.raw(self)
-        if not ((not (rt.some([x for v2 in rt.get(n, 'schema:subjectOf') for x in rt.get(v2, 'dcterms:conformsTo')], lambda v3: rt.has_value(v3, ('https://w3id.org/cdif/data_structure/2.0', 'cdif:data_structure/2.0'))))) or (rt.some(rt.get(n, 'schema:distribution'), lambda v1: (rt.type_contains(v1, ('schema:DataDownload',))) and (bool(rt.get(v1, 'cdif:isStructuredBy')))))):
-            rt.report('R-DS-01', 'violation', 'R-DS-01: A record declaring the profile has at least one DataDownload linked to a data structure.')
-        return self
-
-
 class SchemaDefinedTerm(rt.CdifNode):
     """schema:DefinedTerm: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)."""
 
@@ -594,7 +598,7 @@ class SkosConcept(rt.CdifNode):
     IDENTITY: ClassVar[str] = 'required'
 
 
-_MODELS = [CdiAttributeComponent, CdiComponentPosition, CdiDescriptorValueDomain, CdiDescriptorVariable, CdiDimensionComponent, CdiDimensionGroup, CdiDimensionalDataStructure, CdiIdentifierComponent, CdiInstanceVariable, CdiLongDataStructure, CdiMeasureComponent, CdiRepresentedVariable, CdiUnitType, CdiVariableDescriptorComponent, CdiVariableValueComponent, CdiWideDataStructure, CdifDescriptorValueEntry, CdifForeignKey, CdifIdentifier, CdifPrimaryKey, SchemaDataDownload, CdiSentinelValueDomain, CdiSubstantiveValueDomain, CdifLabeledLink, SchemaDataset, SchemaDefinedTerm, SkosConcept]
+_MODELS = [CdiAttributeComponent, CdiComponentPosition, CdiDescriptorValueDomain, CdiDescriptorVariable, CdiDimensionComponent, CdiDimensionGroup, CdiDimensionalDataStructure, CdiIdentifierComponent, CdiInstanceVariable, CdiLongDataStructure, CdiMeasureComponent, CdiRepresentedVariable, CdiUnitType, CdiVariableDescriptorComponent, CdiVariableValueComponent, CdiWideDataStructure, CdifDescriptorValueEntry, CdifForeignKey, CdifIdentifier, CdifPrimaryKey, SchemaDataDownload, SchemaDataset, CdiSentinelValueDomain, CdiSubstantiveValueDomain, CdifLabeledLink, SchemaDefinedTerm, SkosConcept]
 for _m in _MODELS:
     _m.model_rebuild()
 

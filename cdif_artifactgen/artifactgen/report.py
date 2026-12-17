@@ -9,14 +9,14 @@ from .plan import ProfilePlan
 
 ASSUMPTIONS = [
     ('A1', 'Pydantic entry modules', 'Left out (README, section 8 of the specification: proposed, not decided). Each module has '
-     '`validate(document, composed=...)`; a record is checked against a profile and its dependencies by running the module of '
-     'each (the test harness does this).', 'models/*.py, harness.py'),
-    ('A2', 'Selected classes that the profile cannot reach', 'Some profiles select classes that only the properties of a depended-on '
+     '`validate(document, composed=...)`; a record is checked against a profile alone (D93), or against a composite profile '
+     'by running the module of each member (D92; the test harness does this).', 'models/*.py, harness.py'),
+    ('A2', 'Selected classes that the profile cannot reach', 'Some profiles select classes that only the properties of another '
      'profile lead to (Data Description selects schema:DataDownload, reached only through Core\'s schema:distribution). JSON '
      'Schema reaches nodes by property, so these entries would never apply. The prototype applies them by type wherever a node '
      'of their Type values occurs (`$defs/walk`; Pydantic `_TARGETS`), as SHACL\'s sh:targetClass does. The alternative, '
-     'copying the navigation properties of the dependencies into the profile artifact, would put content in the artifact that '
-     'the profile does not set (D75 (1)).', 'see the table "Per profile", column gaps'),
+     'copying the navigation properties of other profiles into the profile artifact, would put content in the artifact that '
+     'the profile does not set (D75 (1); profiles stand alone, D93).', 'see the table "Per profile", column gaps'),
     ('A3', 'Classes a selected property reaches that the profile does not select', 'They get a stub entry, shape or model that '
      'checks only their Type values and identity; their properties are open. Unselected root classes (schema:Dataset in Data '
      'Structure) and unselected classes that carry the profile\'s rules get the same stub.', 'every artifact'),
@@ -24,7 +24,7 @@ ASSUMPTIONS = [
      'what SHACL rejects with sh:nodeKind sh:BlankNode (interface specification 4.3: "@id not allowed").', 'cdif:Identifier, '
      'cdif:DescriptorValueEntry, cdi:Statistic, common:LanguageTaggedValue'),
     ('A5', 'SHACL rules on untargeted classes', 'A rule on a context, value or datatype class gets its own shape with '
-     'sh:targetObjectsOf the properties that lead to the class (in the profile, else in its dependencies), guarded by the '
+     'sh:targetObjectsOf the properties of the profile that lead to the class (the profile alone, D93), guarded by the '
      'class\'s Type values (or "no rdf:type" for untyped classes). Reaching it only through sh:node from the class shape would '
      'report a warning rule as a violation and lose its message, since a failed sh:node carries the outer shape\'s severity '
      '(finding F8).', 'rules on cdif:Identifier, cdif:VariableMeasured, cdif:CatalogRecord'),
@@ -59,18 +59,18 @@ FINDINGS = [
      'point. Section 8 already leaves "at least one root" to JSON Schema and the conformance rule.', 'test_3_empty_record_rejected'),
     ('F3', 'Reach in JSON Schema is not specified for classes outside the profile\'s own paths', 'Section 5 says a context class '
      'is "reached through the property that leads to it", but not how a profile artifact reaches an ordinary class that only a '
-     'dependency\'s property leads to. Seven class entries in three profiles are affected; the prototype assumes A2.',
+     'other profile\'s property leads to. Seven class entries in three profiles are affected; the prototype assumes A2.',
      'Discovery, Data Description, Data Structure'),
     ('F4', 'Rules on classes the profile does not select', 'Section 7 places a rule "into the schema entry … of its appliesTo '
      'class". Data Structure has two rules on schema:Dataset (R-DS-01, ruleDSConformance) but does not select schema:Dataset, '
      'so its artifact has no such entry. Before the fix in this prototype (A3: a stub entry carrying the rules) R-DS-01 was '
      'silently absent from all three targets; the counter-example "R-DS-01 no structure on the distribution" now covers it.',
      'cdifDataStructure'),
-    ('F5', 'Data Structure roots other than schema:Dataset cannot pass the entry point', 'Profiles: cdifDataStructure lists '
-     'cdi:WideDataStructure, cdi:LongDataStructure and cdi:DimensionalDataStructure as roots, but its entry point also applies '
-     'Core (D57), whose root is schema:Dataset. A standalone structure record passes the Data Structure schema and is rejected '
-     'by the entry point through Core; SHACL accepts it (nothing targeted rejects it), so the targets disagree. Either the '
-     'extra roots go, or Core\'s root check needs a decision for records of other profiles.', 'cdifDataStructure'),
+    ('F5', 'Data Structure roots other than schema:Dataset could not pass the entry point (closed by D93)', 'Profiles: '
+     'cdifDataStructure lists cdi:WideDataStructure, cdi:LongDataStructure and cdi:DimensionalDataStructure as roots, but its '
+     'entry point also applied Core (D57), whose root is schema:Dataset, so a standalone structure record was rejected through '
+     'Core. D93 (16 Dec 2026): profiles stand alone, and the entry point of cdifDataStructure applies that profile only; '
+     'composition with Core belongs to the composite profiles (D92), whose roots are their members\' roots.', 'cdifDataStructure'),
     ('F6', '`profiles A and B composed` needs the entry point', 'The existing entry points (generator/divergence/entrypoints.py) '
      'carry only the root check and the report of unselected properties (D88), so R-DD-09 has no target that evaluates it in JSON Schema and SHACL. '
      'Options: write such rules into the entry points, or read the condition as "the record declares conformance to both" '
@@ -115,7 +115,7 @@ def record_matrix(rm, outdir):
     def oc(ok, w):
         return 'reject' if not ok else ('warn' if w else 'accept')
     rows = []
-    for p in rm.profiles:
+    for p in list(rm.profiles) + list(rm.wb.composites):           # D92: the composites' records too
         res = h.check(p, R.valid(p))
         got = (oc(res['json'], []), oc(res['shacl'], res['shacl_warnings']), oc(res['pydantic'], res['pydantic_warnings']))
         rows.append({'Profile': p, 'Record': 'valid record', 'Expected J/S/P': 'accept / accept / accept',
@@ -143,7 +143,7 @@ def write(rm, outdir: str, summary: str, records: bool = True):
 
     # per profile
     L += ['## Per profile', '',
-          '| Profile | Depends on | Selected classes | Stubs (A3) | Gaps (A2) | Properties | Rule copies: JSON Schema enforced / note | '
+          '| Profile | In composites (D92) | Selected classes | Stubs (A3) | Gaps (A2) | Properties | Rule copies: JSON Schema enforced / note | '
           'SHACL enforced / deactivated | Pydantic evaluated / not |', '|---|---|---|---|---|---|---|---|---|']
     by = defaultdict(Counter)
     for r in rules:
@@ -153,9 +153,10 @@ def write(rm, outdir: str, summary: str, records: bool = True):
         by[r['Profile']][k] += 1
     for p, pr in rm.profiles.items():
         pl = ProfilePlan(rm, p)
+        inc = [c for c, co in rm.wb.composites.items() if p in co.members]
         nprops = sum(len(s.props) for c, s in pl.selected.items())
         b = by[p]
-        L.append(f'| {p} | {", ".join(pr.depends_on) or "–"} | {len(pl.selected)} | {len(pl.stubs)} | {", ".join(pl.gaps) or "–"} | '
+        L.append(f'| {p} | {", ".join(inc) or "–"} | {len(pl.selected)} | {len(pl.stubs)} | {", ".join(pl.gaps) or "–"} | '
                  f'{nprops} | {b["J+"]} / {b["J-"]} | {b["S+"]} / {b["S-"]} | {b["P+"]} / {b["P-"]} |')
     L += ['', 'A rule copy is one rule on one concrete class (rules on a class are copied into its subclasses, D84 (3)). '
           'A JSON Schema note is a warning or a construct JSON Schema cannot express (section 7).', '']
@@ -181,7 +182,9 @@ def write(rm, outdir: str, summary: str, records: bool = True):
         rec = record_matrix(rm, outdir)
         bad = [r for r in rec if r['OK'] != 'yes']
         L += ['## Test records through the entry points (tests 3 to 5)', '',
-              f'{len(rec)} records: one valid record per profile and {len(rec) - len(rm.profiles)} counter-examples; '
+              f'{len(rec)} records: one valid record per profile and per composite profile (D92), and '
+              f'{len(rec) - len(rm.profiles) - len(rm.wb.composites)} counter-examples; the Profile column names the entry point '
+              f'(a profile alone, D93, or a composite); '
               f'J/S/P = JSON Schema / SHACL / Pydantic; accept, reject, or warn (accepted with a warning). '
               f'Outcome differing from the expectation: {len(bad)}.', '']
         L += md(rec, ['Profile', 'Record', 'Expected J/S/P', 'Got J/S/P', 'OK', 'Note']) + ['']
@@ -200,6 +203,7 @@ def write(rm, outdir: str, summary: str, records: bool = True):
           '| `<profile>.schema.json` | JSON Schema 2020-12 profile artifact (open) |',
           '| `<profile>.shacl.ttl` | SHACL shapes graph `<conformsTo>/shapes` (open) |',
           '| `models/<profile>.py`, `models/cdif_runtime.py` | Pydantic v2 modules |',
+          '| `<composite>.entry.schema.json`, `<composite>.entry.shacl.ttl`, `<composite>.unselected.schema.json`, `composites.json` | the entry points of the composite profiles (D92): the conjunction of their members, from the same module (a profile\'s own entry point applies the profile alone, D93) |',
           '| `<profile>.entry.schema.json`, `<profile>.entry.shacl.ttl`, `entrypoints.json` | the D75 entry points, unchanged from `generator/divergence/entrypoints.py`; open world (D88): the SHACL closed shapes report unselected properties, and (D91) undeclared profile content, as sh:Info |',
           '| `<profile>.unselected.schema.json` | the unselected-properties report (D88), from the same module: its errors list the properties no CDIF profile selects, for review, and (D91) the undeclared profile content: each property another CDIF profile selects but none of the entry point\'s profiles does, the key\'s description naming the selecting profiles; not a validity test |',
           '| `artifact_divergence.md`, `artifact_divergence.csv` | the comparison with 1.1, each difference with its decision refs |',

@@ -10,10 +10,11 @@ from .load import Workbook, local, prefix, PRIMITIVES
 
 SUFFIXES = {'generalization', 'ownedEnd', 'ownedComment', 'lowerValue', 'upperValue', 'defaultValue', 'specification'}  # D42 (1), GQ-23
 RESERVED_NAMES = {'generalization', 'ownedComment'}   # D42 (6) as amended by D74: suffixes added directly below a named element
-TOP = ('CDIFModels', 'CDIFUniverse', 'CDIFProfiles')
+TOP = ('CDIFModels', 'CDIFUniverse', 'CDIFProfiles', 'CDIFComposites')                                          # D93
 PI_ATTRS = ('acronym', 'documentationUri', 'fieldLevelDocumentationUri', 'language', 'majorVersion', 'minorVersion',     # D48 (4),
             'rdfNamespacePrefix', 'rdfNamespaceUri', 'subtitle', 'title', 'xmiNamespacePrefix', 'xmiNamespaceUri')     # D31 (4), D65
 PROFILE_PI_ATTRS = PI_ATTRS + ('profileRoot', 'repeatableValueForm')                                                  # D65, D66
+COMPOSITE_PI_ATTRS = ('entryIri', 'language', 'majorVersion', 'minorVersion', 'title', 'xmiNamespacePrefix', 'xmiNamespaceUri')  # D93
 MODEL_PI_ATTRS = ('title', 'acronym', 'language', 'majorVersion', 'minorVersion', 'xmiNamespacePrefix', 'xmiNamespaceUri')  # D65 (2)                                                                       # D48
 
 
@@ -253,8 +254,6 @@ class Namer:
             add(f'{pr.id}.PackageInformation', 'datatype', pr.id, 'PackageInformation', pr.where)
             for a in PROFILE_PI_ATTRS:
                 add(f'{pr.id}.PackageInformation.{a}', 'attribute', pr.id, a, pr.where)
-            for d in pr.depends_on:
-                n = f'{pr.id}_dependsOn_{d}'; add(f'{pr.id}.{n}', 'dependency', pr.id, n, pr.where)
             sel = wb.selected(pr.id)
             if sel:
                 add(f'{pr.id}.SelectionInformation', 'datatype', pr.id, 'SelectionInformation', pr.where)
@@ -292,4 +291,11 @@ class Namer:
                 a = rec_attr(code, s.cls, s.prop); add(f'{pr.id}.RuleInformation.{a}', 'attribute', pr.id, a, s.where)
             if rules or recs or pr.raw.get('conformsTo'):
                 add(f'{pr.id}.RuleInformation', 'datatype', pr.id, 'RuleInformation', pr.where)
+        for co in wb.composites.values():                                # D93: composite packages
+            add(co.id, 'package', 'CDIFComposites', co.id, co.where)
+            add(f'{co.id}.PackageInformation', 'datatype', co.id, 'PackageInformation', co.where)
+            for a in COMPOSITE_PI_ATTRS:
+                add(f'{co.id}.PackageInformation.{a}', 'attribute', co.id, a, co.where)
+            for m in co.members:
+                n = f'{co.id}_hasMember_{m}'; add(f'{co.id}.{n}', 'dependency', co.id, n, co.where)
         return out

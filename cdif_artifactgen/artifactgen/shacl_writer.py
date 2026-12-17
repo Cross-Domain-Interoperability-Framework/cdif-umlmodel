@@ -80,7 +80,8 @@ class ShaclWriter:
         onto = {'a': I('owl:Ontology'), 'rdfs:label': L(f'{p.title} {p.version} - profile shapes'.strip()),
                 'rdfs:comment': L(f'Shapes graph of {p.id} ({p.conforms_to}). Open (D82 (3)): properties the profile does not '
                                   f'select are not constrained here; the entry point {p.shapes_iri}/entry imports this graph '
-                                  f'and those of the profiles it depends on, and adds the root check and the closed shapes, which '
+                                  f'(the profile stands alone, D93; a composite\'s entry point imports those of its members, D92), '
+                                  f'and adds the root check and the closed shapes, which '
                                   f'report the properties no CDIF profile selects as sh:Info, not as violations '
                                   f'(D75 (1), D83 (8), D84 (2), D88). Generated from the resolved workbook model; do not edit.')}
         self.subjects.append((f'<{p.shapes_iri}>', onto))
@@ -360,16 +361,13 @@ class ShaclWriter:
         return self.plan.class_rules(c)
 
     def leading(self, c: str) -> list[str]:
-        """Property keys whose values can be nodes of the untargeted class c: in this profile, else in the profiles it
-        depends on (A5)."""
+        """Property keys of this profile whose values can be nodes of the untargeted class c (A5; the profile stands
+        alone, D93)."""
         out = []
-        for prof in (self.p.id,) + self.p.depends_on:
-            for cl, s in self.rm.profiles[prof].selection.items():
-                for pr in s.props.values():
-                    if any(a.type == c and a.is_node for a in pr.alts) and pr.key not in out:
-                        out.append(pr.key)
-            if out:
-                break
+        for cl, s in self.p.selection.items():
+            for pr in s.props.values():
+                if any(a.type == c and a.is_node for a in pr.alts) and pr.key not in out:
+                    out.append(pr.key)
         return out
 
     def guard(self, c: str):

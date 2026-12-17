@@ -75,9 +75,13 @@ class Profiles(unittest.TestCase):
         self.assertEqual(self.m.get('cdifDiscovery.Dataset.variableMeasured').type, 'cdifDiscovery.VariableMeasuredOrInstanceVariable')
 
     def test_dependencies_gq04(self):
+        """D93: profiles stand alone (no dependencies); a composite package names each member by a dependency."""
         for pr in self.wb.profiles.values():
-            deps = {(d.client, d.supplier) for d in self.m.get(pr.id).members if d.kind == 'Dependency'}
-            self.assertEqual(deps, {(pr.id, d) for d in pr.depends_on})
+            self.assertFalse([d for d in self.m.get(pr.id).members if d.kind == 'Dependency'])
+        for co in self.wb.composites.values():
+            deps = {(d.name, d.client, d.supplier) for d in self.m.get(co.id).members if d.kind == 'Dependency'}
+            self.assertEqual(deps, {(f'{co.id}_hasMember_{m}', co.id, m) for m in co.members})
+            self.assertEqual(self.m.get(f'{co.id}.PackageInformation.entryIri').default.value, co.iri)
 
     def test_package_information(self):
         pi = {a.name: a.default.value if a.default else None for a in self.m.get('cdifDataStructure.PackageInformation').attributes}
@@ -120,23 +124,20 @@ class Profiles(unittest.TestCase):
                         u = next(x for x in c.attributes if x.name == role); lo, hi = u.lower, u.upper
                     out[(cls.id, role)] = (lo, INF if hi == STAR else hi)
             return out
-        for pr in self.wb.profiles.values():
-            merged, conflicts = self.wb.compose(pr.id)
+        for members in [[p] for p in self.wb.profiles] + [co.members for co in self.wb.composites.values()]:   # D93
+            merged, conflicts = self.wb.compose('', members)
             self.assertEqual(conflicts, [])
             rows = {}
-            for p in self.wb.deps(pr.id) + [pr.id]:
+            for p in members:
                 for k, (lo, hi) in model_rows(p).items():
                     plo, phi = rows.get(k, (0, INF))
                     rows[k] = (max(plo, lo), min(phi, hi))
-            own = {(s.cls, s.prop): self.wb.effective(s) for s in self.wb.expand(pr.id)}
-            for key in set(merged) | set(own):                       # the composed profile: dependencies merged, own rows narrow
+            for key, e in merged.items():                             # the composed rows: the members' rows merged
                 c, prop = key
                 if not prop or c not in self.wb.classes:
                     continue
-                es = [e for e in (merged.get(key), own.get(key)) if e]
-                want = (max(e['min'] for e in es), min(e['max'] for e in es))
                 k = (f'{self.nm.pkg(c)}.{local(c)}', local(prop))
-                self.assertEqual(rows.get(k), want, f'{pr.id} {c} {prop}')
+                self.assertEqual(rows.get(k), (e['min'], e['max']), f'{members} {c} {prop}')
 
     def test_xmi_valid(self):
         path = os.path.join(tempfile.mkdtemp(prefix='cdif_p_'), 'm.xmi')

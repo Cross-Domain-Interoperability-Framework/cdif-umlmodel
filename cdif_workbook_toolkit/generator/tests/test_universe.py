@@ -27,7 +27,7 @@ class Universe(unittest.TestCase):
 
     # ---- the build equals the plan Stage 1 checked
     def test_ids_equal_plan(self):
-        plan = {e.xmi_id for e in Namer(self.wb).plan() if e.package != 'CDIFProfiles' and e.package not in self.wb.profiles}
+        plan = {e.xmi_id for e in Namer(self.wb).plan() if e.package not in ('CDIFProfiles', 'CDIFComposites') and e.package not in self.wb.profiles and e.package not in self.wb.composites}
         built = {i for i in self.m.index if not i.endswith('.ownedEnd')}
         self.assertEqual(plan, built)
 

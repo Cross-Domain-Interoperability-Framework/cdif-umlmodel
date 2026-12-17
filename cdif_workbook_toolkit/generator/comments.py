@@ -319,7 +319,13 @@ class CommentBuilder:
                                                      'the profile packages. Generated from the workbook; do not edit.'))
         self.set('CDIFUniverse', section('Definition', 'One package per vocabulary and the reserved packages common, unions, patterns, '
                                                        'in Namespaces order (D48 (2)).'))
-        self.set('CDIFProfiles', section('Definition', 'One package per CDIF profile, in Profiles order (D48 (2), D75).'))
+        self.set('CDIFProfiles', section('Definition', 'One package per CDIF profile, in Profiles order (D48 (2), D75). '
+                                                       'Each profile stands alone (D93).'))
+        self.set('CDIFComposites', section('Definition', 'One package per composite profile, in Composites order (D92, D93): '
+                                                         'the conjunction of its member profiles, named by its dependencies.'))
+        for co in self.wb.composites.values():
+            self.set(co.id, section('Definition', f'Composite profile {co.raw.get("Title", co.id)}: a record valid for it is '
+                                                  f'valid for each of {", ".join(co.members)} and declares their conformsTo IRIs (D93).'))
         self.universe()
         self.profiles()
         for k in sorted(set(self.docs) - self.used):

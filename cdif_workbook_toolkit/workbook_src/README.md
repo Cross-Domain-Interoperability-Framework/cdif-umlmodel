@@ -1,13 +1,14 @@
 # `workbook_src/` – the source of the model content
 
-The ten CSV files are **the source of the CDIF UML model** (D27): every class, property, union, enumeration, pattern,
+The eleven CSV files are **the source of the CDIF UML model** (D27): every class, property, union, enumeration, pattern,
 profile selection and rule. They are edited by hand (through the workbook, see below) or by script (`../extract/apply_*.py`).
 The column definitions are in `../wb_schema.py` (`SHEETS`).
 
 | File | Workbook sheet | One row per |
 |---|---|---|
 | `namespaces.csv` | Namespaces | Vocabulary or reserved package: prefix, IRI, XMI prefix and namespace, pinned source release and file, PackageInformation texts (D31, D48, D65) |
-| `profiles.csv` | Profiles | Profile: ID, IRI, Depends on, Profile root(s), repeatable value form, PackageInformation texts (D12, D65, D66, D75) |
+| `profiles.csv` | Profiles | Profile, standing alone (D93): ID, IRI, Profile root(s), repeatable value form, PackageInformation texts (D12, D65, D66, D75) |
+| `composites.csv` | Composites | Composite profile (D92, D93): ID, title, the member profiles, the entry IRI; a package in CDIFComposites with a dependency per member |
 | `classes.csv` | Classes | Universe class: package, Kind (class, datatype, enumeration, union), Abstract, Specializes, Type values (@type, D40), Co-types (D18), Identity (D38) |
 | `properties.csv` | Properties | Property of a class: value type, embedding, multiplicity, ordering, Maps to (DDI-CDI), Min/Max value (D66), 1.1 key, the IG and schema texts as found |
 | `property_catalogue.csv` | Property catalogue | Property IRI: serialized key, widest type and max (derived, D63), rationale for a range outside the source vocabulary (D15, D24) |

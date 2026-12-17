@@ -84,7 +84,7 @@ def test_recursive_properties(model):                                # SH-04 (D8
     parts = {'cdif:DatasetPart', 'schema:CreativeWork', 'schema:ImageObject', 'schema:VideoObject', 'schema:AudioObject',
              'schema:DigitalDocument', 'schema:SoftwareSourceCode', 'schema:Map'}
     skos = {('skos:Concept', k) for k in ('skos:broader', 'skos:narrower', 'skos:related')}
-    assert pairs('cdifManifest') == {(c, 'schema:hasPart') for c in parts} | skos | {('cdi:AttributeComponent', 'cdif:qualifies')}
+    assert pairs('cdifManifest') == {(c, 'schema:hasPart') for c in parts}       # D93: Manifest's own classes only
     assert pairs('cdifCodelist') == skos
 
 

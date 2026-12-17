@@ -2,19 +2,26 @@
   "id": "R-core-08",
   "kind": "invalid",
   "entryPoints": [
-    "cdifDiscovery"
+    "cdifDiscovery",
+    "CoreDiscovery"
   ],
   "expect": {
     "cdifDiscovery": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
+    },
+    "CoreDiscovery": {
       "jsonSchema": "fail",
       "shacl": "Violation",
       "pydantic": "error"
     }
   },
   "covers": [
-    "ruleCORE08"
+    "ruleCORE08",
+    "D93"
   ],
-  "why": "Declares Discovery without the Core conformance IRI. CDIF 2.0 (D87): conformance IRIs /2.0, schema:license an array.",
+  "why": "Declares Discovery without the Core conformance IRI. CDIF 2.0 (D87): conformance IRIs /2.0, schema:license an array. D93: Discovery stands alone and does not check the Core rule, so cdifDiscovery accepts the record; the composite CoreDiscovery rejects it (ruleCORE08 of its member Core).",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",

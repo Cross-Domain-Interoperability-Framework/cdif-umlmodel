@@ -21,7 +21,8 @@ def _curies(ast: Any) -> set[str]:
 
 
 def used_prefixes(m: Model, pr: Profile) -> set[str]:
-    """Prefixes of the keys, Type values and enumeration values of the composition, and of the CURIEs in its rules."""
+    """Prefixes of the keys, Type values (of the profile's classes and their value classes) and enumeration values of
+    the profile, and of the CURIEs in its rules."""
     curies: set[str] = set()
     for pid in pr.closure:
         p = m.profiles[pid]
@@ -33,6 +34,8 @@ def used_prefixes(m: Model, pr: Profile) -> set[str]:
                     e = m.classifiers.get(a.type)
                     if e is not None and e.kind == 'enumeration':
                         curies |= {v for _, v in e.literals if ':' in v}
+                    elif e is not None:                 # value classes, stubs (JS-13) included
+                        curies |= set(e.type_values)
         for rid in p.rules:
             r = m.rules[rid]
             curies |= _curies(r.condition) | _curies(r.effect) | {x for g in (r.groups or []) for x in g}

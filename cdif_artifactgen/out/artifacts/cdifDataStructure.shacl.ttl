@@ -14,7 +14,7 @@
 <https://w3id.org/cdif/data_structure/2.0/shapes>
     a owl:Ontology ;
     rdfs:label "CDIF Data Structure 2.0 - profile shapes" ;
-    rdfs:comment "Shapes graph of cdifDataStructure (https://w3id.org/cdif/data_structure/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_structure/2.0/shapes/entry imports this graph and those of the profiles it depends on, and adds the root check and the closed shapes, which report the properties no CDIF profile selects as sh:Info, not as violations (D75 (1), D83 (8), D84 (2), D88). Generated from the resolved workbook model; do not edit." .
+    rdfs:comment "Shapes graph of cdifDataStructure (https://w3id.org/cdif/data_structure/2.0). Open (D82 (3)): properties the profile does not select are not constrained here; the entry point https://w3id.org/cdif/data_structure/2.0/shapes/entry imports this graph (the profile stands alone, D93; a composite's entry point imports those of its members, D92), and adds the root check and the closed shapes, which report the properties no CDIF profile selects as sh:Info, not as violations (D75 (1), D83 (8), D84 (2), D88). Generated from the resolved workbook model; do not edit." .
 
 shp:cdi_AttributeComponent
     a sh:NodeShape ;
@@ -1595,6 +1595,39 @@ Source definition: All or part of a Dataset in downloadable form. [schema.org: h
             ] )
     ] .
 
+shp:schema_Dataset
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset" ;
+    sh:description """A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.
+
+Source definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]""" ;
+    sh:nodeKind sh:IRI ;
+    sh:property [
+        sh:path rdf:type ;
+        sh:hasValue schema:Dataset
+    ] .
+
+shp:schema_Dataset-target
+    a sh:NodeShape ;
+    rdfs:label "schema:Dataset (target, D59 (1))" ;
+    sh:description "Applies the shape of schema:Dataset to the nodes of its Type values that are not context nodes of the same Type value (D59 (1), D89)." ;
+    sh:targetClass schema:Dataset ;
+    sh:or ( [
+            sh:property [
+                sh:path schema:additionalType ;
+                sh:hasValue dcat:CatalogRecord
+            ]
+        ] [
+            sh:property [
+                sh:path [
+                    sh:inversePath schema:hasPart
+                ] ;
+                sh:minCount 1
+            ]
+        ] [
+            sh:node shp:schema_Dataset
+        ] ) .
+
 shp:rule-ruleDSConformance-schema_Dataset
     a sh:NodeShape ;
     rdfs:label "ruleDSConformance on schema:Dataset" ;
@@ -2148,16 +2181,6 @@ shp:cdif_LabeledLink-stub
     sh:property [
         sh:path rdf:type ;
         sh:hasValue schema:CreativeWork
-    ] .
-
-shp:schema_Dataset-stub
-    a sh:NodeShape ;
-    rdfs:label "schema:Dataset (not selected)" ;
-    sh:description "schema:Dataset: not selected by cdifDataStructure. Only its Type values and identity are checked here (A3)." ;
-    sh:nodeKind sh:IRI ;
-    sh:property [
-        sh:path rdf:type ;
-        sh:hasValue schema:Dataset
     ] .
 
 shp:schema_DefinedTerm-stub

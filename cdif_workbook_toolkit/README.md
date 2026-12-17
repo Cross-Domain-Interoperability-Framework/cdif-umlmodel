@@ -4,15 +4,15 @@ This folder holds everything behind the **CDIF UML model**, the single normative
 Cross-Domain Interoperability Framework (CDIF): Core, Discovery, Manifest, Data Description, Data Structure, Concept
 Scheme and Codelist.
 
-- **The source:** ten CSV files (`workbook_src/`) and rST documentation (`docs/`).
+- **The source:** eleven CSV files (`workbook_src/`) and rST documentation (`docs/`).
 - **The tools:** a checked Excel workbook built from the CSVs, scripts that derive and check the profile composition,
   and a generator (`generator/`) that will write the model as XMI for UCMIS, Enterprise Architect and Papyrus.
 - **The design record:** the review of the published CDIF 1.1 files that started the work (`review-1.1/`), the
-  decisions D01–D87 (`decisions/`), and the reports of the workbook phase (`reports/`).
+  decisions D01–D93 (`decisions/`), and the reports of the workbook phase (`reports/`).
 
 The model follows UCMIS (plain UML without stereotypes or tagged values, single inheritance) extended by four
 items that are not in the UCMIS item list (D81, a UCMIS extension proposal): Dependency (rdfType, coType, uses,
-dependsOn); redefinedProperty (profile narrowing, D75, D78); LiteralInteger and LiteralBoolean default values; a
+hasMember; dependsOn until D93); redefinedProperty (profile narrowing, D75, D78); LiteralInteger and LiteralBoolean default values; a
 default value on a class attribute (time:TimePosition hasTRS). Exact literal values are kept in LiteralInformation
 data types, and cdif:Identifier and cdif:DescriptorValueEntry are classes without @id, so no other non-UCMIS item
 remains; `generator/tools/check_uml.py` checks this (see
@@ -58,7 +58,7 @@ Each folder has its own README with the details.
 
 | Folder / file | Content |
 |---|---|
-| [`workbook_src/`](workbook_src/README.md) | **The source**: one CSV per workbook sheet (classes, properties, catalogue, unions, enumerations, patterns, profiles, profile selection, rules, namespaces) |
+| [`workbook_src/`](workbook_src/README.md) | **The source**: one CSV per workbook sheet (classes, properties, catalogue, unions, enumerations, patterns, profiles, composites, profile selection, rules, namespaces) |
 | [`docs/`](docs/README.md) | **The source of definitions**: one rST file per class and per package |
 | [`sources/`](sources/README.md) | Pinned releases of schema.org, DDI-CDI and the other vocabularies; the requirements document |
 | [`generator/`](generator/README.md) | The model generator: checks C01–C19, the Universe model, the profile packages, the comments, the XMI writer and its validation, the divergence report; Stages 1–6 done |
@@ -174,9 +174,10 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   decides; where the IG contradicts itself, the reading shared by the other sources wins.
 - **Universe and profiles (D12, D57, D75):** one Universe of classes in vocabulary packages. A profile package holds
   only its own rows: SelectionInformation lists the selected classes and properties; a profile class with
-  redefinitions exists only where a row narrows the Universe; exclusion is a rule. Profiles depend on each other
-  through UML Dependencies `<Client>_dependsOn_<Supplier>`; composition is a conjunction at validation time through
-  generated entry points, checked for satisfiability by intersection.
+  redefinitions exists only where a row narrows the Universe; exclusion is a rule. Profiles stand alone (D93):
+  composition belongs to the composite profiles of the Composites sheet (D92), packages in `CDIFComposites` with UML
+  Dependencies `<Composite>_hasMember_<Profile>`; composition is a conjunction at validation time through generated
+  entry points, checked for satisfiability by intersection (C11).
 - **Unions (U1–U11, D73, D74):** alternatives are one property typed by a union class in package `unions`, not
   parallel associations; unions that type a value must be distinguishable (U8).
 - **Names and ids (D13, D41, D42):** UML names are identifiers; associations `<Source>_<role>_<Target>`; xmi:id is the
@@ -216,5 +217,10 @@ The full set is in the workbook's README sheet and in the Decision Sheet.
   with the rule grammar's new `( one or more of PATH )` and `PATH has type X`), and a dataset or part with parts is
   typed `schema:Collection`, as in 2.0. D91 (16 Dec): the review report also lists undeclared profile content, a
   property another CDIF profile selects but the entry point's profiles do not, naming the profiles that select it.
+  D92 (16 Dec): a Composites sheet (`workbook_src/composites.csv`) lists 2.0's composite profiles (CoreDiscovery,
+  DiscoveryDataDescription, DiscoveryDataDescriptionStructure, cdifComplete without Provenance); the reference entry
+  points compose each one's members (`out/entrypoints/<composite>.*`, `composites.json`). D93 (16 Dec): Depends on is
+  replaced by the composites: profiles stand alone, as in 2.0; composites are packages in `CDIFComposites` in the XMI
+  (`<Composite>_hasMember_<Profile>`); check C11 checks each composite's members, C20 is retired.
   Next: the EA round trip on your machine (`generator/tools/EA_ROUNDTRIP.md`).
 - To confirm: 15 drafted catalogue rationales and 12 bootstrapped documentation files.

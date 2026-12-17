@@ -77,9 +77,10 @@ Each stage ends with a delivered result and its test; the next starts only when 
   narrowed members (higher Min, lower Max, narrower type); a narrowed union becomes a profile union with the Universe
   union's name that specializes it and redefines the dropped alternatives [0..0], and types the member (D12 (5), D78);
   PackageInformation with profileRoot [1..*] as Universe qualified names (D65 as amended by D75), repeatableValueForm
-  (D66); `<Client>_dependsOn_<Supplier>` package dependencies (D72 GQ-04); RuleInformation with the profile's rules
+  (D66); `<Client>_dependsOn_<Supplier>` package dependencies (D72 GQ-04; replaced by D93 with composite packages in
+  `CDIFComposites` and `<Composite>_hasMember_<Profile>` dependencies); RuleInformation with the profile's rules
   and recommended / range rules (D22, D56, D66). No [0..0] exclusions (D75 (4)).
-- Composition is not materialized: generators combine a profile with its dependencies through an entry point (JSON
+- Composition is not materialized: generators combine a profile with its dependencies (since D93: a composite's members) through an entry point (JSON
   Schema allOf, SHACL owl:imports; D75 (1)); Stage 6 writes these entry points next to the XMI as a reference set.
 - Test: SelectionInformation equals Workbook.selected(); redefinitions equal the Stage 1 narrowing rows; the D57
   composition check reproduced from the model; each profile's class list equals the docs check membership.

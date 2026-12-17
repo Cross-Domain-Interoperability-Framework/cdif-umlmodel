@@ -6,12 +6,16 @@
                 undeclared profile content, a "not" key whose description names the selecting profiles)
   SHACL         <profile>.entry.shacl.ttl plus every shapes graph it owl:imports (mapped to <profile>.shacl.ttl);
                 conformance allows sh:Info, the severity of the closed shapes' report (D88, D91)
-  Pydantic      the profile module and the module of every profile it depends on (the conjunction of D57; there is no
-                Pydantic entry module, README assumption), with COMPOSED set to that closure (A7)
+  Pydantic      the module of each profile of the entry point: the profile alone (D93), or each member of a composite
+                (the conjunction of D57, D92; there is no Pydantic entry module, README assumption), with COMPOSED set
+                to those profiles (A7)
+An entry point is a profile or a composite profile (Composites sheet, D92).
 """
 from __future__ import annotations
 import contextlib, importlib, json, os, re, sys, warnings
 from functools import lru_cache
+
+from generator.divergence.entrypoints import closure
 
 CONTEXT_PREFIXES = None
 D91 = re.compile(r'undeclared profile content \(D91\): selected by (.+?), which this entry point')
@@ -140,7 +144,7 @@ class Harness:
         return importlib.import_module(profile)
 
     def pydantic(self, profile: str, doc) -> tuple[bool, list[str], list[str]]:
-        chain = [profile] + list(self.rm.profiles[profile].depends_on)
+        chain = closure(self.rm.wb, profile)                            # D93: alone; D92: the members
         errs, warns = [], []
         for p in chain:
             m = self.module(p)

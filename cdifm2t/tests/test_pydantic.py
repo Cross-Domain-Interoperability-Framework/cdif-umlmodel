@@ -34,14 +34,16 @@ def cm(pkg):
 
 def test_package_layout(pkg, cm):                                     # PY-02, PY-17
     files = sorted(p.name for p in (pkg / 'cdif_models').iterdir() if p.suffix in ('.py', '.typed'))
-    assert files == ['__init__.py', '_runtime.py', 'cdifCodelist.py', 'cdifConceptScheme.py', 'cdifCore.py',
+    assert files == ['CoreDiscovery.py', 'DiscoveryDataDescription.py', 'DiscoveryDataDescriptionStructure.py',
+                     '__init__.py', '_runtime.py', 'cdifCodelist.py', 'cdifComplete.py', 'cdifConceptScheme.py', 'cdifCore.py',
                      'cdifDataDescription.py', 'cdifDataStructure.py', 'cdifDiscovery.py', 'cdifManifest.py', 'py.typed']
+    assert cm.COMPOSITES == ('CoreDiscovery', 'DiscoveryDataDescription', 'DiscoveryDataDescriptionStructure', 'cdifComplete')
     assert cm.__version__ == '2.0.0'
     assert 'version = "2.0.0"' in (pkg / 'pyproject.toml').read_text()
 
 
 def test_generated_modules_import_only_runtime_and_pydantic(pkg):    # PY-02, PY-11
-    for p in (pkg / 'cdif_models').glob('cdif*.py'):
+    for p in (pkg / 'cdif_models').glob('[!_]*.py'):
         imports = {line.split()[1] for line in p.read_text().splitlines() if line.startswith(('import ', 'from '))}
         assert imports <= {'__future__', 'collections.abc', 'typing', 'pydantic', '.'}, (p.name, imports)
 
@@ -90,6 +92,43 @@ def test_load_types_and_open(cm):                                     # PY-04, P
     assert ds.model_dump(by_alias=True, exclude_unset=True) == doc
 
 
+def test_core_accepts_string_variable_measured(cm):                   # D93: JS-04a removed, Core does not select the key
+    core = importlib.import_module('cdif_models.cdifCore')
+    assert 'schema:variableMeasured' not in {f.alias for f in core.Dataset.model_fields.values()}
+    doc = record('V-core')
+    doc['schema:variableMeasured'] = 'sea surface temperature'
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', cm.CdifRuleWarning)
+        core.load(doc)
+        with pytest.warns(cm.CdifUndeclaredWarning):                   # D91: listed for review only
+            cm.validate_entry(doc, 'cdifCore')
+
+
+def test_stub_class(cm):                                              # JS-13, PY-11 (D93): Type values and identity only
+    core = importlib.import_module('cdif_models.cdifCore')
+    assert set(core.Concept.model_fields) == {'type_', 'id'}
+    assert 'not selected by cdifCore' in (core.Concept.__doc__ or '')
+
+
+def test_walk_table(cm):                                              # JS-14, PY-14 (D93): the walk in `load`
+    disc = importlib.import_module('cdif_models.cdifDiscovery')
+    assert [(c.__name__, f) for c, f in disc.WALK] == [
+        ('PropertyValueSpecification', (('schema:PropertyValueSpecification', 'http://schema.org/PropertyValueSpecification'),))]
+    assert importlib.import_module('cdif_models.cdifCore').WALK == ()
+
+
+def test_composite_validates_every_member(cm):                        # PY-10, D93
+    doc = record('X-discovery-violates-core')
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        cm.validate_entry(doc, 'cdifDiscovery')                        # Discovery stands alone
+        with pytest.raises(cm.EntryError) as e:
+            cm.validate_entry(doc, 'CoreDiscovery')
+    assert {p for p, _, _ in e.value.errors} == {'cdifCore'}
+    composite = importlib.import_module('cdif_models.CoreDiscovery')
+    assert composite.COMPOSITION == ('cdifCore', 'cdifDiscovery') and composite.ROOTS == ('schema.Dataset',)
+
+
 def test_rule_violation_is_a_validation_error(cm):                    # PY-06
     from pydantic import ValidationError
     core = importlib.import_module('cdif_models.cdifCore')
@@ -127,7 +166,8 @@ def test_undeclared_property_warns(cm):                               # PY-18, P
                    'the profile, or the key is outside CDIF.')]
     assert [loc for loc, _ in cm.undeclared_properties(doc, 'cdifCore')] == ['/schema:variableMeasured']
     assert [loc for loc, _ in cm.unselected_properties(doc, 'cdifCore')] == ['/ex:typo']     # D88 only
-    assert cm.undeclared_properties(doc, 'cdifDataDescription') == []
+    assert cm.undeclared_properties(doc, 'DiscoveryDataDescription') == []         # D93: the composite declares all three
+    assert '/schema:name' in [loc for loc, _ in cm.undeclared_properties(doc, 'cdifDataDescription')]   # Core's key, alone
 
 
 def test_unselected_shared_type_value(cm):                            # PY-18, D88: as the SHACL entry graph

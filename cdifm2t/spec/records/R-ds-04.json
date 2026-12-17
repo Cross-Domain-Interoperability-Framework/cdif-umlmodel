@@ -2,19 +2,27 @@
   "id": "R-ds-04",
   "kind": "invalid",
   "entryPoints": [
-    "cdifDataStructure"
+    "cdifDataStructure",
+    "DiscoveryDataDescriptionStructure"
   ],
   "expect": {
     "cdifDataStructure": {
       "jsonSchema": "fail",
       "shacl": "Violation",
       "pydantic": "error"
+    },
+    "DiscoveryDataDescriptionStructure": {
+      "jsonSchema": "fail",
+      "shacl": "Violation",
+      "pydantic": "error"
     }
   },
   "covers": [
-    "ruleDS04"
+    "ruleDS04",
+    "D93",
+    "JS-14"
   ],
-  "why": "A wide structure with a dimension component (otherwise complete: the component references its represented variable, so DS04 is the only rule broken). CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
+  "why": "A wide structure with a dimension component (otherwise complete: the component references its represented variable, so DS04 is the only rule broken). CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array. D93 (JS-04a removed): Data Structure does not select schema:distribution on schema:Dataset, so no property of its own leads from the root to the structure; the walk (JS-14) applies its schema:DataDownload entry to the distribution node, as SHACL targets it, and all three reject the record for ruleDS04.",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",

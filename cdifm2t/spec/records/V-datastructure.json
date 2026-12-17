@@ -2,10 +2,16 @@
   "id": "V-datastructure",
   "kind": "valid",
   "entryPoints": [
-    "cdifDataStructure"
+    "cdifDataStructure",
+    "DiscoveryDataDescriptionStructure"
   ],
   "expect": {
     "cdifDataStructure": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
+    },
+    "DiscoveryDataDescriptionStructure": {
       "jsonSchema": "pass",
       "shacl": "conforms",
       "pydantic": "ok"
@@ -16,9 +22,10 @@
     "ruleDSConformance",
     "ruleDS01",
     "ruleDS04",
-    "ruleDD09"
+    "ruleDD09",
+    "D93"
   ],
-  "why": "All four conformance IRIs; variables co-typed InstanceVariable + PropertyValue (DD09); a DataDownload structured by a WideDataStructure (DS01, DS04). CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array.",
+  "why": "All four conformance IRIs; variables co-typed InstanceVariable + PropertyValue (DD09); a DataDownload structured by a WideDataStructure (DS01, DS04). CDIF 2.0 (D87): cdif:name is schema:name, conformance IRIs /2.0, schema:license an array. D93: also valid for the composite DiscoveryDataDescriptionStructure.",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",

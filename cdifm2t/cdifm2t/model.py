@@ -29,7 +29,7 @@ class Comment:
 class Package:
     id: str
     name: str
-    role: Literal['model', 'container', 'vocabulary', 'reserved', 'profile']
+    role: Literal['model', 'container', 'vocabulary', 'reserved', 'profile', 'composite']
     prefix: str | None = None              # rdfNamespacePrefix
     namespace: str | None = None           # rdfNamespaceUri
     info: dict[str, dict[str, Any]] = field(default_factory=dict)   # information data type name -> attribute -> value
@@ -121,8 +121,6 @@ class Profile:
     conforms_to: str | None                # conformance IRI from the conformance rule (7.3)
     roots: list[str]                       # profileRoot classifier xmi:ids
     form: Literal['array', 'single-or-array']
-    depends_on: list[str]                  # direct dependsOn suppliers, model order
-    closure: list[str]                     # the profile, then the transitive dependsOn closure
     selection: dict[str, list[str]]        # Universe class xmi:id -> selected Universe property xmi:ids
     narrowed: dict[str, str]               # '<Universe class xmi:id>.<property name>' -> profile property xmi:id; equals the
                                            # Universe property xmi:id when the class owns it (see scope.narrowing)
@@ -131,6 +129,41 @@ class Profile:
     rules: list[str] = field(default_factory=list)
     property_notes: dict[str, dict[str, str]] = field(default_factory=dict)   # class -> property name -> note
     comment: Comment | None = None
+
+    @property
+    def closure(self) -> list[str]:
+        """The profiles of the profile's entry point: the profile alone, which stands alone (D93, IS 7.3)."""
+        return [self.id]
+
+    @property
+    def base(self) -> str:
+        """The base IRI of the entry point's SHACL graphs: the conformance IRI (IS 7.3)."""
+        return self.conforms_to or ''
+
+
+@dataclass
+class Composite:
+    """A composite profile (IS 3, IS 6, IS 7.3; D92, D93): a package in CDIFComposites whose `_hasMember_`
+    Dependencies name its member profiles. A record of the composite satisfies every member (conjunction)."""
+    id: str                                # package xmi:id = composite name (CoreDiscovery ...)
+    title: str
+    entry_iri: str                         # PackageInformation.entryIri: base of the SHACL entry graph
+    members: list[str]                     # member profile xmi:ids, in Dependency order
+    roots: list[str]                       # the members' profileRoot classes, in member order, each once
+    comment: Comment | None = None
+
+    @property
+    def closure(self) -> list[str]:
+        """The profiles of the composite's entry point: its members (D93)."""
+        return list(self.members)
+
+    @property
+    def base(self) -> str:
+        return self.entry_iri
+
+
+Entry = Profile | Composite
+"""An entry point: a profile, which stands alone, or a composite of profiles (D93)."""
 
 
 @dataclass
@@ -145,6 +178,11 @@ class Model:
     profiles: dict[str, Profile]           # model order
     prefixes: dict[str, str]               # prefix -> namespace, from PackageInformation (CTX-01)
     warnings: list[str] = field(default_factory=list)
+    composites: dict[str, Composite] = field(default_factory=dict)   # model order (D93)
+
+    def entries(self) -> list[Entry]:
+        """Every entry point: the profiles, then the composites, in model order."""
+        return [*self.profiles.values(), *self.composites.values()]
 
     def classifier_by_curie(self, curie: str) -> Classifier | None:
         return next((c for c in self.classifiers.values() if c.curie == curie and c.kind not in ('profile-class', 'profile-union')), None)

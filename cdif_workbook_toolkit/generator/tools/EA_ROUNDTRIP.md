@@ -33,7 +33,7 @@ machine; the results go back into the Decision Sheet as decisions where somethin
 | Question (GENERATOR_PLAN Stage 6) | Where `compare_xmi.py` shows it |
 |---|---|
 | xmi:ids kept? | first line: `xmi:ids kept N of M` (EA usually assigns its own ids; the comparison then works by qualified names) |
-| Package dependencies kept (dependsOn, rdfType, coType, uses, valuesFrom)? | `dependency` lines: client and supplier |
+| Package dependencies kept (hasMember, rdfType, coType, uses, valuesFrom; dependsOn before D93)? | `dependency` lines: client and supplier |
 | Aggregation kinds kept (composite, shared, none: D19, D47)? | `property` lines: `aggregation` |
 | Default values kept (PackageInformation, SelectionInformation, RuleInformation)? | `property` lines: `default` |
 | Redefinitions and the [0..0] alternatives of profile unions (D75, D78)? | `property` lines: `redefines`, `lower`, `upper` |

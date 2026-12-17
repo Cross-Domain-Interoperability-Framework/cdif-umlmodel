@@ -108,6 +108,7 @@ class UniverseBuilder:
         wb, m = self.wb, self.m
         uni = m.add(m, Package(id='CDIFUniverse', name='CDIFUniverse', origin=['D48 (2)']))
         m.add(m, Package(id='CDIFProfiles', name='CDIFProfiles', origin=['D48 (2)']))
+        m.add(m, Package(id='CDIFComposites', name='CDIFComposites', origin=['D93']))
         self.model_information()
         owned = {self.nm.pkg(c) for c in wb.classes} | {self.nm.pkg(k) for k in wb.catalogue} | \
                 {self.nm.pkg(p) for p in wb.patterns} | {self.nm.pkg(p) for p, v in PRIMITIVES.items() if v['package'] != 'UML'}

@@ -1,4 +1,4 @@
-"""RM-06, RM-10: profile scope, composition and the entry-point reach."""
+"""RM-06, RM-10: profile scope, the composite profiles (D93) and the entry-point reach."""
 import json
 
 import pytest
@@ -8,15 +8,28 @@ from cdifm2t.scope import manifest, narrowing, reach
 from .conftest import REFERENCE
 
 PROFILES = ['cdifCore', 'cdifDiscovery', 'cdifDataDescription', 'cdifDataStructure', 'cdifCodelist', 'cdifConceptScheme', 'cdifManifest']
+COMPOSITES = ['CoreDiscovery', 'DiscoveryDataDescription', 'DiscoveryDataDescriptionStructure', 'cdifComplete']
 
 
 def test_profiles_in_model_order(model):
     assert list(model.profiles) == PROFILES
 
 
-def test_composition(model):                                        # IS 7.3
-    assert model.profiles['cdifDataStructure'].closure == ['cdifDataStructure', 'cdifCore', 'cdifDiscovery', 'cdifDataDescription']
-    assert model.profiles['cdifCodelist'].closure == ['cdifCodelist']
+def test_profiles_stand_alone(model):                               # IS 7.3, D93: no dependsOn, a profile's entry is itself
+    assert all(pr.closure == [pr.id] for pr in model.profiles.values())
+    assert model.profiles['cdifDataStructure'].closure == ['cdifDataStructure']
+
+
+def test_composites_read_from_xmi(model):                          # IS 3, IS 6, IS 7.3, D93: CDIFComposites
+    assert list(model.composites) == COMPOSITES
+    assert model.packages['CoreDiscovery'].role == 'composite'
+    co = model.composites['DiscoveryDataDescriptionStructure']
+    assert co.title == 'CDIF Core, Discovery, Data Description and Data Structure'
+    assert co.entry_iri == 'https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0'
+    assert co.members == co.closure == ['cdifCore', 'cdifDiscovery', 'cdifDataDescription', 'cdifDataStructure']   # profile order
+    assert co.roots == ['schema.Dataset', 'cdi.WideDataStructure', 'cdi.LongDataStructure', 'cdi.DimensionalDataStructure']
+    assert model.composites['cdifComplete'].members[-1] == 'cdifManifest'
+    assert model.composites['CoreDiscovery'].roots == ['schema.Dataset']
 
 
 def test_conformance_iris(model):                                   # IS 7.3, OUT-02
@@ -51,15 +64,15 @@ def test_selection_resolved(model):                                 # IS 7.1
     assert 'schema.Dataset.subjectOf' in sel and 'schema.Dataset.name' in sel
 
 
-@pytest.mark.parametrize('profile', PROFILES)
+@pytest.mark.parametrize('profile', PROFILES + COMPOSITES)
 def test_reach_equals_reference(model, profile):                    # RM-06 against the toolkit's reference entry points
     ref = json.loads((REFERENCE / f'{profile}.unselected.schema.json').read_text())     # D88: the closed entries
     expected = sorted(k[len('closed-'):] for k in ref['$defs'] if k.startswith('closed-'))
-    assert reach(model, model.profiles[profile]) == expected
+    assert reach(model, model.profiles.get(profile) or model.composites[profile]) == expected
 
 
 def test_manifest(model):                                           # RM-10
     m = manifest(model, model.profiles['cdifDataDescription'])
     vm = next(p for p in m['classes']['schema.Dataset']['properties'] if p['key'] == 'schema:variableMeasured')
     assert vm['min'] == 1 and vm['narrowedBy'] == 'cdifDataDescription.Dataset.variableMeasured'
-    assert m['composition'] == ['cdifDataDescription', 'cdifCore']
+    assert 'dependsOn' not in m and 'composition' not in m             # D93: the profile stands alone

@@ -1,16 +1,16 @@
 # cdifm2t run
 
 - tool version: 0.1.0
-- specification version: 0.17
+- specification version: 0.18
 - model: tests/data/cdif-model.xmi
 - model release: 2.0 (Cross-Domain Interoperability Framework)
-- started: 2026-12-16 15:53:15, duration 7.5 s
+- started: 2026-12-16 20:53:04, duration 9.7 s
 - targets: scope, jsonschema, shacl, context, pydantic
 
 ## Counts
 
-- classifiers: 242, properties: 820, rules: 140, profiles: 7
-- files written: 66
+- classifiers: 246, properties: 820, rules: 140, profiles: 7
+- files written: 83
 
 ## Errors
 

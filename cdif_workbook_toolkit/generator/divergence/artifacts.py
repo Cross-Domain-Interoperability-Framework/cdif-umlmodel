@@ -1,4 +1,4 @@
-"""The composed profiles of the generated model (own rows plus the profiles they depend on, D57, D75 (1)) against the
+"""The composed profiles of the generated model (own rows plus the 1.1 chain, common.CHAIN_1_1, D57, D93) against the
 CDIF 1.1 JSON Schemas and SHACL files (review-1.1/inputs). This is the checklist the downstream generators verify
 their output against (D28): each line says what changes from 1.1 and why.
 
@@ -11,7 +11,7 @@ OWL-Time renames; anything else is compared as written.
 from __future__ import annotations
 import os, re, sys
 from ..load import Workbook, ROOT, INF, local, prefix
-from .common import Diff, classify, card
+from .common import Diff, classify, card, CHAIN_1_1
 
 sys.path.insert(0, os.path.join(ROOT, 'extract'))
 from schema_index import index, SCHEMAS  # noqa: E402
@@ -25,13 +25,13 @@ ROOTS = {'cdifCodelist': 'skos:ConceptScheme', 'cdifConceptScheme': 'skos:Concep
 
 
 class Composed:
-    """(class, property) -> {'min','max','types','row'} of a profile with its dependencies; the own rows narrow."""
+    """(class, property) -> {'min','max','types','row'} of a profile with its 1.1 chain (D93); the own rows narrow."""
 
     def __init__(self, wb: Workbook):
         self.wb = wb
 
     def __call__(self, profile: str) -> tuple[dict, set]:
-        merged, _ = self.wb.compose(profile)
+        merged, _ = self.wb.compose(profile, CHAIN_1_1.get(profile, []))
         own = {(s.cls, s.prop): self.wb.effective(s) for s in self.wb.expand(profile)}
         out = {}
         for k, m in merged.items():
@@ -44,7 +44,7 @@ class Composed:
                 continue
             out[k] = m
         classes = set()
-        for p in [profile] + self.wb.deps(profile):
+        for p in [profile] + CHAIN_1_1.get(profile, []):
             classes |= set(self.wb.selected(p))
         return out, classes
 
@@ -168,7 +168,7 @@ class Artifacts:
         """The 1.1 side composed like the model (D75 (1)): a record is validated against its profile and every declared
         dependency, so a property counts as present if any file in the chain has it; required if any requires it;
         array only if every file that has it allows an array (JSON Schema) or the tightest sh:min/maxCount (SHACL)."""
-        parts = [facts[(p, c)] for p in [prof] + self.wb.deps(prof) if (p, c) in facts]
+        parts = [facts[(p, c)] for p in [prof] + CHAIN_1_1.get(prof, []) if (p, c) in facts]
         if not parts:
             return None
         out: dict = {}

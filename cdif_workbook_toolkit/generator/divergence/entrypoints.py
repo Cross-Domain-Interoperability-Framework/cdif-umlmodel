@@ -1,8 +1,8 @@
 """D75 (1) entry points, as a reference set next to the XMI (out/entrypoints/).
 
 Per profile:
-  <profile>.entry.schema.json   JSON Schema 2020-12: allOf of $refs to <p>.schema.json for the profile and every
-                                profile it depends on (transitively, D57 order); open world, like the profile
+  <profile>.entry.schema.json   JSON Schema 2020-12: allOf of $refs to <p>.schema.json for the profile (it stands
+                                alone, D93) or for each member of a composite; open world, like the profile
                                 schemas. The referenced files are written by the downstream generators.
   <profile>.unselected.schema.json  the unselected-properties report (D82 (3), D84 (2), amended by D88): a closed
                                 $defs entry per class the record can reach, whose keys are the union of the selections
@@ -10,7 +10,7 @@ Per profile:
                                 error names a property no CDIF profile selects, for a human to review (a typo or an
                                 extension); it is a report, not a validity test.
   <profile>.entry.shacl.ttl     an owl:Ontology <conformsTo>/shapes/entry that owl:imports <conformsTo>/shapes of the
-                                profile and of each dependency, plus closed shapes (sh:closed, sh:ignoredProperties
+                                profile (of each member, for a composite), plus closed shapes (sh:closed, sh:ignoredProperties
                                 rdf:type; sh:severity sh:Info, D88: a report, not a violation): one per Type value,
                                 targeted by sh:targetClass; a Type value shared by
                                 several reached classes is the sh:or of a closed shape per class (review 2 N1);
@@ -19,7 +19,10 @@ Per profile:
   D91: both reports also list undeclared profile content: a property another CDIF profile selects but none of the
   entry point's profiles does (a JSON Schema error whose key description names the profiles; an sh:Info result with
   sh:maxCount 0 and that message), for a class the entry point's profiles select.
-and entrypoints.json: per profile its roots, conformsTo, dependency closure and file names.
+and entrypoints.json: per profile its roots, conformsTo and file names.
+D92: the same three files per composite profile (Composites sheet): the conjunction of its members, whose roots are the
+members' roots; composites.json lists them (members, entry IRI, file names). D93: composites are packages in
+CDIFComposites in the XMI.
 Deterministic: sorted keys, no dates.
 """
 from __future__ import annotations
@@ -28,7 +31,29 @@ from ..load import Workbook, prefix
 
 
 def closure(wb: Workbook, profile: str) -> list[str]:
-    return [profile] + wb.deps(profile)
+    """The profiles of an entry point: a profile alone (D93), or a composite's members (D92)."""
+    if profile in wb.composites:
+        return list(wb.composites[profile].members)
+    return [profile]
+
+
+def record(wb: Workbook, entry: str):
+    """The Profiles or Composites row of an entry point."""
+    return wb.profiles.get(entry) or wb.composites[entry]
+
+
+def entry_roots(wb: Workbook, entry: str) -> list[str]:
+    """A profile's roots; a composite's are its members' roots (D92)."""
+    if entry in wb.composites:
+        out: list[str] = []
+        for m in wb.composites[entry].members:
+            out += [r for r in wb.profiles[m].roots if r not in out]
+        return out
+    return wb.profiles[entry].roots
+
+
+def base_iri(wb: Workbook, entry: str) -> str:
+    return (wb.profiles[entry].raw.get('conformsTo', '') if entry in wb.profiles else wb.composites[entry].iri).rstrip('/')
 
 
 # ------------------------------------------------------------------ D82 (3): the closed check
@@ -42,7 +67,7 @@ def json_key(wb: Workbook, curie: str) -> str:
 
 
 class Closure:
-    """The classes a record of a profile (with its dependencies) can reach, and the property CURIEs each may carry."""
+    """The classes a record of an entry point (a profile, or a composite's members) can reach, and the property CURIEs each may carry."""
 
     def __init__(self, wb: Workbook, profile: str):
         self.wb = wb
@@ -56,7 +81,7 @@ class Closure:
         self.targets: dict[tuple, list[str]] = {}         # (class, property) -> reached leaf classes
         self.scalar: dict[tuple, bool] = {}
         self.ref: dict[tuple, bool] = {}                  # an {"@id"} reference is allowed (class leaf or common:Resource)
-        todo = [c for r in wb.profiles[profile].roots for c in self.concrete(r)]
+        todo = [c for r in entry_roots(wb, profile) for c in self.concrete(r)]
         while todo:
             c = todo.pop(0)
             if c in self.allowed:
@@ -174,15 +199,18 @@ def closed_defs(wb: Workbook, cl: Closure) -> dict:
 
 
 def schema_entry(wb: Workbook, profile: str) -> dict:
-    pr = wb.profiles[profile]
+    pr = record(wb, profile)
     cl = Closure(wb, profile)
-    roots = [c for r in pr.roots for c in cl.concrete(r)]
+    roots = [c for r in entry_roots(wb, profile) for c in cl.concrete(r)]
+    what = ('A record valid for this composite is valid for each member profile '
+            '(conjunction, D92).' if profile in wb.composites else
+            'A record valid for this entry point is valid for the profile, which stands alone (D93); a composite '
+            'profile composes it with others.')
     return {
         '$schema': 'https://json-schema.org/draft/2020-12/schema',
         '$id': f'{profile}.entry.schema.json',
         'title': f'{pr.raw.get("Title", profile)} {pr.raw.get("Version", "")} - entry point'.replace('  ', ' '),
-        'description': 'A record valid for this profile is valid for the profile and every profile it depends on '
-                       '(conjunction, D57, D75 (1)). Open world: properties no profile selects are allowed; '
+        'description': what + ' Open world: properties no profile selects are allowed; '
                        f'{profile}.unselected.schema.json lists them for review (D88). Generated reference; the '
                        'referenced schemas come from the downstream generators.',
         'allOf': [{'$ref': f'{p}.schema.json'} for p in closure(wb, profile)],
@@ -192,9 +220,9 @@ def schema_entry(wb: Workbook, profile: str) -> dict:
 def unselected_schema(wb: Workbook, profile: str) -> dict:
     """D82 (3), D84 (2), amended by D88: the closed check as a report. Each validation error names a property that no
     CDIF profile selects (additionalProperties), for a human to review; the record is still valid."""
-    pr = wb.profiles[profile]
+    pr = record(wb, profile)
     cl = Closure(wb, profile)
-    roots = [c for r in pr.roots for c in cl.concrete(r)]
+    roots = [c for r in entry_roots(wb, profile) for c in cl.concrete(r)]
     refs = [{'$ref': f'#/$defs/closed-{c.replace(":", ".")}'} for c in roots]
     return {
         '$schema': 'https://json-schema.org/draft/2020-12/schema',
@@ -213,12 +241,13 @@ def unselected_schema(wb: Workbook, profile: str) -> dict:
 
 def shacl_entry(wb: Workbook, profile: str) -> str:
     def iri(p):
-        return wb.profiles[p].raw.get('conformsTo', '').rstrip('/')
-    pr = wb.profiles[profile]
+        return base_iri(wb, p)
+    pr = record(wb, profile)
     lines = ['@prefix owl: <http://www.w3.org/2002/07/owl#> .', '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .', '',
              f'<{iri(profile)}/shapes/entry> a owl:Ontology ;',
              f'    rdfs:label "{pr.raw.get("Title", profile)} {pr.raw.get("Version", "")} - shapes entry point" ;',
-             '    rdfs:comment "Imports the shape graphs of the profile and of every profile it depends on (D57, D75 (1)). '
+             '    rdfs:comment "Imports the shape graphs of ' + ('the member profiles (D92). ' if profile in wb.composites else
+                                                          'the profile, which stands alone (D93). ') +
              'Generated reference; the imported graphs come from the downstream generators." ;']
     imps = [f'    owl:imports <{iri(p)}/shapes>' for p in closure(wb, profile)]
     lines += [x + (' ;' if i < len(imps) - 1 else ' .') for i, x in enumerate(imps)]
@@ -235,7 +264,7 @@ def single_root(wb: Workbook, profile: str, base: str) -> str:
     JSON Schema root and by each profile's conformance rule)."""
     def full(curie):
         ns = wb.namespaces.get(prefix(curie)); return f'<{ns.iri}{curie.split(":", 1)[1]}>'
-    types = sorted({t for r in wb.profiles[profile].roots for t in wb.rdf_types(r)})
+    types = sorted({t for r in entry_roots(wb, profile) for t in wb.rdf_types(r)})
     if not types:
         return ''
     values = ', '.join(full(t) for t in types)
@@ -333,11 +362,29 @@ def write_entrypoints(wb: Workbook, outdir: str) -> list[str]:
         with open(os.path.join(outdir, ttl), 'w', encoding='utf-8') as fh:
             fh.write(shacl_entry(wb, p))
         summary[p] = {'title': pr.raw.get('Title', ''), 'version': pr.raw.get('Version', ''), 'conformsTo': pr.raw.get('conformsTo', ''),
-                      'roots': pr.roots, 'dependsOn': closure(wb, p)[1:], 'jsonSchemaEntry': js, 'shaclEntry': ttl, 'unselectedReport': un,
+                      'roots': pr.roots, 'jsonSchemaEntry': js, 'shaclEntry': ttl, 'unselectedReport': un,
                       'jsonSchemas': [f'{x}.schema.json' for x in closure(wb, p)],
                       'shapeGraphs': [wb.profiles[x].raw.get('conformsTo', '').rstrip('/') + '/shapes' for x in closure(wb, p)]}
         written += [js, un, ttl]
     with open(os.path.join(outdir, 'entrypoints.json'), 'w', encoding='utf-8') as fh:
         json.dump(summary, fh, indent=2, sort_keys=True, ensure_ascii=False)
         fh.write('\n')
-    return written + ['entrypoints.json']
+    composites = {}                                   # D92: composite profiles, in their own index
+    for c, co in wb.composites.items():
+        js, ttl, un = f'{c}.entry.schema.json', f'{c}.entry.shacl.ttl', f'{c}.unselected.schema.json'
+        for name, text in ((js, json.dumps(schema_entry(wb, c), indent=2, sort_keys=True, ensure_ascii=False) + '\n'),
+                           (un, json.dumps(unselected_schema(wb, c), indent=2, sort_keys=True, ensure_ascii=False) + '\n'),
+                           (ttl, shacl_entry(wb, c))):
+            with open(os.path.join(outdir, name), 'w', encoding='utf-8') as fh:
+                fh.write(text)
+        composites[c] = {'title': co.raw.get('Title', ''), 'version': co.raw.get('Version', ''), 'entryIri': co.iri,
+                         'members': co.members, 'profiles': closure(wb, c), 'roots': entry_roots(wb, c),
+                         'conformsTo': [wb.profiles[m].raw.get('conformsTo', '') for m in co.members],
+                         'jsonSchemaEntry': js, 'shaclEntry': ttl, 'unselectedReport': un,
+                         'jsonSchemas': [f'{x}.schema.json' for x in closure(wb, c)],
+                         'shapeGraphs': [base_iri(wb, x) + '/shapes' for x in closure(wb, c)]}
+        written += [js, un, ttl]
+    with open(os.path.join(outdir, 'composites.json'), 'w', encoding='utf-8') as fh:
+        json.dump(composites, fh, indent=2, sort_keys=True, ensure_ascii=False)
+        fh.write('\n')
+    return written + ['entrypoints.json', 'composites.json']

@@ -19,16 +19,29 @@ TARGETS = ('scope', 'jsonschema', 'shacl', 'context', 'pydantic')
 
 
 def entrypoints_index(m: Model) -> dict[str, Any]:
-    """`entrypoints.json`, the structure of the reference set (OUT catalogue)."""
+    """`entrypoints.json`, the structure of the reference set (OUT catalogue); each profile stands alone (D93)."""
     out = {}
     for pr in m.profiles.values():
-        out[pr.id] = {'conformsTo': pr.conforms_to, 'dependsOn': [p for p in m.profiles if p in pr.depends_on],
+        out[pr.id] = {'conformsTo': pr.conforms_to,
                       'jsonSchemaEntry': f'{pr.id}.entry.schema.json', 'jsonSchemas': [f'{p}.schema.json' for p in pr.closure],
                       'roots': [m.classifiers[r].curie for r in pr.roots], 'shaclEntry': f'{pr.id}.entry.shacl.ttl',
                       'shapeGraphs': [f'{m.profiles[p].conforms_to}/shapes' for p in pr.closure],
                       'title': pr.title, 'unselectedReport': f'{pr.id}.unselected.schema.json',
                       'version': '.'.join(m.release)}
     return dict(sorted(out.items()))
+
+
+def composites_index(m: Model) -> dict[str, Any]:
+    """`composites.json`, the composite profiles of the reference set (OUT catalogue, D92, D93), model order."""
+    out = {}
+    for co in m.composites.values():
+        out[co.id] = {'conformsTo': [m.profiles[p].conforms_to for p in co.members], 'entryIri': co.entry_iri,
+                      'jsonSchemaEntry': f'{co.id}.entry.schema.json', 'jsonSchemas': [f'{p}.schema.json' for p in co.members],
+                      'members': co.members, 'profiles': co.closure, 'roots': [m.classifiers[r].curie for r in co.roots],
+                      'shaclEntry': f'{co.id}.entry.shacl.ttl',
+                      'shapeGraphs': [f'{m.profiles[p].conforms_to}/shapes' for p in co.members],
+                      'title': co.title, 'unselectedReport': f'{co.id}.unselected.schema.json', 'version': '.'.join(m.release)}
+    return out
 
 
 def write_all(m: Model, out: Path, targets: list[str]) -> tuple[list[Path], list[str]]:
@@ -55,6 +68,14 @@ def write_all(m: Model, out: Path, targets: list[str]) -> tuple[list[Path], list
         if 'context' in targets:
             dump(context(m, pr), out / f'{pr.id}.context.jsonld')
             written.append(out / f'{pr.id}.context.jsonld')
+    for co in m.composites.values():                  # D93: the entry points of the composite profiles
+        if 'jsonschema' in targets:
+            dump(entry_schema(m, co), out / f'{co.id}.entry.schema.json')
+            dump(unselected_schema(m, co), out / f'{co.id}.unselected.schema.json')
+            written += [out / f'{co.id}.entry.schema.json', out / f'{co.id}.unselected.schema.json']
+        if 'shacl' in targets:
+            (out / f'{co.id}.entry.shacl.ttl').write_text(entry_shacl(m, co), encoding='utf-8')
+            written.append(out / f'{co.id}.entry.shacl.ttl')
     if 'pydantic' in targets:
         files, py_cov, notes, py_warnings = write_package(m, out)
         warnings += py_warnings
@@ -69,7 +90,8 @@ def write_all(m: Model, out: Path, targets: list[str]) -> tuple[list[Path], list
         written.append(rep / 'pydantic_notes.md')
     if 'jsonschema' in targets or 'shacl' in targets:
         dump(entrypoints_index(m), out / 'entrypoints.json')
-        written.append(out / 'entrypoints.json')
+        dump(composites_index(m), out / 'composites.json')
+        written += [out / 'entrypoints.json', out / 'composites.json']
     if coverage:
         rep = out / 'reports'
         rep.mkdir(parents=True, exist_ok=True)

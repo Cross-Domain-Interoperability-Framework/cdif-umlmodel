@@ -2,7 +2,8 @@
 and the final column order of each sheet (input + computed). CSV files in workbook_src/ are the source;
 wb_build.py builds the xlsx from them, wb_export.py writes an edited xlsx back to CSV."""
 SHEETS = {   # sheet name -> (csv file, input columns in final order)
-    'Profiles': ('profiles.csv', ['ID', 'Title', 'Version', 'conformsTo', 'Profile root', 'Depends on', 'Status', 'Acronym', 'Subtitle', 'Documentation URI', 'Field-level documentation URI', 'Repeatable value form']),
+    'Profiles': ('profiles.csv', ['ID', 'Title', 'Version', 'conformsTo', 'Profile root', 'Status', 'Acronym', 'Subtitle', 'Documentation URI', 'Field-level documentation URI', 'Repeatable value form']),
+    'Composites': ('composites.csv', ['ID', 'Title', 'Version', 'Members', 'Entry IRI', 'Status', 'Notes']),   # D92
     'Namespaces': ('namespaces.csv', ['Prefix', 'Title', 'Namespace IRI', 'XMI prefix', 'XMI namespace IRI', 'Source release', 'Source file', 'Status', 'Notes', 'Acronym', 'Subtitle', 'Documentation URI', 'Field-level documentation URI']),
     'Classes': ('classes.csv', ['Class', 'Kind', 'Abstract', 'Specializes', 'Type values', 'Co-types', 'Identity',
                                 'Source IG', 'Basis', 'Status', 'Decision refs', 'Schema text (as found)', 'Issue / divergence', 'Resolution']),

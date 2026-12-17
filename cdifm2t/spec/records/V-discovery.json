@@ -2,10 +2,16 @@
   "id": "V-discovery",
   "kind": "valid",
   "entryPoints": [
-    "cdifDiscovery"
+    "cdifDiscovery",
+    "CoreDiscovery"
   ],
   "expect": {
     "cdifDiscovery": {
+      "jsonSchema": "pass",
+      "shacl": "conforms",
+      "pydantic": "ok"
+    },
+    "CoreDiscovery": {
       "jsonSchema": "pass",
       "shacl": "conforms",
       "pydantic": "ok"
@@ -13,9 +19,10 @@
   },
   "covers": [
     "TST-06",
-    "ruleDISCConformance"
+    "ruleDISCConformance",
+    "D93"
   ],
-  "why": "Core record plus Discovery conformance and a variableMeasured PropertyValue. CDIF 2.0 (D87): conformance IRIs /2.0, schema:license an array.",
+  "why": "Core record plus Discovery conformance and a variableMeasured PropertyValue. CDIF 2.0 (D87): conformance IRIs /2.0, schema:license an array. D93: also valid for the composite CoreDiscovery.",
   "document": {
     "@context": {
       "cdi": "http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/",
