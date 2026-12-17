@@ -1,154 +1,64 @@
 # Divergence from the previous run (REP-06)
 
-Previous output: `generated/` as committed before this run (model release CDIF 2.0, D93 and JS-14, 16 Dec 2026); this run follows D94 (17 Dec 2026): patterns:AbsoluteUri, the 2.0 URI scheme pattern, on every URI value; odrl:Offer as an open class in a dataset's schema:conditionsOfAccess (unions:LabeledLinkOrOfferOrString, odrl prefix in the contexts); schema:url required on a labelled link; schema:affiliation repeatable; dqv:isMeasurementOf a single value
-
-## CTX-01: JSON-LD contexts
-
-- changed `cdifCore.context.jsonld`
-  - added /@context/odrl
-- changed `cdifDataDescription.context.jsonld`
-  - added /@context/odrl
-- changed `cdifDataStructure.context.jsonld`
-  - added /@context/odrl
-- changed `cdifDiscovery.context.jsonld`
-  - added /@context/odrl
-- changed `cdifManifest.context.jsonld`
-  - added /@context/odrl
+Previous output: `generated/` of `toolkit-align-2.0` (model release CDIF 2.0, D94, 17 Dec 2026); this run follows D95 (issue cdif-umlmodel#8, 17 Dec 2026): cdif:DescriptorValueEntry is typed, cdif:isDefinedBy is a reference, rule R-DS-15
 
 ## JS-01 to JS-09: JSON Schema profile schemas
 
-- changed `cdifCodelist.schema.json`
-  - changed /$defs/context/anyOf
-  - added /$defs/skos.ConceptScheme/properties/schema:url/allOf
-  - removed /$defs/skos.ConceptScheme/properties/schema:url/minLength
-  - removed /$defs/skos.ConceptScheme/properties/schema:url/pattern
-  - removed /$defs/skos.ConceptScheme/properties/schema:url/type
-- changed `cdifConceptScheme.schema.json`
-  - changed /$defs/context/anyOf
-  - added /$defs/skos.ConceptScheme/properties/schema:url/allOf
-  - removed /$defs/skos.ConceptScheme/properties/schema:url/minLength
-  - removed /$defs/skos.ConceptScheme/properties/schema:url/pattern
-  - removed /$defs/skos.ConceptScheme/properties/schema:url/type
-- changed `cdifCore.schema.json`
-  - added /$defs/cdif.Identifier/properties/schema:url/allOf
-  - removed /$defs/cdif.Identifier/properties/schema:url/minLength
-  - removed /$defs/cdif.Identifier/properties/schema:url/pattern
-  - removed /$defs/cdif.Identifier/properties/schema:url/type
-  - changed /$defs/cdif.LabeledLink/properties/dcterms:relation/anyOf
-  - added /$defs/cdif.LabeledLink/properties/schema:url/allOf
-  - removed /$defs/cdif.LabeledLink/properties/schema:url/minLength
-  - removed /$defs/cdif.LabeledLink/properties/schema:url/pattern
-  - removed /$defs/cdif.LabeledLink/properties/schema:url/type
-  - changed /$defs/cdif.LabeledLink/required
-  - added /$defs/cdif.LinkEntryPoint/properties/schema:url/allOf
-  - removed /$defs/cdif.LinkEntryPoint/properties/schema:url/minLength
-  - removed /$defs/cdif.LinkEntryPoint/properties/schema:url/pattern
-  - removed /$defs/cdif.LinkEntryPoint/properties/schema:url/type
-  - changed /$defs/context/anyOf
-  - added /$defs/odrl.Offer
-  - added /$defs/schema.ContactPoint/properties/schema:url/allOf
-  - removed /$defs/schema.ContactPoint/properties/schema:url/minLength
-  - removed /$defs/schema.ContactPoint/properties/schema:url/pattern
-  - removed /$defs/schema.ContactPoint/properties/schema:url/type
-  - added /$defs/schema.DataCatalog/properties/schema:url/allOf
-  - removed /$defs/schema.DataCatalog/properties/schema:url/minLength
-  - removed /$defs/schema.DataCatalog/properties/schema:url/pattern
-  - removed /$defs/schema.DataCatalog/properties/schema:url/type
-  - added /$defs/schema.DataDownload/properties/schema:contentUrl/allOf
-  - removed /$defs/schema.DataDownload/properties/schema:contentUrl/minLength
-  - removed /$defs/schema.DataDownload/properties/schema:contentUrl/pattern
-  - removed /$defs/schema.DataDownload/properties/schema:contentUrl/type
-  - changed /$defs/schema.Dataset/properties/schema:conditionsOfAccess/items/anyOf
-  - added /$defs/schema.Dataset/properties/schema:url/allOf
-  - removed /$defs/schema.Dataset/properties/schema:url/minLength
-  - removed /$defs/schema.Dataset/properties/schema:url/pattern
-  - removed /$defs/schema.Dataset/properties/schema:url/type
-  - removed /$defs/schema.Person/properties/schema:affiliation/allOf
-  - added /$defs/schema.Person/properties/schema:affiliation/items
-  - added /$defs/schema.Person/properties/schema:affiliation/type
-  - added /$defs/schema.Person/properties/schema:affiliation/uniqueItems
-- changed `cdifDataDescription.schema.json`
-  - changed /$defs/cdif.VariableMeasured/properties/schema:url/anyOf
-  - changed /$defs/context/anyOf
 - changed `cdifDataStructure.schema.json`
-  - added /$defs/cdif.Identifier/properties/schema:url/allOf
-  - removed /$defs/cdif.Identifier/properties/schema:url/minLength
-  - removed /$defs/cdif.Identifier/properties/schema:url/pattern
-  - removed /$defs/cdif.Identifier/properties/schema:url/type
-  - changed /$defs/context/anyOf
-- changed `cdifDiscovery.schema.json`
-  - changed /$defs/cdif.VariableMeasured/properties/schema:url/anyOf
-  - changed /$defs/context/anyOf
-  - added /$defs/dqv.QualityMeasurement/properties/dqv:isMeasurementOf/anyOf
-  - removed /$defs/dqv.QualityMeasurement/properties/dqv:isMeasurementOf/items
-  - removed /$defs/dqv.QualityMeasurement/properties/dqv:isMeasurementOf/minItems
-  - removed /$defs/dqv.QualityMeasurement/properties/dqv:isMeasurementOf/type
-  - removed /$defs/dqv.QualityMeasurement/properties/dqv:isMeasurementOf/uniqueItems
-  - changed /$defs/time.TimePosition/properties/time:hasTRS/anyOf
-- changed `cdifManifest.schema.json`
-  - added /$defs/cdif.DatasetPart/properties/schema:url/allOf
-  - removed /$defs/cdif.DatasetPart/properties/schema:url/minLength
-  - removed /$defs/cdif.DatasetPart/properties/schema:url/pattern
-  - removed /$defs/cdif.DatasetPart/properties/schema:url/type
-  - changed /$defs/context/anyOf
-  - added /$defs/schema.AudioObject/properties/schema:url/allOf
-  - removed /$defs/schema.AudioObject/properties/schema:url/minLength
-  - removed /$defs/schema.AudioObject/properties/schema:url/pattern
-  - removed /$defs/schema.AudioObject/properties/schema:url/type
-  - added /$defs/schema.CreativeWork/properties/schema:url/allOf
-  - removed /$defs/schema.CreativeWork/properties/schema:url/minLength
-  - removed /$defs/schema.CreativeWork/properties/schema:url/pattern
-  - removed /$defs/schema.CreativeWork/properties/schema:url/type
-  - added /$defs/schema.Dataset/properties/schema:contentUrl/allOf
-  - removed /$defs/schema.Dataset/properties/schema:contentUrl/minLength
-  - removed /$defs/schema.Dataset/properties/schema:contentUrl/pattern
-  - removed /$defs/schema.Dataset/properties/schema:contentUrl/type
-  - added /$defs/schema.DigitalDocument/properties/schema:url/allOf
-  - removed /$defs/schema.DigitalDocument/properties/schema:url/minLength
-  - removed /$defs/schema.DigitalDocument/properties/schema:url/pattern
-  - removed /$defs/schema.DigitalDocument/properties/schema:url/type
-  - added /$defs/schema.ImageObject/properties/schema:url/allOf
-  - removed /$defs/schema.ImageObject/properties/schema:url/minLength
-  - removed /$defs/schema.ImageObject/properties/schema:url/pattern
-  - removed /$defs/schema.ImageObject/properties/schema:url/type
-  - added /$defs/schema.Map/properties/schema:url/allOf
-  - removed /$defs/schema.Map/properties/schema:url/minLength
-  - removed /$defs/schema.Map/properties/schema:url/pattern
-  - removed /$defs/schema.Map/properties/schema:url/type
-  - added /$defs/schema.SoftwareSourceCode/properties/schema:url/allOf
-  - removed /$defs/schema.SoftwareSourceCode/properties/schema:url/minLength
-  - removed /$defs/schema.SoftwareSourceCode/properties/schema:url/pattern
-  - removed /$defs/schema.SoftwareSourceCode/properties/schema:url/type
-  - added /$defs/schema.VideoObject/properties/schema:url/allOf
-  - removed /$defs/schema.VideoObject/properties/schema:url/minLength
-  - removed /$defs/schema.VideoObject/properties/schema:url/pattern
-  - removed /$defs/schema.VideoObject/properties/schema:url/type
+  - added /$defs/cdif.DescriptorValueEntry/allOf
+  - changed /$defs/cdif.DescriptorValueEntry/description
+  - changed /$defs/cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/allOf
+  - removed /$defs/cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
+  - changed /$defs/cdif.DescriptorValueEntry/required
 
 ## JS-12: JSON Schema unselected properties reports
 
 - changed `CoreDiscovery.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
-  - changed /$defs/closed-schema.Dataset/properties/schema:conditionsOfAccess/anyOf
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `DiscoveryDataDescription.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
-  - changed /$defs/closed-schema.Dataset/properties/schema:conditionsOfAccess/anyOf
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `DiscoveryDataDescriptionStructure.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
-  - changed /$defs/closed-schema.Dataset/properties/schema:conditionsOfAccess/anyOf
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `cdifComplete.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
-  - changed /$defs/closed-schema.Dataset/properties/schema:conditionsOfAccess/anyOf
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `cdifCore.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
-  - changed /$defs/closed-schema.Dataset/properties/schema:conditionsOfAccess/anyOf
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `cdifDataDescription.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `cdifDataStructure.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `cdifDiscovery.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 - changed `cdifManifest.unselected.schema.json`
-  - added /$defs/closed-odrl.Offer
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@context
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@id
+  - added /$defs/closed-cdif.DescriptorValueEntry/properties/@type
+  - changed /$defs/closed-cdif.DescriptorValueEntry/properties/cdif:isDefinedBy/anyOf
 
 ## OUT-01: other files
 
@@ -173,8 +83,6 @@ Previous output: `generated/` as committed before this run (model release CDIF 2
 - added `.ruff_cache/.gitignore`
 - added `.ruff_cache/0.17.7/1629980597605642623`
 - added `.ruff_cache/CACHEDIR.TAG`
-- changed `README.md`
-  - 0 lines removed, 0 added
 - added `build/lib/cdif_models/CoreDiscovery.py`
 - added `build/lib/cdif_models/DiscoveryDataDescription.py`
 - added `build/lib/cdif_models/DiscoveryDataDescriptionStructure.py`
@@ -194,8 +102,6 @@ Previous output: `generated/` as committed before this run (model release CDIF 2
 - added `cdif_models.egg-info/dependency_links.txt`
 - added `cdif_models.egg-info/requires.txt`
 - added `cdif_models.egg-info/top_level.txt`
-- changed `test-results/README.md`
-  - 0 lines removed, 0 added
 - changed `test-results/cdif_models-install.log`
   - 0 lines removed, 0 added
 - changed `test-results/cdif_models-ruff.log`
@@ -206,30 +112,25 @@ Previous output: `generated/` as committed before this run (model release CDIF 2
 ## PY-01 to PY-19: Pydantic modules
 
 - changed `cdif_models/CoreDiscovery.py`
-  - 3 lines removed, 9 added
+  - 4 lines removed, 4 added
 - changed `cdif_models/DiscoveryDataDescription.py`
-  - 3 lines removed, 9 added
+  - 4 lines removed, 4 added
 - changed `cdif_models/DiscoveryDataDescriptionStructure.py`
-  - 3 lines removed, 9 added
+  - 4 lines removed, 4 added
 - changed `cdif_models/README.md`
   - 0 lines removed, 0 added
-- changed `cdif_models/cdifCodelist.py`
-  - 3 lines removed, 4 added
 - changed `cdif_models/cdifComplete.py`
-  - 3 lines removed, 9 added
-- changed `cdif_models/cdifConceptScheme.py`
-  - 3 lines removed, 4 added
+  - 4 lines removed, 4 added
 - changed `cdif_models/cdifCore.py`
-  - 29 lines removed, 43 added
-  - class Offer
+  - 4 lines removed, 4 added
 - changed `cdif_models/cdifDataDescription.py`
-  - 3 lines removed, 10 added
+  - 4 lines removed, 4 added
 - changed `cdif_models/cdifDataStructure.py`
-  - 3 lines removed, 10 added
+  - 19 lines removed, 20 added
 - changed `cdif_models/cdifDiscovery.py`
-  - 5 lines removed, 12 added
+  - 4 lines removed, 4 added
 - changed `cdif_models/cdifManifest.py`
-  - 14 lines removed, 21 added
+  - 4 lines removed, 4 added
 
 ## PY-02: Pydantic runtime
 
@@ -238,96 +139,46 @@ Previous output: `generated/` as committed before this run (model release CDIF 2
 
 ## RM-10: scope manifests
 
-- changed `scope/cdifCodelist.scope.json`
-  - changed /classes/skos.ConceptScheme/properties
-- changed `scope/cdifConceptScheme.scope.json`
-  - changed /classes/skos.ConceptScheme/properties
-- changed `scope/cdifCore.scope.json`
-  - changed /classes/cdif.Identifier/properties
-  - changed /classes/cdif.LabeledLink/properties
-  - changed /classes/cdif.LinkEntryPoint/properties
-  - changed /classes/schema.ContactPoint/properties
-  - changed /classes/schema.DataCatalog/properties
-  - changed /classes/schema.DataDownload/properties
-  - changed /classes/schema.Dataset/properties
-  - changed /classes/schema.Person/properties
-  - changed /entryReach
-- changed `scope/cdifDataDescription.scope.json`
-  - changed /entryReach
 - changed `scope/cdifDataStructure.scope.json`
-  - changed /classes/cdif.Identifier/properties
-  - changed /entryReach
-- changed `scope/cdifDiscovery.scope.json`
-  - changed /classes/dqv.QualityMeasurement/properties
-  - changed /entryReach
-- changed `scope/cdifManifest.scope.json`
-  - changed /classes/cdif.DatasetPart/properties
-  - changed /classes/schema.AudioObject/properties
-  - changed /classes/schema.CreativeWork/properties
-  - changed /classes/schema.Dataset/properties
-  - changed /classes/schema.DigitalDocument/properties
-  - changed /classes/schema.ImageObject/properties
-  - changed /classes/schema.Map/properties
-  - changed /classes/schema.SoftwareSourceCode/properties
-  - changed /classes/schema.VideoObject/properties
-  - changed /entryReach
+  - changed /classes/cdif.DescriptorValueEntry/identity
+  - changed /classes/cdif.DescriptorValueEntry/kind
+  - changed /classes/cdif.DescriptorValueEntry/properties
+  - changed /classes/cdif.DescriptorValueEntry/typeValues
+  - changed /rules
 
 ## SH-01 to SH-09: SHACL profile shapes
 
-- changed `cdifCodelist.shacl.ttl`
-  - changed https://w3id.org/cdif/codelist/2.0/shapes#skos_ConceptScheme: 1 statements removed, 1 added
-- changed `cdifConceptScheme.shacl.ttl`
-  - changed https://w3id.org/cdif/conceptscheme/2.0/shapes#skos_ConceptScheme: 1 statements removed, 1 added
-- changed `cdifCore.shacl.ttl`
-  - changed https://w3id.org/cdif/core/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/core/2.0/shapes#cdif_LabeledLink: 2 statements removed, 2 added
-  - changed https://w3id.org/cdif/core/2.0/shapes#cdif_LinkEntryPoint: 1 statements removed, 1 added
-  - added https://w3id.org/cdif/core/2.0/shapes#odrl_Offer-stub
-  - changed https://w3id.org/cdif/core/2.0/shapes#schema_ContactPoint: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/core/2.0/shapes#schema_DataCatalog: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/core/2.0/shapes#schema_DataDownload: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/core/2.0/shapes#schema_Dataset: 2 statements removed, 2 added
-  - changed https://w3id.org/cdif/core/2.0/shapes#schema_Person: 1 statements removed, 1 added
-- changed `cdifDataDescription.shacl.ttl`
-  - changed https://w3id.org/cdif/data_description/2.0/shapes#cdif_VariableMeasured: 1 statements removed, 1 added
 - changed `cdifDataStructure.shacl.ttl`
-  - changed https://w3id.org/cdif/data_structure/2.0/shapes#cdif_Identifier: 1 statements removed, 1 added
-- changed `cdifDiscovery.shacl.ttl`
-  - changed https://w3id.org/cdif/discovery/2.0/shapes#cdif_VariableMeasured: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/discovery/2.0/shapes#dqv_QualityMeasurement: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/discovery/2.0/shapes#time_TimePosition: 1 statements removed, 1 added
-- changed `cdifManifest.shacl.ttl`
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#cdif_DatasetPart: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_AudioObject: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_CreativeWork: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_Dataset: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_DigitalDocument: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_ImageObject: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_Map: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_SoftwareSourceCode: 1 statements removed, 1 added
-  - changed https://w3id.org/cdif/manifest/2.0/shapes#schema_VideoObject: 1 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry: 3 statements removed, 4 added
+  - added https://w3id.org/cdif/data_structure/2.0/shapes#cdif_DescriptorValueEntry-target
+  - added https://w3id.org/cdif/data_structure/2.0/shapes#ruleDS15
 
 ## SH-10: SHACL entry graphs
 
 - changed `CoreDiscovery.entry.shacl.ttl`
-  - added https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-odrl_Offer
+  - changed https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/composite/CoreDiscovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `DiscoveryDataDescription.entry.shacl.ttl`
-  - added https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-odrl_Offer
+  - changed https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/composite/DiscoveryDataDescription/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `DiscoveryDataDescriptionStructure.entry.shacl.ttl`
-  - added https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-odrl_Offer
-- changed `cdifCodelist.entry.shacl.ttl`
-  - same graph (serialization only)
+  - changed https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/composite/DiscoveryDataDescriptionStructure/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `cdifComplete.entry.shacl.ttl`
-  - added https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-odrl_Offer
-- changed `cdifConceptScheme.entry.shacl.ttl`
-  - same graph (serialization only)
+  - changed https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `cdifCore.entry.shacl.ttl`
-  - added https://w3id.org/cdif/core/2.0/shapes/entry#closed-odrl_Offer
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/core/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `cdifDataDescription.entry.shacl.ttl`
-  - added https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-odrl_Offer
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_description/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `cdifDataStructure.entry.shacl.ttl`
-  - added https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-odrl_Offer
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/data_structure/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `cdifDiscovery.entry.shacl.ttl`
-  - added https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-odrl_Offer
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/discovery/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added
 - changed `cdifManifest.entry.shacl.ttl`
-  - added https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-odrl_Offer
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdi_DescriptorValueDomain: 2 statements removed, 1 added
+  - changed https://w3id.org/cdif/manifest/2.0/shapes/entry#closed-cdif_DescriptorValueEntry: 0 statements removed, 1 added

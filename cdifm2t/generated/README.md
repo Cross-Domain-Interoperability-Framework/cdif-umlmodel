@@ -1,23 +1,23 @@
 # `generated/` – output of a cdifm2t run
 
 A committed snapshot of everything cdifm2t generates from the model release in `tests/data/cdif-model.xmi`
-(CDIF 2.0, toolkit branch `toolkit-align-2.0-d94`, D87 groups A–N, D93, D94), with the reports and the test results of the same run. These
+(CDIF 2.0, toolkit branch `toolkit-align-2.0-issue8`, D87 groups A–N, D93, D94, D95), with the reports and the test results of the same run. These
 files are **generated: do not edit them by hand**. To change them, change the specification and the tool, then
 regenerate them (see below).
 
 - Run: 17 Dec 2026
 - cdifm2t: 0.1.0
 - Specification: 0.18
-- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `815314c9…a9889af3b`
-- Toolkit: branch `toolkit-align-2.0-d94` (D87, D94), used for the 1.1 comparison and the toolkit tests
+- Model: CDIF 2.0, `cdif-model.xmi` SHA-256 `9bb8c9e9…8c0567699`
+- Toolkit: branch `toolkit-align-2.0-issue8` (D87, D94, D95), used for the 1.1 comparison and the toolkit tests
 
 **Result of the run.**
 
 | Check | Result |
 | --- | --- |
-| Generator | 83 files written; no errors; 14 warnings (rules the Pydantic models leave to SHACL) |
-| Differences from the previous output (CDIF 2.0, D93 and JS-14, 16 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D94, the 2.0 changes of 16 Dec. Every URI value (schema:url, schema:contentUrl, the URI alternative of time:hasTRS, dcterms:relation and a variable's schema:url) has a scheme: `patterns:AbsoluteUri`, pattern `^[a-zA-Z][a-zA-Z0-9+.-]*:[^\s]*$`, beside the xsd:anyURI lexical pattern. A dataset's schema:conditionsOfAccess (Core) may be an ODRL Offer (`unions:LabeledLinkOrOfferOrString`); odrl:Offer is an open class, a stub checking its Type values and identity only (JS-13), and the contexts that include it bind `odrl`. A labelled link requires schema:url; schema:affiliation of a person is an array; dqv:isMeasurementOf is a single value |
-| Comparison with CDIF 1.1 | 920 rows, all matched in the toolkit's `divergence.csv`. Schema 676/676, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
+| Generator | 83 files written; no errors; 15 warnings (rules the Pydantic models leave to SHACL) |
+| Differences from the previous output (CDIF 2.0, D94, 17 Dec 2026) | listed by requirement in `reports/divergence_vs_previous.md`: D95 (issue cdif-umlmodel#8), `cdif:DescriptorValueEntry` is typed (`@type` `cdif:DescriptorValueEntry` required, `@id` optional, no longer `"@id": false`); `cdif:isDefinedBy` is an `@id` reference to a `cdi:InstanceVariable` or `cdi:RepresentedVariable`, no longer inline; rule R-DS-15 (violation) checks the referenced node's type, in SHACL only (the Pydantic models leave it to SHACL: the 15th warning) |
+| Comparison with CDIF 1.1 | 921 rows, all matched in the toolkit's `divergence.csv`. Schema 677/677, shacl 39/39, profile 205/205. 5 rows of `divergence.csv` are a toolkit finding (`schema:query-input`) |
 | Test suite (with the toolkit) | 504 passed, 0 failed, 0 skipped |
 | ruff, mypy on the tool | clean |
 | Generated Pydantic package | `mypy --strict` and ruff clean; installs with pip into a fresh environment; 47 of 47 record checks as expected |

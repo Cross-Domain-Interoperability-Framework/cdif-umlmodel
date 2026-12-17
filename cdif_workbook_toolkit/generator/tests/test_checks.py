@@ -105,7 +105,7 @@ class Negative(unittest.TestCase):
         self.expect('C05', 'cycle')
 
     def test_c05_value_class_typed_by_own_name(self):                      # D82 (2)
-        self.fx.edit('Classes', {'Class': 'cdif:DescriptorValueEntry'}, Type_values='["cdif:DescriptorValueEntry"]')
+        self.fx.edit('Classes', {'Class': 'cdif:DescriptorValueEntry'}, Identity='forbidden')   # D95 made it typed, @id optional
         self.expect('C05', 'D82 (2)')
 
     def test_c06_alternative_name(self):

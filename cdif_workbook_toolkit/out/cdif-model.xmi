@@ -22528,9 +22528,9 @@ Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mappe
               <value>1</value>
             </upperValue>
             <name>isDefinedBy</name>
-            <aggregation>shared</aggregation>
-            <association xmi:idref="cdif.CdifProperties_isDefinedBy_RepresentedVariable"/>
-            <type xmi:idref="cdi.RepresentedVariable"/>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable"/>
+            <type xmi:idref="unions.RepresentedOrInstanceVariable"/>
           </ownedAttribute>
           <ownedAttribute xmi:id="cdif.CdifProperties.computationBase" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.computationBase" xmi:type="uml:Property">
             <ownedComment xmi:id="cdif.CdifProperties.computationBase.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties.computationBase.ownedComment" xmi:type="uml:Comment">
@@ -23263,9 +23263,24 @@ Indicates an item or CreativeWork that is part of this item, or CreativeWork (in
             <body>Definition
 ==========
 
-One entry of a descriptor value domain: a code as it appears in the descriptor column (``cdif:value``) and the represented variable it stands for (``cdif:isDefinedBy``). A value without identity, written inline in the ordered list ``cdif:takesValuesFrom``.</body>
+One entry of a descriptor value domain: a code as it appears in the descriptor column (``cdif:value``) and a reference to the variable it stands for (``cdif:isDefinedBy``), a ``cdi:InstanceVariable`` or ``cdi:RepresentedVariable`` defined in the dataset's ``schema:variableMeasured``, never inline. A typed node (``@type`` ``cdif:DescriptorValueEntry``, ``@id`` optional), written in the ordered list ``cdif:takesValuesFrom`` (D95, issue cdif-umlmodel#8).</body>
           </ownedComment>
           <name>DescriptorValueEntry</name>
+          <ownedAttribute xmi:id="cdif.DescriptorValueEntry.id" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry.id" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdif.DescriptorValueEntry.id.ownedComment" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry.id.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdif.DescriptorValueEntry.id"/>
+              <body>Definition
+==========
+
+The node identifier, written as @id (D38, GQ-16); optional.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdif.DescriptorValueEntry.id.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry.id.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DescriptorValueEntry.id.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry.id.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>id</name>
+            <type xmi:idref="xsd.anyURI"/>
+          </ownedAttribute>
           <ownedAttribute xmi:id="cdif.DescriptorValueEntry.value" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry.value" xmi:type="uml:Property">
             <lowerValue xmi:id="cdif.DescriptorValueEntry.value.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry.value.lowerValue" xmi:type="uml:LiteralInteger">
               <value>1</value>
@@ -23284,9 +23299,9 @@ One entry of a descriptor value domain: a code as it appears in the descriptor c
               <value>1</value>
             </upperValue>
             <name>isDefinedBy</name>
-            <aggregation>shared</aggregation>
-            <association xmi:idref="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable"/>
-            <type xmi:idref="cdi.RepresentedVariable"/>
+            <aggregation>composite</aggregation>
+            <association xmi:idref="cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef"/>
+            <type xmi:idref="unions.RepresentedOrInstanceVariableRef"/>
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:id="cdif.EnumerationDomain" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.EnumerationDomain" xmi:type="uml:Class">
@@ -27140,16 +27155,16 @@ The XML Schema datatype names a value domain may recommend for its values (``cdi
             <type xmi:idref="cdif.CdifProperties"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedVariable" xmi:type="uml:Association">
-          <name>CdifProperties_isDefinedBy_RepresentedVariable</name>
+        <packagedElement xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable" xmi:type="uml:Association">
+          <name>CdifProperties_isDefinedBy_RepresentedOrInstanceVariable</name>
           <memberEnd xmi:idref="cdif.CdifProperties.isDefinedBy"/>
-          <memberEnd xmi:idref="cdif.CdifProperties_isDefinedBy_RepresentedVariable.ownedEnd"/>
-          <ownedEnd xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedVariable.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
+          <memberEnd xmi:idref="cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
             </upperValue>
-            <association xmi:idref="cdif.CdifProperties_isDefinedBy_RepresentedVariable"/>
+            <association xmi:idref="cdif.CdifProperties_isDefinedBy_RepresentedOrInstanceVariable"/>
             <type xmi:idref="cdif.CdifProperties"/>
           </ownedEnd>
         </packagedElement>
@@ -27569,16 +27584,16 @@ The XML Schema datatype names a value domain may recommend for its values (``cdi
             <type xmi:idref="cdif.DatasetPart"/>
           </ownedEnd>
         </packagedElement>
-        <packagedElement xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable" xmi:type="uml:Association">
-          <name>DescriptorValueEntry_isDefinedBy_RepresentedVariable</name>
+        <packagedElement xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef" xmi:type="uml:Association">
+          <name>DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef</name>
           <memberEnd xmi:idref="cdif.DescriptorValueEntry.isDefinedBy"/>
-          <memberEnd xmi:idref="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable.ownedEnd"/>
-          <ownedEnd xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable.ownedEnd" xmi:type="uml:Property">
-            <lowerValue xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
-            <upperValue xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
-              <value>*</value>
+          <memberEnd xmi:idref="cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef.ownedEnd"/>
+          <ownedEnd xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef.ownedEnd" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef.ownedEnd" xmi:type="uml:Property">
+            <lowerValue xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef.ownedEnd.lowerValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef.ownedEnd.lowerValue" xmi:type="uml:LiteralInteger"/>
+            <upperValue xmi:id="cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef.ownedEnd.upperValue" xmi:uuid="https://w3id.org/cdif/cdif/xmi/#cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef.ownedEnd.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
             </upperValue>
-            <association xmi:idref="cdif.DescriptorValueEntry_isDefinedBy_RepresentedVariable"/>
+            <association xmi:idref="cdif.DescriptorValueEntry_isDefinedBy_RepresentedOrInstanceVariableRef"/>
             <type xmi:idref="cdif.DescriptorValueEntry"/>
           </ownedEnd>
         </packagedElement>
@@ -37673,6 +37688,27 @@ R-DS-14: A data structure is typed with its layout (Wide, Long or Dimensional), 
             <isReadOnly>true</isReadOnly>
             <defaultValue xmi:id="cdifDataStructure.RuleInformation.ruleDS14.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS14.defaultValue" xmi:type="uml:LiteralString">
               <value>profile=cdifDataStructure; appliesTo=cdi:DataStructure; kind=consistency; severity=violation; then=not (@type contains cdi:DataStructure)</value>
+            </defaultValue>
+            <type xmi:idref="common.RuleText"/>
+          </ownedAttribute>
+          <ownedAttribute xmi:id="cdifDataStructure.RuleInformation.ruleDS15" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS15" xmi:type="uml:Property">
+            <ownedComment xmi:id="cdifDataStructure.RuleInformation.ruleDS15.ownedComment" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS15.ownedComment" xmi:type="uml:Comment">
+              <annotatedElement xmi:idref="cdifDataStructure.RuleInformation.ruleDS15"/>
+              <body>Definition
+==========
+
+R-DS-15: A descriptor value entry references a variable: the node cdif:isDefinedBy names is typed cdi:InstanceVariable or cdi:RepresentedVariable.</body>
+            </ownedComment>
+            <lowerValue xmi:id="cdifDataStructure.RuleInformation.ruleDS15.lowerValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS15.lowerValue" xmi:type="uml:LiteralInteger">
+              <value>1</value>
+            </lowerValue>
+            <upperValue xmi:id="cdifDataStructure.RuleInformation.ruleDS15.upperValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS15.upperValue" xmi:type="uml:LiteralUnlimitedNatural">
+              <value>1</value>
+            </upperValue>
+            <name>ruleDS15</name>
+            <isReadOnly>true</isReadOnly>
+            <defaultValue xmi:id="cdifDataStructure.RuleInformation.ruleDS15.defaultValue" xmi:uuid="https://w3id.org/cdif/cdifDataStructure/xmi/#cdifDataStructure.RuleInformation.ruleDS15.defaultValue" xmi:type="uml:LiteralString">
+              <value>profile=cdifDataStructure; appliesTo=cdif:DescriptorValueEntry; kind=consistency; severity=violation; then=( cdif:isDefinedBy has type cdi:InstanceVariable or cdif:isDefinedBy has type cdi:RepresentedVariable )</value>
             </defaultValue>
             <type xmi:idref="common.RuleText"/>
           </ownedAttribute>

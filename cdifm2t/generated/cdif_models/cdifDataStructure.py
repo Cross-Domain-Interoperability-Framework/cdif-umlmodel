@@ -15,6 +15,7 @@ Graph-only rules, checked by SHACL only (RT-09):
 
 - ruleDS06 on DimensionalDataStructure: is a value of (profile=cdifDataStructure; appliesTo=cdi:DimensionalDataStructure; kind=consistency; severity=warning; then=every value of cdif:usesDimensionGroup/cdif:hasDimensionComponent is a value of cdif:hasDataStructureComponent)
 - ruleDS10 on VariableDescriptorComponent: is a value of (profile=cdifDataStructure; appliesTo=cdi:VariableDescriptorComponent; kind=consistency; severity=warning; then=every value of cdif:refersTo is a value of (inverse of cdif:hasDataStructureComponent)/cdif:hasDataStructureComponent)
+- ruleDS15 on DescriptorValueEntry: has type (profile=cdifDataStructure; appliesTo=cdif:DescriptorValueEntry; kind=consistency; severity=violation; then=( cdif:isDefinedBy has type cdi:InstanceVariable or cdif:isDefinedBy has type cdi:RepresentedVariable ))
 """
 
 from __future__ import annotations
@@ -434,14 +435,15 @@ class WideDataStructure(DataStructure):
         return self
 
 class DescriptorValueEntry(rt.Node):
-    """cdif:DescriptorValueEntry
+    """cdif:DescriptorValueEntry (Type values: cdif:DescriptorValueEntry)
 
-    One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom.
+    One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and a reference to the variable it stands for (cdif:isDefinedBy), a cdi:InstanceVariable or cdi:RepresentedVariable defined in the dataset's schema:variableMeasured, never inline. A typed node (@type cdif:DescriptorValueEntry, @id optional), written in the ordered list cdif:takesValuesFrom (D95, issue cdif-umlmodel#8).
     """
 
-    id: rt.Forbidden = Field(default=None, alias='@id')
+    type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('cdif:DescriptorValueEntry', 'https://w3id.org/cdif/DescriptorValueEntry')))] = Field(alias='@type')
+    id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
     value: rt.Str = Field(alias='cdif:value')
-    is_defined_by: _V14 = Field(alias='cdif:isDefinedBy')
+    is_defined_by: rt.IdRef = Field(alias='cdif:isDefinedBy')
 
 class ForeignKey(rt.Node):
     """cdif:ForeignKey (Type values: cdif:ForeignKey)
@@ -472,7 +474,7 @@ class Identifier(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:PropertyValue', 'http://schema.org/PropertyValue')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    property_id: _V15 | None = Field(default=None, alias='schema:propertyID', description='A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
+    property_id: _V14 | None = Field(default=None, alias='schema:propertyID', description='A commonly used identifier for the characteristic represented by the property, e.g. a manufacturer or a standard code for a property. propertyID can be (1) a prefixed string, mainly meant to be used with standards for product properties; (2) a site-specific, non-prefixed string (e.g. the primary key of the property or the vendor-specific ID of the property), or (3) a URL indicating the type of the property, either pointing to an external vocabulary, or a Web resource that describes the property (e.g. a glossary entry). Standards bodies should promote a standard prefix for the identifiers of properties from their standards. [schema.org: https://schema.org/propertyID]')
     value: rt.Str | None = Field(default=None, alias='schema:value', description="The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
     url: AbsoluteUri | None = Field(default=None, alias='schema:url', description='URL of the item. [schema.org: https://schema.org/url]')
 
@@ -502,7 +504,7 @@ class DataDownload(rt.Node):
 
     type_: Annotated[rt.TypeValue, AfterValidator(rt.has_types(('schema:DataDownload', 'http://schema.org/DataDownload')))] = Field(alias='@type')
     id: Annotated[str, AfterValidator(rt.pattern('^(?!_:)'))] | None = Field(default=None, alias='@id')
-    is_structured_by: _V16 | None = Field(default=None, alias='cdif:isStructuredBy', description='(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataSet_isStructuredBy_DataStructure]')
+    is_structured_by: _V15 | None = Field(default=None, alias='cdif:isStructuredBy', description='(no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DataSet_isStructuredBy_DataStructure]')
 
 class Dataset(rt.Node):
     """schema:Dataset (Type values: schema:Dataset)
@@ -570,12 +572,11 @@ _V10 = Annotated[Annotated[DimensionComponent, Tag('DimensionComponent')] | Anno
 _V11 = Annotated[Annotated[PrimaryKey, Tag('PrimaryKey')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('PrimaryKey', 'node', ('cdif:PrimaryKey', 'https://w3id.org/cdif/PrimaryKey')), ('IdRef', 'idref', ()))))]
 _V12 = Annotated[Annotated[ForeignKey, Tag('ForeignKey')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('ForeignKey', 'node', ('cdif:ForeignKey', 'https://w3id.org/cdif/ForeignKey')), ('IdRef', 'idref', ()))))]
 _V13 = Annotated[Annotated[DimensionGroup, Tag('DimensionGroup')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('DimensionGroup', 'node', ('cdi:DimensionGroup', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionGroup')), ('IdRef', 'idref', ()))))]
-_V14 = Annotated[Annotated[RepresentedVariable, Tag('RepresentedVariable')] | Annotated[rt.IdRef, Tag('IdRef')], Discriminator(rt.pick((('RepresentedVariable', 'node', ('cdi:RepresentedVariable', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/RepresentedVariable')), ('IdRef', 'idref', ()))))]
-_V15 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
-_V16 = Annotated[Annotated[DimensionalDataStructure, Tag('DimensionalDataStructure')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[LongDataStructure, Tag('LongDataStructure')] | Annotated[WideDataStructure, Tag('WideDataStructure')], Discriminator(rt.pick((('DimensionalDataStructure', 'node', ('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')), ('IdRef', 'idref', ()), ('LongDataStructure', 'node', ('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')), ('WideDataStructure', 'node', ('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')))))]
-_V17 = Annotated[Annotated[Dataset, Tag('Dataset')] | Annotated[WideDataStructure, Tag('WideDataStructure')] | Annotated[LongDataStructure, Tag('LongDataStructure')] | Annotated[DimensionalDataStructure, Tag('DimensionalDataStructure')], Discriminator(rt.pick((('Dataset', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('WideDataStructure', 'node', ('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')), ('LongDataStructure', 'node', ('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')), ('DimensionalDataStructure', 'node', ('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')))))]
+_V14 = Annotated[Annotated[rt.IdRef, Tag('IdRef')] | Annotated[rt.Str, Tag('literal')], Discriminator(rt.pick((('IdRef', 'idref', ()), ('literal', 'literal', ()))))]
+_V15 = Annotated[Annotated[DimensionalDataStructure, Tag('DimensionalDataStructure')] | Annotated[rt.IdRef, Tag('IdRef')] | Annotated[LongDataStructure, Tag('LongDataStructure')] | Annotated[WideDataStructure, Tag('WideDataStructure')], Discriminator(rt.pick((('DimensionalDataStructure', 'node', ('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')), ('IdRef', 'idref', ()), ('LongDataStructure', 'node', ('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')), ('WideDataStructure', 'node', ('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')))))]
+_V16 = Annotated[Annotated[Dataset, Tag('Dataset')] | Annotated[WideDataStructure, Tag('WideDataStructure')] | Annotated[LongDataStructure, Tag('LongDataStructure')] | Annotated[DimensionalDataStructure, Tag('DimensionalDataStructure')], Discriminator(rt.pick((('Dataset', 'node', ('schema:Dataset', 'http://schema.org/Dataset')), ('WideDataStructure', 'node', ('cdi:WideDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/WideDataStructure')), ('LongDataStructure', 'node', ('cdi:LongDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LongDataStructure')), ('DimensionalDataStructure', 'node', ('cdi:DimensionalDataStructure', 'http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DimensionalDataStructure')))))]
 
-Root = _V17
+Root = _V16
 """The root classes of the profile (profileRoot, PY-14)."""
 _ROOT: TypeAdapter[Root] = TypeAdapter(Root)
 
@@ -1037,12 +1038,12 @@ CLOSED: rt.Closed = {
         },
     ),
     'cdif.DescriptorValueEntry': (
-        False,
-        False,
-        False,
+        True,
+        True,
+        True,
         {
             'cdif:value': ((), False, True),
-            'cdif:isDefinedBy': (('cdi.RepresentedVariable',), True, False),
+            'cdif:isDefinedBy': (('cdi.RepresentedVariable', 'cdi.InstanceVariable'), True, False),
         },
     ),
     'cdif.EnumerationDomain': (

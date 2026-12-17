@@ -12,6 +12,7 @@ Rules not evaluated on the JSON document (graph only, or needing the entry point
   R-DS-11 on cdi:DimensionalDataStructure: @type or properties of a reference (graph only)
   R-DS-11 on cdi:LongDataStructure: @type or properties of a reference (graph only)
   R-DS-11 on cdi:WideDataStructure: @type or properties of a reference (graph only)
+  R-DS-15 on cdif:DescriptorValueEntry: PATH has type X (graph only)
 """
 from __future__ import annotations
 import warnings
@@ -457,13 +458,15 @@ class CdiWideDataStructure(rt.CdifNode):
 
 
 class CdifDescriptorValueEntry(rt.CdifNode):
-    """One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and the represented variable it stands for (cdif:isDefinedBy). A value without identity, written inline in the ordered list cdif:takesValuesFrom."""
+    """One entry of a descriptor value domain: a code as it appears in the descriptor column (cdif:value) and a reference to the variable it stands for (cdif:isDefinedBy), a cdi:InstanceVariable or cdi:RepresentedVariable defined in the dataset's schema:variableMeasured, never inline. A typed node (@type cdif:DescriptorValueEntry, @id optional), written in the ordered list cdif:takesValuesFrom (D95, issue cdif-umlmodel#8)."""
 
     CLASS: ClassVar[str] = 'cdif:DescriptorValueEntry'
-    TYPE_VALUES: ClassVar[tuple] = ()
-    IDENTITY: ClassVar[str] = 'forbidden'
+    TYPE_VALUES: ClassVar[tuple] = ('cdif:DescriptorValueEntry',)
+    IDENTITY: ClassVar[str] = 'optional'
+    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     value: NonEmpty = Field(alias='cdif:value')
-    isDefinedBy: Union[CdiRepresentedVariable, rt.IdRef] = Field(alias='cdif:isDefinedBy')
+    isDefinedBy: rt.IdRef = Field(alias='cdif:isDefinedBy')
 
 
 class CdifForeignKey(rt.CdifNode):

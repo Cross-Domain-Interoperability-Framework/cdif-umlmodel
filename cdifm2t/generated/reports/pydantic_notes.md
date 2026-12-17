@@ -20,6 +20,7 @@
 
 - graph-only: ruleDS06 on DimensionalDataStructure: is a value of (profile=cdifDataStructure; appliesTo=cdi:DimensionalDataStructure; kind=consistency; severity=warning; then=every value of cdif:usesDimensionGroup/cdif:hasDimensionComponent is a value of cdif:hasDataStructureComponent)
 - graph-only: ruleDS10 on VariableDescriptorComponent: is a value of (profile=cdifDataStructure; appliesTo=cdi:VariableDescriptorComponent; kind=consistency; severity=warning; then=every value of cdif:refersTo is a value of (inverse of cdif:hasDataStructureComponent)/cdif:hasDataStructureComponent)
+- graph-only: ruleDS15 on DescriptorValueEntry: has type (profile=cdifDataStructure; appliesTo=cdif:DescriptorValueEntry; kind=consistency; severity=violation; then=( cdif:isDefinedBy has type cdi:InstanceVariable or cdif:isDefinedBy has type cdi:RepresentedVariable ))
 
 ## cdifDiscovery
 

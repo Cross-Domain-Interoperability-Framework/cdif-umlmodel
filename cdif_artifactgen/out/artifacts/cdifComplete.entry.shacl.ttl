@@ -60,8 +60,7 @@
 
 <https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-cdi_DescriptorValueDomain> a sh:NodeShape ;
     sh:targetClass cdi:DescriptorValueDomain ;
-    sh:property [ sh:path cdif:takesValuesFrom ; sh:severity sh:Info ; sh:or ( [ sh:property [ sh:path rdf:first ; sh:minCount 1 ] ] [sh:node <https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> ] ) ] ;
-    sh:property [ sh:path ( cdif:takesValuesFrom [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:severity sh:Info ; sh:node <https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> ] ;
+    sh:property [ sh:path cdif:takesValuesFrom ] ;
     sh:severity sh:Info ;
     sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
     sh:closed true ;
@@ -317,6 +316,15 @@
     sh:property [ sh:path cdif:hasDataStructureComponent ] ;
     sh:property [ sh:path cdif:hasForeignKey ] ;
     sh:property [ sh:path cdif:hasPrimaryKey ] ;
+    sh:severity sh:Info ;
+    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) .
+
+<https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> a sh:NodeShape ;
+    sh:targetClass cdif:DescriptorValueEntry ;
+    sh:property [ sh:path cdif:isDefinedBy ] ;
+    sh:property [ sh:path cdif:value ] ;
     sh:severity sh:Info ;
     sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
     sh:closed true ;
@@ -1223,14 +1231,6 @@
     sh:property [ sh:path cdif:content ] ;
     sh:property [ sh:path cdif:isWeighted ] ;
     sh:property [ sh:path cdif:typeOfNumericValue ] ;
-    sh:severity sh:Info ;
-    sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
-    sh:closed true ;
-    sh:ignoredProperties ( rdf:type ) .
-
-<https://w3id.org/cdif/composite/cdifComplete/2.0/shapes/entry#closed-cdif_DescriptorValueEntry> a sh:NodeShape ;
-    sh:property [ sh:path cdif:isDefinedBy ] ;
-    sh:property [ sh:path cdif:value ] ;
     sh:severity sh:Info ;
     sh:message "Property not selected by any CDIF profile: review (a typo or an extension; D88)." ;
     sh:closed true ;
