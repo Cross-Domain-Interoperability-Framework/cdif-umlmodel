@@ -45,7 +45,7 @@ class CdiTabularTextDataSet(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:TabularTextDataSet'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:TabularTextDataSet',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     arrayBase: StrictInt = Field('1', alias='cdif:arrayBase', description='Source definition: The starting value for the numbering of cells, rows, columns, etc. when they constitute an ordered sequence (an array). Note that in DDI, this is typically either 0 or 1. In related W3C work (Model for Tabular Data and Metadata on the Web), they appear to standardize on 1 (see https://www.w3.org/TR/tabular-data-model/ 4.3 [Columns] and 4.4 [Rows]: "number - the position of the column amongst the columns for the associated table, starting from 1.") [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-arrayBase]')
     commentPrefix: Optional[NonEmpty] = Field(None, alias='cdif:commentPrefix', description='Source definition: A string used to indicate that an input line is a comment, a string which precedes a comment in the data file. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect commentPrefix: \'An atomic property that sets the comment prefix flag to the single provided value, which MUST be a string. The default is "#".\' [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-commentPrefix]')
@@ -124,7 +124,7 @@ class CdifDatasetPart(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:DatasetPart'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -177,7 +177,7 @@ class SchemaAudioObject(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:AudioObject'
     TYPE_VALUES: ClassVar[tuple] = ('schema:AudioObject',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -207,7 +207,7 @@ class SchemaCreativeWork(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:CreativeWork'
     TYPE_VALUES: ClassVar[tuple] = ('schema:CreativeWork',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -240,7 +240,7 @@ class SchemaDataDownload(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DataDownload'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DataDownload',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[SchemaMediaObject], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     hasPhysicalMapping: Optional[Annotated[List[Union[CdifPhysicalMapping, CdifTextMapping, CdifLocatorMapping]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:hasPhysicalMapping', description='Distribution-level characterization — properties describing the physical file(s) on schema:distribution (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. Note on file-size properties. Earlier drafts defined cdif:fileSize / cdif:fileSizeUofM; t\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet_has_PhysicalMapping]')
@@ -297,7 +297,7 @@ class SchemaDataset(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Dataset'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     subjectOf: CdifCatalogRecord = Field(alias='schema:subjectOf', description='Source definition: A CreativeWork or Event about this Thing. [schema.org: https://schema.org/subjectOf]\n\nProfile note (cdifManifest): (required) conformance statement in the subjectOf/dcat:catalogRecord must include "dcterms:conformsTo" includes    "https://w3id.org/cdif/manifest/1.1"')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
@@ -337,7 +337,7 @@ class SchemaDigitalDocument(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DigitalDocument'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DigitalDocument',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -367,7 +367,7 @@ class SchemaImageObject(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:ImageObject'
     TYPE_VALUES: ClassVar[tuple] = ('schema:ImageObject',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -397,7 +397,7 @@ class SchemaMap(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Map'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Map',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -427,7 +427,7 @@ class SchemaMediaObject(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:MediaObject'
     TYPE_VALUES: ClassVar[tuple] = ('schema:MediaObject',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -458,7 +458,7 @@ class SchemaQuantitativeValue(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:QuantitativeValue'
     TYPE_VALUES: ClassVar[tuple] = ('schema:QuantitativeValue',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     value: Decimal = Field(alias='schema:value', description="Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
     unitText: Optional[NonEmpty] = Field(None, alias='schema:unitText', description="Source definition: A string or text indicating the unit of measurement. Useful if you cannot provide a standard unit code for <a href='unitCode'>unitCode</a>. [schema.org: https://schema.org/unitText]")
@@ -470,7 +470,7 @@ class SchemaSoftwareSourceCode(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:SoftwareSourceCode'
     TYPE_VALUES: ClassVar[tuple] = ('schema:SoftwareSourceCode',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -500,7 +500,7 @@ class SchemaVideoObject(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:VideoObject'
     TYPE_VALUES: ClassVar[tuple] = ('schema:VideoObject',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPart: Optional[Annotated[List[Union[CdifDatasetPart, rt.IdRef, SchemaCreativeWork, SchemaImageObject, SchemaVideoObject, SchemaAudioObject, SchemaDigitalDocument, SchemaSoftwareSourceCode, SchemaMap]], AfterValidator(rt.unique)]] = Field(None, alias='schema:hasPart', description='Source definition: Indicates an item or CreativeWork that is part of this item, or CreativeWork (in some sense). [schema.org: https://schema.org/hasPart]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -530,7 +530,7 @@ class SpdxChecksum(rt.CdifNode):
     CLASS: ClassVar[str] = 'spdx:Checksum'
     TYPE_VALUES: ClassVar[tuple] = ('spdx:Checksum',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     algorithm: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='spdx:algorithm', description='Name or identifier for the algorithm used to calculate the checksum.\n\nSource definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]\n\nProfile note (cdifManifest): (Required) Name or identifier for the algorithm used to calculate the checksum. type: string')
     checksumValue: HexBinary = Field(alias='spdx:checksumValue', description='the checksum string.\n\nSource definition: The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]\n\nProfile note (cdifManifest): (required) the checksum string. type: string')

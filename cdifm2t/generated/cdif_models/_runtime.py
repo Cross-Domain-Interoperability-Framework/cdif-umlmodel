@@ -210,7 +210,7 @@ def has_types(*forms: tuple[str, ...]) -> Callable[[Any], Any]:
     return check
 
 
-TypeValue: TypeAlias = str | list[str]
+TypeValue: TypeAlias = list[str]                    # PY-04, JS-15 (D97): @type is always an array
 
 # --------------------------------------------------------------------------------------------- discriminator
 

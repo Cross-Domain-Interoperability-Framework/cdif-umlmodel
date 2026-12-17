@@ -28,7 +28,7 @@ The facts are read from the written files: JSON Schema `required`, `minItems`, `
 `out/divergence.csv` records differences at the level of classes, keys, requirement and counts. The generated artifacts also differ from 1.1 in facets that no reference list covers yet, so they are not checked against one:
 
 - value forms: unions as `anyOf` / `sh:or` of the flattened alternatives (never `oneOf`), the xsd lexical patterns (D46 R2, D83 (1)) in place of `format`, `minLength: 1` on every string (D83 (3)), `uniqueItems` (D83 (4)), references as `{"@id"}` objects and `sh:nodeKind sh:IRI` (D21), enumerations as `sh:in` of string literals;
-- `@type` as a string or an array that contains the Type values (D72 GQ-14), where 1.1 has closed enums of types;
+- `@type` as an array that contains the Type values (D72 GQ-14, D97), where 1.1 has closed enums of types;
 - rules: the generated forms of section 7 against the hand-written 1.1 constraints;
 - documentation texts (D26, D79).
 

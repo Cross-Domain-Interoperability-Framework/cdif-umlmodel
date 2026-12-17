@@ -41,7 +41,7 @@ class CdifActionEntryPoint(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:ActionEntryPoint'
     TYPE_VALUES: ClassVar[tuple] = ('schema:EntryPoint',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     urlTemplate: NonEmpty = Field(alias='schema:urlTemplate', description='Source definition: An url template (RFC6570) that will be used to construct the target of the execution of the action. [schema.org: https://schema.org/urlTemplate]')
     httpMethod: Optional[Annotated[List[Literal['GET', 'PUT', 'POST', 'PATCH', 'DELETE', 'COPY', 'HEAD', 'OPTIONS', 'PROPFIND']], AfterValidator(rt.unique)]] = Field(None, alias='schema:httpMethod', description='Source definition: An HTTP method that specifies the appropriate HTTP method for a request to an HTTP EntryPoint. Values are capitalized strings as used in HTTP. [schema.org: https://schema.org/httpMethod]')
@@ -58,7 +58,7 @@ class CdifCatalogRecord(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:CatalogRecord'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     additionalType: Annotated[List[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:additionalType', description='Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
     about: rt.IdRef = Field(alias='schema:about', description='Source definition: The subject matter of an object. [schema.org: https://schema.org/about]')
@@ -86,7 +86,7 @@ class CdifContributor(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:Contributor'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Role',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     roleName: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='schema:roleName', description="Source definition: A role played, performed or filled by a person or organization. For example, the team of creators for a comic book might fill the roles named 'inker', 'penciller', and 'letterer'; or an athlete in a SportsTeam might play in the position named 'Quarterback'. [schema.org: https://schema.org/roleName]")
     contributor: Optional[Union[SchemaPerson, rt.IdRef, SchemaOrganization]] = Field(None, alias='schema:contributor', description='Source definition: A secondary contributor to the CreativeWork or Event. [schema.org: https://schema.org/contributor]')
@@ -113,7 +113,7 @@ class CdifIdentifier(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:Identifier'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValue',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     value: Optional[NonEmpty] = Field(None, alias='schema:value', description="Source definition: The value of a QuantitativeValue (including Observation) or property value node. * For QuantitativeValue and MonetaryAmount, the recommended type for values is 'Number'. * For PropertyValue, it can be 'Text', 'Number', 'Boolean', 'StructuredValue' or 'QualitativeValue'. * Use values from 0123456789 (Unicode 'DIGIT ZERO' (U+0030) to 'DIGIT NINE' (U+0039)) rather than superficially similar Unicode symbols. * Use '.' (Unicode 'FULL STOP' (U+002E)) rather than ',' to indicate a decimal point. Avoid using these symbols as a readability separator. [schema.org: https://schema.org/value]")
     url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
@@ -150,7 +150,7 @@ class CdifLabeledLink(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:LabeledLink'
     TYPE_VALUES: ClassVar[tuple] = ('schema:CreativeWork',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     url: AbsoluteUri = Field(alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -170,7 +170,7 @@ class CdifLinkEntryPoint(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:LinkEntryPoint'
     TYPE_VALUES: ClassVar[tuple] = ('schema:EntryPoint',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     encodingFormat: Optional[Annotated[List[NonEmpty], AfterValidator(rt.unique)]] = Field(None, alias='schema:encodingFormat', description='Source definition: Media type typically expressed using a MIME format (see IANA site and MDN reference), e.g. application/zip for a SoftwareApplication binary, audio/mpeg for .mp3 etc. In cases where a CreativeWork has several media type representations, encoding can be used to indicate each MediaObject alongside particular encodingFormat information. Unregistered or niche encoding and file formats can be indicated instead via the most appropriate URL, e.g. defining Web page or a Wikipedia/Wikidata entry. [schema.org: https://schema.org/encodingFormat]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -191,7 +191,7 @@ class ProvActivity(rt.CdifNode):
     CLASS: ClassVar[str] = 'prov:Activity'
     TYPE_VALUES: ClassVar[tuple] = ('prov:Activity',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     used: Optional[Annotated[List[Union[rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='prov:used', description='Source definition: (definition of the qualified class prov:Usage) Usage is the beginning of utilizing an entity by an activity. Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity. [PROV-O 2013: http://www.w3.org/ns/prov#used]')
 
@@ -210,7 +210,7 @@ class SchemaAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Action'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Action',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -225,7 +225,7 @@ class SchemaAssessAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:AssessAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:AssessAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -240,7 +240,7 @@ class SchemaConsumeAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:ConsumeAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:ConsumeAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -258,7 +258,7 @@ class SchemaContactPoint(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:ContactPoint'
     TYPE_VALUES: ClassVar[tuple] = ('schema:ContactPoint',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     email: Optional[Email] = Field(None, alias='schema:email', description='Source definition: Email address. [schema.org: https://schema.org/email]')
     url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
@@ -278,7 +278,7 @@ class SchemaControlAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:ControlAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:ControlAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -293,7 +293,7 @@ class SchemaCreateAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:CreateAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:CreateAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -311,7 +311,7 @@ class SchemaDataCatalog(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DataCatalog'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DataCatalog',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     url: Optional[AbsoluteUri] = Field(None, alias='schema:url', description='Source definition: URL of the item. [schema.org: https://schema.org/url]')
@@ -327,7 +327,7 @@ class SchemaDataDownload(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DataDownload'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DataDownload',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     contentUrl: Optional[AbsoluteUri] = Field(None, alias='schema:contentUrl', description='Source definition: Actual bytes of the media object, for example the image file or video file. [schema.org: https://schema.org/contentUrl]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]\n\nProfile note (cdifCore): String to identify this download option in user interface')
@@ -351,7 +351,7 @@ class SchemaDataset(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Dataset'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     identifier: Union[CdifIdentifier, NonEmpty] = Field(alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
@@ -460,7 +460,7 @@ class SchemaDefinedTerm(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DefinedTerm'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DefinedTerm',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
@@ -483,7 +483,7 @@ class SchemaDeleteAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DeleteAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DeleteAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -498,7 +498,7 @@ class SchemaFindAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:FindAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:FindAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -513,7 +513,7 @@ class SchemaInteractAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:InteractAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:InteractAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -531,7 +531,7 @@ class SchemaLinkRole(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:LinkRole'
     TYPE_VALUES: ClassVar[tuple] = ('schema:LinkRole',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     linkRelationship: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='schema:linkRelationship', description='Source definition: Indicates the relationship type of a Web link. [schema.org: https://schema.org/linkRelationship]')
     target: CdifLinkEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -543,7 +543,7 @@ class SchemaMonetaryGrant(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:MonetaryGrant'
     TYPE_VALUES: ClassVar[tuple] = ('schema:MonetaryGrant',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
@@ -565,7 +565,7 @@ class SchemaMoveAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:MoveAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:MoveAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -580,7 +580,7 @@ class SchemaOrganization(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Organization'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Organization',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
@@ -615,7 +615,7 @@ class SchemaPerson(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Person'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Person',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
@@ -648,7 +648,7 @@ class SchemaPlayAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:PlayAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PlayAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -666,7 +666,7 @@ class SchemaPropertyValueSpecification(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:PropertyValueSpecification'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValueSpecification',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     valueName: NonEmpty = Field(alias='schema:valueName', description="Source definition: Indicates the name of the PropertyValueSpecification to be used in URL templates and form encoding in a manner analogous to HTML's input@name. [schema.org: https://schema.org/valueName]")
     description: NonEmpty = Field(alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -680,7 +680,7 @@ class SchemaSearchAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:SearchAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:SearchAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -695,7 +695,7 @@ class SchemaTransferAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:TransferAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:TransferAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -710,7 +710,7 @@ class SchemaUpdateAction(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:UpdateAction'
     TYPE_VALUES: ClassVar[tuple] = ('schema:UpdateAction',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     target: CdifActionEntryPoint = Field(alias='schema:target', description='Source definition: Indicates a target EntryPoint, or url, for an Action. [schema.org: https://schema.org/target]')
@@ -728,7 +728,7 @@ class SchemaWebAPI(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:WebAPI'
     TYPE_VALUES: ClassVar[tuple] = ('schema:WebAPI',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     serviceType: Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:serviceType', description="Source definition: The type of service being offered, e.g. veterans' benefits, emergency relief, etc. [schema.org: https://schema.org/serviceType]")
     termsOfService: Annotated[List[Union[CdifLabeledLink, rt.IdRef, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='schema:termsOfService', description='Source definition: Human-readable terms of service documentation. [schema.org: https://schema.org/termsOfService]')
@@ -742,7 +742,7 @@ class SpdxChecksum(rt.CdifNode):
     CLASS: ClassVar[str] = 'spdx:Checksum'
     TYPE_VALUES: ClassVar[tuple] = ('spdx:Checksum',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     algorithm: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='spdx:algorithm', description='Name or identifier for the algorithm used to calculate the checksum.\n\nSource definition: Identifies the algorithm used to produce the subject Checksum. Currently, SHA-1 is the only supported algorithm. It is anticipated that other algorithms will be supported at a later time. [SPDX 2.3: http://spdx.org/rdf/terms#algorithm]')
     checksumValue: HexBinary = Field(alias='spdx:checksumValue', description='the checksum string.\n\nSource definition: The checksumValue property provides a lower case hexidecimal encoded digest value produced using a specific algorithm. [SPDX 2.3: http://spdx.org/rdf/terms#checksumValue]')

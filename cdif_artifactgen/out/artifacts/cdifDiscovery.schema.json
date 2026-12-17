@@ -72,22 +72,15 @@
       "description": "A variable described with the schema.org PropertyValue shape at schema:variableMeasured (Core IG, \"Polymorphism of PropertyValue\"). Serialized as schema:PropertyValue; a cdi:InstanceVariable may carry it as a co-type when Discovery and Data Description are composed (D58).\n\nSource definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]\n\nRules (D84 (3)):\n- R-CORE-10b: A URI- or CURIE-like value of schema:propertyID is written as {\"@id\": ...}, not as a string. [violation, enforced]\n- R-DISC-12: The minimum value of a measured variable is not greater than its maximum value (schema.org: minValue and maxValue are the lower and the upper value of the characteristic). [violation, not checked by JSON Schema: comparison of two properties (no JSON Schema form)]\n- schema:propertyID is recommended on cdif:VariableMeasured in cdifDiscovery: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValue"
+              }
             }
           ]
         },
@@ -411,22 +404,15 @@
       "description": "Source definition: Represents the evaluation of a given dataset (or dataset distribution) against a specific quality metric. [DQV 2016: http://www.w3.org/ns/dqv#QualityMeasurement]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "dqv:QualityMeasurement"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "dqv:QualityMeasurement"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "dqv:QualityMeasurement"
+              }
             }
           ]
         },
@@ -492,22 +478,15 @@
       "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- A record of cdifDiscovery declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -935,22 +914,15 @@
       "description": "A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.\n\nSource definition: A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DefinedTerm"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DefinedTerm"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DefinedTerm"
+              }
             }
           ]
         },
@@ -1004,22 +976,15 @@
       "description": "A point location specified with latitude and longitude in decimal degrees, using the WGS84 spatial reference system.\n\nSource definition: The geographic coordinates of a place or event. [schema.org: https://schema.org/GeoCoordinates]\n\nRules (D84 (3)):\n- Every value of schema:latitude on schema:GeoCoordinates must be between -90 and 90 (D66). [violation, enforced]\n- Every value of schema:longitude on schema:GeoCoordinates must be between -180 and 180 (D66). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:GeoCoordinates"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:GeoCoordinates"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:GeoCoordinates"
+              }
             }
           ]
         },
@@ -1127,22 +1092,15 @@
       "description": "CDIF limits schema:GeoShape to a box or line (schema.org includes other options). Point locations are tuples of {latitude east-longitude} (y x). (documentation from Science on Schema.org (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#spatial-coverage) see details there)\n\nSource definition: The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude pairs. Either whitespace or commas can be used to separate latitude and longitude; whitespace should be used when writing a list of several such points. [schema.org: https://schema.org/GeoShape]\n\nRules (D84 (3)):\n- R-DISC-02: A GeoShape needs a box or a line. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:GeoShape"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:GeoShape"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:GeoShape"
+              }
             }
           ]
         },
@@ -1253,22 +1211,15 @@
       "description": "Source definition: Entities that have a somewhat fixed, physical extension. [schema.org: https://schema.org/Place]\n\nRules (D84 (3)):\n- R-DISC-01: A place needs a name, an identifier, a geo location or a geometry. [violation, enforced]\n- R-CORE-10e: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Place"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Place"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Place"
+              }
             }
           ]
         },
@@ -1749,22 +1700,15 @@
       "description": "Description of the kind of value expected for a parameter value.\n\nSource definition: A Property value specification. [schema.org: https://schema.org/PropertyValueSpecification]\n\nProfile notes (cdifDiscovery): Description of the kind of value expected for a variable.",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValueSpecification"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValueSpecification"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValueSpecification"
+              }
             }
           ]
         },
@@ -1805,22 +1749,15 @@
       "description": "Source definition: A GeometryCollection is a geometric object that is a collection of some number of geometric objects. All the elements in a GeometryCollection shall be in the same Spatial Reference System. This is also the Spatial Reference System for the GeometryCollection. GeometryCollection places no other constraints on its elements. Subclasses of GeometryCollection may restrict membership based on dimension and may also place other constraints on the degree of spatial overlap between elements. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#GeometryCollection]\n\nRules (D84 (3)):\n- R-DISC-11: The WKT of a sf:GeometryCollection starts with the keyword GEOMETRYCOLLECTION (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "sf:GeometryCollection"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "sf:GeometryCollection"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "sf:GeometryCollection"
+              }
             }
           ]
         },
@@ -1850,22 +1787,15 @@
       "description": "Source definition: A LineString is a Curve with linear interpolation between Points. Each consecutive pair of Points defines a Line segment. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#LineString]\n\nRules (D84 (3)):\n- R-DISC-06: The WKT of a sf:LineString starts with the keyword LINESTRING (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "sf:LineString"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "sf:LineString"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "sf:LineString"
+              }
             }
           ]
         },
@@ -1895,22 +1825,15 @@
       "description": "Source definition: A MultiLineString is a MultiCurve whose elements are LineStrings. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiLineString]\n\nRules (D84 (3)):\n- R-DISC-09: The WKT of a sf:MultiLineString starts with the keyword MULTILINESTRING (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "sf:MultiLineString"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "sf:MultiLineString"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "sf:MultiLineString"
+              }
             }
           ]
         },
@@ -1940,22 +1863,15 @@
       "description": "Source definition: A MultiPoint is a 0-dimensional GeometryCollection. The elements of a MultiPoint are restricted to Points. ThePoints are not connected or ordered in any semantically important way. A MultiPoint is simple if no two Points in the MultiPoint are equal (have identical coordinate values in X and Y). Every MultiPoint is spatially equal to a simple Multipoint. The boundary of a MultiPoint is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPoint]\n\nRules (D84 (3)):\n- R-DISC-08: The WKT of a sf:MultiPoint starts with the keyword MULTIPOINT (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "sf:MultiPoint"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "sf:MultiPoint"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "sf:MultiPoint"
+              }
             }
           ]
         },
@@ -1985,22 +1901,15 @@
       "description": "Source definition: A MultiPolygon is a MultiSurface whose elements are Polygons. The assertions for MultiPolygons are as follows. a) The interiors of 2 Polygons that are elements of a MultiPolygon may not intersect. b) The boundaries of any 2 Polygons that are elements of a MultiPolygon may not cross and may touch at only a finite number of Points. c) A MultiPolygon is defined as topologically closed. d) A MultiPolygon may not have cut lines, spikes or punctures, a MultiPolygon is a regular closed Point set, e) The interior of a MultiPolygon with more than 1 Polygon is not connected; the number of connected components of the interior of a MultiPolygon is equal to the number of Polygons in the MultiPolygon. The boundary of a MultiPolygon is a set of closed Curves (LineStrings) corresponding to the boundaries of its element Polygons. Each Curve in the boundary of the MultiPolygon is in the boundary of exactly 1 element Polygon, and every Curve in the boundary of an element Polygon is in the boundary of the MultiPolygon. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#MultiPolygon]\n\nRules (D84 (3)):\n- R-DISC-10: The WKT of a sf:MultiPolygon starts with the keyword MULTIPOLYGON (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "sf:MultiPolygon"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "sf:MultiPolygon"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "sf:MultiPolygon"
+              }
             }
           ]
         },
@@ -2030,22 +1939,15 @@
       "description": "Source definition: A Point is a 0-dimensional geometric object and represents a single location in coordinate space. A Point has an x-coordinate value, a y-coordinate value. If called for by the associated Spatial Reference System, it may also have coordinate values for z and m. The boundary of a Point is the empty set. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Point]\n\nRules (D84 (3)):\n- R-DISC-05: The WKT of a sf:Point starts with the keyword POINT (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "sf:Point"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "sf:Point"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "sf:Point"
+              }
             }
           ]
         },
@@ -2075,22 +1977,15 @@
       "description": "Source definition: A Polygon is a planar Surface defined by 1 exterior boundary and 0 or more interior boundaries. Each interior boundary defines a hole in the Polygon. The exterior boundary LinearRing defines the top of the surface which is the side of the surface from which the exterior boundary appears to traverse the boundary in a counter clockwise direction. The interior LinearRings will have the opposite orientation, and appear as clockwise when viewed from the top, The assertions for Polygons (the rules that define valid Polygons) are as follows: a) Polygons are topologically closed; b) The boundary of a Polygon consists of a set of LinearRings that make up its exterior and interior boundaries; c) No two Rings in the boundary cross and the Rings in the boundary of a Polygon may intersect at a Point but only as a tangent. d) A Polygon may not have cut lines, spikes or punctures. e) The interior of every Polygon is a connected point set; f) The exterior of a Polygon with 1 or more holes is not connected. Each hole defines a connected component of the exterior. [GeoSPARQL 1.1 sf vocabulary: http://www.opengis.net/ont/sf#Polygon]\n\nRules (D84 (3)):\n- R-DISC-07: The WKT of a sf:Polygon starts with the keyword POLYGON (after an optional CRS IRI; Z, M or ZM and EMPTY allowed). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "sf:Polygon"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "sf:Polygon"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "sf:Polygon"
+              }
             }
           ]
         },
@@ -2120,22 +2015,15 @@
       "description": "Source definition: A temporal entity with zero extent or duration [OWL-Time 2016 (published version): http://www.w3.org/2006/time#Instant]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "time:Instant"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "time:Instant"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "time:Instant"
+              }
             }
           ]
         },
@@ -2160,22 +2048,15 @@
       "description": "Intervals can be bounded by named ordinal eras (e.g. Jurassic, Tang dynasty, Paleolithic) identified by URI, or by numeric bounds that are time coordinates in a specified reference system (implemented by the TimePosition data type). This implementation is a simplified profile based on the W3C OWL time specification (https://www.w3.org/TR/owl-time/), using the http://www.w3.org/2006/time# namespace, which is included in the default context for this profile.\n\nSource definition: A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different [OWL-Time 2016 (published version): http://www.w3.org/2006/time#ProperInterval]\n\nRules (D84 (3)):\n- R-DISC-04: An interval has at least one bound. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "time:ProperInterval"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "time:ProperInterval"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "time:ProperInterval"
+              }
             }
           ]
         },
@@ -2371,22 +2252,15 @@
       "description": "Source definition: A temporal position described using either a (nominal) value from an ordinal reference system, or a (numeric) value in a temporal coordinate system. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#TimePosition]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "time:TimePosition"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "time:TimePosition"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "time:TimePosition"
+              }
             }
           ]
         },
@@ -2433,22 +2307,15 @@
       "description": "cdif:Identifier: not selected by cdifDiscovery. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValue"
+              }
             }
           ]
         },
@@ -2468,22 +2335,15 @@
       "description": "cdif:LabeledLink: not selected by cdifDiscovery. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:CreativeWork"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreativeWork"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:CreativeWork"
+              }
             }
           ]
         },
@@ -2503,22 +2363,15 @@
       "description": "skos:Concept: not selected by cdifDiscovery. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "skos:Concept"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "skos:Concept"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "skos:Concept"
+              }
             }
           ]
         },
