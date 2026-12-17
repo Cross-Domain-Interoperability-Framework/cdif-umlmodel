@@ -40,7 +40,7 @@ class CdifVariableMeasured(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:VariableMeasured'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValue',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -84,7 +84,7 @@ class DqvQualityMeasurement(rt.CdifNode):
     CLASS: ClassVar[str] = 'dqv:QualityMeasurement'
     TYPE_VALUES: ClassVar[tuple] = ('dqv:QualityMeasurement',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     isMeasurementOf: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='dqv:isMeasurementOf', description='Source definition: Indicates the metric being observed. [DQV 2016: http://www.w3.org/ns/dqv#isMeasurementOf]')
     value: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='dqv:value', description='Source definition: Refers to values computed by metric. [DQV 2016: http://www.w3.org/ns/dqv#value]')
@@ -99,7 +99,7 @@ class SchemaDataset(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Dataset'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     measurementTechnique: Optional[Annotated[List[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]], AfterValidator(rt.unique)]] = Field(None, alias='schema:measurementTechnique', description='Source definition: A technique, method or technology used in an Observation, StatisticalVariable or Dataset (or DataDownload, DataCatalog), corresponding to the method used for measuring the corresponding variable(s) (for datasets, described using variableMeasured; for Observation, a StatisticalVariable). Often but not necessarily each variableMeasured will have an explicit representation as (or mapping to) an property such as those defined in Schema.org, or other RDF vocabularies and "knowledge graphs". In that case the subproperty of variableMeasured called measuredProperty is applicable. The measurementTechnique property helps when extra clarification is needed about how a measuredProperty was measured. This is oriented towards scientific and scholarly dataset publication but may have broader applicability; it is not intended as a full representation of measurement, but can often serve as a high level summary for dataset discovery. For example, if variableMeasured is: molecule concentration, measurementTechnique could be: "mass spectrometry" or "nmr spectroscopy" or "colorimetry" or "immunofluorescence". If the variableMeasured is "depression rating", the measurementTechnique could be "Zung Scale" or "HAM-D" or "Beck Depression Inventory". If there are several variableMeasured properties recorded for some given data object, use a PropertyValue for each variableMeasured and attach the corresponding measurementTechnique. The value can also be from an enumeration, organized as a MeasurementMethodEnum. [schema.org: https://schema.org/measurementTechnique]')
     variableMeasured: Optional[Annotated[List[CdifVariableMeasured], AfterValidator(rt.unique)]] = Field(None, alias='schema:variableMeasured', description='Source definition: The variableMeasured property can indicate (repeated as necessary) the variables that are measured in some dataset, either described as text or as pairs of identifier and description using PropertyValue, or more explicitly as a StatisticalVariable. [schema.org: https://schema.org/variableMeasured]')
@@ -125,7 +125,7 @@ class SchemaDefinedTerm(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DefinedTerm'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DefinedTerm',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
@@ -142,7 +142,7 @@ class SchemaGeoCoordinates(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:GeoCoordinates'
     TYPE_VALUES: ClassVar[tuple] = ('schema:GeoCoordinates',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     latitude: Decimal = Field(alias='schema:latitude', description='Source definition: The latitude of a location. For example \\37.42242\\ (WGS 84). [schema.org: https://schema.org/latitude]')
     longitude: Decimal = Field(alias='schema:longitude', description='Source definition: The longitude of a location. For example \\-122.08585\\ (WGS 84). [schema.org: https://schema.org/longitude]')
@@ -173,7 +173,7 @@ class SchemaGeoShape(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:GeoShape'
     TYPE_VALUES: ClassVar[tuple] = ('schema:GeoShape',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     box: Optional[NonEmpty] = Field(None, alias='schema:box', description='Source definition: A box is the area enclosed by the rectangle formed by two points. The first point is the lower corner, the second point is the upper corner. A box is expressed as two points separated by a space character. [schema.org: https://schema.org/box]')
     line: Optional[NonEmpty] = Field(None, alias='schema:line', description='Source definition: A line is a point-to-point path consisting of two or more points. A line is expressed as a series of two or more point objects separated by space. [schema.org: https://schema.org/line]')
@@ -193,7 +193,7 @@ class SchemaPlace(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Place'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Place',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     identifier: Optional[Union[CdifIdentifier, NonEmpty]] = Field(None, alias='schema:identifier', description='Source definition: The identifier property represents any kind of identifier for any kind of Thing, such as ISBNs, GTIN codes, UUIDs etc. Schema.org provides dedicated properties for representing many of these, either as textual strings or as URL (URI) links. See background notes for more details. [schema.org: https://schema.org/identifier]')
@@ -229,7 +229,7 @@ class SchemaPropertyValueSpecification(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:PropertyValueSpecification'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValueSpecification',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     valueName: NonEmpty = Field(alias='schema:valueName', description="Source definition: Indicates the name of the PropertyValueSpecification to be used in URL templates and form encoding in a manner analogous to HTML's input@name. [schema.org: https://schema.org/valueName]")
     description: NonEmpty = Field(alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -244,7 +244,7 @@ class SfGeometryCollection(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('sf:GeometryCollection',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('sf:Geometry',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     asWKT: Annotated[List[rt.WktLiteral], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='geosparql:asWKT', description='geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"\n\nSource definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]')
 
@@ -264,7 +264,7 @@ class SfLineString(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('sf:LineString',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('sf:Geometry',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     asWKT: Annotated[List[rt.WktLiteral], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='geosparql:asWKT', description='geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"\n\nSource definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]')
 
@@ -284,7 +284,7 @@ class SfMultiLineString(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('sf:MultiLineString',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('sf:Geometry',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     asWKT: Annotated[List[rt.WktLiteral], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='geosparql:asWKT', description='geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"\n\nSource definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]')
 
@@ -304,7 +304,7 @@ class SfMultiPoint(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('sf:MultiPoint',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('sf:Geometry',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     asWKT: Annotated[List[rt.WktLiteral], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='geosparql:asWKT', description='geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"\n\nSource definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]')
 
@@ -324,7 +324,7 @@ class SfMultiPolygon(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('sf:MultiPolygon',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('sf:Geometry',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     asWKT: Annotated[List[rt.WktLiteral], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='geosparql:asWKT', description='geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"\n\nSource definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]')
 
@@ -344,7 +344,7 @@ class SfPoint(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('sf:Point',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('sf:Geometry',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     asWKT: Annotated[List[rt.WktLiteral], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='geosparql:asWKT', description='geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"\n\nSource definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]')
 
@@ -364,7 +364,7 @@ class SfPolygon(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('sf:Polygon',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('sf:Geometry',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     asWKT: Annotated[List[rt.WktLiteral], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='geosparql:asWKT', description='geosparql specifies that a well known text (WKT) geometry object has an @value is a string, and an @type "geosparql:wktLiteral"\n\nSource definition: The WKT serialization of a Geometry [GeoSPARQL 1.1: http://www.opengis.net/ont/geosparql#asWKT]')
 
@@ -383,7 +383,7 @@ class TimeInstant(rt.CdifNode):
     CLASS: ClassVar[str] = 'time:Instant'
     TYPE_VALUES: ClassVar[tuple] = ('time:Instant',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     inTimePosition: TimeTimePosition = Field(alias='time:inTimePosition', description='Source definition: Position of a time instant expressed as a TimePosition [OWL-Time 2016 (published version): http://www.w3.org/2006/time#inTimePosition]')
 
@@ -397,7 +397,7 @@ class TimeProperInterval(rt.CdifNode):
     CLASS: ClassVar[str] = 'time:ProperInterval'
     TYPE_VALUES: ClassVar[tuple] = ('time:ProperInterval',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
     intervalStartedBy: Optional[rt.IdRef] = Field(None, alias='time:intervalStartedBy', description="identifier for a named time ordinal era that is older bound of time interval, e.g. 'isc:LowerDevonian'\n\nSource definition: If a proper interval T1 is intervalStarted another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is after the end of T2. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#intervalStartedBy]")
@@ -420,7 +420,7 @@ class TimeTimePosition(rt.CdifNode):
     CLASS: ClassVar[str] = 'time:TimePosition'
     TYPE_VALUES: ClassVar[tuple] = ('time:TimePosition',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasTRS: Union[rt.IdRef, AbsoluteUri] = Field(rt.IdRef(**{"@id": 'http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime'}), alias='time:hasTRS', description='identifier for a temporal reference system; default is million years before prsent as a decimal number. Default is http://www.opengis.net/def/crs/OGC/0/ChronometricGeologicTime\n\nSource definition: The temporal reference system used by a temporal position or extent description. [OWL-Time 2016 (published version): http://www.w3.org/2006/time#hasTRS]')
     numericPosition: Decimal = Field(alias='time:numericPosition', description='Number that locates a temporal position in the reference frame defined by the hasTRS property.\n\nSource definition: The (numeric) value indicating position within a temporal coordinate system [OWL-Time 2016 (published version): http://www.w3.org/2006/time#numericPosition]')

@@ -38,7 +38,7 @@ class CdifCatalogRecord(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:CatalogRecord'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     additionalType: Union[rt.IdRef, Annotated[List[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='schema:additionalType', description='Source definition: An additional type for the item, typically used for adding more specific types from external vocabularies in microdata syntax. This is a relationship between something and a class that the thing is in. Typically the value is a URI-identified RDF class, and in this case corresponds to the use of rdf:type in RDF. Text values can be used sparingly, for cases where useful information can be added without their being an appropriate schema to reference. In the case of text values, the class label should follow the schema.org <a href="https://schema.org/docs/styleguide.html">style guide</a>. [schema.org: https://schema.org/additionalType]')
     about: rt.IdRef = Field(alias='schema:about', description='Source definition: The subject matter of an object. [schema.org: https://schema.org/about]')
@@ -66,7 +66,7 @@ class SkosConcept(rt.CdifNode):
     CLASS: ClassVar[str] = 'skos:Concept'
     TYPE_VALUES: ClassVar[tuple] = ('skos:Concept',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     inScheme: Union[rt.IdRef, Annotated[List[rt.IdRef], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='skos:inScheme', description='The concept scheme(s) this concept belongs to. Each must be {"@id": "scheme-uri"}.\n\nSource definition: Relates a resource (for example a concept) to a concept scheme in which it is included. [SKOS 2009: http://www.w3.org/2004/02/skos/core#inScheme]')
     definition: Optional[Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], AfterValidator(rt.unique)]]] = Field(None, alias='skos:definition', description='Formal definition of this concept.\n\nSource definition: A statement or formal explanation of the meaning of a concept. [SKOS 2009: http://www.w3.org/2004/02/skos/core#definition]')
@@ -124,7 +124,7 @@ class SkosConceptScheme(rt.CdifNode):
     CLASS: ClassVar[str] = 'skos:ConceptScheme'
     TYPE_VALUES: ClassVar[tuple] = ('skos:ConceptScheme',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     prefLabel: Union[Union[rt.LangString, NonEmpty], Annotated[List[Union[rt.LangString, NonEmpty]], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='skos:prefLabel', description='Preferred label. At most one per language (enforced by SHACL sh:uniqueLang).\n\nSource definition: The preferred lexical label for a resource, in a given language. [SKOS 2009: http://www.w3.org/2004/02/skos/core#prefLabel]')
     hasTopConcept: Union[SkosConcept, Annotated[List[SkosConcept], Field(min_length=1), AfterValidator(rt.unique)]] = Field(alias='skos:hasTopConcept', description='Top-level concepts that have no skos:broader within this scheme. The JSON-LD hierarchy is rooted here — all child concepts are reached by traversing skos:narrower from these top concepts.\n\nSource definition: Relates, by convention, a concept scheme to a concept which is topmost in the broader/narrower concept hierarchies for that scheme, providing an entry point to these hierarchies. [SKOS 2009: http://www.w3.org/2004/02/skos/core#hasTopConcept]')

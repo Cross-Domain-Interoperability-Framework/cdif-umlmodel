@@ -72,22 +72,15 @@
       "description": "Statistics for a specific Category of an instance variable within a data set. A specialization of Statistics: it carries every Statistics property and adds cdif:for, the category the values are for. It is a member of a StatisticsCollection (cdif:hasStatistics), beside the collection's Statistics nodes, not a property of a Statistics (mBB #203).\n\nSource definition: Statistics related to a specific category of an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:CategoryStatistics"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:CategoryStatistics"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:CategoryStatistics"
+              }
             }
           ]
         },
@@ -174,22 +167,15 @@
       "description": "Source definition: Indexes the components in a data structure using integers with a position indicated by incrementing upward from 0 or 1. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition]\n\nRules (D84 (3)):\n- Every value of cdif:value on cdi:ComponentPosition must be at least 1 (D66). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:ComponentPosition"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:ComponentPosition"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:ComponentPosition"
+              }
             }
           ]
         },
@@ -257,22 +243,15 @@
       "description": "A presentational variable found only in long-format datasets. Its values reference the variables whose values populate the row: a descriptor variable answers \"which represented variable's value is in this row's value column?\". Referenced from cdif:isDefinedByDescriptorVariable on a variable descriptor component.\n\nSource definition: Variable that provides codes for variable identification in the context of a data structure. Variable playing the role of a variable descriptor component. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable]\n\nRules (D84 (3)):\n- R-DD-02: When an instance variable points to its represented variable, the represented-variable properties live there and are not repeated. [violation, enforced]\n- R-DD-03: An attribute variable says which variable it qualifies. [violation, enforced]\n- R-DD-04: qualifies is used only on attribute variables. [warning, not checked by JSON Schema: warning]\n- cdif:physicalDataType is recommended on cdi:InstanceVariable in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:DescriptorVariable"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:DescriptorVariable"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:DescriptorVariable"
+              }
             }
           ]
         },
@@ -1037,22 +1016,15 @@
       "description": "Source definition: Use of a represented variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable]\n\nRules (D84 (3)):\n- R-DD-02: When an instance variable points to its represented variable, the represented-variable properties live there and are not repeated. [violation, enforced]\n- R-DD-03: An attribute variable says which variable it qualifies. [violation, enforced]\n- R-DD-04: qualifies is used only on attribute variables. [warning, not checked by JSON Schema: warning]\n- cdif:physicalDataType is recommended on cdi:InstanceVariable in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:InstanceVariable"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:InstanceVariable"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:InstanceVariable"
+              }
             }
           ]
         },
@@ -1836,22 +1808,15 @@
       "description": "The value domain of a variable's sentinel values: codes that stand for missing, not applicable or otherwise special values rather than for substantive data. It has the same shape as cdi:SubstantiveValueDomain (both specialize the abstract cdi:ValueDomain, D17); the two are distinguished by their @type, cdi:SentinelValueDomain or cdi:SubstantiveValueDomain (D11).\n\nSource definition: Value domain for a sentinel conceptual domain. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SentinelValueDomain]\n\nRules (D84 (3)):\n- R-DD-07: A sentinel value domain names its codes or a recommended data type. [violation, enforced]\n- cdif:displayLabel is recommended on cdi:SentinelValueDomain in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:SentinelValueDomain"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:SentinelValueDomain"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:SentinelValueDomain"
+              }
             }
           ]
         },
@@ -2055,22 +2020,15 @@
       "description": "A named bundle of one or more Statistic value objects for an instance variable, optionally weighted, optionally broken down by Category.\n\nSource definition: Statistics related to an instance variable within a data set. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:Statistics"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:Statistics"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:Statistics"
+              }
             }
           ]
         },
@@ -2134,22 +2092,15 @@
       "description": "Groups one or more Statistics nodes for an instance variable. A typical use is a dataset-level collection holding row-count / mean / stddev Statistics for each measured variable.\n\nSource definition: Collection of summary and category statistics for an instance variable [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:StatisticsCollection"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:StatisticsCollection"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:StatisticsCollection"
+              }
             }
           ]
         },
@@ -2212,22 +2163,15 @@
       "description": "The substantive (meaningful-value) domain of a represented variable. It has the same shape as cdi:SentinelValueDomain; the two are distinguished by their @type (D11). May be an enumerated codelist or a value space described by cdi:ValueAndConceptDescription.\n\nSource definition: Value domain for a substantive conceptual domain. Typically a description and/or enumeration of allowed values of interest. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain]\n\nRules (D84 (3)):\n- R-DD-06: A substantive value domain names its codes or a recommended data type. [violation, enforced]\n- cdif:displayLabel is recommended on cdi:SubstantiveValueDomain in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:SubstantiveValueDomain"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:SubstantiveValueDomain"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:SubstantiveValueDomain"
+              }
             }
           ]
         },
@@ -2400,22 +2344,15 @@
       "description": "Source definition: Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]\n\nRules (D84 (3)):\n- R-DD-14: A tabular text dataset is either delimited or fixed width. [violation, enforced]\n- Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:TabularTextDataSet"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:TabularTextDataSet"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:TabularTextDataSet"
+              }
             }
           ]
         },
@@ -3116,22 +3053,15 @@
       "description": "A Formal description of a set of values.\n\nSource definition: Formal description of a set of values. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:ValueAndConceptDescription"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:ValueAndConceptDescription"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:ValueAndConceptDescription"
+              }
             }
           ]
         },
@@ -3202,22 +3132,15 @@
       "description": "A wrapper acting as an extension point to allow a cdif Codelist to be documented as enumerated value domain.\n\nRules (D84 (3)):\n- R-DD-11: An enumeration domain names the codelist that defines its values or describes them in prose. [violation, enforced]\n- schema:name is recommended on cdif:EnumerationDomain in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:EnumerationDomain"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:EnumerationDomain"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:EnumerationDomain"
+              }
             }
           ]
         },
@@ -3356,22 +3279,15 @@
       "description": "extends cdif:PhysicalMapping. Locates a variable's value(s) within a structured (hierarchical) dataset such as XML or JSON, via a locator expression (e.g., XPath or JSONPath). DDI-CDI LocatorMapping. Used in place of column-index/text mappings for cdi:StructuredDataSet distributions.\n\nRules (D84 (3)):\n- R-DD-12: The minimum length of a string value is not greater than its maximum length (DD IG: the minimum and maximum number of characters in a string value). [violation, not checked by JSON Schema: comparison of two properties (no JSON Schema form)]\n- cdif:formatsInstanceVariable is recommended on cdif:PhysicalMapping in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:LocatorMapping"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:LocatorMapping"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:LocatorMapping"
+              }
             }
           ]
         },
@@ -3609,22 +3525,15 @@
       "description": "Defines implementation-specific properties for the representation of a variable in a dataset. Uses 2026 DDI-CDI update flat per-column mapping structure.\n\nRules (D84 (3)):\n- R-DD-12: The minimum length of a string value is not greater than its maximum length (DD IG: the minimum and maximum number of characters in a string value). [violation, not checked by JSON Schema: comparison of two properties (no JSON Schema form)]\n- cdif:formatsInstanceVariable is recommended on cdif:PhysicalMapping in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:PhysicalMapping"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:PhysicalMapping"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:PhysicalMapping"
+              }
             }
           ]
         },
@@ -3856,22 +3765,15 @@
       "description": "An ordered set of represented variables whose values uniquely identify a record in the dataset. Array order in cdif:isComposedOf is the key position; no intermediate ComponentPosition wrapper is used.",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:PrimaryKey"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:PrimaryKey"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:PrimaryKey"
+              }
             }
           ]
         },
@@ -3900,22 +3802,15 @@
       "description": "Physical mapping for a variable in a delimited or fixed-width text dataset. Extends cdifPhysicalMapping with text-format properties (column width and number formatting).\n\nRules (D84 (3)):\n- R-DD-12: The minimum length of a string value is not greater than its maximum length (DD IG: the minimum and maximum number of characters in a string value). [violation, not checked by JSON Schema: comparison of two properties (no JSON Schema form)]\n- cdif:formatsInstanceVariable is recommended on cdif:PhysicalMapping in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- Every value of cdif:index on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:decimalPositions on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:minimumLength on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:maximumLength on cdif:PhysicalMapping must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:length on cdif:TextMapping must be at least 0 (D66). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:TextMapping"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:TextMapping"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:TextMapping"
+              }
             }
           ]
         },
@@ -4201,22 +4096,15 @@
       "description": "A variable described with the schema.org PropertyValue shape at schema:variableMeasured (Core IG, \"Polymorphism of PropertyValue\"). Serialized as schema:PropertyValue; a cdi:InstanceVariable may carry it as a co-type when Discovery and Data Description are composed (D58).\n\nSource definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]\n\nRules (D84 (3)):\n- schema:propertyID is recommended on cdif:VariableMeasured in cdifDataDescription: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValue"
+              }
             }
           ]
         },
@@ -4347,22 +4235,15 @@
       "description": "file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.\n\nSource definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]\n\nRules (D84 (3)):\n- R-DD-13: A tabular text distribution maps its fields (cdif:hasPhysicalMapping). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DataDownload"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DataDownload"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DataDownload"
+              }
             }
           ]
         },
@@ -4533,22 +4414,15 @@
       "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nProfile notes (cdifDataDescription): A Data Description record adds the following properties on the root schema:Dataset class:\n\nRules (D84 (3)):\n- A record of cdifDataDescription declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- R-DD-01: A record declaring Data Description conformance describes at least one variable. [violation, enforced]\n- R-DD-05: A qualified variable is one of the same dataset's variables. [warning, not checked by JSON Schema: warning]\n- R-DD-08: Statistics attached to the dataset are dataset-level aggregates. [violation, enforced]\n- R-DD-09: In a record composing Discovery and Data Description, each variable is typed both ways. [violation, not checked by JSON Schema: profiles A and B composed: needs the entry point (A7)]\n- R-DD-10: The members of a dataset-level primary key are instance variables. [violation, not checked by JSON Schema: @type or properties of a reference (graph only)]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -5637,22 +5511,15 @@
       "description": "cdi:DescriptorValueDomain: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:DescriptorValueDomain"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:DescriptorValueDomain"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:DescriptorValueDomain"
+              }
             }
           ]
         },
@@ -5672,22 +5539,15 @@
       "description": "cdi:RepresentedVariable: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:RepresentedVariable"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:RepresentedVariable"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:RepresentedVariable"
+              }
             }
           ]
         },
@@ -5707,22 +5567,15 @@
       "description": "cdif:Identifier: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValue"
+              }
             }
           ]
         },
@@ -5742,22 +5595,15 @@
       "description": "cdif:LabeledLink: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:CreativeWork"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreativeWork"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:CreativeWork"
+              }
             }
           ]
         },
@@ -5777,22 +5623,15 @@
       "description": "schema:DefinedTerm: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DefinedTerm"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DefinedTerm"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DefinedTerm"
+              }
             }
           ]
         },
@@ -5812,22 +5651,15 @@
       "description": "skos:Concept: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "skos:Concept"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "skos:Concept"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "skos:Concept"
+              }
             }
           ]
         },
@@ -5848,22 +5680,15 @@
       "description": "skos:ConceptScheme: not selected by cdifDataDescription. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "skos:ConceptScheme"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "skos:ConceptScheme"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "skos:ConceptScheme"
+              }
             }
           ]
         },

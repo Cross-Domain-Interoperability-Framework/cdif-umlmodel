@@ -69,22 +69,15 @@
       "description": "Source definition: Information describing the physical aspects of a data set which is encoded using a text-based method and which has an essentially tabular structure. [DDI-CDI 1.1b, provisional: http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet]\n\nRules (D84 (3)):\n- R-MF-03: A tabular text archive part is either delimited or fixed width, as R-DD-14. [violation, enforced]\n- Every value of cdif:arrayBase on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:headerRowCount on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipDataColumns on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]\n- Every value of cdif:skipRows on cdi:TabularTextDataSet must be at least 0 (D66). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdi:TabularTextDataSet"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdi:TabularTextDataSet"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdi:TabularTextDataSet"
+              }
             }
           ]
         },
@@ -785,22 +778,15 @@
       "description": "A dataset that is one part of a package (schema:hasPart of a Manifest dataset), independently retrievable at its\nown address. It is typed schema:Dataset and needs an @id, a name, an identifier, a licence or conditions of\naccess (R-MF-05), and a distribution or a landing page url (R-MF-04, R-MF-06). Unlike the dataset a CDIF document\ndescribes, it carries no catalog record (schema:subjectOf). The description of a part inside another\ndataset may be lighter: the package's own description and catalog record supply the context. A part\nmay have parts of its own (schema:hasPart, at any depth; it is then also typed schema:Collection). A part\ndescribed in a document of its own is given as a reference (@id only). As in CDIF 2.0 (D87 group N item 7).\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- R-MF-04: A dataset part needs a landing page (url) or at least one distribution. [violation, enforced]\n- R-MF-05: A dataset part needs a licence or conditions of access. [violation, enforced]\n- R-MF-06: A bundle distribution without schema:contentUrl needs a landing page (schema:url). [violation, enforced]\n- R-MF-14: A dataset part is the value of a schema:hasPart, not a documented dataset. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-15: A dataset part is not a file inside a download bundle: a node below a distribution or a DataDownload through schema:hasPart, at any depth, is a file. [violation, not checked by JSON Schema: scope (D90): narrows the SHACL targets of the class; nothing to check on the JSON node]\n- R-MF-17: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -1560,22 +1546,15 @@
       "description": "Source definition: An audio file. [schema.org: https://schema.org/AudioObject]\n\nRules (D84 (3)):\n- R-MF-10: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-21: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:AudioObject"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:AudioObject"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:AudioObject"
+              }
             }
           ]
         },
@@ -1915,22 +1894,15 @@
       "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]\n\nRules (D84 (3)):\n- R-MF-07: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-18: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:CreativeWork"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreativeWork"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:CreativeWork"
+              }
             }
           ]
         },
@@ -2270,22 +2242,15 @@
       "description": "file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.\n\nSource definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]\n\nRules (D84 (3)):\n- R-MF-01: A bundle distribution lists its member files. [violation, enforced]\n- R-MF-02: A file inside an archive is a MediaObject and not independently retrievable. [violation, enforced]\n- cdif:hasPhysicalMapping is recommended on schema:DataDownload in cdifManifest: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DataDownload"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DataDownload"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DataDownload"
+              }
             }
           ]
         },
@@ -2714,22 +2679,15 @@
       "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nProfile notes (cdifManifest): Profile module for packages: the resources that make up a dataset and where to retrieve each of them. Marks the catalog record as conformant to the CDIF manifest spec (https://w3id.org/cdif/manifest/1.1) and declares schema:hasPart in the two places a package needs it — on the schema:Dataset, for parts that are independently accessible at their own addresses, and on a schema:distribution item, for component files inside an archive (ZIP, etc.) that have no address of their own. The base schema:distribution anyOf [DataDownload, WebAPI] contributed by cdifCore is preserved — this BB only adds property constraints, no new anyOf branch. (Merged from the previous cdifProfile/cdifArchive BB, which held only the $defs for ArchivePart; everything now lives here.)\n\nRules (D84 (3)):\n- A record of cdifManifest declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- R-MF-16: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]\n- schema:distribution is recommended on schema:Dataset in cdifManifest: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -3268,22 +3226,15 @@
       "description": "Source definition: An electronic file or document. [schema.org: https://schema.org/DigitalDocument]\n\nRules (D84 (3)):\n- R-MF-11: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-22: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DigitalDocument"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DigitalDocument"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DigitalDocument"
+              }
             }
           ]
         },
@@ -3623,22 +3574,15 @@
       "description": "Source definition: An image file. [schema.org: https://schema.org/ImageObject]\n\nRules (D84 (3)):\n- R-MF-08: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-19: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:ImageObject"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:ImageObject"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:ImageObject"
+              }
             }
           ]
         },
@@ -3978,22 +3922,15 @@
       "description": "Source definition: A map. [schema.org: https://schema.org/Map]\n\nRules (D84 (3)):\n- R-MF-13: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-24: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Map"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Map"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Map"
+              }
             }
           ]
         },
@@ -4333,22 +4270,15 @@
       "description": "Source definition: A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable dataset i.e. DataDownload. Note that a creative work may have many media objects associated with it on the same web page. For example, a page about a single song (MusicRecording) may have a music video (VideoObject), and a high and low bandwidth audio stream (2 AudioObject's). [schema.org: https://schema.org/MediaObject]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:MediaObject"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:MediaObject"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:MediaObject"
+              }
             }
           ]
         },
@@ -4468,22 +4398,15 @@
       "description": "object that specifies a numeric value and units of measure\n\nSource definition: A point value or interval for product characteristics and other purposes. [schema.org: https://schema.org/QuantitativeValue]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:QuantitativeValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:QuantitativeValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:QuantitativeValue"
+              }
             }
           ]
         },
@@ -4513,22 +4436,15 @@
       "description": "Source definition: Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates. [schema.org: https://schema.org/SoftwareSourceCode]\n\nRules (D84 (3)):\n- R-MF-12: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-23: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:SoftwareSourceCode"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:SoftwareSourceCode"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:SoftwareSourceCode"
+              }
             }
           ]
         },
@@ -4868,22 +4784,15 @@
       "description": "Source definition: A video file. [schema.org: https://schema.org/VideoObject]\n\nRules (D84 (3)):\n- R-MF-09: A package part that is not a dataset gives a url or a distribution, as in 2.0. [violation, not checked by JSON Schema: inverse path or this (graph only)]\n- R-MF-20: A dataset or part with parts of its own is also typed schema:Collection, as in 2.0. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:VideoObject"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:VideoObject"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:VideoObject"
+              }
             }
           ]
         },
@@ -5223,22 +5132,15 @@
       "description": "Source definition: A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "spdx:Checksum"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "spdx:Checksum"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "spdx:Checksum"
+              }
             }
           ]
         },
@@ -5288,22 +5190,15 @@
       "description": "cdif:CatalogRecord: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -5324,22 +5219,15 @@
       "description": "cdif:Identifier: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValue"
+              }
             }
           ]
         },
@@ -5359,22 +5247,15 @@
       "description": "cdif:LabeledLink: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:CreativeWork"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreativeWork"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:CreativeWork"
+              }
             }
           ]
         },
@@ -5394,22 +5275,15 @@
       "description": "cdif:LocatorMapping: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:LocatorMapping"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:LocatorMapping"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:LocatorMapping"
+              }
             }
           ]
         },
@@ -5429,22 +5303,15 @@
       "description": "cdif:PhysicalMapping: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:PhysicalMapping"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:PhysicalMapping"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:PhysicalMapping"
+              }
             }
           ]
         },
@@ -5464,22 +5331,15 @@
       "description": "cdif:TextMapping: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "cdif:TextMapping"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "cdif:TextMapping"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "cdif:TextMapping"
+              }
             }
           ]
         },
@@ -5499,22 +5359,15 @@
       "description": "schema:DefinedTerm: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DefinedTerm"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DefinedTerm"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DefinedTerm"
+              }
             }
           ]
         },
@@ -5534,22 +5387,15 @@
       "description": "schema:Organization: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Organization"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Organization"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Organization"
+              }
             }
           ]
         },
@@ -5569,22 +5415,15 @@
       "description": "schema:Person: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Person"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Person"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Person"
+              }
             }
           ]
         },
@@ -5604,22 +5443,15 @@
       "description": "schema:WebAPI: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:WebAPI"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:WebAPI"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:WebAPI"
+              }
             }
           ]
         },
@@ -5639,22 +5471,15 @@
       "description": "skos:Concept: not selected by cdifManifest. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "skos:Concept"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "skos:Concept"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "skos:Concept"
+              }
             }
           ]
         },

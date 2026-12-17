@@ -69,22 +69,15 @@
       "description": "The target of a schema:Action: the URL template for invoking the action, with HTTP method and content type (D33). Serialized as schema:EntryPoint.\n\nSource definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:EntryPoint"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:EntryPoint"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:EntryPoint"
+              }
             }
           ]
         },
@@ -143,22 +136,15 @@
       "description": "This is the class used to provide information about the metadata record itself.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- R-CORE-11: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI). [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -336,22 +322,15 @@
       "description": "For more granularity on how an agent contributed to a resource, use schema:Role. The schema.org documentation does not state that the Role type is an expected data type for the contributor property, but that is addressed in this blog post (http://blog.schema.org/2014/06/introducing-role.html). see also ESIPfed Science on Schema.org roles of people note (https://github.com/ESIPFed/science-on-schema.org/blob/develop/guides/Dataset.md#roles-of-people).\n\nSource definition: Represents additional information about a relationship or property. For example a Role can be used to say that a 'member' role linking some SportsTeam to a player occurred during a particular time period. Or that a Person's 'actor' role in a Movie was for some particular characterName. Such properties can be attached to a Role entity, which is then associated with the main entities using ordinary properties like 'member' or 'actor'. See also blog post. [schema.org: https://schema.org/Role]\n\nRules (D84 (3)):\n- R-CORE-12: A Role names its agent with schema:contributor, schema:agent or schema:participant. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Role"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Role"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Role"
+              }
             }
           ]
         },
@@ -587,22 +566,15 @@
       "description": "Identifier of a component or variable in a global context.\n\nThe identifier node may carry an @id (Identity optional, as in CDIF 2.0; group N, 16 Dec 2026).\n\nSource definition: A property-value pair, e.g. representing a feature of a product or place. Use the 'name' property for the name of the property. If there is an additional human-readable version of the value, put that into the 'description' property. Always use specific schema.org properties when a) they exist and b) you can populate them. Using PropertyValue as a substitute will typically not trigger the same effect as using the original, specific property. [schema.org: https://schema.org/PropertyValue]\n\nRules (D84 (3)):\n- R-CORE-06: An identifier needs a value or a url. [violation, enforced]\n- R-CORE-10a: A URI- or CURIE-like value of schema:propertyID is written as {\"@id\": ...}, not as a string. [violation, enforced]\n- schema:propertyID is recommended on cdif:Identifier in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValue"
+              }
             }
           ]
         },
@@ -922,22 +894,15 @@
       "description": "Source definition: The most generic kind of creative work, including books, movies, photographs, software programs, etc. [schema.org: https://schema.org/CreativeWork]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:CreativeWork"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreativeWork"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:CreativeWork"
+              }
             }
           ]
         },
@@ -1022,22 +987,15 @@
       "description": "Use to document the URL that is the target for invoking an action, or that is the target object of a link relationship.\n\nA link target gives a schema:url, a schema:name, or both: a target known only by a description, such as a cited work with no web address, carries the name alone (mBB #205, rule R-CORE-16).\n\nSource definition: An entry point, within some Web-based protocol. [schema.org: https://schema.org/EntryPoint]\n\nRules (D84 (3)):\n- R-CORE-16: A link target needs a url or a name. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:EntryPoint"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:EntryPoint"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:EntryPoint"
+              }
             }
           ]
         },
@@ -1163,22 +1121,15 @@
       "description": "Source definition: An activity is something that occurs over a period of time and acts upon or with entities; it may include consuming, processing, transforming, modifying, relocating, using, or generating entities. [PROV-O 2013: http://www.w3.org/ns/prov#Activity]\n\nRules (D84 (3)):\n- prov:used is recommended on prov:Activity in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "prov:Activity"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "prov:Activity"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "prov:Activity"
+              }
             }
           ]
         },
@@ -1214,22 +1165,15 @@
       "description": "Source definition: An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with the help of an inanimate instrument. The execution of the action may produce a result. Specific action sub-type documentation specifies the exact expectation of each argument/role. See also blog post and Actions overview document. [schema.org: https://schema.org/Action]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Action"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Action"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Action"
+              }
             }
           ]
         },
@@ -1276,22 +1220,15 @@
       "description": "Source definition: The act of forming one's opinion, reaction or sentiment. [schema.org: https://schema.org/AssessAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:AssessAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:AssessAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:AssessAction"
+              }
             }
           ]
         },
@@ -1338,22 +1275,15 @@
       "description": "Source definition: The act of ingesting information/resources/food. [schema.org: https://schema.org/ConsumeAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:ConsumeAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:ConsumeAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:ConsumeAction"
+              }
             }
           ]
         },
@@ -1400,22 +1330,15 @@
       "description": "Information about how to communicate with a person or organization. CDIF only includes e-mail in its schema.\n\nSource definition: A contact point&#x2014;for example, a Customer Complaints department. [schema.org: https://schema.org/ContactPoint]\n\nRules (D84 (3)):\n- R-CORE-13: A contact point gives an email address or a contact web page, or both. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:ContactPoint"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:ContactPoint"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:ContactPoint"
+              }
             }
           ]
         },
@@ -1533,22 +1456,15 @@
       "description": "Source definition: An agent controls a device or application. [schema.org: https://schema.org/ControlAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:ControlAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:ControlAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:ControlAction"
+              }
             }
           ]
         },
@@ -1595,22 +1511,15 @@
       "description": "Source definition: The act of deliberately creating/producing/generating/building a result out of the agent. [schema.org: https://schema.org/CreateAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:CreateAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreateAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:CreateAction"
+              }
             }
           ]
         },
@@ -1657,22 +1566,15 @@
       "description": "An accessible collection of data. The data might be metadata (about other resources) or datasets.\n\nSource definition: A collection of datasets. [schema.org: https://schema.org/DataCatalog]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DataCatalog"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DataCatalog"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DataCatalog"
+              }
             }
           ]
         },
@@ -1720,22 +1622,15 @@
       "description": "file-based access to a resource via URL; the DataDownload object provides a link to get the resource content, along with information about the serialization format and conventions used.\n\nSource definition: All or part of a Dataset in downloadable form. [schema.org: https://schema.org/DataDownload]\n\nRules (D84 (3)):\n- R-CORE-15: A download that is not a collection, and not the result of an action, gives its schema:contentUrl. [violation, not checked by JSON Schema: inverse path or this (graph only)]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DataDownload"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DataDownload"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DataDownload"
+              }
             }
           ]
         },
@@ -1858,22 +1753,15 @@
       "description": "A collection of data described by a CDIF metadata record; the root class of the CDIF profiles (profileRoot, D12). CDIF adopts schema:Dataset; see the Source definition.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nProfile notes (cdifCore): This profile applies to description of resources that can be described using the properties defined in the CDIF core information model. For implementation using the schema.org vocabulary, these are typed as schema:Dataset.\n\nRules (D84 (3)):\n- R-CORE-01: A dataset needs a landing page (url) or at least one distribution. [violation, enforced]\n- R-CORE-02: A dataset needs a licence or conditions of access. [violation, enforced]\n- R-CORE-08: The catalog record declares conformance to CDIF Core. [violation, enforced]\n- R-CORE-09: schema:subjectOf sits only on the documented resource, never on a catalog record. [violation, enforced]\n- R-CORE-10c: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string. [violation, enforced]\n- R-CORE-14: A bundle distribution without schema:contentUrl needs a dataset landing page (schema:url). [violation, enforced]\n- schema:description is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:keywords is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:creator is recommended on schema:Dataset in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -3712,22 +3600,15 @@
       "description": "A schema:DefinedTerm represents a concept drawn from a controlled vocabulary, providing a human-readable name together with a resolvable identifier and a link to the vocabulary that defines it.\n\nSource definition: A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification, glossaries or dictionaries, product or creative work types, etc. Use the name property for the term being defined, use termCode if the term has an alpha-numeric code allocated, use description to provide the definition of the term. Use the about property to specify what the term is about. [schema.org: https://schema.org/DefinedTerm]\n\nRules (D84 (3)):\n- R-CORE-05: A defined term needs a name, an identifier or a term code. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DefinedTerm"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DefinedTerm"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DefinedTerm"
+              }
             }
           ]
         },
@@ -3911,22 +3792,15 @@
       "description": "Source definition: The act of editing a recipient by removing one of its objects. [schema.org: https://schema.org/DeleteAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DeleteAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DeleteAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DeleteAction"
+              }
             }
           ]
         },
@@ -3973,22 +3847,15 @@
       "description": "Source definition: The act of finding an object. Related actions: * SearchAction: FindAction is generally lead by a SearchAction, but not necessarily. [schema.org: https://schema.org/FindAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:FindAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:FindAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:FindAction"
+              }
             }
           ]
         },
@@ -4035,22 +3902,15 @@
       "description": "Source definition: The act of interacting with another person or organization. [schema.org: https://schema.org/InteractAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:InteractAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:InteractAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:InteractAction"
+              }
             }
           ]
         },
@@ -4097,22 +3957,15 @@
       "description": "This is the type used for links that have an associated semantic conveyed by the linkRelationship.\n\nSource definition: A Role that represents a Web link, e.g. as expressed via the 'url' property. Its linkRelationship property can indicate URL-based and plain textual link types, e.g. those in IANA link registry or others such as 'amphtml'. This structure provides a placeholder where details from HTML's link element can be represented outside of HTML, e.g. in JSON-LD feeds. [schema.org: https://schema.org/LinkRole]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:LinkRole"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:LinkRole"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:LinkRole"
+              }
             }
           ]
         },
@@ -4160,22 +4013,15 @@
       "description": "Source definition: A monetary grant. [schema.org: https://schema.org/MonetaryGrant]\n\nRules (D84 (3)):\n- R-CORE-07: A grant needs a funder, an identifier or a name. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:MonetaryGrant"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:MonetaryGrant"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:MonetaryGrant"
+              }
             }
           ]
         },
@@ -4360,22 +4206,15 @@
       "description": "Source definition: The act of an agent relocating to a place. Related actions: * TransferAction: Unlike TransferAction, the subject of the move is a living Person or Organization rather than an inanimate object. [schema.org: https://schema.org/MoveAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:MoveAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:MoveAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:MoveAction"
+              }
             }
           ]
         },
@@ -4422,22 +4261,15 @@
       "description": "Source definition: An organization such as a school, NGO, corporation, club, etc. [schema.org: https://schema.org/Organization]\n\nRules (D84 (3)):\n- R-CORE-04: An organization needs a name or an identifier. [violation, enforced]\n- R-CORE-10d: A URI- or CURIE-like value of schema:additionalType is written as {\"@id\": ...}, not as a string. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Organization"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Organization"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Organization"
+              }
             }
           ]
         },
@@ -4795,22 +4627,15 @@
       "description": "Object representing a person.\n\nSource definition: A person (alive, dead, undead, or fictional). [schema.org: https://schema.org/Person]\n\nRules (D84 (3)):\n- R-CORE-03: A person needs a name or an identifier. [violation, enforced]\n- schema:contactPoint is recommended on schema:Person in cdifCore: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Person"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Person"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Person"
+              }
             }
           ]
         },
@@ -4970,22 +4795,15 @@
       "description": "Source definition: The act of playing/exercising/training/performing for enjoyment, leisure, recreation, competition or exercise. Related actions: * ListenAction: Unlike ListenAction (which is under ConsumeAction), PlayAction refers to performing for an audience or at an event, rather than consuming music. * WatchAction: Unlike WatchAction (which is under ConsumeAction), PlayAction refers to showing/displaying for an audience or at an event, rather than consuming visual content. [schema.org: https://schema.org/PlayAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PlayAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PlayAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PlayAction"
+              }
             }
           ]
         },
@@ -5032,22 +4850,15 @@
       "description": "Description of the kind of value expected for a parameter value.\n\nSource definition: A Property value specification. [schema.org: https://schema.org/PropertyValueSpecification]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValueSpecification"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValueSpecification"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValueSpecification"
+              }
             }
           ]
         },
@@ -5088,22 +4899,15 @@
       "description": "Source definition: The act of searching for an object. Related actions: * FindAction: SearchAction generally leads to a FindAction, but not necessarily. [schema.org: https://schema.org/SearchAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:SearchAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:SearchAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:SearchAction"
+              }
             }
           ]
         },
@@ -5150,22 +4954,15 @@
       "description": "Source definition: The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another. [schema.org: https://schema.org/TransferAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:TransferAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:TransferAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:TransferAction"
+              }
             }
           ]
         },
@@ -5212,22 +5009,15 @@
       "description": "Source definition: The act of managing by changing/editing the state of the object. [schema.org: https://schema.org/UpdateAction]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:UpdateAction"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:UpdateAction"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:UpdateAction"
+              }
             }
           ]
         },
@@ -5274,22 +5064,15 @@
       "description": "Provides information to request data through a web accessible service endpoint. This implementation uses the schema.org Action to document url or url template and parameters. At this point, schema is set up for one action-- an HTTP Get that requests data. The url template parameters (in curly brackets '{}') specify query parameters to filter the source data, request particular output formats or other options offered by the interface.\n\nSource definition: An application programming interface accessible over Web/Internet technologies. [schema.org: https://schema.org/WebAPI]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:WebAPI"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:WebAPI"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:WebAPI"
+              }
             }
           ]
         },
@@ -5431,22 +5214,15 @@
       "description": "Source definition: A Checksum is value that allows the contents of a file to be authenticated. Even small changes to the content of the file will change its checksum. This class allows the results of a variety of checksum and cryptographic message digest algorithms to be represented. [SPDX 2.3: http://spdx.org/rdf/terms#Checksum]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "spdx:Checksum"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "spdx:Checksum"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "spdx:Checksum"
+              }
             }
           ]
         },
@@ -5496,22 +5272,15 @@
       "description": "dcat:Role: not selected by cdifCore. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "dcat:Role"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "dcat:Role"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "dcat:Role"
+              }
             }
           ]
         },
@@ -5531,22 +5300,15 @@
       "description": "odrl:Offer: not selected by cdifCore. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "odrl:Offer"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "odrl:Offer"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "odrl:Offer"
+              }
             }
           ]
         },
@@ -5566,22 +5328,15 @@
       "description": "schema:QuantitativeValue: not selected by cdifCore. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:QuantitativeValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:QuantitativeValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:QuantitativeValue"
+              }
             }
           ]
         },
@@ -5601,22 +5356,15 @@
       "description": "schema:Thing: not selected by cdifCore. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Thing"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Thing"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Thing"
+              }
             }
           ]
         },
@@ -5636,22 +5384,15 @@
       "description": "skos:Concept: not selected by cdifCore. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "skos:Concept"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "skos:Concept"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "skos:Concept"
+              }
             }
           ]
         },

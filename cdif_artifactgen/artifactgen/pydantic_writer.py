@@ -183,7 +183,7 @@ class PydanticWriter:
         if parents:
             L.append(f'    ABSTRACT_PARENTS: ClassVar[tuple] = {tuple(parents)!r}       # D16: flattened, base classes for documentation')
         if k.type_values:
-            L.append("    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')")
+            L.append("    type_: List[StrictStr] = Field(alias='@type')")                  # IS 4.2 (D97): always an array
         if k.identity == 'required':
             L.append("    id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')")
         elif k.identity == 'optional':

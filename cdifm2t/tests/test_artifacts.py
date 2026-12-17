@@ -124,3 +124,11 @@ def test_deterministic(out, tmp_path):                                # NF-03
     for p in out.rglob('*'):
         if p.is_file() and p.name != 'run.md':
             assert (tmp_path / p.relative_to(out)).read_bytes() == p.read_bytes(), p.name
+
+
+def test_type_is_an_array(out, registry):                              # JS-15 (D97, cdif-umlmodel#5)
+    v = Draft202012Validator(json.loads((out / 'cdifCore.entry.schema.json').read_text()), registry=registry)
+    doc = json.loads((SPEC / 'records' / 'V-core.json').read_text())['document']
+    assert doc['@type'] == ['schema:Dataset'] and v.is_valid(doc)
+    doc['@type'] = 'schema:Dataset'
+    assert not v.is_valid(doc)

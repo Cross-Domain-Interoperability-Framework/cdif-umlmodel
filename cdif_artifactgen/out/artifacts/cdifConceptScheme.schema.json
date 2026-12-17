@@ -69,22 +69,15 @@
       "description": "This is the class used to provide information about the metadata record itself.\n\nSource definition: A body of structured information describing some topic(s) of interest. [schema.org: https://schema.org/Dataset]\n\nRules (D84 (3)):\n- R-CS-06: A catalog record declares dcat:CatalogRecord in schema:additionalType (as an IRI), as R-CORE-11. [violation, enforced]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Dataset"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Dataset"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Dataset"
+              }
             }
           ]
         },
@@ -276,22 +269,15 @@
       "description": "SKOS Concept with CDIF concept scheme constraints. Represents a single term or category within a concept scheme.\n\nSource definition: An idea or notion; a unit of thought. [SKOS 2009: http://www.w3.org/2004/02/skos/core#Concept]\n\nRules (D84 (3)):\n- R-CS-02: broader and narrower are both written out and agree (SKOS: narrower owl:inverseOf broader). [violation, not checked by JSON Schema: P equals Q (graph only)]\n- R-CS-03: A concept is not its own broader concept. [violation, not checked by JSON Schema: P disjoint with Q (graph only)]\n- R-CS-04: At most one prefLabel per language (SKOS integrity condition S14). [violation, not checked by JSON Schema: unique per language (no JSON Schema form)]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "skos:Concept"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "skos:Concept"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "skos:Concept"
+              }
             }
           ]
         },
@@ -837,22 +823,15 @@
       "description": "The root object representing the concept scheme.\n\nSource definition: A set of concepts, optionally including statements about semantic relationships between those concepts. [SKOS 2009: http://www.w3.org/2004/02/skos/core#ConceptScheme]\n\nRules (D84 (3)):\n- A record of cdifConceptScheme declares conformance to it: its catalog record (schema:subjectOf) has dcterms:conformsTo its conformance IRI (D78 (5)). [violation, enforced]\n- R-CS-01: A concept scheme should have a licence or conditions of access. [warning, not checked by JSON Schema: warning]\n- R-CS-05: At most one prefLabel per language on the concept scheme. [violation, not checked by JSON Schema: unique per language (no JSON Schema form)]\n- schema:identifier is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:dateModified is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:url is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:subjectOf is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]\n- schema:name is recommended on skos:ConceptScheme in cdifConceptScheme: a record without it gets a warning (D56). [warning, not checked by JSON Schema: warning]",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "skos:ConceptScheme"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "skos:ConceptScheme"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "skos:ConceptScheme"
+              }
             }
           ]
         },
@@ -1581,22 +1560,15 @@
       "description": "cdif:Identifier: not selected by cdifConceptScheme. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:PropertyValue"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:PropertyValue"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:PropertyValue"
+              }
             }
           ]
         },
@@ -1616,22 +1588,15 @@
       "description": "cdif:LabeledLink: not selected by cdifConceptScheme. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:CreativeWork"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:CreativeWork"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:CreativeWork"
+              }
             }
           ]
         },
@@ -1651,22 +1616,15 @@
       "description": "schema:DataCatalog: not selected by cdifConceptScheme. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:DataCatalog"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:DataCatalog"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:DataCatalog"
+              }
             }
           ]
         },
@@ -1686,22 +1644,15 @@
       "description": "schema:Organization: not selected by cdifConceptScheme. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Organization"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Organization"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Organization"
+              }
             }
           ]
         },
@@ -1721,22 +1672,15 @@
       "description": "schema:Person: not selected by cdifConceptScheme. Only its Type values and identity are checked here; its properties are open (A3).",
       "properties": {
         "@type": {
-          "anyOf": [
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "allOf": [
             {
-              "const": "schema:Person"
-            },
-            {
-              "type": "array",
-              "items": {
-                "type": "string"
-              },
-              "allOf": [
-                {
-                  "contains": {
-                    "const": "schema:Person"
-                  }
-                }
-              ]
+              "contains": {
+                "const": "schema:Person"
+              }
             }
           ]
         },

@@ -230,3 +230,15 @@ def test_name_rules(model):                                           # PY-03
     pm.claim('Dataset', 'schema.Dataset')
     with pytest.raises(NameCollision):
         pm.claim('Dataset', 'other.Dataset')
+
+
+def test_type_is_a_list(cm):                                           # PY-04, JS-15 (D97, cdif-umlmodel#5)
+    from pydantic import ValidationError
+    core = importlib.import_module('cdif_models.cdifCore')
+    doc = json.loads((SPEC / 'records' / 'V-core.json').read_text())['document']
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', cm.CdifRuleWarning)
+        core.load(doc)
+        doc['@type'] = 'schema:Dataset'
+        with pytest.raises(ValidationError, match='@type'):
+            core.load(doc)

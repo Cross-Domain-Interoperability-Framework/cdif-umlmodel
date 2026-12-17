@@ -35,7 +35,7 @@ class CdiCategoryStatistics(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:CategoryStatistics'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:CategoryStatistics',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     cdif_for: Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty] = Field(alias='cdif:for', description='The Category this CategoryStatistics is for (inline CDIF Concept or an object reference).\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/CategoryStatistics_for_Category]')
     typeOfStatistic: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:typeOfStatistic', description='Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference\n\nSource definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]')
@@ -50,7 +50,7 @@ class CdiComponentPosition(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:ComponentPosition'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:ComponentPosition',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     indexes: rt.IdRef = Field(alias='cdif:indexes', description='The variable at this position of a key: an @id reference to a represented or instance variable.')
     value: StrictInt = Field('1', alias='cdif:value', description='Source definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ComponentPosition-value]')
@@ -73,7 +73,7 @@ class CdiDescriptorVariable(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:DescriptorVariable'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:DescriptorVariable',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasValuesFrom: CdiDescriptorValueDomain = Field(alias='cdif:hasValuesFrom', description='Source definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/DescriptorVariable_takesSubstantiveValuesFrom_DescriptorValueDomain]')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: Human understandable name (linguistic signifier, word, phrase, or mnemonic). May follow ISO/IEC 11179-5 naming principles, and have context provided to specify usage. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Concept-name]')
@@ -131,7 +131,7 @@ class CdiInstanceVariable(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:InstanceVariable'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:InstanceVariable',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     physicalDataType: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:physicalDataType', description='Identifier or name for the data type concept. A single value wherever it appears — on a variable(cdi:InstanceVariable) and on a physical mapping alike. The value may be a plain string (e.g. "xsd:decimal")or a cdifConceptOrTerm.\n\nSource definition: The base datatype of the physical representation. An integer instance variable might, for example, be stored as a floating point number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) Inherited 5.7: "datatype: An atomic property that contains either a single string that is the main datatype of the values of the cell or a datatype description object. If the value of this property is a string, it MUST be the name of one of the built-in datatypes defined in section 5.11.1 Built-in Datatypes and this value is normalized to an object whose base property is the original string value. If it is an object then it describes a more specialized datatype. If a cell contains a sequence (i.e. the separator property is specified and not null) then this property specifies the datatype of each value within that sequence. See 5.11 Datatypes and Parsing Cells in [tabular-data-model] for more details. The normalized value of this property becomes the datatype annotation for the described column." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-physicalDataType]')
     role: Optional[Literal['UnitIdentifier', 'Measure', 'Attribute', 'Dimension', 'Descriptor', 'ReferenceVariable']] = Field(None, alias='cdif:role', description='Specifies the role this variable plays in a data structure. UnitIdentifier names the unit a row describes; Measure holds observed/derived values; Attribute qualifies an observation; Dimension addresses a cell in a multi-dimensional cube; Descriptor names the variable that a Reference column records values for (long format); ReferenceVariable holds those recorded values. Enumeration: {UnitIdentifier, Measure, Attribute, Dimension, Descriptor, ReferenceVariable}\n\nSource definition: Role of the variable when no reusable data structure is available or necessary. The role can be any of the types of data structure components supported, e.g. identifier, measure, dimension, attribute, etc. (that means the data structure is not reused across physical data sets) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/InstanceVariable-role]')
@@ -199,7 +199,7 @@ class CdiSentinelValueDomain(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('cdi:SentinelValueDomain',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('cdi:ValueDomain',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     takesValuesFrom: Optional[Union[CdifEnumerationDomain, rt.IdRef]] = Field(None, alias='cdif:takesValuesFrom', description='value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is  wrapper for a cdif codelist object.\n\nSource definition: Any subtype of an enumeration domain enumerating the set of valid values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain_takesValuesFrom_EnumerationDomain]')
     displayLabel: Optional[NonEmpty] = Field(None, alias='cdif:displayLabel', description='A human-readable display label for the value domain. type: string\n\nSource definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueDomain-displayLabel]')
@@ -242,7 +242,7 @@ class CdiStatistics(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:Statistics'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:Statistics',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     typeOfStatistic: Optional[Union[SchemaDefinedTerm, SkosConcept, rt.IdRef, NonEmpty]] = Field(None, alias='cdif:typeOfStatistic', description='Controlled-vocabulary entry naming the kind of statistic. Inline CDIF concept or object reference\n\nSource definition: Type of summary statistics (e.g. count, mean, mode, median, etc.) or category statistics for the associated instance variable [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-typeOfStatistic]')
     statistic: Annotated[List[CdiStatistic], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:statistic', description='The Statistic value objects of a Statistics or CategoryStatistics bundle, embedded (D60 (3)); one or more, a plain array (mBB #203).\n\nSource definition: The value of the identified type of statistic. May be repeated to provide unweighted or weighted values and different computation bases. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/Statistics-statistic]')
@@ -259,7 +259,7 @@ class CdiStatisticsCollection(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:StatisticsCollection'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:StatisticsCollection',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasStatistics: Annotated[List[Union[CdiStatistics, rt.IdRef, CdiCategoryStatistics]], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:hasStatistics', description='Statistics and CategoryStatistics nodes carried by this collection, each inline or an @id reference (mBB #203).')
     hasWeight: Optional[rt.IdRef] = Field(None, alias='cdif:hasWeight', description='The InstanceVariable whose values were used as weights (an @id-reference).\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/StatisticsCollection_hasWeight_InstanceVariable]')
@@ -276,7 +276,7 @@ class CdiSubstantiveValueDomain(rt.CdifNode):
     TYPE_VALUES: ClassVar[tuple] = ('cdi:SubstantiveValueDomain',)
     IDENTITY: ClassVar[str] = 'optional'
     ABSTRACT_PARENTS: ClassVar[tuple] = ('cdi:ValueDomain',)       # D16: flattened, base classes for documentation
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     takesValuesFrom: Optional[Union[CdifEnumerationDomain, rt.IdRef]] = Field(None, alias='cdif:takesValuesFrom', description='value is a cdif:EnumerationDomain or an object reference to an EnumerationDomain. The enumeration domain is  wrapper for a cdif codelist object.\n\nSource definition: Any subtype of an enumeration domain enumerating the set of valid values. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/SubstantiveValueDomain_takesValuesFrom_EnumerationDomain]')
     displayLabel: Optional[NonEmpty] = Field(None, alias='cdif:displayLabel', description='A human-readable display label for the value domain. type: string\n\nSource definition: A human-readable display label for the object. Supports the use of multiple languages. Repeat for labels with different content, for example, labels with differing length limitations. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueDomain-displayLabel]')
@@ -306,7 +306,7 @@ class CdiTabularTextDataSet(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:TabularTextDataSet'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:TabularTextDataSet',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     arrayBase: StrictInt = Field('1', alias='cdif:arrayBase', description='Source definition: The starting value for the numbering of cells, rows, columns, etc. when they constitute an ordered sequence (an array). Note that in DDI, this is typically either 0 or 1. In related W3C work (Model for Tabular Data and Metadata on the Web), they appear to standardize on 1 (see https://www.w3.org/TR/tabular-data-model/ 4.3 [Columns] and 4.4 [Rows]: "number - the position of the column amongst the columns for the associated table, starting from 1.") [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-arrayBase]')
     commentPrefix: Optional[NonEmpty] = Field(None, alias='cdif:commentPrefix', description='Source definition: A string used to indicate that an input line is a comment, a string which precedes a comment in the data file. From https://www.w3.org/TR/tabular-metadata/ 5.9 Dialect commentPrefix: \'An atomic property that sets the comment prefix flag to the single provided value, which MUST be a string. The default is "#".\' [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TabularTextDataSet-commentPrefix]')
@@ -379,7 +379,7 @@ class CdiValueAndConceptDescription(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdi:ValueAndConceptDescription'
     TYPE_VALUES: ClassVar[tuple] = ('cdi:ValueAndConceptDescription',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     classificationLevel: Optional[Literal['Continuous', 'Interval', 'Nominal', 'Ordinal', 'Ratio']] = Field(None, alias='cdif:classificationLevel', description='Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type. type: Enumeration {Continuous, Interval, Nominal, Ordinal, Ratio}\n\nSource definition: Indicates the type of relationship, nominal, ordinal, interval, ratio, or continuous. Use where appropriate for the representation type. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-classificationLevel]')
     description: Optional[NonEmpty] = Field(None, alias='cdif:description', description='A description of the value restrictions for this domainin human-readable language. type: string\n\nSource definition: A formal description of the set of values in human-readable language. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/ValueAndConceptDescription-description]')
@@ -398,7 +398,7 @@ class CdifEnumerationDomain(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:EnumerationDomain'
     TYPE_VALUES: ClassVar[tuple] = ('cdif:EnumerationDomain',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: Optional[NonEmpty] = Field(None, alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     references: Optional[Union[SkosConceptScheme, rt.IdRef]] = Field(None, alias='cdif:references', description='a CDIF codelist (skos:ConceptScheme) or link to a codelist whose notation values define the allowed values of this enumeration domain.\n\nSource definition: Category set associated with the enumeration. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/EnumerationDomain_references_CategorySet]')
@@ -429,7 +429,7 @@ class CdifLocatorMapping(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:LocatorMapping'
     TYPE_VALUES: ClassVar[tuple] = ('cdif:LocatorMapping',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     locator: NonEmpty = Field(alias='cdif:locator', description="Expression locating the variable's value(s) in the structured document (XPath, JSONPath, pointer, etc.). type: string\n\nSource definition: Logical expression which resolves to the value(s) whose position within the file is being described. May be a query string, a path expressions, etc. Must be meaningful in the context of the systems which are designed to operate on the type of structure of the file (i.e., an XPath expression for an XML file, SQL for relational data, etc.) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/LocatorMapping-locator]")
     index: Optional[StrictInt] = Field(None, alias='cdif:index', description='Non-negative integer that orders the fields in the data structure (column number). type: integer minimum: 0 description:\n\nSource definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMappingPosition-value]')
@@ -500,7 +500,7 @@ class CdifPhysicalMapping(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:PhysicalMapping'
     TYPE_VALUES: ClassVar[tuple] = ('cdif:PhysicalMapping',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     index: Optional[StrictInt] = Field(None, alias='cdif:index', description='Non-negative integer that orders the fields in the data structure (column number). type: integer minimum: 0 description:\n\nSource definition: Index value of the member in an ordered array. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMappingPosition-value]')
     format: Optional[NonEmpty] = Field(None, alias='cdif:format', description='type: string description: A format for number expressed as a string, or date format like YYYY/MM or MM-DD-YY.\n\nSource definition: This defines the format of the physical representation of the value. From https://www.w3.org/TR/tabular-metadata/ 5.11.2 format: "An atomic property that contains either a single string or an object that defines the format of a value of this type, used when parsing a string value as described in Parsing Cells in [tabular-data-model]. The value of this property becomes the format annotation for the described datatype." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4.2 "Formats for numeric datatypes" this may include decimalChar, groupChar, pattern "By default, numeric values must be in the formats defined in [xmlschema11-2]. It is not uncommon for numbers within tabular data to be formatted for human consumption, which may involve using commas for decimal points, grouping digits in the number using commas, or adding percent signs to the number." See https://www.w3.org/TR/tabular-metadata/ Tabular 6.4. Formats for Booleans " Boolean values may be represented in many ways aside from the standard 1 and 0 or true and false." See https://www.w3.org/TR/tabular-metadata/ 6.4.4. Formats for dates and times "By default, dates and times are assumed to be in the format defined in [xmlschema11-2]. However dates and times are commonly represented in tabular data in other formats." See https://www.w3.org/TR/tabular-metadata/ 6.4.5 Formats for durations "Durations MUST be formatted and interpreted as defined in [xmlschema11-2], using the [ISO8601] format -?PnYnMnDTnHnMnS. For example, the duration P1Y1D is used for a year and a day; the duration PT2H30M for 2 hours and 30 minutes." See https://www.w3.org/TR/tabular-metadata/ 6.4.6 Formats for other types "If the datatype base is not numeric, boolean, a date/time type, or a duration type, the datatype format annotation provides a regular expression for the string values, with syntax and processing defined by [ECMASCRIPT]. If the supplied value is not a valid regular expression, implementations MUST issue a warning and proceed as if no format had been provided." From DDI3.2 ManagedNumericRepresentation@format "A format for number expressed as a string." From DDI3.2 ManagedDateTimeRepresentation_DateFieldFormat "Describes the format of the date field, in formats such as YYYY/MM or MM-DD-YY, etc. If this element is omitted, then the format is assumed to be the XML Schema format corresponding to the type attribute value." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalMapping-format]')
@@ -570,7 +570,7 @@ class CdifPrimaryKey(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:PrimaryKey'
     TYPE_VALUES: ClassVar[tuple] = ('cdif:PrimaryKey',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     isComposedOf: Annotated[List[CdiComponentPosition], Field(min_length=1), AfterValidator(rt.unique)] = Field(alias='cdif:isComposedOf')
 
@@ -581,7 +581,7 @@ class CdifTextMapping(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:TextMapping'
     TYPE_VALUES: ClassVar[tuple] = ('cdif:TextMapping',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     length: Optional[StrictInt] = Field(None, alias='cdif:length', description='The column width if the tabular text is fixed width (TextMapping.length). type: integer\n\nSource definition: Length in characters of the physical representation of the value. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 5.11.2 "length: A numeric atomic property that contains a single integer that is the exact length of the value. The value of this property becomes the length annotation for the described datatype. See Length Constraints in [tabular-data-model] for details." Corresponds to DDI2.5 var/location/width and DDI 3.2 PhysicalLocation/Width. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TextMapping-length]')
     defaultDecimalSeparator: Optional[NonEmpty] = Field(None, alias='cdif:defaultDecimalSeparator', description='Decimal separator used when not otherwise specified (TextMapping.defaultDecimalSeparator). type: string\n\nSource definition: Default value is "." (period). The character separating the integer part from the fractional part of a decimal or real number. From the W3C Recommendation "Metadata Vocabulary for Tabular Data" (https://www.w3.org/TR/tabular-metadata/) 6.4.2: "decimalChar: A string whose value is used to represent a decimal point within the number. If the supplied value is not a string, implementations MUST issue a warning and proceed as if the property had not been specified." [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/TextMapping-defaultDecimalSeparator]')
@@ -666,7 +666,7 @@ class CdifVariableMeasured(rt.CdifNode):
     CLASS: ClassVar[str] = 'cdif:VariableMeasured'
     TYPE_VALUES: ClassVar[tuple] = ('schema:PropertyValue',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     name: NonEmpty = Field(alias='schema:name', description='Source definition: The name of the item. [schema.org: https://schema.org/name]')
     description: Optional[NonEmpty] = Field(None, alias='schema:description', description='Source definition: A description of the item. [schema.org: https://schema.org/description]')
@@ -697,7 +697,7 @@ class SchemaDataDownload(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:DataDownload'
     TYPE_VALUES: ClassVar[tuple] = ('schema:DataDownload',)
     IDENTITY: ClassVar[str] = 'optional'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: Optional[str] = Field(None, alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPhysicalMapping: Optional[Annotated[List[Union[CdifPhysicalMapping, CdifTextMapping, CdifLocatorMapping]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:hasPhysicalMapping', description='Distribution-level characterization — properties describing the physical file(s) on schema:distribution (e.g. character set, content size). Per-field physical mappings linking the variable measured to the physical representation in the file - column index, format, physical data type, null sequence, etc. Each item is a cdifPhysicalMapping or one of its specializations (cdifTextMapping for tabular text, cdifLocatorMapping for structured data); the dataset-type branches below tighten the item type. Note on file-size properties. Earlier drafts defined cdif:fileSize / cdif:fileSizeUofM; t\n\nSource definition: (no definition in source) [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet_has_PhysicalMapping]')
     characterSet: Optional[NonEmpty] = Field(None, alias='cdif:characterSet', description='Source definition: Default character set used in the physical data set. [DDI-CDI 1.1b, provisional; mapped (D29): http://ddialliance.org/Specification/DDI-CDI/1.1/RDF/PhysicalDataSet-characterSet]')
@@ -728,7 +728,7 @@ class SchemaDataset(rt.CdifNode):
     CLASS: ClassVar[str] = 'schema:Dataset'
     TYPE_VALUES: ClassVar[tuple] = ('schema:Dataset',)
     IDENTITY: ClassVar[str] = 'required'
-    type_: Union[StrictStr, List[StrictStr]] = Field(alias='@type')
+    type_: List[StrictStr] = Field(alias='@type')
     id: str = Field(alias='@id', min_length=1, pattern=r'^(?!_:)')
     hasPrimaryKey: Optional[Union[CdifPrimaryKey, rt.IdRef]] = Field(None, alias='cdif:hasPrimaryKey', description='Variables in the structure that uniquely identify a record.')
     statistics: Optional[Annotated[List[Union[CdiStatistics, rt.IdRef, CdiCategoryStatistics, CdiStatisticsCollection]], AfterValidator(rt.unique)]] = Field(None, alias='cdif:statistics', description='summary statistics for the dataset: each entry is a cdi:Statistics bundle, cdi:CategoryStatistics, or a cdi:StatisticsCollection, given inline or as an @id reference to a node declared elsewhere in the document.')
