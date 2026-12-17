@@ -84,6 +84,20 @@ ARRAY_PROPERTIES = [
     'prov:wasGeneratedBy',
     'prov:wasDerivedFrom',
     'prov:used',
+    # ODRL properties (CDIF Access). type: array at every site in the odrlProperties
+    # blocks and on cdifAccess's schema:distribution item, so an Offer with one
+    # permission, or a rule with one constraint, framed to a bare object and failed
+    # the schema it satisfies.
+    'odrl:hasPolicy',
+    'odrl:permission',
+    'odrl:prohibition',
+    'odrl:obligation',
+    'odrl:duty',
+    'odrl:constraint',
+    'odrl:consequence',
+    'odrl:remedy',
+    'odrl:refinement',
+    'odrl:partOf',
     # DQV properties
     'dqv:hasQualityMeasurement',
     # Dublin Core properties
@@ -246,11 +260,12 @@ ARRAY_PROPERTIES = [
     'schema:category',
     # Array-only at every CDIF 2.0 site since 2026-12-14 (mBB #202): each takes
     # several vocabulary values, and a single bare value no longer validates.
-    # serviceType, isMeasurementOf, motivatedBy and statType were ONE value in
-    # CDIF 1.1; restore_cdif_1_scalars puts that back for a record that declares
-    # only 1.x profiles. The rest are in no 1.1 schema.
+    # serviceType, motivatedBy and statType were ONE value in CDIF 1.1;
+    # restore_cdif_1_scalars puts that back for a record that declares only
+    # 1.x profiles. The rest are in no 1.1 schema.
+    # dqv:isMeasurementOf is not here: a quality measurement names ONE measure
+    # in every CDIF version, so its value is left as compaction gives it.
     'schema:serviceType',
-    'dqv:isMeasurementOf',
     'oa:motivatedBy',
     'schema:statType',
     'schema:measurementMethod',
@@ -414,6 +429,16 @@ REFERENCE_ONLY_KEYS = (
     'cdif:references_PrimaryKey',
     # 2.0 spellings (D29, D41) of the names above.
     'cdif:refersTo', 'cdif:formatsInstanceVariable', 'cdif:indexes',
+    # CDIF Access: an ODRL Offer is described once, usually under a distribution's
+    # odrl:hasPolicy, and named by @id from schema:conditionsOfAccess. Framing embeds
+    # a second whole copy there, so its unnamed rules keep their _:bN labels (each
+    # now occurs twice) and fail the Offer's IRI-only @id. Collapsing is non-lossy
+    # here as everywhere: an Offer, or a CreativeWork, described only in
+    # schema:conditionsOfAccess has no fuller copy elsewhere and stays inline.
+    'schema:conditionsOfAccess',
+    # A rule's target is an asset described elsewhere -- for CDIF Access, the
+    # distribution that carries the policy -- and framing embeds it whole.
+    'odrl:target',
 )
 
 # 2.0 gave cdif:references a second use (D04), so it is reference-only on one class
@@ -1101,8 +1126,7 @@ def declares_only_cdif_1(*docs):
 
 
 # One value in CDIF 1.1 at every site, an array in CDIF 2.0 (mBB #202).
-CDIF_1_SCALARS = ('schema:serviceType', 'dqv:isMeasurementOf', 'oa:motivatedBy',
-                  'schema:statType')
+CDIF_1_SCALARS = ('schema:serviceType', 'oa:motivatedBy', 'schema:statType')
 
 
 def restore_cdif_1_scalars(obj, parent_key=None):
